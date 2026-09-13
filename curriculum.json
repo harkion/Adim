@@ -1,0 +1,699 @@
+[
+  {
+    "id": "nl-NL-0",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Merhaba, dünya",
+    "subtitle": "Selamlaş ve kendini tanıt",
+    "icon": "hand.wave",
+    "phrases": [
+      {
+        "target": "Hallo",
+        "turkish": "Merhaba",
+        "tip": "Hollandacada “hallo”, günlük bir selamlaşmadır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "hand.wave.fill",
+          "cue": "Kapıdan girerken el salladığını düşün.",
+          "illustration": "lesson-greetings"
+        }
+      },
+      {
+        "target": "Ik heet Ayşe",
+        "turkish": "Benim adım Ayşe",
+        "tip": "“Ik heet …” adını söylemek için kullanılır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.text.rectangle",
+          "cue": "Bir isim kartında kendi adını hayal et.",
+          "illustration": "lesson-greetings"
+        }
+      },
+      {
+        "target": "Hoe gaat het?",
+        "turkish": "Nasılsın?",
+        "tip": "“Hoe gaat het?” karşındaki kişinin nasıl olduğunu sorar.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "face.smiling",
+          "cue": "Bir arkadaşına gülümseyip nasıl olduğunu sor.",
+          "illustration": "lesson-greetings"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-1",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Bir kahve, lütfen",
+    "subtitle": "Kafede küçük bir sohbet",
+    "icon": "cup.and.saucer",
+    "phrases": [
+      {
+        "target": "Een koffie, alstublieft",
+        "turkish": "Bir kahve, lütfen",
+        "tip": "“Alstublieft” nazik ve resmî bir “lütfen” ifadesidir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cup.and.saucer.fill",
+          "cue": "Bir fincan kahve: sipariş verirken bu ifadeyi hatırla.",
+          "illustration": "lesson-cafe"
+        }
+      },
+      {
+        "target": "Dank je wel",
+        "turkish": "Teşekkür ederim",
+        "tip": "“Dank je wel” günlük ve samimi bir teşekkürdür.",
+        "alternatives": [
+          "Dankjewel"
+        ],
+        "visual": {
+          "symbol": "gift.fill",
+          "cue": "Sana küçük bir hediye verildiğini düşün.",
+          "illustration": "lesson-cafe"
+        }
+      },
+      {
+        "target": "Hoeveel kost het?",
+        "turkish": "Ne kadar tutuyor?",
+        "tip": "“Hoeveel” miktar sorar; “kost” fiyatla ilgilidir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "tag.fill",
+          "cue": "Fiyat etiketine bakıp fiyatını sor.",
+          "illustration": "lesson-cafe"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-2",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Yolumu buluyorum",
+    "subtitle": "Basit bir soru sor",
+    "icon": "location",
+    "phrases": [
+      {
+        "target": "Waar is het station?",
+        "turkish": "İstasyon nerede?",
+        "tip": "“Waar” nerede demektir. “Het station” istasyondur.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "tram.fill",
+          "cue": "İstasyon tabelasını aradığını hayal et.",
+          "illustration": "lesson-directions"
+        }
+      },
+      {
+        "target": "Ik begrijp het niet",
+        "turkish": "Anlamıyorum",
+        "tip": "“Niet” cümleye olumsuz anlam katar.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "questionmark.bubble.fill",
+          "cue": "Anlamadığında bir soru balonu hayal et.",
+          "illustration": "lesson-directions"
+        }
+      },
+      {
+        "target": "Kunt u dat herhalen?",
+        "turkish": "Bunu tekrar eder misiniz?",
+        "tip": "“Kunt u …?” kibar bir ricaya başlamak için kullanılır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.counterclockwise.circle.fill",
+          "cue": "Geri sarma düğmesi: bir kez daha söylemesini iste.",
+          "illustration": "lesson-directions"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-3",
+    "language": "nl-NL",
+    "level": "A2",
+    "title": "Günümü planlıyorum",
+    "subtitle": "Günlük ihtiyaçlarını anlat",
+    "icon": "calendar",
+    "phrases": [
+      {
+        "target": "Ik wil graag een afspraak maken",
+        "turkish": "Bir randevu almak istiyorum",
+        "tip": "“Ik wil graag …” isteğini nazikçe belirtir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "calendar",
+          "cue": "Takvimde bir randevu günü işaretle.",
+          "illustration": "lesson-planning"
+        }
+      },
+      {
+        "target": "De supermarkt is naast de apotheek",
+        "turkish": "Süpermarket eczanenin yanında",
+        "tip": "“Naast” yanında demektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cross.case.fill",
+          "cue": "Eczane ve marketi yan yana hayal et.",
+          "illustration": "lesson-planning"
+        }
+      },
+      {
+        "target": "Morgen ga ik met de bus naar de markt",
+        "turkish": "Yarın pazara otobüsle gidiyorum",
+        "tip": "Zaman ifadesi başa gelince fiil ikinci konumda kalır: “Morgen ga ik”.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "bus.fill",
+          "cue": "Yarın pazara giden otobüse bindiğini düşün.",
+          "illustration": "lesson-planning"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-4",
+    "language": "nl-NL",
+    "level": "B1",
+    "title": "Bir anımı anlatıyorum",
+    "subtitle": "Deneyimlerini birbirine bağla",
+    "icon": "text.bubble",
+    "phrases": [
+      {
+        "target": "Toen ik hier kwam, sprak ik nog geen Nederlands",
+        "turkish": "Buraya geldiğimde henüz Hollandaca konuşmuyordum",
+        "tip": "“Toen” geçmişteki belirli bir zamanı anlatır; yan cümlede fiil sona gider.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "suitcase.rolling.fill",
+          "cue": "İlk geldiğin günü bir valizle hatırla.",
+          "illustration": "lesson-memories"
+        }
+      },
+      {
+        "target": "Ik leer Nederlands omdat ik met mijn buren wil praten",
+        "turkish": "Komşularımla konuşmak istediğim için Hollandaca öğreniyorum",
+        "tip": "“Omdat” neden bildirir. Bu yan cümlede “wil praten” sonda yer alır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.lodge.fill",
+          "cue": "Komşunun kapısında kısa bir sohbet hayal et.",
+          "illustration": "lesson-memories"
+        }
+      },
+      {
+        "target": "Als het morgen mooi weer is, gaan we wandelen",
+        "turkish": "Yarın hava güzel olursa yürüyüşe çıkacağız",
+        "tip": "“Als” burada bir koşul kurar: eğer.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Güneşi görünce yürüyüş ayakkabılarını düşün.",
+          "illustration": "lesson-memories"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-5",
+    "language": "nl-NL",
+    "level": "B2",
+    "title": "Bence…",
+    "subtitle": "Görüşünü bir gerekçeyle destekle",
+    "icon": "bubble.left.and.bubble.right",
+    "phrases": [
+      {
+        "target": "Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact",
+        "turkish": "Çevrim içi dersler kullanışlı olsa da yüz yüze iletişimi tercih ederim",
+        "tip": "“Hoewel” karşıtlık bildirir; yan cümlede fiil sona gider.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Ekrandaki ders ile yüz yüze sohbeti karşılaştır.",
+          "illustration": "lesson-opinions"
+        }
+      },
+      {
+        "target": "Het openbaar vervoer zou betaalbaarder moeten worden",
+        "turkish": "Toplu taşıma daha uygun fiyatlı hâle gelmeli",
+        "tip": "“Zou … moeten” bir öneri veya gereklilik ifade edebilir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "bus.fill",
+          "cue": "Otobüs biletinin fiyatının düştüğünü düşün.",
+          "illustration": "lesson-opinions"
+        }
+      },
+      {
+        "target": "Aan de ene kant bespaart het tijd, aan de andere kant kost het meer",
+        "turkish": "Bir yandan zaman kazandırır, diğer yandan daha pahalıdır",
+        "tip": "“Aan de ene kant … aan de andere kant …” iki yönü karşılaştırır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "scalemass.fill",
+          "cue": "Terazinin bir yanında zaman, diğer yanında para var.",
+          "illustration": "lesson-opinions"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-6",
+    "language": "nl-NL",
+    "level": "C1",
+    "title": "Satır aralarında",
+    "subtitle": "Vurgu ve örtük anlamı fark et",
+    "icon": "text.magnifyingglass",
+    "phrases": [
+      {
+        "target": "Dat neemt niet weg dat er nog aanzienlijke verschillen bestaan",
+        "turkish": "Bu, hâlâ önemli farklılıklar olduğu gerçeğini değiştirmez",
+        "tip": "“Dat neemt niet weg dat …” önceki görüşü kabul ederken bir sınırlama ekler.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "rectangle.split.2x1",
+          "cue": "İki taraf arasındaki farkları hayal et.",
+          "illustration": "lesson-nuance"
+        }
+      },
+      {
+        "target": "De maatregel lijkt op het eerste gezicht doeltreffend",
+        "turkish": "Önlem ilk bakışta etkili görünüyor",
+        "tip": "“Op het eerste gezicht” ilk izlenimi anlatır; kesin bir yargı değildir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "eye.fill",
+          "cue": "İlk bakışın ardından daha yakından incele.",
+          "illustration": "lesson-nuance"
+        }
+      },
+      {
+        "target": "Gezien de omstandigheden lijkt enige terughoudendheid gerechtvaardigd",
+        "turkish": "Koşullar göz önüne alındığında bir miktar temkin haklı görünüyor",
+        "tip": "“Gezien” burada “göz önüne alındığında” anlamındadır; resmî bir kullanımdır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "hand.raised.fill",
+          "cue": "Koşullara bak, bir an dur ve düşün.",
+          "illustration": "lesson-nuance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-7",
+    "language": "nl-NL",
+    "level": "C2",
+    "title": "Anlamın incelikleri",
+    "subtitle": "İddiaları dikkatle tart",
+    "icon": "sparkles",
+    "phrases": [
+      {
+        "target": "Die redenering snijdt hout, al valt er het nodige op af te dingen",
+        "turkish": "Bu akıl yürütme mantıklı, ancak eleştirilecek epey yanı da var",
+        "tip": "“Hout snijden” mantıklı olmak demektir; kelimesi kelimesine çevrilmez.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "checkmark.bubble.fill",
+          "cue": "Mantıklı bir fikrin yanına küçük bir soru işareti koy.",
+          "illustration": "lesson-sources"
+        }
+      },
+      {
+        "target": "De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven",
+        "turkish": "Yazar, özünden vazgeçmeden savını incelikli hâle getiriyor",
+        "tip": "“Nuanceren” bir görüşe ayrıntı ve anlam farkları eklemektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "slider.horizontal.3",
+          "cue": "Bir fikrin ayrıntılarını ayar düğmeleri gibi incelt.",
+          "illustration": "lesson-sources"
+        }
+      },
+      {
+        "target": "Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal",
+        "turkish": "Rakamlar ne kadar ikna edici görünürse görünsün, hikâyenin tamamını anlatmıyor",
+        "tip": "“Hoe … ook …” güçlü bir kabule rağmen bir sınırlama getirir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "chart.bar.fill",
+          "cue": "Grafiğin gösterdiklerini ve göstermediklerini düşün.",
+          "illustration": "lesson-sources"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-0",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Merhaba, dünya",
+    "subtitle": "Selamlaş ve kendini tanıt",
+    "icon": "hand.wave",
+    "phrases": [
+      {
+        "target": "Hello",
+        "turkish": "Merhaba",
+        "tip": "“Hello” hem günlük hem de daha resmî ortamlarda kullanılabilir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "hand.wave.fill",
+          "cue": "Kapıdan girerken el salladığını düşün.",
+          "illustration": "lesson-greetings"
+        }
+      },
+      {
+        "target": "My name is Ayşe",
+        "turkish": "Benim adım Ayşe",
+        "tip": "“My name is …” adını söylemek için kullanılır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.text.rectangle",
+          "cue": "Bir isim kartında kendi adını hayal et.",
+          "illustration": "lesson-greetings"
+        }
+      },
+      {
+        "target": "How are you?",
+        "turkish": "Nasılsın?",
+        "tip": "“How are you?” karşındaki kişinin nasıl olduğunu sorar.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "face.smiling",
+          "cue": "Bir arkadaşına gülümseyip nasıl olduğunu sor.",
+          "illustration": "lesson-greetings"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-1",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Bir kahve, lütfen",
+    "subtitle": "Kafede küçük bir sohbet",
+    "icon": "cup.and.saucer",
+    "phrases": [
+      {
+        "target": "A coffee, please",
+        "turkish": "Bir kahve, lütfen",
+        "tip": "“Please” ricayı nazikleştirir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cup.and.saucer.fill",
+          "cue": "Bir fincan kahve: sipariş verirken bu ifadeyi hatırla.",
+          "illustration": "lesson-cafe"
+        }
+      },
+      {
+        "target": "Thank you",
+        "turkish": "Teşekkür ederim",
+        "tip": "“Thank you” her ortamda kullanabileceğin bir teşekkürdür.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "gift.fill",
+          "cue": "Sana küçük bir hediye verildiğini düşün.",
+          "illustration": "lesson-cafe"
+        }
+      },
+      {
+        "target": "How much is it?",
+        "turkish": "Ne kadar tutuyor?",
+        "tip": "“How much” burada fiyat sorar.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "tag.fill",
+          "cue": "Fiyat etiketine bakıp fiyatını sor.",
+          "illustration": "lesson-cafe"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-2",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Yolumu buluyorum",
+    "subtitle": "Basit bir soru sor",
+    "icon": "location",
+    "phrases": [
+      {
+        "target": "Where is the station?",
+        "turkish": "İstasyon nerede?",
+        "tip": "“Where” nerede demektir; “station” istasyondur.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "tram.fill",
+          "cue": "İstasyon tabelasını aradığını hayal et.",
+          "illustration": "lesson-directions"
+        }
+      },
+      {
+        "target": "I do not understand",
+        "turkish": "Anlamıyorum",
+        "tip": "“Do not” fiili olumsuz yapar. Kısaltması “don’t” şeklindedir.",
+        "alternatives": [
+          "I don't understand",
+          "I don’t understand"
+        ],
+        "visual": {
+          "symbol": "questionmark.bubble.fill",
+          "cue": "Anlamadığında bir soru balonu hayal et.",
+          "illustration": "lesson-directions"
+        }
+      },
+      {
+        "target": "Could you repeat that?",
+        "turkish": "Bunu tekrar eder misiniz?",
+        "tip": "“Could you …?” kibar bir ricadır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.counterclockwise.circle.fill",
+          "cue": "Geri sarma düğmesi: bir kez daha söylemesini iste.",
+          "illustration": "lesson-directions"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-3",
+    "language": "en-GB",
+    "level": "A2",
+    "title": "Günümü planlıyorum",
+    "subtitle": "Günlük ihtiyaçlarını anlat",
+    "icon": "calendar",
+    "phrases": [
+      {
+        "target": "I would like to make an appointment",
+        "turkish": "Bir randevu almak istiyorum",
+        "tip": "“I would like …” nazik bir istek bildirir.",
+        "alternatives": [
+          "I'd like to make an appointment"
+        ],
+        "visual": {
+          "symbol": "calendar",
+          "cue": "Takvimde bir randevu günü işaretle.",
+          "illustration": "lesson-planning"
+        }
+      },
+      {
+        "target": "The supermarket is next to the pharmacy",
+        "turkish": "Süpermarket eczanenin yanında",
+        "tip": "“Next to” yanında anlamına gelir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cross.case.fill",
+          "cue": "Eczane ve marketi yan yana hayal et.",
+          "illustration": "lesson-planning"
+        }
+      },
+      {
+        "target": "Tomorrow I am going to the market by bus",
+        "turkish": "Yarın pazara otobüsle gidiyorum",
+        "tip": "Şimdiki zaman, burada planlanmış bir gelecek eylemini ifade eder.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "bus.fill",
+          "cue": "Yarın pazara giden otobüse bindiğini düşün.",
+          "illustration": "lesson-planning"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-4",
+    "language": "en-GB",
+    "level": "B1",
+    "title": "Bir anımı anlatıyorum",
+    "subtitle": "Deneyimlerini birbirine bağla",
+    "icon": "text.bubble",
+    "phrases": [
+      {
+        "target": "When I arrived here, I could not speak English yet",
+        "turkish": "Buraya geldiğimde henüz İngilizce konuşamıyordum",
+        "tip": "“Could not” geçmişte bir şeyi yapamamayı belirtir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "suitcase.rolling.fill",
+          "cue": "İlk geldiğin günü bir valizle hatırla.",
+          "illustration": "lesson-memories"
+        }
+      },
+      {
+        "target": "I am learning English because I want to talk to my neighbours",
+        "turkish": "Komşularımla konuşmak istediğim için İngilizce öğreniyorum",
+        "tip": "“Because” iki düşünceyi neden-sonuç ilişkisiyle bağlar.",
+        "alternatives": [
+          "I am learning English because I want to talk to my neighbors"
+        ],
+        "visual": {
+          "symbol": "house.lodge.fill",
+          "cue": "Komşunun kapısında kısa bir sohbet hayal et.",
+          "illustration": "lesson-memories"
+        }
+      },
+      {
+        "target": "If the weather is nice tomorrow, we will go for a walk",
+        "turkish": "Yarın hava güzel olursa yürüyüşe çıkacağız",
+        "tip": "Geleceğe ilişkin bu koşulda “if” bölümünde geniş zaman kullanılır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Güneşi görünce yürüyüş ayakkabılarını düşün.",
+          "illustration": "lesson-memories"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-5",
+    "language": "en-GB",
+    "level": "B2",
+    "title": "Bence…",
+    "subtitle": "Görüşünü bir gerekçeyle destekle",
+    "icon": "bubble.left.and.bubble.right",
+    "phrases": [
+      {
+        "target": "Although online lessons are convenient, I prefer face-to-face contact",
+        "turkish": "Çevrim içi dersler kullanışlı olsa da yüz yüze iletişimi tercih ederim",
+        "tip": "“Although” bir karşıtlık kurar.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Ekrandaki ders ile yüz yüze sohbeti karşılaştır.",
+          "illustration": "lesson-opinions"
+        }
+      },
+      {
+        "target": "Public transport should be more affordable",
+        "turkish": "Toplu taşıma daha uygun fiyatlı olmalı",
+        "tip": "“Should” burada bir öneri veya beklenti belirtir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "bus.fill",
+          "cue": "Otobüs biletinin fiyatının düştüğünü düşün.",
+          "illustration": "lesson-opinions"
+        }
+      },
+      {
+        "target": "On the one hand it saves time, on the other hand it costs more",
+        "turkish": "Bir yandan zaman kazandırır, diğer yandan daha pahalıdır",
+        "tip": "“On the one hand … on the other hand …” iki farklı yönü karşılaştırır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "scalemass.fill",
+          "cue": "Terazinin bir yanında zaman, diğer yanında para var.",
+          "illustration": "lesson-opinions"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-6",
+    "language": "en-GB",
+    "level": "C1",
+    "title": "Satır aralarında",
+    "subtitle": "Vurgu ve örtük anlamı fark et",
+    "icon": "text.magnifyingglass",
+    "phrases": [
+      {
+        "target": "That does not alter the fact that significant differences remain",
+        "turkish": "Bu, hâlâ önemli farklılıklar olduğu gerçeğini değiştirmez",
+        "tip": "Bu yapı, önceki görüşü kabul etse de ana itirazın sürdüğünü vurgular.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "rectangle.split.2x1",
+          "cue": "İki taraf arasındaki farkları hayal et.",
+          "illustration": "lesson-nuance"
+        }
+      },
+      {
+        "target": "The measure appears effective at first glance",
+        "turkish": "Önlem ilk bakışta etkili görünüyor",
+        "tip": "“At first glance” ilk izlenimi anlatır; ayrıntılı inceleme iddiası taşımaz.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "eye.fill",
+          "cue": "İlk bakışın ardından daha yakından incele.",
+          "illustration": "lesson-nuance"
+        }
+      },
+      {
+        "target": "Given the circumstances, a degree of caution seems justified",
+        "turkish": "Koşullar göz önüne alındığında bir miktar temkin haklı görünüyor",
+        "tip": "“Given” burada “göz önüne alındığında” anlamındadır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "hand.raised.fill",
+          "cue": "Koşullara bak, bir an dur ve düşün.",
+          "illustration": "lesson-nuance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-7",
+    "language": "en-GB",
+    "level": "C2",
+    "title": "Anlamın incelikleri",
+    "subtitle": "İddiaları dikkatle tart",
+    "icon": "sparkles",
+    "phrases": [
+      {
+        "target": "The argument holds water, though it is not beyond criticism",
+        "turkish": "Sav mantıklı, ancak eleştiriden muaf değil",
+        "tip": "“Hold water” bir iddianın mantıken tutarlı olması anlamındaki deyimdir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "checkmark.bubble.fill",
+          "cue": "Mantıklı bir fikrin yanına küçük bir soru işareti koy.",
+          "illustration": "lesson-sources"
+        }
+      },
+      {
+        "target": "The author qualifies her argument without relinquishing its central premise",
+        "turkish": "Yazar, temel öncülünden vazgeçmeden savını sınırlandırıyor",
+        "tip": "“Qualify” burada bir iddiaya koşul veya sınırlama eklemek demektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "slider.horizontal.3",
+          "cue": "Bir fikrin ayrıntılarını ayar düğmeleri gibi incelt.",
+          "illustration": "lesson-sources"
+        }
+      },
+      {
+        "target": "Compelling though the figures may be, they do not tell the whole story",
+        "turkish": "Rakamlar ne kadar ikna edici olsa da hikâyenin tamamını anlatmıyor",
+        "tip": "Sıfat + “though” yapısı resmî bir karşıtlık ve vurgu oluşturur.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "chart.bar.fill",
+          "cue": "Grafiğin gösterdiklerini ve göstermediklerini düşün.",
+          "illustration": "lesson-sources"
+        }
+      }
+    ]
+  }
+]
