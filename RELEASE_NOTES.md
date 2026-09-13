@@ -1,0 +1,37 @@
+# Adım · feedback update
+
+## What changed
+
+- Filiz is now a soft, original illustrated woman teacher, replacing the vector sprout. The transparent artwork is bundled into the app and works offline.
+- Female voices are selected for Turkish, Dutch and British English. Within each language, the highest-quality available female voice is the default. Settings allow choosing another installed female voice and previewing the Turkish guide. If no female voice exists, the app explains that a download is needed rather than substituting a male voice.
+- The default speech rate is now a relaxed 0.42; a manually saved speed remains adjustable. Pitch is natural, not artificially raised to imitate a female voice.
+- Turkish names in target-language sentences are spoken with a Turkish voice. Known lesson examples inside Turkish explanations use the target-language voice. Voice changes can introduce a small pause; device listening tests are still needed.
+- **Alıştırma** remains the short reading, listening, writing and speaking sequence.
+- **Filiz’le ders** is now a separate guided flow: visual explanation → construct the phrase from shuffled word tiles → recall it in writing. Speaking practice is offered in the exercise mode. Finishing either complete flow counts as completing the lesson; this is not a proficiency assessment.
+- **Öğretmenim → Bana öğret** starts a teacher-led session. Offline it teaches the current topic using prepared explanations and three answer-checked recall questions. Online, the gateway gives Groq a dedicated teaching instruction that asks it to lead, wait for an answer, explain corrections and seek consent before harder tasks.
+- Offline help offers nine topics including memory cues, word chunks, use in daily life, listening, review and encouragement, plus an answerable recall question. Arbitrary offline questions are clearly identified as unsupported.
+- Each of A1, A2, B1, B2, C1 and C2 has a distinct accent color, always accompanied by its text label.
+- All 48 existing expressions have a visual association and Turkish memory cue. Visuals are shown during learning or hints; listening answers are not automatically exposed.
+- Opening, language/level transition, exercise transition and completion animations. The illustration gently scales during greetings/celebration. Both the app toggle and iOS Reduce Motion are respected.
+- Quiet, locally synthesized success, completion and language-change sounds. They can be disabled and respect the silent switch.
+- Speech recognition prefers on-device processing where supported. Unavailable simulator speech now gives a specific explanation instead of assuming there is no internet.
+- Completed lessons move behind unfinished lessons. Reopening a completed lesson changes phrase order, answer choices are shuffled, and in-session repeats change the phrase sequence. Nothing moves to a higher CEFR level automatically. Shuffling does not generate new course content.
+- Tutor network timeout increased to 90 seconds to tolerate a sleeping test server. Added `/health` for hosting health checks.
+
+## Validation and limits
+
+Unsigned iOS Simulator SDK builds pass. Swift checks cover curriculum decoding, both languages and all levels, answer variants, progress serialization, visual coverage, non-repeating shuffle, Turkish-name speech boundaries, mixed-language guidance and offline help. All 16 gateway tests pass, including teacher mode, legacy requests, health response, validation, authorization and upstream failures.
+
+A complete guided Dutch lesson was exercised through the live Simulator UI, including word tiles, recall, the completion screen, saved daily progress and reordered recommendations. B2 color changes were visually checked. After the artwork update, the illustration was verified visible in the running app, the offline teacher accepted Hello and advanced at the same level, and the final voice-picker screens were inspected. The Turkish list offered Yelda; the voice preview action ran without an app-visible error. Audio quality was not assessed by listening.
+
+Human assessment of voice warmth, name pronunciation, sound volume, microphone recognition, VoiceOver and very large text still needs an iPhone. The simulator has logged Apple audio-device and voice-catalog errors. No live Groq call or Render deployment has been performed.
+
+Content remains 16 sample lessons / 48 expressions. This update improves the experience; it is not a complete A1–C2 course or certification system. Open-ended AI teaching is optional and needs a configured server; generated replies are not guaranteed correct.
+
+## Where to test
+
+- **Ayarlar → Ses ve hareket → Filiz’in sesini dinle**: calm Turkish voice preview and speed/voice choices.
+- **Öğren → Filiz’le ders**: the newly distinct guided lesson.
+- **Öğretmenim → Diğer sorular**: additional offline help.
+- **Öğretmenim → Bana öğret → Derse başla**: prepared offline teaching or live AI when enabled.
+- Finish a lesson, return to the path and reopen it to check repeat variation.
