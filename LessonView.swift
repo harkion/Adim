@@ -39,14 +39,16 @@ struct LessonView: View {
                         if introduction { introductionCard }
                         else { exercise.id(step).transition(.opacity.combined(with: .move(edge: .trailing))) }
                     }
-                }.padding(24).frame(maxWidth: 650)
+                }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(accent).environment(\.lessonColor, accent)
                 .navigationTitle(teacherMode ? "Bire bir ders" : "Küçük adımlar").navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Palette.cream, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { Button { if finished { dismiss() } else { leave = true } } label: { Image(systemName: "xmark") }.accessibilityLabel("Dersi kapat") }
                     ToolbarItem(placement: .topBarTrailing) { if !finished { Button { speech.stop(); help = true } label: { Label("Yardım", systemImage: "questionmark.circle") } } }
                 }
-                .confirmationDialog("Derse ara vermek ister misin?", isPresented: $leave, titleVisibility: .visible) {
+                .alert("Derse ara vermek ister misin?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }
                     Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalıştığın beceriler saklanır. Dersin kendisi bir sonraki açılışta baştan başlar.") }

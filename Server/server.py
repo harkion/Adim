@@ -100,19 +100,24 @@ class Handler(BaseHTTPRequestHandler):
         key, model = os.environ.get('GROQ_API_KEY'), os.environ.get('GROQ_MODEL')
         if not key or not model:
             self.respond(503, {'error': 'not_configured'}); return
+        completion = {'model':model,'messages':messages,'max_completion_tokens':2048,'temperature':0.5}
+        if model in ('openai/gpt-oss-120b', 'openai/gpt-oss-20b'):
+            completion['reasoning_effort'] = 'low'
         request = urllib.request.Request(
             'https://api.groq.com/openai/v1/chat/completions',
-            data=json.dumps({'model':model,'messages':messages,'max_completion_tokens':600,'temperature':0.5}).encode(),
+            data=json.dumps(completion).encode(),
             headers={'Authorization': 'Bearer '+key, 'Content-Type':'application/json'}, method='POST')
         try:
             with urllib.request.urlopen(request, timeout=25) as response:
                 result = json.load(response)
             reply = result['choices'][0]['message']['content']
             if not isinstance(reply, str) or not reply.strip():
-                raise ValueError('Empty reply')
+                self.respond(502, {'error':'empty_reply'}); return
             self.respond(200, {'reply':reply})
         except urllib.error.HTTPError as error:
-            self.respond(429 if error.code == 429 else 502, {'error':'upstream_unavailable'})
+            # Return only safe categories, never provider response bodies or credentials.
+            category = 'groq_auth' if error.code in (401, 403) else 'groq_model' if error.code in (400, 404) else 'upstream_unavailable'
+            self.respond(429 if error.code == 429 else 502, {'error':category})
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
             self.respond(502, {'error':'upstream_unavailable'})
 

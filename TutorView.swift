@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 struct ChatMessage: Codable, Identifiable {
     var id = UUID()
@@ -9,6 +10,19 @@ struct ChatMessage: Codable, Identifiable {
 enum TutorAPI {
     struct Payload: Encodable { let language: String; let level: String; let context: String; let messages: [ChatMessage]; let mode: String }
     struct Reply: Decodable { let reply: String }
+    struct ServerFailure: Decodable { let error: String }
+    static func describe(_ error: Error) -> String {
+        if let error = error as? TutorError { return error.errorDescription ?? "Bağlantı hatası." }
+        if let error = error as? URLError {
+            switch error.code {
+            case .timedOut: return "Sunucu zamanında yanıt vermedi. Render uyku modundan açılıyor olabilir; bir dakika sonra yeniden dene."
+            case .notConnectedToInternet: return "İnternet bağlantısı yok. Wi-Fi bağlantını kontrol et."
+            case .cannotFindHost, .cannotConnectToHost: return "Sunucu adresine ulaşılamıyor. Render adresini ve sunucunun çalıştığını kontrol et."
+            default: return "Ağ bağlantısı kurulamadı (kod: \(error.code.rawValue)). HTTPS adresini kontrol et."
+            }
+        }
+        return "Sunucudan beklenen yanıt alınamadı. Sunucu sürümünü kontrol et."
+    }
     static func ask(endpoint: String, token: String, language: LearningLanguage, level: CEFR, context: Phrase, messages: [ChatMessage], teacherMode: Bool = false) async throws -> String {
         guard let url = URL(string: endpoint), url.scheme == "https", url.host != nil, url.user == nil, url.password == nil else { throw TutorError.configuration }
         guard !token.isEmpty else { throw TutorError.configuration }
@@ -20,6 +34,17 @@ enum TutorAPI {
         request.httpBody = try JSONEncoder().encode(Payload(language: language.rawValue, level: level.rawValue, context: "\(context.target) = \(context.turkish). \(context.tip)", messages: Array(messages.suffix(8)), mode: teacherMode ? "teacher" : "help"))
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw TutorError.unavailable }
+        if http.statusCode == 401 { throw TutorError.unauthorized }
+        if http.statusCode == 404 { throw TutorError.route }
+        if http.statusCode == 503 { throw TutorError.serverConfiguration }
+        if let failure = try? JSONDecoder().decode(ServerFailure.self, from: data) {
+            switch failure.error {
+            case "groq_auth": throw TutorError.groqAuthentication
+            case "groq_model": throw TutorError.groqModel
+            case "empty_reply": throw TutorError.emptyReply
+            default: break
+            }
+        }
         if http.statusCode == 429 { throw TutorError.rateLimit }
         guard http.statusCode == 200 else { throw TutorError.unavailable }
         let reply = try JSONDecoder().decode(Reply.self, from: data).reply
@@ -27,11 +52,17 @@ enum TutorAPI {
         return reply
     }
     enum TutorError: LocalizedError {
-        case configuration, unavailable, rateLimit
+        case configuration, unavailable, rateLimit, unauthorized, route, serverConfiguration, groqAuthentication, groqModel, emptyReply
         var errorDescription: String? {
             switch self {
             case .configuration: return "Çevrim içi öğretmen henüz bağlanmadı. Ayarlar’dan bağlantı kurulabilir."
-            case .unavailable: return "Öğretmene şu anda ulaşılamıyor. Biraz sonra yeniden deneyebilirsin."
+            case .unauthorized: return "Sunucu erişim anahtarını kabul etmedi (401). Bu cihazdaki anahtar Render’daki ADIM_APP_TOKEN ile aynı olmalı; Groq anahtarını buraya yazma."
+            case .route: return "Sunucu yolu bulunamadı (404). Adres yalnızca https://…onrender.com olmalı; sonuna /health veya /chat ekleme."
+            case .serverConfiguration: return "Sunucu ayarları eksik (503). Render’da GROQ_API_KEY ve GROQ_MODEL değerlerini kontrol et."
+            case .groqAuthentication: return "Render’a ulaşıldı, ancak Groq anahtarı veya model erişimi kabul edilmedi. Render’daki GROQ_API_KEY ve Groq izinlerini kontrol et."
+            case .groqModel: return "Groq model isteğini kabul etmedi. Render’daki GROQ_MODEL kimliğini ve model desteğini kontrol et."
+            case .emptyReply: return "Groq boş yanıt verdi. Sunucuyu güncelle veya farklı bir sohbet modeli dene."
+            case .unavailable: return "Sunucuya ulaşıldı ancak öğretmen yanıtı alınamadı. Render’daki Groq anahtarını, model kimliğini ve kota durumunu kontrol et."
             case .rateLimit: return "Öğretmen bugün biraz yoğun. Biraz sonra yeniden deneyelim."
             }
         }
@@ -115,7 +146,7 @@ struct TutorView: View {
                             if busy { ProgressView("Filiz düşünüyor… İlk bağlantı biraz sürebilir.").padding() }
                             if let failure { Text(failure + " Hazır ders açıklaması: " + phrase.tip).font(.subheadline).foregroundStyle(accent).padding(16).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
                             Color.clear.frame(height: 1).id("bottom")
-                        }.padding(24).frame(maxWidth: 650)
+                        }.padding(24).learningWidth()
                     }.onChange(of: messages.count) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                         .onChange(of: busy) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                 }
@@ -123,7 +154,7 @@ struct TutorView: View {
                     TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical).lineLimit(1...4).padding(14).background(.white, in: RoundedRectangle(cornerRadius: 18)).focused($focused)
                         .onChange(of: draft) { _, value in if value.count > 2000 { draft = String(value.prefix(2000)) } }
                     Button { send(draft) } label: { Image(systemName: "arrow.up").font(.title3.bold()).foregroundStyle(.white).frame(width: 50, height: 50).background(accent, in: Circle()) }.accessibilityLabel("Gönder").disabled(busy || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }.padding(16)
+                }.padding(16).learningWidth()
             }.background(Palette.cream).navigationTitle("Öğretmenim").navigationBarTitleDisplayMode(.inline)
                 .toolbar { if context != nil || presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } } }
                 .onAppear { if startAsTeacher { teacherMode = true } }
@@ -181,7 +212,7 @@ struct TutorView: View {
                 messages.append(ChatMessage(role: "assistant", content: reply))
             } catch {
                 guard !Task.isCancelled, id == requestID else { return }
-                failure = (error as? TutorAPI.TutorError)?.errorDescription ?? "Bağlantı kurulamadı. İnternetini kontrol edip tekrar deneyebilirsin."
+                failure = TutorAPI.describe(error)
             }
             busy = false
         }
@@ -201,6 +232,14 @@ struct SettingsView: View {
     @AppStorage("voice:en-GB") private var englishVoice = ""
     @StateObject private var speech = SpeechService()
     @State private var saved: String?
+    @State private var testing = false
+    @State private var testTask: Task<Void, Never>?
+    @State private var voiceList: [String: [AVSpeechSynthesisVoice]] = [:]
+    @AppStorage("allowAnyVoiceFallback") private var allowAnyVoice = false
+    @Environment(\.scenePhase) private var scenePhase
+    private func refreshVoices() {
+        voiceList = Dictionary(uniqueKeysWithValues: ["tr-TR", "nl-NL", "en-GB"].map { ($0, SpeechService.femaleVoices($0)) })
+    }
     var body: some View {
         NavigationStack {
             Form {
@@ -216,26 +255,35 @@ struct SettingsView: View {
                     Text("Filiz sakin bir kadın sesiyle konuşur. Her dildeki mevcut kadın sesleri arasından en yüksek kaliteli olanı seçilir.").font(.footnote)
                     Picker("Türkçe rehber sesi", selection: $turkishVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(SpeechService.femaleVoices("tr-TR"), id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["tr-TR"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
                     }
                     Picker("Hollandaca sesi", selection: $dutchVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(SpeechService.femaleVoices("nl-NL"), id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["nl-NL"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
                     }
                     Picker("İngilizce sesi", selection: $englishVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(SpeechService.femaleVoices("en-GB"), id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["en-GB"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
                     }
+                    Toggle("Kadın sesi yoksa mevcut sesle devam et", isOn: $allowAnyVoice)
+                    Text("Bu seçenek kapalıyken yalnızca kadın olarak tanımlanan sesler kullanılır. Açarsan cihazın mevcut sesi kullanılabilir; kadın sesi olduğu garanti edilmez.").font(.footnote)
+                    DisclosureGroup("Ses nasıl indirilir?") {
+                        Text("1. iPad veya iPhone Ayarları’nı aç.\n2. Erişilebilirlik → Oku ve Seslendir (eski sürümlerde Seslendirilen İçerik) → Sesler bölümüne git.\n3. Türkçe, Hollandaca ve İngilizce için bir ses seç; varsa indirme simgesine dokun.\n4. İndirme bitince Adım’a dön ve ses listesini yenile.").font(.subheadline)
+                    }
+                    Button("Ses listesini yenile") { refreshVoices() }
                     Button("Filiz’in sesini dinle") { speech.speakTurkish("Merhaba, ben Filiz. Bugün birlikte küçük bir adım atalım. Acelemiz yok. Hazır olduğunda başlayabiliriz.") }
+                    Text("Sesli okuma hızı").font(.headline)
                     Slider(value: $speechRate, in: 0.35...0.5, step: 0.01) { Text("Okuma hızı") }
+                    HStack { Text("Yavaş"); Spacer(); Text("Doğal") }.font(.caption).foregroundStyle(Palette.muted)
                     Text("Okuma hızı: \(speechRate < 0.4 ? "Yavaş" : speechRate < 0.47 ? "Rahat" : "Doğal")").font(.subheadline)
                     Button("Ses örneğini dinle") { speech.speak(store.language == .dutch ? "Hallo, ik heet Ayşe" : "Hello, my name is Ayşe", language: store.language) }
-                    Text("Varsa indirilmiş yüksek kaliteli kadın sesi kullanılır. Türkçe isimler Türkçe sesle okunur. Daha doğal sesler için iPhone’un erişilebilirlik ayarlarından Türkçe ve öğrendiğin dilin geliştirilmiş seslerini indirebilirsin.").font(.footnote)
+                    Text("Varsa indirilmiş yüksek kaliteli kadın sesi kullanılır. Türkçe isimler Türkçe sesle okunur. Daha doğal sesler için cihazının erişilebilirlik ayarlarından Türkçe ve öğrendiğin dilin geliştirilmiş seslerini indirebilirsin.").font(.footnote)
                     if let message = speech.message { Text(message).font(.footnote) }
                 }
                 Section("Ses ve gizlilik") {
-                    Text("Sesli okuma iPhone’un seslerini kullanır. Konuşma tanıma Apple’ın hizmetini ve internet bağlantısını gerektirebilir. Mikrofon yalnızca ‘Söylemeyi dene’ düğmesine bastığında açılır.")
-                    Button("iPhone izinlerini aç") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
+                    Text("Mikrofon ve Konuşma Tanıma izinleri ayrıdır. Cihaz Ayarları → Gizlilik ve Güvenlik bölümünde ikisi için de Adım’a izin ver. Kayıtlar Groq’a gönderilmez.").font(.footnote)
+                    Text("Sesli okuma cihazının seslerini kullanır. Konuşma tanıma Apple’ın hizmetini ve internet bağlantısını gerektirebilir. Mikrofon yalnızca ‘Söylemeyi dene’ düğmesine bastığında açılır.")
+                    Button("Cihaz izinlerini aç") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
                     Text("Ders ilerlemen bu cihazda saklanır. Uygulama hesap, reklam veya ücretli ders içermez.").font(.footnote)
                 }
                 Section {
@@ -250,14 +298,32 @@ struct SettingsView: View {
                             endpoint = value
                             saved = "Bağlantı ayarları kaydedildi."
                         }
-                        if let saved { Text(saved).font(.footnote) }
+                        Button(testing ? "Bağlantı deneniyor…" : "Groq bağlantısını test et") {
+                            testing = true; saved = nil
+                            let address = endpointDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                            let access = token.trimmingCharacters(in: .whitespacesAndNewlines)
+                            testTask = Task {
+                                defer { testing = false }
+                                do {
+                                    let sample = Phrase(target: "Hello", turkish: "Merhaba", tip: "Selamlaşma", alternatives: [])
+                                    let reply = try await TutorAPI.ask(endpoint: address, token: access, language: .english, level: .a1, context: sample, messages: [ChatMessage(role: "user", content: "Hello ne demek? Kısaca Türkçe açıkla.")])
+                                    guard !Task.isCancelled else { return }
+                                    saved = "Bağlantı başarılı. Groq yanıtı: " + reply
+                                } catch { if !Task.isCancelled { saved = TutorAPI.describe(error) } }
+                            }
+                        }.disabled(testing)
+                        Text("Test, sunucuya kısa bir örnek soru gönderir ve Groq yanıtını kontrol eder. Başarılıysa ayarları kaydet ve çevrim içi öğretmeni aç.").font(.footnote)
+                        if let saved { Text(saved).font(.footnote).textSelection(.enabled) }
                     }
                 }
                 Section("Adım hakkında") {
                     Text("Küçük adımlar. Yeni dünyalar.").font(.headline)
                     Text("İlk sürüm · Hollandaca ve İngilizce. A1–C2 için örnek içerik; tam kurs veya resmî seviye belgesi değildir.").font(.footnote)
                 }
-            }.navigationTitle("Ayarlar").onDisappear { speech.stop() }.onAppear { endpointDraft = endpoint; token = SecureToken.read() }
+            }.scrollContentBackground(.hidden).learningWidth().background(Palette.cream)
+                .navigationTitle("Ayarlar").navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Palette.cream, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar).onDisappear { speech.stop(); testTask?.cancel() }.onAppear { endpointDraft = endpoint; token = SecureToken.read(); refreshVoices() }.onChange(of: scenePhase) { _, phase in if phase == .active { refreshVoices() } }
         }
     }
 }

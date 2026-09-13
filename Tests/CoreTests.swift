@@ -4,7 +4,7 @@ import Foundation
     static func main() throws {
         let url = URL(fileURLWithPath: CommandLine.arguments[1])
         let lessons = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: url))
-        precondition(lessons.count == 16)
+        precondition(lessons.count == 40)
         precondition(Set(lessons.map(\.id)).count == lessons.count)
         for language in LearningLanguage.allCases {
             precondition(Set(lessons.filter { $0.language == language }.map(\.level)) == Set(CEFR.allCases))
@@ -14,6 +14,8 @@ import Foundation
             precondition(Set(lesson.phrases.map(\.turkish)).count == 3)
             for phrase in lesson.phrases {
                 precondition(!phrase.tip.isEmpty && !phrase.target.isEmpty)
+                guard let artwork = phrase.visual?.illustration else { preconditionFailure("Missing illustration") }
+                precondition(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Artwork/\(artwork).png").path), "Missing bundled artwork: \(artwork)")
                 precondition(AnswerChecker.accepts(phrase.target, phrase: phrase))
                 precondition(AnswerChecker.accepts("  " + phrase.target.uppercased() + "! ", phrase: phrase))
                 precondition(!AnswerChecker.accepts("", phrase: phrase))
@@ -59,6 +61,6 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
-        print("Core checks passed: 16 lessons, 48 expressions, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
+        print("Core checks passed: 40 lessons, 120 expressions, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
     }
 }

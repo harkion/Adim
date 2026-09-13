@@ -8,6 +8,7 @@ import SwiftUI
     @Published var message: String?
     private let synthesizer = AVSpeechSynthesizer()
     private let engine = AVAudioEngine()
+    private var recognizer: SFSpeechRecognizer?
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
     private var timer: Task<Void, Never>?
@@ -29,7 +30,8 @@ import SwiftUI
             try AVAudioSession.sharedInstance().setActive(true)
             let voices = parts.map { bestVoice($0.locale) }
             guard voices.allSatisfy({ $0 != nil }) else {
-                message = "Bu dil için kadın sesi bulunamadı. iPhone’un erişilebilirlik ayarlarından bu dilde bir kadın sesi indirip tekrar deneyebilirsin."; return
+                let missing = zip(parts, voices).filter { $0.1 == nil }.map { $0.0.locale }
+                message = "Ses bulunamadı: " + Array(Set(missing)).sorted().joined(separator: ", ") + ". Ayarlar → Ses ve hareket bölümündeki indirme adımlarını izleyebilir veya mevcut sesle devam seçeneğini açabilirsin."; return
             }
             for (part, voice) in zip(parts, voices) {
                 let utterance = AVSpeechUtterance(string: part.text)
@@ -53,7 +55,11 @@ import SwiftUI
         if let voice = available.first { return voice }
         // Never silently substitute a male voice when the requested female voice is unavailable.
         let fallback = AVSpeechSynthesisVoice(language: locale)
-        return fallback?.gender == .female ? fallback : nil
+        if fallback?.gender == .female { return fallback }
+        if UserDefaults.standard.bool(forKey: "allowAnyVoiceFallback") {
+            return fallback ?? AVSpeechSynthesisVoice.speechVoices().first { $0.language == locale }
+        }
+        return nil
     }
     func start(language: LearningLanguage) async {
         stop()
@@ -72,19 +78,22 @@ import SwiftUI
         guard microphoneAllowed else { message = "Mikrofon izni kapalı. Ayarlar’dan izin verebilir veya bu adımı geçebilirsin."; return }
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language.rawValue)), recognizer.isAvailable else {
             #if targetEnvironment(simulator)
-            message = "Simülatörde bu dilin konuşma hizmeti kullanılamıyor. Bu, mutlaka internetinin kapalı olduğu anlamına gelmez. Gerçek iPhone’da dene; burada dinleyip sesli tekrar ederek adımı geçebilirsin."
+            message = "Simülatörde bu dilin konuşma hizmeti kullanılamıyor. Bu, mutlaka internetinin kapalı olduğu anlamına gelmez. Gerçek iPhone veya iPad’de dene; burada dinleyip sesli tekrar ederek adımı geçebilirsin."
             #else
-            message = "Bu dilin konuşma hizmeti şu anda hazır değil. Bağlantını ve iPhone’un dil desteğini kontrol et; şimdilik dinleyip tekrar edebilirsin."
+            message = "Bu dilin konuşma hizmeti şu anda hazır değil. Bağlantını ve cihazının dil desteğini kontrol et; şimdilik dinleyip tekrar edebilirsin."
             #endif
             return
         }
         do {
             let audio = AVAudioSession.sharedInstance()
-            try audio.setCategory(.record, mode: .measurement, options: .duckOthers)
+            try audio.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
             try audio.setActive(true, options: .notifyOthersOnDeactivation)
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
+            // Supported does not guarantee the local model is downloaded. Let Apple
+            // choose the available recognition service instead of forcing local-only.
+            request.requiresOnDeviceRecognition = false
+            self.recognizer = recognizer
             self.request = request
             transcript = ""
             let input = engine.inputNode
@@ -96,12 +105,13 @@ import SwiftUI
                 let text = result?.bestTranscription.formattedString
                 let final = result?.isFinal ?? false
                 let failed = error != nil
+                let diagnostic = error.map { " (\(($0 as NSError).domain):\(($0 as NSError).code))" } ?? ""
                 Task { @MainActor [weak self] in
                     guard let self, self.sessionID == currentID else { return }
                     if let text { self.transcript = text }
                     if final || failed {
                         self.stopRecording()
-                        if failed && self.transcript.isEmpty { self.message = "Ses çözümlenemedi. Mikrofonu ve dil desteğini kontrol edip tekrar deneyebilir veya şimdilik geçebilirsin." }
+                        if failed && self.transcript.isEmpty { self.message = "Ses çözümlenemedi. Ayarlar → Gizlilik ve Güvenlik bölümünde Mikrofon ve Konuşma Tanıma izinlerini kontrol et. İnternet bağlantısı gerekebilir." + diagnostic }
                     }
                 }
             }
@@ -113,7 +123,7 @@ import SwiftUI
                 guard !Task.isCancelled else { return }
                 self?.stopRecording()
             }
-        } catch { stop(); message = "Mikrofon başlatılamadı. Tekrar deneyebilir veya bu adımı geçebilirsin." }
+        } catch { stop(); message = "Mikrofon başlatılamadı. Cihaz ayarlarında Adım için mikrofon iznini kontrol et. (\((error as NSError).domain):\((error as NSError).code))" }
     }
     func stopRecording() {
         sessionID = UUID()
@@ -122,6 +132,7 @@ import SwiftUI
         if hasTap { engine.inputNode.removeTap(onBus: 0); hasTap = false }
         request?.endAudio(); request = nil
         task?.cancel(); task = nil
+        recognizer = nil
         isRecording = false
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }

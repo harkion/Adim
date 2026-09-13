@@ -53,15 +53,17 @@ struct GuidedLessonView: View {
                             }.buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }
                     }
-                }.padding(24).frame(maxWidth: 650)
+                }.padding(24).learningWidth()
                     .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: stage)
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(color).environment(\.lessonColor, color)
                 .navigationTitle(lesson.title).navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Palette.cream, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { Button("Kapat") { if finished { dismiss() } else { leave = true } } }
                     ToolbarItem(placement: .topBarTrailing) { if !finished { Button("Filiz’e sor") { speech.stop(); help = true } } }
                 }
-                .confirmationDialog("Derse ara verelim mi?", isPresented: $leave, titleVisibility: .visible) {
+                .alert("Derse ara verelim mi?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalışılan beceriler saklanır. Bu ders yeniden açıldığında baştan başlar.") }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }

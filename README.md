@@ -27,7 +27,7 @@ The project has no third-party iOS dependencies. Device signing and distribution
 
 ## Content and CEFR scope
 
-There are **16 original sample lessons and 48 expressions**: three A1 lessons plus one sample at each of A2, B1, B2, C1 and C2, in each language. Each expression has a Turkish meaning and teaching hint. The upper-level samples illustrate language complexity, but sentence drills alone cannot assess those levels.
+There are **40 original practice lessons and 120 expressions**: five A1 lessons plus three at each of A2, B1, B2, C1 and C2, in each language. Each expression has a Turkish meaning and teaching hint. The upper-level samples illustrate language complexity, but sentence drills alone cannot assess those levels.
 
 The six-level journey uses CEFR learning goals. This is **not a complete A1–C2 course, placement test, CEFR certification, or validated proficiency score**. All levels are manually explorable; completing or repeating a lesson never certifies a level. In exercise mode, a lesson is complete when every exercise is answered successfully; skipped exercises leave it incomplete. In guided mode, completing the explanations, word construction and written recall completes the lesson; speaking is practised separately. Successful skill practice is retained. Repeating identical expressions does not inflate unique skill counts. An interrupted lesson starts again when reopened.
 
@@ -61,7 +61,7 @@ Groq's free plan is rate-limited, and server hosting may have separate costs. An
 
 ## Validation
 
-The initial unsigned Debug build for the iOS Simulator SDK succeeded with Xcode. Automated checks cover all 16 lessons and 48 expressions, both language paths and all six levels, answer variants/normalization, saved-progress serialization, gateway input validation, authentication, upstream failures and quota behavior.
+The initial unsigned Debug build for the iOS Simulator SDK succeeded with Xcode. Automated checks cover all 40 lessons and 120 expressions, both language paths and all six levels, answer variants/normalization, saved-progress serialization, gateway input validation, authentication, upstream failures and quota behavior.
 
 Run server checks:
 
@@ -78,6 +78,8 @@ swiftc -module-cache-path /tmp/adim-checks/cache Adim/Models.swift Adim/OfflineT
 ```
 
 Command-line Simulator access was restricted, but testing through Xcode and the visible Simulator became available. A full guided lesson, completion, persistence and reordered recommendations were checked this way. See RELEASE_NOTES.md for coverage. Voice quality and actual microphone recognition still need a physical iPhone; a live Groq/Render connection remains untested.
+
+See **RENDER_SETUP.md** for the complete step-by-step account and app connection walkthrough.
 
 ## Render test deployment
 
@@ -103,3 +105,7 @@ Render's free instances sleep after idle periods, so the first response can be s
 - [Groq security onboarding](https://console.groq.com/docs/production-readiness/security-onboarding)
 - [Groq API reference](https://console.groq.com/docs/api-reference)
 - [Apple speech recognition authorization](https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization(_:))
+
+## Offline expansion
+
+24 additional lessons bring the total to 40 lessons and 120 expressions. Every expression includes an illustration filename, a Turkish meaning, a teaching hint and a memory cue. Seven bundled scenes are reused by topic, not 120 unique pictures. Existing lesson IDs are preserved. The new content has not been reviewed by language educators and does not constitute a complete or certified A1–C2 course.

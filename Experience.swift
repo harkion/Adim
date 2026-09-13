@@ -72,6 +72,7 @@ struct CompletionCelebration: View {
     }
 }
 struct MemoryPicture: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let phrase: Phrase
     @Environment(\.lessonColor) private var color
     private var illustration: UIImage? {
@@ -87,9 +88,11 @@ struct MemoryPicture: View {
                 } else {
                     Image(systemName: phrase.visualSymbol).font(.system(size: 44, weight: .medium)).foregroundStyle(color)
                 }
-            }.frame(height: 170).clipShape(RoundedRectangle(cornerRadius: 24)).accessibilityHidden(true)
+            }.frame(maxWidth: sizeClass == .regular ? 480 : .infinity)
+                .frame(height: sizeClass == .regular ? 280 : 170)
+                .clipShape(RoundedRectangle(cornerRadius: 24)).accessibilityHidden(true)
             Text(phrase.memoryCue).font(.subheadline).foregroundStyle(Palette.muted).multilineTextAlignment(.center)
-        }.accessibilityElement(children: .combine)
+        }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
     }
 }
 private enum LessonArtwork {
@@ -129,4 +132,15 @@ private enum LessonArtwork {
             player = try AVAudioPlayer(data: data); player?.volume = 0.45; player?.play()
         } catch { /* Decorative audio is optional; never interrupt learning. */ }
     }
+}
+
+private struct LearningWidth: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    func body(content: Content) -> some View {
+        content.frame(maxWidth: sizeClass == .regular ? 960 : 650)
+            .frame(maxWidth: .infinity)
+    }
+}
+extension View {
+    func learningWidth() -> some View { modifier(LearningWidth()) }
 }

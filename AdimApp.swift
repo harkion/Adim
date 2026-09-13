@@ -78,7 +78,7 @@ struct WelcomeView: View {
                 }
                 Button("Birlikte başlayalım", action: start).buttonStyle(PrimaryButton())
                 Text("Günde birkaç dakika yeter. Acelemiz yok.").font(.subheadline).foregroundStyle(Palette.muted).frame(maxWidth: .infinity)
-            }.padding(28).frame(maxWidth: 600)
+            }.padding(28).learningWidth()
         }.frame(maxWidth: .infinity).background(Palette.cream)
     }
 }
@@ -165,7 +165,7 @@ struct HomeView: View {
                         Image(systemName: "heart.fill").foregroundStyle(accent)
                         Text("Dün çalışmadıysan sorun değil. Bugün kaldığın yerden devam edebilirsin.").font(.subheadline).foregroundStyle(Palette.muted)
                     }.padding(4)
-                }.padding(24).frame(maxWidth: 650)
+                }.padding(24).learningWidth()
                     .id(store.language)
                     .transition(.opacity.combined(with: .move(edge: .trailing)))
             }.frame(maxWidth: .infinity).background(Palette.cream).toolbar(.hidden, for: .navigationBar)
@@ -203,7 +203,7 @@ struct ProgressScreen: View {
                         } }
                     }
                     Text("Bu sürümde seviyelere göre örnek alıştırmalar bulunur. Ders sayısı ve çalışılan ifadeler, CEFR yeterlilik ölçümü veya sertifika değildir. Tam bir seviye değerlendirmesi daha geniş okuma, dinleme, yazma ve karşılıklı konuşma görevleri gerektirir.").font(.footnote).foregroundStyle(Palette.muted)
-                }.padding(24).frame(maxWidth: 650)
+                }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).navigationTitle("Gelişimim").navigationBarTitleDisplayMode(.inline)
         }
     }

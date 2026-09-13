@@ -60,7 +60,7 @@ class FakeConnection:
     def settimeout(self, value): pass
 
 class HandlerTests(unittest.TestCase):
-    def call(self, body=None, auth='Bearer test-token', path='/chat', upstream=None, content_type='application/json'):
+    def call(self, body=None, auth='Bearer test-token', path='/chat', upstream=None, content_type='application/json', reply='Merhaba!', model='test-model'):
         handler=object.__new__(gateway.Handler)
         handler.connection=FakeConnection()
         handler.path=path
@@ -75,11 +75,12 @@ class HandlerTests(unittest.TestCase):
         handler.send_response=lambda code:result.update(code=code)
         handler.send_header=lambda *_:None
         handler.end_headers=lambda:None
-        with patch.dict(gateway.os.environ, {'ADIM_APP_TOKEN':'test-token','GROQ_API_KEY':'secret','GROQ_MODEL':'test-model'}), patch.object(gateway.urllib.request,'urlopen') as mocked:
-            mocked.return_value=io.BytesIO(json.dumps({'choices':[{'message':{'content':'Merhaba!'}}]}).encode())
+        with patch.dict(gateway.os.environ, {'ADIM_APP_TOKEN':'test-token','GROQ_API_KEY':'secret','GROQ_MODEL':model}), patch.object(gateway.urllib.request,'urlopen') as mocked:
+            mocked.return_value=io.BytesIO(json.dumps({'choices':[{'message':{'content':reply}}]}).encode())
             if upstream: mocked.side_effect=upstream
             handler.do_POST()
             result['upstream_calls']=mocked.call_count
+            if mocked.call_count: result['request'] = json.loads(mocked.call_args.args[0].data)
         result['body']=json.loads(handler.wfile.getvalue())
         return result
     def test_health_does_not_call_groq(self):
@@ -110,5 +111,24 @@ class HandlerTests(unittest.TestCase):
         result=self.call(upstream=urllib.error.URLError('secret provider details'))
         self.assertEqual(result['code'],502)
         self.assertNotIn('secret',str(result['body']))
+
+    def test_gpt_oss_budget_and_reasoning(self):
+        result=self.call(model='openai/gpt-oss-120b')
+        self.assertEqual(result['request']['reasoning_effort'],'low')
+        self.assertGreater(result['request']['max_completion_tokens'],600)
+        self.assertNotIn('reasoning_effort',self.call()['request'])
+
+    def test_empty_reply_is_identified(self):
+        result=self.call(reply='')
+        self.assertEqual(result['code'],502)
+        self.assertEqual(result['body'],{'error':'empty_reply'})
+
+    def test_groq_configuration_errors_are_distinct_and_redacted(self):
+        for code, category in [(401, 'groq_auth'), (403, 'groq_auth'), (400, 'groq_model'), (404, 'groq_model')]:
+            error=urllib.error.HTTPError('https://example.test',code,'secret provider details',{},None)
+            result=self.call(upstream=error)
+            self.assertEqual(result['code'],502)
+            self.assertEqual(result['body'],{'error':category})
+            self.assertNotIn('secret',str(result['body']))
 
 if __name__=='__main__': unittest.main()

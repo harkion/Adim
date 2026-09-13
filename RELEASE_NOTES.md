@@ -1,6 +1,34 @@
+# iPad screenshot layout follow-up
+
+Settings now uses a centered reading width. Lesson illustrations are larger on iPad and retain the full artwork. Lesson navigation bars use an opaque background, and leaving a lesson shows both Devam et and Ara ver in an alert. Verified the Settings layout, illustration size and two-button alert in the landscape iPad Simulator. Lessons remain scrollable. Real iPad microphone and successful Groq response still require retesting.
+
+# iPad troubleshooting update
+
+Added a live Groq connection-test button, specific safe connection errors, voice download instructions, cached voice-picker lists, an opt-in system-voice fallback, visible speed-slider labels, recognition lifecycle changes and wider centered iPad content. See IPAD_TROUBLESHOOTING.md for validation and outstanding device checks. Redeploy Server/server.py to receive detailed Groq error categories.
+
+# iPad orientation warning fix
+
+Declared all four iPad interface orientations, including upside-down portrait, using UISupportedInterfaceOrientations~ipad. iPhone orientations remain unchanged.
+
+# App icon update
+
+Added an opaque 1024 × 1024 Filiz portrait app icon for iPhone and iPad through the AppIcon asset catalog. Existing opening, language/level, exercise and completion animations remain enabled unless the user disables animations or enables Reduce Motion.
+
+# Offline expansion · 40 lessons
+
+- Added 24 lessons (12 per language), preserving all existing IDs and saved progress.
+- 120 expressions now have Turkish meanings, teaching hints, memory cues and valid illustration filenames. Seven offline scenes are shared by topic.
+- Repaired the flat repository’s Xcode project paths and removed its reference to the unavailable eighth illustration. Both project layouts now reference existing assets.
+- Content is CEFR-labelled practice, not a complete course or a validated proficiency assessment. Educator review is still pending.
+- Render is live according to the user. Authenticated app-to-Groq testing remains pending the app token being entered on the device.
+
+The previous release history follows; its lesson counts describe earlier versions.
+
 # Adım · feedback update
 
 ## What changed
+
+- Seven new painted lesson illustrations match Filiz’s style and replace symbol pictures across all 48 expressions. Topic scenes are shared across languages, and opinions/nuance share a conversation scene. Phrase-specific Turkish memory cues remain.
 
 - Filiz is now a soft, original illustrated woman teacher, replacing the vector sprout. The transparent artwork is bundled into the app and works offline.
 - Female voices are selected for Turkish, Dutch and British English. Within each language, the highest-quality available female voice is the default. Settings allow choosing another installed female voice and previewing the Turkish guide. If no female voice exists, the app explains that a download is needed rather than substituting a male voice.
@@ -19,6 +47,8 @@
 - Tutor network timeout increased to 90 seconds to tolerate a sleeping test server. Added `/health` for hosting health checks.
 
 ## Validation and limits
+
+After adding lesson illustrations: Simulator SDK build, Swift core checks and all 16 server tests passed again. All seven images were visually inspected and verified present in the built app bundle. The latest lesson-image layout has not yet been checked in the running Simulator.
 
 Unsigned iOS Simulator SDK builds pass. Swift checks cover curriculum decoding, both languages and all levels, answer variants, progress serialization, visual coverage, non-repeating shuffle, Turkish-name speech boundaries, mixed-language guidance and offline help. All 16 gateway tests pass, including teacher mode, legacy requests, health response, validation, authorization and upstream failures.
 
