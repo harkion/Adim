@@ -18,6 +18,7 @@ struct GuidedLessonView: View {
     @State private var finished = false
     @State private var leave = false
     @State private var help = false
+    @State private var cards = false
     @State private var hint = false
     @State private var listened = false
     private var phrase: Phrase { lesson.phrases[index] }
@@ -53,6 +54,8 @@ struct GuidedLessonView: View {
                             }.buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }
                     }
+                    Button { speech.stop(); cards = true } label: { Label("Resimli kelime molası", systemImage: "rectangle.on.rectangle") }
+                    Text("Bu seviyeden kelimeleri eşleştir; sonra dersine dön.").font(.caption).foregroundStyle(Palette.muted)
                 }.padding(24).learningWidth()
                     .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: stage)
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(color).environment(\.lessonColor, color)
@@ -66,6 +69,7 @@ struct GuidedLessonView: View {
                 .alert("Derse ara verelim mi?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalışılan beceriler saklanır. Bu ders yeniden açıldığında baştan başlar.") }
+                .sheet(isPresented: $cards) { FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true).environmentObject(store) }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .onDisappear { speech.stop() }
                 .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }

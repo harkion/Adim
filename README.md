@@ -4,6 +4,12 @@ A Turkish-first iPhone and iPad language-learning app for an adult beginner. Bui
 
 See **RELEASE_NOTES.md** for the feedback update, illustrated teacher, female voices and new teaching modes.
 
+## Picture matching cards
+
+Open **Kartlar** for 60 offline picture cards, ten per A1–C2 practice group. The same image has Dutch and English vocabulary with Turkish support. Choose three or five pairs and optionally turn on face-down memory mode. Unseen words are prioritized on subsequent rounds; unlimited retry and Turkish hints keep practice gentle. In either lesson mode, **Resimli kelime molası** opens the level’s cards without changing lesson completion.
+
+Image credits are available inside Kartlar and in `Artwork/FLASHCARD_ASSET_NOTES.md`. Licensed images retain their individual licenses. Upper-level images are memory associations, not literal definitions or proof of CEFR mastery. No backend update is required.
+
 ## Open and run
 
 1. Open `Adim.xcodeproj` in Xcode (iOS 17 or later).

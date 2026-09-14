@@ -1,3 +1,13 @@
+# Picture matching cards
+
+Added Kartlar, an offline picture-to-word matching activity with 60 illustrated/photo concepts (10 per A1–C2 practice group), Turkish meanings and memory cues, and Dutch/English words sharing each image. Start with three open pairs; optionally choose five pairs or face-down memory play. There are no timers or lives. Wrong pairs remain visible until retry; completed pairs are saved per language, and unseen concepts are prioritized in shuffled rounds. Completion uses the existing optional animation and sound settings.
+
+Both lesson modes include Resimli kelime molası for the current language and level. This is a vocabulary break; it does not mark the lesson complete or change CEFR progress. The card library offers word playback and an offline credit list with source/license links. Abstract vocabulary uses visual associations explained in Turkish. These are practice groups, not a complete or certified CEFR curriculum.
+
+All 60 assets are bundled: one original generated apple illustration and 59 licensed photos/drawings/diagrams. See Artwork/FLASHCARD_ASSET_NOTES.md and FLASHCARD_SOURCES.json. The teacher illustration is unchanged. No Render or Groq redeployment is needed.
+
+Validation: core model checks passed, including self-selection, mismatch blocking/retry, correct matches, completed rounds, 60 unique concepts and 10 per level. All image asset references resolve and all 60 files have distinct hashes. Xcode iPad Simulator build passed. Simulator checks verified a mismatch/retry, three matched pairs and completion, face-down reveal, saved badges, credits, and the short-lesson card shortcut returning to the same step. Real-device voice quality and comprehensive VoiceOver/Dynamic Type testing remain user checks.
+
 # Spoken teacher replies and keyboard-friendly names
 
 New teacher replies are read automatically using Apple voices, with a persistent toggle and per-reply replay/stop controls. Sending another message or leaving the teacher stops playback. Inline Markdown is rendered for display and removed for speech. Sentence language detection chooses Turkish or the learning language; mixed-language sentences and short examples may be misclassified. No cloud audio service or server changes.

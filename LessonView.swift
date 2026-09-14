@@ -21,6 +21,7 @@ struct LessonView: View {
     @State private var skipped = 0
     @State private var leave = false
     @State private var help = false
+    @State private var cards = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
     @FocusState private var inputFocused: Bool
@@ -39,6 +40,8 @@ struct LessonView: View {
                         if introduction { introductionCard }
                         else { exercise.id(step).transition(.opacity.combined(with: .move(edge: .trailing))) }
                     }
+                    Button { speech.stop(); cards = true } label: { Label("Resimli kelime molası", systemImage: "rectangle.on.rectangle") }
+                    Text("Bu seviyeden kelimeleri eşleştir; sonra dersine dön.").font(.caption).foregroundStyle(Palette.muted)
                 }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(accent).environment(\.lessonColor, accent)
                 .navigationTitle(teacherMode ? "Bire bir ders" : "Küçük adımlar").navigationBarTitleDisplayMode(.inline)
@@ -52,6 +55,7 @@ struct LessonView: View {
                     Button("Ara ver") { dismiss() }
                     Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalıştığın beceriler saklanır. Dersin kendisi bir sonraki açılışta baştan başlar.") }
+                .sheet(isPresented: $cards) { FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true).environmentObject(store) }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .sheet(isPresented: $challenge) { BonusView(phrase: lesson.phrases.last!, language: lesson.language) }
                 .onAppear { reshuffleChoices() }

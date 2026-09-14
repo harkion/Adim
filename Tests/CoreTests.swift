@@ -23,6 +23,29 @@ import Foundation
                 for alternative in phrase.alternatives { precondition(AnswerChecker.accepts(alternative, phrase: phrase)) }
             }
         }
+        precondition(PictureWords.all.count == 60)
+        precondition(Set(PictureWords.all.map(\.id)).count == 60)
+        for level in CEFR.allCases {
+            precondition(PictureWords.deck(level).count == 10)
+            for language in LearningLanguage.allCases {
+                precondition(Set(PictureWords.deck(level).map { $0.word(language) }).count == 10)
+            }
+        }
+        let roundWords = Array(PictureWords.all.prefix(3))
+        var match = PictureMatch(words: roundWords)
+        precondition(match.tiles.count == 6 && Set(match.tiles.map(\.id)).count == 6)
+        precondition(match.choose("apple:picture") == nil)
+        precondition(match.choose("apple:picture") == nil && match.selected.count == 1)
+        precondition(match.choose("bread:word") == nil && match.mismatch)
+        precondition(match.choose("apple:word") == nil && match.matched.isEmpty)
+        match.retry()
+        for word in roundWords {
+            precondition(match.choose(word.id + ":word") == nil)
+            precondition(match.choose(word.id + ":picture") == word.id)
+            precondition(match.choose(word.id + ":picture") == nil)
+        }
+        precondition(match.complete && match.matched.count == 3)
+        precondition(!PictureMatch(words: roundWords).complete)
         let dutch = Phrase(target: "één", turkish: "bir", tip: "", alternatives: [])
         precondition(!AnswerChecker.accepts("een", phrase: dutch), "Diacritics can change meaning and should not be stripped")
         let name = Phrase(target: "Ik heet Ayşe", turkish: "Benim adım Ayşe", tip: "", alternatives: [])

@@ -53,6 +53,7 @@ struct RootView: View {
             TabView {
                 HomeView().tabItem { Label("Öğren", systemImage: "house.fill") }
                 TutorView().tabItem { Label("Öğretmenim", systemImage: "bubble.left.and.bubble.right.fill") }
+                FlashcardsView().tabItem { Label("Kartlar", systemImage: "rectangle.on.rectangle") }
                 ProgressScreen().tabItem { Label("Gelişimim", systemImage: "chart.bar.fill") }
                 SettingsView().tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
             }
