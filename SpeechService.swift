@@ -46,8 +46,11 @@ import SwiftUI
         } catch { message = "Ses çalınamadı. Lütfen tekrar dene." }
     }
     static func femaleVoices(_ locale: String) -> [AVSpeechSynthesisVoice] {
-        AVSpeechSynthesisVoice.speechVoices().filter { $0.language == locale && $0.gender == .female }
-            .sorted { a, b in a.quality == b.quality ? a.name < b.name : a.quality.rawValue > b.quality.rawValue }
+        AVSpeechSynthesisVoice.speechVoices().filter { $0.language.split(separator: "-").first == locale.split(separator: "-").first && $0.gender == .female }
+            .sorted { a, b in
+                if (a.language == locale) != (b.language == locale) { return a.language == locale }
+                return a.quality == b.quality ? a.name < b.name : a.quality.rawValue > b.quality.rawValue
+            }
     }
     private func bestVoice(_ locale: String) -> AVSpeechSynthesisVoice? {
         let available = Self.femaleVoices(locale)
@@ -61,21 +64,30 @@ import SwiftUI
         }
         return nil
     }
+    @Published var requestingPermissions = false
+    func requestPermissions() async -> Bool {
+        guard !requestingPermissions else { return false }
+        requestingPermissions = true
+        defer { requestingPermissions = false }
+        let microphoneAllowed = await withCheckedContinuation { continuation in
+            AVAudioApplication.requestRecordPermission { continuation.resume(returning: $0) }
+        }
+        let speechAllowed = await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0 == .authorized) }
+        }
+        if microphoneAllowed && speechAllowed {
+            message = "Mikrofon ve konuşma tanıma izinleri açık. Konuşma alıştırmasına başlayabilirsin."
+            return true
+        }
+        message = "İzin gerekiyor: " + [microphoneAllowed ? nil : "Mikrofon", speechAllowed ? nil : "Konuşma Tanıma"].compactMap { $0 }.joined(separator: ", ") + ". Daha önce reddettiysen Cihaz izinlerini aç düğmesini kullan. Kısıtlama varsa Ekran Süresi ayarlarını kontrol et."
+        return false
+    }
     func start(language: LearningLanguage) async {
         stop()
         FeedbackSound.shared.stop()
         message = nil
         let currentID = sessionID
-        let speechAllowed = await withCheckedContinuation { continuation in
-            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0 == .authorized) }
-        }
-        guard currentID == sessionID else { return }
-        guard speechAllowed else { message = "Konuşma tanıma izni kapalı. Ayarlar’dan izin verebilir veya şimdilik bu adımı geçebilirsin."; return }
-        let microphoneAllowed = await withCheckedContinuation { continuation in
-            AVAudioApplication.requestRecordPermission { continuation.resume(returning: $0) }
-        }
-        guard currentID == sessionID else { return }
-        guard microphoneAllowed else { message = "Mikrofon izni kapalı. Ayarlar’dan izin verebilir veya bu adımı geçebilirsin."; return }
+        guard await requestPermissions(), currentID == sessionID else { return }
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language.rawValue)), recognizer.isAvailable else {
             #if targetEnvironment(simulator)
             message = "Simülatörde bu dilin konuşma hizmeti kullanılamıyor. Bu, mutlaka internetinin kapalı olduğu anlamına gelmez. Gerçek iPhone veya iPad’de dene; burada dinleyip sesli tekrar ederek adımı geçebilirsin."

@@ -40,6 +40,8 @@ enum TutorAPI {
         if let failure = try? JSONDecoder().decode(ServerFailure.self, from: data) {
             switch failure.error {
             case "groq_auth": throw TutorError.groqAuthentication
+            case "groq_key": throw TutorError.groqKey
+            case "groq_forbidden": throw TutorError.groqForbidden
             case "groq_model": throw TutorError.groqModel
             case "empty_reply": throw TutorError.emptyReply
             default: break
@@ -52,7 +54,7 @@ enum TutorAPI {
         return reply
     }
     enum TutorError: LocalizedError {
-        case configuration, unavailable, rateLimit, unauthorized, route, serverConfiguration, groqAuthentication, groqModel, emptyReply
+        case configuration, unavailable, rateLimit, unauthorized, route, serverConfiguration, groqAuthentication, groqKey, groqForbidden, groqModel, emptyReply
         var errorDescription: String? {
             switch self {
             case .configuration: return "Çevrim içi öğretmen henüz bağlanmadı. Ayarlar’dan bağlantı kurulabilir."
@@ -60,6 +62,8 @@ enum TutorAPI {
             case .route: return "Sunucu yolu bulunamadı (404). Adres yalnızca https://…onrender.com olmalı; sonuna /health veya /chat ekleme."
             case .serverConfiguration: return "Sunucu ayarları eksik (503). Render’da GROQ_API_KEY ve GROQ_MODEL değerlerini kontrol et."
             case .groqAuthentication: return "Render’a ulaşıldı, ancak Groq anahtarı veya model erişimi kabul edilmedi. Render’daki GROQ_API_KEY ve Groq izinlerini kontrol et."
+            case .groqKey: return "Groq API anahtarını reddetti (401). Render’daki GROQ_API_KEY değerini Groq Console’dan alınan geçerli anahtarla güncelle ve yeniden dağıt. ADIM_APP_TOKEN değişmez."
+            case .groqForbidden: return "Groq isteği engellendi (403). Groq organizasyon/proje model izinlerini kontrol et. İzinler açıksa sağlayıcı erişim engeli olabilir; yalnızca anahtarı değiştirmek çözmeyebilir."
             case .groqModel: return "Groq model isteğini kabul etmedi. Render’daki GROQ_MODEL kimliğini ve model desteğini kontrol et."
             case .emptyReply: return "Groq boş yanıt verdi. Sunucuyu güncelle veya farklı bir sohbet modeli dene."
             case .unavailable: return "Sunucuya ulaşıldı ancak öğretmen yanıtı alınamadı. Render’daki Groq anahtarını, model kimliğini ve kota durumunu kontrol et."
@@ -255,21 +259,22 @@ struct SettingsView: View {
                     Text("Filiz sakin bir kadın sesiyle konuşur. Her dildeki mevcut kadın sesleri arasından en yüksek kaliteli olanı seçilir.").font(.footnote)
                     Picker("Türkçe rehber sesi", selection: $turkishVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(voiceList["tr-TR"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["tr-TR"] ?? [], id: \.identifier) { Text("\($0.name) · \($0.language)").tag($0.identifier) }
                     }
                     Picker("Hollandaca sesi", selection: $dutchVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(voiceList["nl-NL"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["nl-NL"] ?? [], id: \.identifier) { Text("\($0.name) · \($0.language)").tag($0.identifier) }
                     }
                     Picker("İngilizce sesi", selection: $englishVoice) {
                         Text("Otomatik kadın sesi").tag("")
-                        ForEach(voiceList["en-GB"] ?? [], id: \.identifier) { Text($0.name).tag($0.identifier) }
+                        ForEach(voiceList["en-GB"] ?? [], id: \.identifier) { Text("\($0.name) · \($0.language)").tag($0.identifier) }
                     }
                     Toggle("Kadın sesi yoksa mevcut sesle devam et", isOn: $allowAnyVoice)
                     Text("Bu seçenek kapalıyken yalnızca kadın olarak tanımlanan sesler kullanılır. Açarsan cihazın mevcut sesi kullanılabilir; kadın sesi olduğu garanti edilmez.").font(.footnote)
                     DisclosureGroup("Ses nasıl indirilir?") {
                         Text("1. iPad veya iPhone Ayarları’nı aç.\n2. Erişilebilirlik → Oku ve Seslendir (eski sürümlerde Seslendirilen İçerik) → Sesler bölümüne git.\n3. Türkçe, Hollandaca ve İngilizce için bir ses seç; varsa indirme simgesine dokun.\n4. İndirme bitince Adım’a dön ve ses listesini yenile.").font(.subheadline)
                     }
+                    Text("Sesini bu uygulamadaki listeden seç. İngilizce listesi farklı aksanları da içerir. Cihaz Ayarları’ndaki seçim Adım’ın seçimini değiştirmez; burada Apple’ın uygulamaya sunduğu kadın sesleri görünür.").font(.footnote)
                     Button("Ses listesini yenile") { refreshVoices() }
                     Button("Filiz’in sesini dinle") { speech.speakTurkish("Merhaba, ben Filiz. Bugün birlikte küçük bir adım atalım. Acelemiz yok. Hazır olduğunda başlayabiliriz.") }
                     Text("Sesli okuma hızı").font(.headline)
@@ -281,6 +286,12 @@ struct SettingsView: View {
                     if let message = speech.message { Text(message).font(.footnote) }
                 }
                 Section("Ses ve gizlilik") {
+                    Button(speech.requestingPermissions ? "İzinler bekleniyor…" : "Mikrofon ve konuşma izni iste") {
+                        Task { _ = await speech.requestPermissions() }
+                    }.disabled(speech.requestingPermissions)
+                    Text("Bu düğme yalnızca izin ister; kayıt başlatmaz. İlk kullanımda cihazın izin pencerelerini onayla.").font(.footnote)
+                    if let message = speech.message { Text(message).font(.footnote) }
+
                     Text("Mikrofon ve Konuşma Tanıma izinleri ayrıdır. Cihaz Ayarları → Gizlilik ve Güvenlik bölümünde ikisi için de Adım’a izin ver. Kayıtlar Groq’a gönderilmez.").font(.footnote)
                     Text("Sesli okuma cihazının seslerini kullanır. Konuşma tanıma Apple’ın hizmetini ve internet bağlantısını gerektirebilir. Mikrofon yalnızca ‘Söylemeyi dene’ düğmesine bastığında açılır.")
                     Button("Cihaz izinlerini aç") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }

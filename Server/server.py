@@ -97,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(400, {'error': 'invalid_request'}); return
         if not self.limiter.allow():
             self.respond(429, {'error': 'rate_limit'}); return
-        key, model = os.environ.get('GROQ_API_KEY'), os.environ.get('GROQ_MODEL')
+        key, model = os.environ.get('GROQ_API_KEY', '').strip(), os.environ.get('GROQ_MODEL', '').strip()
         if not key or not model:
             self.respond(503, {'error': 'not_configured'}); return
         completion = {'model':model,'messages':messages,'max_completion_tokens':2048,'temperature':0.5}
@@ -106,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
         request = urllib.request.Request(
             'https://api.groq.com/openai/v1/chat/completions',
             data=json.dumps(completion).encode(),
-            headers={'Authorization': 'Bearer '+key, 'Content-Type':'application/json'}, method='POST')
+            headers={'Authorization': 'Bearer '+key, 'Content-Type':'application/json', 'User-Agent':'Adim-Gateway/1.0'}, method='POST')
         try:
             with urllib.request.urlopen(request, timeout=25) as response:
                 result = json.load(response)
@@ -116,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(200, {'reply':reply})
         except urllib.error.HTTPError as error:
             # Return only safe categories, never provider response bodies or credentials.
-            category = 'groq_auth' if error.code in (401, 403) else 'groq_model' if error.code in (400, 404) else 'upstream_unavailable'
+            category = 'groq_key' if error.code == 401 else 'groq_forbidden' if error.code == 403 else 'groq_model' if error.code in (400, 404) else 'upstream_unavailable'
             self.respond(429 if error.code == 429 else 502, {'error':category})
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
             self.respond(502, {'error':'upstream_unavailable'})

@@ -1,3 +1,7 @@
+# September 14 · permissions, voices and Groq diagnostics
+
+Added an explicit Settings permission request without recording; microphone and speech requests no longer block one another. Female voice selection now includes regional language variants and displays locale labels. Groq 401 and 403 have separate safe diagnostics; gateway trims provider configuration whitespace and supplies an explicit User-Agent. All 19 server tests pass and the app builds/runs in Xcode Simulator. Real-device recording, downloaded voice playback and deployed Groq success remain to be verified.
+
 # iPad screenshot layout follow-up
 
 Settings now uses a centered reading width. Lesson illustrations are larger on iPad and retain the full artwork. Lesson navigation bars use an opaque background, and leaving a lesson shows both Devam et and Ara ver in an alert. Verified the Settings layout, illustration size and two-button alert in the landscape iPad Simulator. Lessons remain scrollable. Real iPad microphone and successful Groq response still require retesting.

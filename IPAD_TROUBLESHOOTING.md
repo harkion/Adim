@@ -40,3 +40,11 @@ Groq's documented TTS models currently support English and Arabic, not Turkish a
 Learning screens now center their content and use up to 960 points in regular-width iPad windows instead of the previous 650-point cap, while retaining a compact-width layout. The chat composer follows the same width. The app was built and launched through Xcode on an iPad Pro 11-inch Simulator; the landscape home screen and updated settings were inspected. The five supplied screenshot files were unavailable, so their exact issues remain unverified. Portrait, split-screen, large accessibility text, real microphone and listening quality still require further testing.
 
 All 19 server tests passed, including safe provider-error categories and empty responses.
+
+## September 14 follow-up
+
+The microphone setup button now requests microphone and speech-recognition permission without recording. Both requests run even if one is denied. Existing denials must be changed in device Settings; app code cannot grant permission itself.
+
+Voice pickers now include female voices from every regional variant of the requested language (for example en-US as well as en-GB). Saved app selections are used during playback. Apple Accessibility selections do not automatically change Adım selections. Only voices exposed by Apple’s speech synthesis API can be listed. If unavailable, the existing optional system-voice fallback remains available.
+
+The gateway now distinguishes upstream 401 (groq_key) from 403 (groq_forbidden), trims whitespace on the provider key/model and sends an explicit User-Agent. A 403 may be a model/project restriction or provider access filtering; key rotation is not a guaranteed fix. The app token only authenticates app-to-Render traffic. A real Groq key must be created in Groq Console, not generated with a terminal random-token command. Playground success does not validate the credential configured in Render. Redeploy Server/server.py and rebuild the app for the separate diagnostics.

@@ -124,7 +124,7 @@ class HandlerTests(unittest.TestCase):
         self.assertEqual(result['body'],{'error':'empty_reply'})
 
     def test_groq_configuration_errors_are_distinct_and_redacted(self):
-        for code, category in [(401, 'groq_auth'), (403, 'groq_auth'), (400, 'groq_model'), (404, 'groq_model')]:
+        for code, category in [(401, 'groq_key'), (403, 'groq_forbidden'), (400, 'groq_model'), (404, 'groq_model')]:
             error=urllib.error.HTTPError('https://example.test',code,'secret provider details',{},None)
             result=self.call(upstream=error)
             self.assertEqual(result['code'],502)
