@@ -80,6 +80,7 @@ struct TutorView: View {
     var presented = false
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("readTeacherReplies") private var readReplies = true
     @AppStorage("aiEnabled") private var aiEnabled = false
     @AppStorage("tutorEndpoint") private var endpoint = ""
     @State private var teacherMode = false
@@ -142,7 +143,15 @@ struct TutorView: View {
                                 }.padding(14).background(.white, in: RoundedRectangle(cornerRadius: 16))
                             }
                             ForEach(messages) { message in
-                                Text(message.content).textSelection(.enabled).padding(18)
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text((try? AttributedString(markdown: message.content, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(message.content)).textSelection(.enabled)
+                                    if message.role == "assistant" {
+                                        HStack {
+                                            Button { speech.speakReply(message.content, language: language) } label: { Label("Yanıtı dinle", systemImage: "speaker.wave.2") }
+                                            Button("Sesi durdur") { speech.stop() }
+                                        }.font(.subheadline)
+                                    }
+                                }.padding(18)
                                     .frame(maxWidth: .infinity, alignment: message.role == "user" ? .trailing : .leading)
                                     .background(message.role == "user" ? accent.opacity(0.13) : .white, in: RoundedRectangle(cornerRadius: 20))
                                     .accessibilityLabel("\(message.role == "user" ? "Sen" : "Rehber"): \(message.content)")
@@ -154,8 +163,10 @@ struct TutorView: View {
                     }.onChange(of: messages.count) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                         .onChange(of: busy) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                 }
+                Toggle("Filiz yanıtları sesli okusun", isOn: $readReplies).font(.subheadline).padding(.horizontal, 16).learningWidth()
+                    .onChange(of: readReplies) { _, enabled in if !enabled { speech.stop() } }
                 HStack(alignment: .bottom, spacing: 12) {
-                    TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical).lineLimit(1...4).padding(14).background(.white, in: RoundedRectangle(cornerRadius: 18)).focused($focused)
+                    TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical).lineLimit(1...4).padding(14).background(.white, in: RoundedRectangle(cornerRadius: 18)).focused($focused).autocorrectionDisabled()
                         .onChange(of: draft) { _, value in if value.count > 2000 { draft = String(value.prefix(2000)) } }
                     Button { send(draft) } label: { Image(systemName: "arrow.up").font(.title3.bold()).foregroundStyle(.white).frame(width: 50, height: 50).background(accent, in: Circle()) }.accessibilityLabel("Gönder").disabled(busy || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }.padding(16).learningWidth()
@@ -178,6 +189,7 @@ struct TutorView: View {
     private func send(_ text: String) {
         let text = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(2000))
         guard !text.isEmpty, !busy else { return }
+        speech.stop()
         focused = false; draft = ""; failure = nil
         messages.append(ChatMessage(role: "user", content: text))
         if !aiEnabled {
@@ -202,7 +214,8 @@ struct TutorView: View {
                 awaitingAnswer = true
                 reply = teacherMode ? "Bugünkü küçük hedefimiz: \(activeLesson.subtitle).\n\n\(phrase.target) → \(phrase.turkish)\n\n\(phrase.tip)\n\nŞimdi sana bir soru: ‘\(phrase.turkish)’ \(language.title) nasıl yazılır?" : "Küçük bir hatırlama sorusu: ‘\(phrase.turkish)’ \(language.title) nasıl yazılır? Yanıtını aşağıya yaz."
             } else { reply = OfflineTeacher.reply(to: text, phrase: phrase, language: language) }
-            messages.append(ChatMessage(role: "assistant", content: reply)); return
+            messages.append(ChatMessage(role: "assistant", content: reply))
+            if readReplies { speech.speakReply(reply, language: language) }; return
         }
         busy = true
         requestID = UUID()
@@ -214,6 +227,7 @@ struct TutorView: View {
                 let reply = try await TutorAPI.ask(endpoint: endpoint, token: SecureToken.read(), language: currentLanguage, level: currentLevel, context: currentPhrase, messages: history, teacherMode: teacherMode)
                 guard !Task.isCancelled, id == requestID else { return }
                 messages.append(ChatMessage(role: "assistant", content: reply))
+                if readReplies { speech.speakReply(reply, language: currentLanguage) }
             } catch {
                 guard !Task.isCancelled, id == requestID else { return }
                 failure = TutorAPI.describe(error)

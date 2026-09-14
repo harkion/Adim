@@ -25,6 +25,9 @@ import Foundation
         }
         let dutch = Phrase(target: "één", turkish: "bir", tip: "", alternatives: [])
         precondition(!AnswerChecker.accepts("een", phrase: dutch), "Diacritics can change meaning and should not be stripped")
+        let name = Phrase(target: "Ik heet Ayşe", turkish: "Benim adım Ayşe", tip: "", alternatives: [])
+        precondition(AnswerChecker.accepts("ik heet ayse", phrase: name))
+        precondition(!AnswerChecker.accepts("ik heet fatma", phrase: name))
         let mixed = SpeechText.parts("Hello, my name is Ayşe.", locale: "en-GB")
         precondition(mixed.map(\.text).joined() == "Hello, my name is Ayşe.")
         precondition(mixed.first(where: { $0.text == "Ayşe" })?.locale == "tr-TR")

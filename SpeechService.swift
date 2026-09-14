@@ -1,5 +1,6 @@
 import AVFoundation
 import Speech
+import NaturalLanguage
 import SwiftUI
 
 @MainActor final class SpeechService: ObservableObject {
@@ -14,36 +15,61 @@ import SwiftUI
     private var timer: Task<Void, Never>?
     private var hasTap = false
     private var sessionID = UUID()
+    private let audioOwner = UUID()
 
     func speak(_ text: String, language: LearningLanguage) { speak(text, locale: language.rawValue) }
     func speakTurkish(_ text: String) { speak(text, locale: "tr-TR") }
     func speakGuidance(_ text: String, phrase: Phrase, language: LearningLanguage) {
         play(SpeechText.guidance(text, phrase: phrase, locale: language.rawValue))
     }
+    func speakReply(_ text: String, language: LearningLanguage) {
+        let plain = (try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))).map { String($0.characters) } ?? text
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = plain
+        var segments: [SpokenPart] = []
+        tokenizer.enumerateTokens(in: plain.startIndex..<plain.endIndex) { range, _ in
+            let sentence = String(plain[range])
+            let detector = NLLanguageRecognizer()
+            detector.processString(sentence)
+            let locale: String
+            switch detector.dominantLanguage {
+            case .english where language == .english: locale = "en-GB"
+            case .dutch where language == .dutch: locale = "nl-NL"
+            default: locale = "tr-TR"
+            }
+            segments.append(contentsOf: SpeechText.parts(sentence, locale: locale))
+            return true
+        }
+        play(segments.isEmpty ? [SpokenPart(text: plain, locale: "tr-TR")] : segments)
+    }
     private func speak(_ text: String, locale: String) { play(SpeechText.parts(text, locale: locale)) }
     private func play(_ parts: [SpokenPart]) {
         stop()
         FeedbackSound.shared.stop()
         message = nil
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
-            try AVAudioSession.sharedInstance().setActive(true)
-            let voices = parts.map { bestVoice($0.locale) }
-            guard voices.allSatisfy({ $0 != nil }) else {
-                let missing = zip(parts, voices).filter { $0.1 == nil }.map { $0.0.locale }
-                message = "Ses bulunamadı: " + Array(Set(missing)).sorted().joined(separator: ", ") + ". Ayarlar → Ses ve hareket bölümündeki indirme adımlarını izleyebilir veya mevcut sesle devam seçeneğini açabilirsin."; return
-            }
-            for (part, voice) in zip(parts, voices) {
-                let utterance = AVSpeechUtterance(string: part.text)
-                utterance.voice = voice
-                utterance.rate = Float(UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.42)
-                utterance.pitchMultiplier = 1.0
-                utterance.volume = 0.9
-                utterance.preUtteranceDelay = 0
-                utterance.postUtteranceDelay = 0
-                synthesizer.speak(utterance)
-            }
-        } catch { message = "Ses çalınamadı. Lütfen tekrar dene." }
+        let currentID = sessionID
+        AudioSessionControl.activate(owner: audioOwner, category: .playback, mode: .spokenAudio) { [weak self] result in
+            guard let self, currentID == self.sessionID else { return }
+            guard case .success = result else { self.message = "Ses çalınamadı. Lütfen tekrar dene."; return }
+            self.enqueueSpeech(parts)
+        }
+    }
+    private func enqueueSpeech(_ parts: [SpokenPart]) {
+        let voices = parts.map { bestVoice($0.locale) }
+        guard voices.allSatisfy({ $0 != nil }) else {
+            let missing = zip(parts, voices).filter { $0.1 == nil }.map { $0.0.locale }
+            message = "Ses bulunamadı: " + Array(Set(missing)).sorted().joined(separator: ", ") + ". Ayarlar → Ses ve hareket bölümündeki indirme adımlarını izleyebilir veya mevcut sesle devam seçeneğini açabilirsin."; return
+        }
+        for (part, voice) in zip(parts, voices) {
+            let utterance = AVSpeechUtterance(string: part.text)
+            utterance.voice = voice
+            utterance.rate = Float(UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.42)
+            utterance.pitchMultiplier = 1.0
+            utterance.volume = 0.9
+            utterance.preUtteranceDelay = 0
+            utterance.postUtteranceDelay = 0
+            synthesizer.speak(utterance)
+        }
     }
     static func femaleVoices(_ locale: String) -> [AVSpeechSynthesisVoice] {
         AVSpeechSynthesisVoice.speechVoices().filter { $0.language.split(separator: "-").first == locale.split(separator: "-").first && $0.gender == .female }
@@ -97,9 +123,11 @@ import SwiftUI
             return
         }
         do {
-            let audio = AVAudioSession.sharedInstance()
-            try audio.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
-            try audio.setActive(true, options: .notifyOthersOnDeactivation)
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                AudioSessionControl.activate(owner: audioOwner, category: .playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers]) { continuation.resume(with: $0) }
+            }
+            guard currentID == sessionID else { return }
+            guard !Task.isCancelled else { stop(); return }
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
             // Supported does not guarantee the local model is downloaded. Let Apple
@@ -135,7 +163,7 @@ import SwiftUI
                 guard !Task.isCancelled else { return }
                 self?.stopRecording()
             }
-        } catch { stop(); message = "Mikrofon başlatılamadı. Cihaz ayarlarında Adım için mikrofon iznini kontrol et. (\((error as NSError).domain):\((error as NSError).code))" }
+        } catch { guard currentID == sessionID else { return }; stop(); message = "Mikrofon başlatılamadı. Cihaz ayarlarında Adım için mikrofon iznini kontrol et. (\((error as NSError).domain):\((error as NSError).code))" }
     }
     func stopRecording() {
         sessionID = UUID()
@@ -146,8 +174,45 @@ import SwiftUI
         task?.cancel(); task = nil
         recognizer = nil
         isRecording = false
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        AudioSessionControl.deactivate(owner: audioOwner)
     }
     func stop() { synthesizer.stopSpeaking(at: .immediate); stopRecording() }
     enum SpeechError: Error { case noInput }
+}
+
+// Every session change, including feedback sounds, uses one serial worker.
+// An older completion or disappearing view must not stop a newer audio owner.
+@MainActor enum AudioSessionControl {
+    private static let queue = DispatchQueue(label: "adim.audio-session", qos: .userInitiated)
+    private static var owner: UUID?
+    private static var revision = UUID()
+
+    static func activate(owner requestedOwner: UUID, category: AVAudioSession.Category,
+                         mode: AVAudioSession.Mode = .default,
+                         options: AVAudioSession.CategoryOptions = [],
+                         completion: @escaping @MainActor (Result<Void, Error>) -> Void) {
+        owner = requestedOwner
+        let ticket = UUID()
+        revision = ticket
+        queue.async {
+            let result: Result<Void, Error> = Result {
+                let session = AVAudioSession.sharedInstance()
+                try session.setCategory(category, mode: mode, options: options)
+                try session.setActive(true)
+            }
+            Task { @MainActor in
+                guard revision == ticket else { completion(.failure(CancellationError())); return }
+                completion(result)
+            }
+        }
+    }
+
+    static func deactivate(owner requestedOwner: UUID) {
+        guard owner == requestedOwner else { return }
+        owner = nil
+        revision = UUID()
+        queue.async {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
 }

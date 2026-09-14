@@ -75,7 +75,14 @@ enum AnswerChecker {
             .filter { !$0.isEmpty }.joined(separator: " ")
     }
     static func accepts(_ answer: String, phrase: Phrase) -> Bool {
-        ([phrase.target] + phrase.alternatives).contains { normalized($0) == normalized(answer) }
+        ([phrase.target] + phrase.alternatives).contains { keyboardFriendly($0) == keyboardFriendly(answer) }
+    }
+    private static func keyboardFriendly(_ text: String) -> String {
+        // Accept ASCII spellings of these Turkish proper names, preserving Dutch accents.
+        normalized(text).split(separator: " ").map { word in
+            let aliases = ["ayşe": "ayse", "i̇stanbul": "istanbul", "ıstanbul": "istanbul"]
+            return aliases[String(word)] ?? String(word)
+        }.joined(separator: " ")
     }
 }
 

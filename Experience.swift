@@ -109,7 +109,8 @@ private enum LessonArtwork {
     static let shared = FeedbackSound()
     enum Cue { case correct, complete, change }
     private var player: AVAudioPlayer?
-    func stop() { player?.stop() }
+    private let audioOwner = UUID()
+    func stop() { player?.stop(); AudioSessionControl.deactivate(owner: audioOwner) }
     func play(_ cue: Cue) {
         guard UserDefaults.standard.object(forKey: "soundsEnabled") as? Bool ?? true else { return }
         let notes: [Double] = cue == .complete ? [523.25, 659.25, 783.99, 1046.5] : cue == .correct ? [659.25, 880] : [523.25, 659.25]
@@ -126,11 +127,12 @@ private enum LessonArtwork {
         var data = Data("RIFF".utf8)
         func number<T: FixedWidthInteger>(_ value: T) { var value = value.littleEndian; withUnsafeBytes(of: &value) { data.append(contentsOf: $0) } }
         number(UInt32(36 + samples.count)); data.append(Data("WAVEfmt ".utf8)); number(UInt32(16)); number(UInt16(1)); number(UInt16(1)); number(UInt32(rate)); number(UInt32(rate * 2)); number(UInt16(2)); number(UInt16(16)); data.append(Data("data".utf8)); number(UInt32(samples.count)); data.append(samples)
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
-            try AVAudioSession.sharedInstance().setActive(true)
-            player = try AVAudioPlayer(data: data); player?.volume = 0.45; player?.play()
-        } catch { /* Decorative audio is optional; never interrupt learning. */ }
+        AudioSessionControl.activate(owner: audioOwner, category: .ambient, options: .mixWithOthers) { [weak self] result in
+            guard let self, case .success = result else { return }
+            do {
+                self.player = try AVAudioPlayer(data: data); self.player?.volume = 0.45; self.player?.play()
+            } catch { /* Decorative audio is optional; never interrupt learning. */ }
+        }
     }
 }
 

@@ -1,3 +1,13 @@
+# Spoken teacher replies and keyboard-friendly names
+
+New teacher replies are read automatically using Apple voices, with a persistent toggle and per-reply replay/stop controls. Sending another message or leaving the teacher stops playback. Inline Markdown is rendered for display and removed for speech. Sentence language detection chooses Turkish or the learning language; mixed-language sentences and short examples may be misclassified. No cloud audio service or server changes.
+
+ASCII Ayse is accepted for Ayşe in written exercises; Dutch accents remain significant. English/Dutch keyboard autocorrection is disabled in the teacher composer. Core checks passed including acceptance of the name variant and rejection of different names; Xcode build and Simulator launch succeeded. Audible playback still needs user verification.
+
+# Audio-session performance fix
+
+Moved all explicit AVAudioSession category and activation/deactivation calls to a shared serial background queue. Speech and feedback sounds use the same queue. Ownership and revision checks reject stale completions and prevent old views from deactivating newer audio sessions. UI state and speech-recognition callbacks remain on MainActor. Xcode build succeeded and the app launched in the iPad Simulator. Full recording/playback stress testing and real-device validation remain pending. This change does not repair Simulator voice catalog decoding or duplicate Apple accessibility class warnings.
+
 # September 14 · permissions, voices and Groq diagnostics
 
 Added an explicit Settings permission request without recording; microphone and speech requests no longer block one another. Female voice selection now includes regional language variants and displays locale labels. Groq 401 and 403 have separate safe diagnostics; gateway trims provider configuration whitespace and supplies an explicit User-Agent. All 19 server tests pass and the app builds/runs in Xcode Simulator. Real-device recording, downloaded voice playback and deployed Groq success remain to be verified.
