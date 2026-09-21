@@ -1,3 +1,4 @@
+import UserNotifications
 import SwiftUI
 import AVFoundation
 
@@ -78,6 +79,8 @@ struct TutorView: View {
     var contextLevel: CEFR? = nil
     var startAsTeacher = false
     var presented = false
+    var bottomNavigationClearance: CGFloat = 0
+    var onScrollFocusChange: (Bool) -> Void = { _ in }
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
     @AppStorage("readTeacherReplies") private var readReplies = true
@@ -98,6 +101,10 @@ struct TutorView: View {
     @State private var sendTask: Task<Void, Never>?
     @State private var requestID = UUID()
     @FocusState private var focused: Bool
+    @State private var composerHeight: CGFloat = 120
+    @State private var scrollFocus = false
+    @Namespace private var conversationSpace
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     private var language: LearningLanguage { contextLanguage ?? store.language }
     private var level: CEFR { contextLevel ?? store.level }
     private var availableLessons: [Lesson] { Curriculum.lessons.filter { $0.language == language && $0.level == level } }
@@ -106,7 +113,7 @@ struct TutorView: View {
     private var accent: Color { level.color }
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            ZStack(alignment: .bottom) {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 18) {
@@ -160,19 +167,66 @@ struct TutorView: View {
                             if let failure { Text(failure + " Hazır ders açıklaması: " + phrase.tip).font(.subheadline).foregroundStyle(accent).padding(16).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
                             Color.clear.frame(height: 1).id("bottom")
                         }.padding(24).learningWidth()
-                    }.onChange(of: messages.count) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
+                            .background {
+                                GeometryReader { geometry in
+                                    Color.clear.preference(key: TutorScrollOffsetKey.self,
+                                        value: geometry.frame(in: .named(conversationSpace)).minY)
+                                }
+                            }
+                    }.coordinateSpace(name: conversationSpace)
+                        .onPreferenceChange(TutorScrollOffsetKey.self) { offset in
+                            // Separate thresholds prevent flicker near the transition.
+                            let next = scrollFocus ? offset < -40 : offset < -100
+                            guard next != scrollFocus else { return }
+                            withAnimation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil) {
+                                scrollFocus = next
+                                onScrollFocusChange(next)
+                            }
+                        }
+                        .contentMargins(.bottom, composerHeight + bottomNavigationClearance + 8, for: .scrollContent)
+                        .onChange(of: messages.count) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                         .onChange(of: busy) { _, _ in withAnimation(animations && !reduceMotion ? .easeOut(duration: 0.2) : nil) { proxy.scrollTo("bottom", anchor: .bottom) } }
                 }
-                Toggle("Filiz yanıtları sesli okusun", isOn: $readReplies).font(.subheadline).padding(.horizontal, 16).learningWidth()
-                    .onChange(of: readReplies) { _, enabled in if !enabled { speech.stop() } }
-                HStack(alignment: .bottom, spacing: 12) {
-                    TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical).lineLimit(1...4).padding(14).background(.white, in: RoundedRectangle(cornerRadius: 18)).focused($focused).autocorrectionDisabled()
-                        .onChange(of: draft) { _, value in if value.count > 2000 { draft = String(value.prefix(2000)) } }
-                    Button { send(draft) } label: { Image(systemName: "arrow.up").font(.title3.bold()).foregroundStyle(.white).frame(width: 50, height: 50).background(accent, in: Circle()) }.accessibilityLabel("Gönder").disabled(busy || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }.padding(16).learningWidth()
-            }.background(Palette.cream).navigationTitle("Öğretmenim").navigationBarTitleDisplayMode(.inline)
+                VStack(spacing: 8) {
+                    Toggle("Filiz yanıtları sesli okusun", isOn: $readReplies)
+                        .font(.subheadline)
+                        .onChange(of: readReplies) { _, enabled in if !enabled { speech.stop() } }
+                    HStack(alignment: .bottom, spacing: 10) {
+                        TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical)
+                            .lineLimit(1...4).padding(.horizontal, 14).padding(.vertical, 10)
+                            .frame(minHeight: scrollFocus ? 64 : 44)
+                            .background(.white.opacity(reduceTransparency ? 1 : 0.45), in: RoundedRectangle(cornerRadius: 18))
+                            .focused($focused).autocorrectionDisabled()
+                            .onChange(of: draft) { _, value in if value.count > 2000 { draft = String(value.prefix(2000)) } }
+                        Button { send(draft) } label: {
+                            Image(systemName: "arrow.up").font(.title3.bold()).foregroundStyle(.white)
+                                .frame(width: 44, height: 44).background(accent, in: Circle())
+                        }.accessibilityLabel("Gönder").disabled(busy || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                }
+                .padding(12)
+                .background {
+                    if reduceTransparency {
+                        RoundedRectangle(cornerRadius: 24).fill(Palette.cream)
+                    } else {
+                        RoundedRectangle(cornerRadius: 24).fill(.ultraThinMaterial)
+                    }
+                }
+                .overlay(RoundedRectangle(cornerRadius: 24).stroke(accent.opacity(0.12), lineWidth: 1))
+                .padding(.horizontal, 16).padding(.vertical, 6).learningWidth()
+                .background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(key: TutorComposerHeightKey.self, value: geometry.size.height)
+                    }
+                }
+                .padding(.bottom, bottomNavigationClearance)
+            }.onPreferenceChange(TutorComposerHeightKey.self) { composerHeight = $0 }
+                .background(Palette.cream).navigationTitle("Öğretmenim").navigationBarTitleDisplayMode(.inline)
                 .toolbar { if context != nil || presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } } }
-                .onAppear { if startAsTeacher { teacherMode = true } }
+                .onAppear {
+                    onScrollFocusChange(scrollFocus)
+                    if startAsTeacher { teacherMode = true }
+                }
                 .onDisappear { cancel(); speech.stop() }
                 .onChange(of: teacherMode) { _, _ in reset() }
                 .onChange(of: lessonID) { _, _ in teacherPhraseIndex = 0; reset() }
@@ -266,6 +320,7 @@ struct SettingsView: View {
                     Toggle("Çevrim içi öğretmen", isOn: $aiEnabled)
                     Text("Açtığında gönderdiğin mesajlar ve çalıştığın ifade, uygulamanın sunucusuna ve Groq’a gönderilir. Mikrofon kayıtları bu sunucuya gönderilmez. Kişisel veya hassas bilgilerini yazma. Kapatınca hazır Türkçe açıklamalar kullanılabilir.").font(.footnote)
                 } header: { Text("İsteğe bağlı yapay zekâ") }
+                StudyReminderSettings()
                 Section("Ses ve hareket") {
                     Toggle("Küçük başarı sesleri", isOn: $sounds)
                     Toggle("Filiz ve geçiş animasyonları", isOn: $animations)
@@ -342,6 +397,7 @@ struct SettingsView: View {
                     }
                 }
                 Section("Adım hakkında") {
+                    NavigationLink("Ders ve kart görsellerinin kaynakları") { CardCreditsView() }
                     Text("Küçük adımlar. Yeni dünyalar.").font(.headline)
                     Text("İlk sürüm · Hollandaca ve İngilizce. A1–C2 için örnek içerik; tam kurs veya resmî seviye belgesi değildir.").font(.footnote)
                 }
@@ -350,5 +406,154 @@ struct SettingsView: View {
                 .toolbarBackground(Palette.cream, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar).onDisappear { speech.stop(); testTask?.cancel() }.onAppear { endpointDraft = endpoint; token = SecureToken.read(); refreshVoices() }.onChange(of: scenePhase) { _, phase in if phase == .active { refreshVoices() } }
         }
+    }
+}
+
+private struct TutorComposerHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 120
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+private struct TutorScrollOffsetKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+// Daily reminders are scheduled on the device, so they also work offline.
+struct StudyReminderSettings: View {
+    @AppStorage("studyReminderEnabled") private var enabled = false
+    @AppStorage("studyMorningHour") private var hour = 9
+    @AppStorage("studyMorningMinute") private var minute = 30
+    @AppStorage("studyEveningHour") private var eveningHour = 17
+    @AppStorage("studyEveningMinute") private var eveningMinute = 30
+    @Environment(\.scenePhase) private var phase
+    @State private var busy = false
+    @State private var denied = false
+    @State private var message: String?
+    private let center = UNUserNotificationCenter.current()
+    private static let testID = "adim.study-test"
+    private var time: Binding<Date> {
+        Binding(get: {
+            Calendar.current.date(from: DateComponents(hour: hour, minute: minute)) ?? Date()
+        }, set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            hour = parts.hour ?? 9; minute = parts.minute ?? 30
+        })
+    }
+    private var eveningTime: Binding<Date> {
+        Binding(get: { Calendar.current.date(from: DateComponents(hour: eveningHour, minute: eveningMinute)) ?? Date() }, set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            eveningHour = parts.hour ?? 17; eveningMinute = parts.minute ?? 30
+        })
+    }
+    var body: some View {
+        Section("Çalışma hatırlatıcısı") {
+            Toggle("Sabah ve akşam hatırlat", isOn: Binding(get: { enabled }, set: { value in
+                Task { await setEnabled(value) }
+            })).disabled(busy)
+            DatePicker("Sabah", selection: time, displayedComponents: .hourAndMinute)
+                .disabled(busy)
+                .onChange(of: hour * 60 + minute) { _, _ in
+                    if enabled { Task { await setEnabled(true) } }
+                }
+            DatePicker("Akşam", selection: eveningTime, displayedComponents: .hourAndMinute)
+                .disabled(busy)
+                .onChange(of: eveningHour * 60 + eveningMinute) { _, _ in
+                    if enabled { Task { await setEnabled(true) } }
+                }
+            Text("Filiz sabah ve akşam kısa bir çalışma molasını hatırlatır. İnternet gerekmez.").font(.footnote)
+            if denied {
+                Button("Bildirim iznini ayarlardan aç") {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            }
+            if enabled && !denied {
+                Button("10 saniye sonra deneme bildirimi") { Task { await sendTest() } }.disabled(busy)
+            }
+            if let message { Text(message).font(.footnote).foregroundStyle(Palette.muted) }
+        }
+        .task { await refresh() }
+        .onChange(of: phase) { _, value in if value == .active { Task { await refresh() } } }
+    }
+    @MainActor private func refresh() async {
+        let settings = await center.notificationSettings()
+        denied = settings.authorizationStatus == .denied
+        if denied {
+            center.removePendingNotificationRequests(withIdentifiers: StudyReminderSchedule.ids + [Self.testID])
+            message = "Bildirim izni kapalı. Hatırlatıcı için cihaz ayarlarından izin verebilirsin."
+        } else if enabled && !busy { await setEnabled(true, requestPermission: false) }
+    }
+    @MainActor private func setEnabled(_ value: Bool, requestPermission: Bool = true) async {
+        guard !busy else { return }
+        busy = true
+        defer { busy = false }
+        if !value {
+            center.removePendingNotificationRequests(withIdentifiers: StudyReminderSchedule.ids + [Self.testID])
+            center.removeDeliveredNotifications(withIdentifiers: StudyReminderSchedule.ids + [Self.testID])
+            enabled = false; message = "Hatırlatıcı kapatıldı."
+            return
+        }
+        do {
+            var status = await center.notificationSettings().authorizationStatus
+            if status == .notDetermined && requestPermission {
+                _ = try await center.requestAuthorization(options: [.alert, .sound])
+                status = await center.notificationSettings().authorizationStatus
+            }
+            denied = status == .denied
+            guard status == .authorized || status == .provisional || status == .ephemeral else {
+                enabled = false
+                message = "Hatırlatıcı için bildirim izni gerekiyor."
+                return
+            }
+            try await StudyReminderSchedule.schedule()
+            enabled = true
+            message = String(format: "Her gün %02d:%02d ve %02d:%02d için hatırlatıcılar hazır.", hour, minute, eveningHour, eveningMinute)
+        } catch {
+            message = "Hatırlatıcı kaydedilemedi. Lütfen yeniden dene."
+        }
+    }
+    @MainActor private func sendTest() async {
+        busy = true
+        defer { busy = false }
+        let content = UNMutableNotificationContent()
+        content.title = "Adım · deneme hatırlatıcısı"
+        content.body = "Birlikte öğrenmek için küçük bir mola verelim."
+        content.sound = .default
+        do {
+            try await center.add(UNNotificationRequest(identifier: Self.testID, content: content,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: 10, repeats: false)))
+            message = "Deneme bildirimi 10 saniye sonra gelecek. Görmek için uygulamayı arka plana al."
+        } catch { message = "Deneme bildirimi gönderilemedi. Lütfen yeniden dene." }
+    }
+}
+
+// A stable identifier per slot prevents duplicates; restore migrates the old single reminder.
+@MainActor enum StudyReminderSchedule {
+    static let ids = ["adim.daily-study", "adim.study-morning", "adim.study-evening"]
+    static func schedule() async throws {
+        let d = UserDefaults.standard, center = UNUserNotificationCenter.current()
+        let morning = (d.object(forKey: "studyMorningHour") as? Int ?? 9, d.object(forKey: "studyMorningMinute") as? Int ?? 30)
+        let evening = (d.object(forKey: "studyEveningHour") as? Int ?? 17, d.object(forKey: "studyEveningMinute") as? Int ?? 30)
+        do {
+            for (index, time) in [morning, evening].enumerated() {
+                let content = UNMutableNotificationContent()
+                content.title = index == 0 ? "Güne küçük bir adımla başla" : "Akşam için küçük bir öğrenme molası"
+                content.body = "Filiz seni bekliyor. Bir ders ya da birkaç resimli kartla devam edelim."
+                content.sound = .default
+                let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: time.0, minute: time.1), repeats: true)
+                try await center.add(UNNotificationRequest(identifier: ids[index + 1], content: content, trigger: trigger))
+            }
+            center.removePendingNotificationRequests(withIdentifiers: [ids[0]])
+        } catch {
+            center.removePendingNotificationRequests(withIdentifiers: Array(ids.dropFirst()))
+            throw error
+        }
+    }
+    static func restore() async {
+        guard UserDefaults.standard.bool(forKey: "studyReminderEnabled") else { return }
+        let center = UNUserNotificationCenter.current()
+        let status = await center.notificationSettings().authorizationStatus
+        guard status == .authorized || status == .provisional || status == .ephemeral else { return }
+        try? await schedule()
     }
 }

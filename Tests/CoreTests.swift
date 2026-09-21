@@ -4,7 +4,7 @@ import Foundation
     static func main() throws {
         let url = URL(fileURLWithPath: CommandLine.arguments[1])
         let lessons = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: url))
-        precondition(lessons.count == 40)
+        precondition(lessons.count == 54)
         precondition(Set(lessons.map(\.id)).count == lessons.count)
         for language in LearningLanguage.allCases {
             precondition(Set(lessons.filter { $0.language == language }.map(\.level)) == Set(CEFR.allCases))
@@ -15,7 +15,14 @@ import Foundation
             for phrase in lesson.phrases {
                 precondition(!phrase.tip.isEmpty && !phrase.target.isEmpty)
                 guard let artwork = phrase.visual?.illustration else { preconditionFailure("Missing illustration") }
-                precondition(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Artwork/\(artwork).png").path), "Missing bundled artwork: \(artwork)")
+                let root = url.deletingLastPathComponent()
+                let legacyImage = root.appendingPathComponent("Artwork/\(artwork).png")
+                let catalog = root.appendingPathComponent("Assets.xcassets/\(artwork).imageset")
+                let manifest = (try? Data(contentsOf: catalog.appendingPathComponent("Contents.json")))
+                    .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+                let filename = (manifest?["images"] as? [[String: Any]])?.first?["filename"] as? String
+                let catalogExists = filename.map { FileManager.default.fileExists(atPath: catalog.appendingPathComponent($0).path) } ?? false
+                precondition(FileManager.default.fileExists(atPath: legacyImage.path) || catalogExists, "Missing bundled artwork: \(artwork)")
                 precondition(AnswerChecker.accepts(phrase.target, phrase: phrase))
                 precondition(AnswerChecker.accepts("  " + phrase.target.uppercased() + "! ", phrase: phrase))
                 precondition(!AnswerChecker.accepts("", phrase: phrase))
@@ -23,12 +30,59 @@ import Foundation
                 for alternative in phrase.alternatives { precondition(AnswerChecker.accepts(alternative, phrase: phrase)) }
             }
         }
-        precondition(PictureWords.all.count == 60)
-        precondition(Set(PictureWords.all.map(\.id)).count == 60)
+        for lesson in lessons {
+            let cards = LessonCards.words(for: lesson)
+            let steps = lesson.practiceSteps
+            precondition(steps.filter { $0.skill != nil }.count == lesson.phrases.count * 4)
+            precondition(steps.filter { $0.skill == nil }.count == (cards.isEmpty ? 0 : 1))
+            if !cards.isEmpty {
+                precondition(cards.count == 3 && Set(cards.map(\.imageName)).count == 3)
+                let matchIndex = steps.firstIndex { $0.skill == nil }!
+                precondition(steps[..<matchIndex].allSatisfy { $0.skill == .reading || $0.skill == .listening })
+                precondition(steps[(matchIndex + 1)...].allSatisfy { $0.skill == .writing || $0.skill == .speaking })
+                for card in cards {
+                    precondition(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/\(card.imageName).imageset/Contents.json").path))
+                }
+                var round = PictureMatch(words: cards)
+                for card in cards { _ = round.choose(card.id + ":picture"); _ = round.choose(card.id + ":word") }
+                precondition(round.complete)
+            }
+        }
+        // Reordering uses token indices, including duplicate-spelling tokens.
+        precondition(SentenceTokens.moving(2, before: 0, in: [0, 1, 2], wordCount: 3) == [2, 0, 1])
+        precondition(SentenceTokens.moving(0, before: nil, in: [0, 1, 2], wordCount: 3) == [1, 2, 0])
+        precondition(SentenceTokens.moving(1, before: 1, in: [0, 1], wordCount: 3) == [0, 1])
+        precondition(SentenceTokens.moving(9, before: nil, in: [0], wordCount: 3) == [0])
+        precondition(SentenceTokens.moving(1, before: nil, in: [0], wordCount: 3) == [0, 1])
+        for language in LearningLanguage.allCases {
+            let plans = ReviewPlan.a1(language: language, curriculum: lessons)
+            precondition(plans.count == 5)
+            precondition(plans.dropLast().allSatisfy { $0.questionCount == 6 })
+            precondition(plans.last!.questionCount == 24)
+            precondition(!plans[0].available(completed: []))
+            precondition(!plans[0].available(completed: Set(plans[0].lessons.dropLast().map(\.id))))
+            precondition(plans[0].available(completed: Set(plans[0].lessons.map(\.id))))
+            for plan in plans {
+                let questions = plan.questions()
+                precondition(questions.count == plan.questionCount)
+                precondition(Set(questions.map(\.id)).count == questions.count)
+                precondition(Set(questions.map { $0.kind.rawValue }) == Set(["reading", "listening", "writing"]))
+                precondition(questions.allSatisfy { $0.lesson.language == language && $0.lesson.level == .a1 })
+                for lesson in plan.lessons { precondition(questions.filter { $0.lesson.id == lesson.id }.count == 2) }
+            }
+            let family = lessons.first { $0.language == language && $0.id.hasSuffix("-a1-family") }!
+            precondition(Set(LessonCards.words(for: family).map(\.imageName)).count == 3)
+        }
+        let review = ReviewResult(planID: "nl-NL:mini:0", date: Date(), correct: 4, total: 6, missedLessonIDs: ["nl-NL-0"])
+        let decodedReview = try JSONDecoder().decode(ReviewResult.self, from: JSONEncoder().encode(review))
+        precondition(decodedReview.correct == 4 && decodedReview.missedLessonIDs == review.missedLessonIDs)
+        precondition(PictureWords.all.count == 75)
+        precondition(Set(PictureWords.all.map(\.id)).count == 75)
         for level in CEFR.allCases {
-            precondition(PictureWords.deck(level).count == 10)
+            let expected = level == .a1 ? 25 : 10
+            precondition(PictureWords.deck(level).count == expected)
             for language in LearningLanguage.allCases {
-                precondition(Set(PictureWords.deck(level).map { $0.word(language) }).count == 10)
+                precondition(Set(PictureWords.deck(level).map { $0.word(language) }).count == expected)
             }
         }
         let roundWords = Array(PictureWords.all.prefix(3))
@@ -87,6 +141,6 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
-        print("Core checks passed: 40 lessons, 120 expressions, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
+        print("Core checks passed: 54 lessons, 162 expressions, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
     }
 }

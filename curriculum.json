@@ -1727,5 +1727,607 @@
         }
       }
     ]
+  },
+  {
+    "id": "nl-NL-a1-family",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Ailemiz",
+    "subtitle": "Aileni tanıt",
+    "icon": "person.2",
+    "phrases": [
+      {
+        "target": "Dit is mijn familie.",
+        "turkish": "Bu benim ailem.",
+        "tip": "Aileden birini gösterirken bu cümleyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Birlikte duran aileyi düşün.",
+          "illustration": "lesson-photo-family"
+        }
+      },
+      {
+        "target": "Dit is mijn moeder.",
+        "turkish": "Bu benim annem.",
+        "tip": "“Moeder” anne demektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Çocuğuna sarılan anneyi düşün.",
+          "illustration": "lesson-photo-mother"
+        }
+      },
+      {
+        "target": "Ik heb een broer.",
+        "turkish": "Bir erkek kardeşim var.",
+        "tip": "Bir kardeşin olduğunu söylerken “Ik heb een broer” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Birlikte oynayan iki erkek kardeşi düşün.",
+          "illustration": "lesson-photo-brother"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-home",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Evimiz",
+    "subtitle": "Evdeki eşyaları söyle",
+    "icon": "house",
+    "phrases": [
+      {
+        "target": "Dit is mijn huis.",
+        "turkish": "Bu benim evim.",
+        "tip": "Evin veya bir binanın tamamını anlatır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Evin veya bir binanın tamamını anlatır.",
+          "illustration": "card-neighbor"
+        }
+      },
+      {
+        "target": "De keuken is klein.",
+        "turkish": "Mutfak küçük.",
+        "tip": "Odayı küçük ya da büyük diye tarif edebilirsin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Odayı küçük ya da büyük diye tarif edebilirsin.",
+          "illustration": "lesson-photo-kitchen"
+        }
+      },
+      {
+        "target": "Waar is de badkamer?",
+        "turkish": "Banyo nerede?",
+        "tip": "Banyoyu sormak için “Where is” veya “Waar is” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Banyoyu sormak için “Where is” veya “Waar is” kullan.",
+          "illustration": "lesson-photo-bathroom"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-time",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Saat ve günler",
+    "subtitle": "Günü ve saati sor",
+    "icon": "clock",
+    "phrases": [
+      {
+        "target": "Hoe laat is het?",
+        "turkish": "Saat kaç?",
+        "tip": "Saati sormak için bu kalıbı hatırla.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "Saati sormak için bu kalıbı hatırla.",
+          "illustration": "card-clock"
+        }
+      },
+      {
+        "target": "Vandaag is maandag.",
+        "turkish": "Bugün pazartesi.",
+        "tip": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
+          "illustration": "card-appointment"
+        }
+      },
+      {
+        "target": "Ik werk om negen uur.",
+        "turkish": "Saat dokuzda çalışıyorum.",
+        "tip": "Saat söylerken “at” veya “om” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "İşe başlama saatini söylerken saate bak.",
+          "illustration": "card-clock"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-shopping",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Alışveriş",
+    "subtitle": "Basit bir alışveriş yap",
+    "icon": "cart",
+    "phrases": [
+      {
+        "target": "Ik wil appels kopen.",
+        "turkish": "Elma almak istiyorum.",
+        "tip": "Bir şeyi almak istediğini böyle söylersin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Bir şeyi almak istediğini böyle söylersin.",
+          "illustration": "card-compare"
+        }
+      },
+      {
+        "target": "Hoeveel kost dit?",
+        "turkish": "Bu ne kadar?",
+        "tip": "Fiyat sormak için “How much” veya “Hoeveel” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Fiyat sormak için “How much” veya “Hoeveel” kullan.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      },
+      {
+        "target": "Dat is te duur.",
+        "turkish": "Bu çok pahalı.",
+        "tip": "Pahalı olduğunu nazikçe söyle.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Pahalı olduğunu nazikçe söyle.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-directions",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Yol tarifi",
+    "subtitle": "Yakın bir yeri bul",
+    "icon": "signpost.right",
+    "phrases": [
+      {
+        "target": "Waar is de supermarkt?",
+        "turkish": "Süpermarket nerede?",
+        "tip": "Yakındaki yeri sormak için bu cümleyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Yakındaki yeri sormak için bu cümleyi kullan.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      },
+      {
+        "target": "Ga rechtdoor.",
+        "turkish": "Dümdüz git.",
+        "tip": "Düz gitmek için bu kısa komutu kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Bu sokakta dümdüz yürüdüğünü hayal et.",
+          "illustration": "card-neighbor"
+        }
+      },
+      {
+        "target": "Sla linksaf.",
+        "turkish": "Sola dön.",
+        "tip": "Sola dönmek için bu ifadeyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Bu sokaktan sola döneceğini hayal et.",
+          "illustration": "card-neighbor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-routine",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Günlük rutin",
+    "subtitle": "Her gün yaptıklarını anlat",
+    "icon": "sun.max",
+    "phrases": [
+      {
+        "target": "Ik sta om zeven uur op.",
+        "turkish": "Saat yedide kalkarım.",
+        "tip": "Günlük alışkanlığını anlatırken “I” veya “Ik” ile başla.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Sabah alarmın çaldığında yataktan kalktığını düşün.",
+          "illustration": "lesson-photo-alarm"
+        }
+      },
+      {
+        "target": "Ik drink koffie.",
+        "turkish": "Kahve içerim.",
+        "tip": "Kahve içmek günlük rutin için güzel bir örnektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Kahve içmek günlük rutin için güzel bir örnektir.",
+          "illustration": "card-coffee"
+        }
+      },
+      {
+        "target": "Ik ga naar huis.",
+        "turkish": "Eve giderim.",
+        "tip": "Eve gitmek için “go home” veya “naar huis” de.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Eve gitmek için “go home” veya “naar huis” de.",
+          "illustration": "card-neighbor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nl-NL-a1-weather",
+    "language": "nl-NL",
+    "level": "A1",
+    "title": "Hava durumu",
+    "subtitle": "Havayı sor ve cevapla",
+    "icon": "cloud.sun",
+    "phrases": [
+      {
+        "target": "Het is mooi weer.",
+        "turkish": "Hava güzel.",
+        "tip": "Havanın güzel olduğunu söylemenin basit yolu.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Havanın güzel olduğunu söylemenin basit yolu.",
+          "illustration": "lesson-photo-sunny"
+        }
+      },
+      {
+        "target": "Het regent vandaag.",
+        "turkish": "Bugün yağmur yağıyor.",
+        "tip": "Yağmuru anlatırken “It is raining” veya “Het regent” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Yağmuru anlatırken “It is raining” veya “Het regent” kullan.",
+          "illustration": "card-umbrella"
+        }
+      },
+      {
+        "target": "Het is koud buiten.",
+        "turkish": "Dışarısı soğuk.",
+        "tip": "Dışarıdaki sıcaklığı böyle tarif edebilirsin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Dışarıdaki sıcaklığı böyle tarif edebilirsin.",
+          "illustration": "card-understatement"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-family",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Ailemiz",
+    "subtitle": "Aileni tanıt",
+    "icon": "person.2",
+    "phrases": [
+      {
+        "target": "This is my family.",
+        "turkish": "Bu benim ailem.",
+        "tip": "Aileden birini gösterirken bu cümleyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Birlikte duran aileyi düşün.",
+          "illustration": "lesson-photo-family"
+        }
+      },
+      {
+        "target": "This is my mother.",
+        "turkish": "Bu benim annem.",
+        "tip": "“Mother” anne demektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Çocuğuna sarılan anneyi düşün.",
+          "illustration": "lesson-photo-mother"
+        }
+      },
+      {
+        "target": "I have a brother.",
+        "turkish": "Bir erkek kardeşim var.",
+        "tip": "Bir kardeşin olduğunu söylerken “I have a brother” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "person.2.fill",
+          "cue": "Birlikte oynayan iki erkek kardeşi düşün.",
+          "illustration": "lesson-photo-brother"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-home",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Evimiz",
+    "subtitle": "Evdeki eşyaları söyle",
+    "icon": "house",
+    "phrases": [
+      {
+        "target": "This is my house.",
+        "turkish": "Bu benim evim.",
+        "tip": "Evin veya bir binanın tamamını anlatır.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Evin veya bir binanın tamamını anlatır.",
+          "illustration": "card-neighbor"
+        }
+      },
+      {
+        "target": "The kitchen is small.",
+        "turkish": "Mutfak küçük.",
+        "tip": "Odayı küçük ya da büyük diye tarif edebilirsin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Odayı küçük ya da büyük diye tarif edebilirsin.",
+          "illustration": "lesson-photo-kitchen"
+        }
+      },
+      {
+        "target": "Where is the bathroom?",
+        "turkish": "Banyo nerede?",
+        "tip": "Banyoyu sormak için “Where is” veya “Waar is” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "house.fill",
+          "cue": "Banyoyu sormak için “Where is” veya “Waar is” kullan.",
+          "illustration": "lesson-photo-bathroom"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-time",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Saat ve günler",
+    "subtitle": "Günü ve saati sor",
+    "icon": "clock",
+    "phrases": [
+      {
+        "target": "What time is it?",
+        "turkish": "Saat kaç?",
+        "tip": "Saati sormak için bu kalıbı hatırla.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "Saati sormak için bu kalıbı hatırla.",
+          "illustration": "card-clock"
+        }
+      },
+      {
+        "target": "Today is Monday.",
+        "turkish": "Bugün pazartesi.",
+        "tip": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
+          "illustration": "card-appointment"
+        }
+      },
+      {
+        "target": "I work at nine o’clock.",
+        "turkish": "Saat dokuzda çalışıyorum.",
+        "tip": "Saat söylerken “at” veya “om” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "clock.fill",
+          "cue": "İşe başlama saatini söylerken saate bak.",
+          "illustration": "card-clock"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-shopping",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Alışveriş",
+    "subtitle": "Basit bir alışveriş yap",
+    "icon": "cart",
+    "phrases": [
+      {
+        "target": "I want to buy apples.",
+        "turkish": "Elma almak istiyorum.",
+        "tip": "Bir şeyi almak istediğini böyle söylersin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Bir şeyi almak istediğini böyle söylersin.",
+          "illustration": "card-compare"
+        }
+      },
+      {
+        "target": "How much is this?",
+        "turkish": "Bu ne kadar?",
+        "tip": "Fiyat sormak için “How much” veya “Hoeveel” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Fiyat sormak için “How much” veya “Hoeveel” kullan.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      },
+      {
+        "target": "That is too expensive.",
+        "turkish": "Bu çok pahalı.",
+        "tip": "Pahalı olduğunu nazikçe söyle.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cart.fill",
+          "cue": "Pahalı olduğunu nazikçe söyle.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-directions",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Yol tarifi",
+    "subtitle": "Yakın bir yeri bul",
+    "icon": "signpost.right",
+    "phrases": [
+      {
+        "target": "Where is the supermarket?",
+        "turkish": "Süpermarket nerede?",
+        "tip": "Yakındaki yeri sormak için bu cümleyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Yakındaki yeri sormak için bu cümleyi kullan.",
+          "illustration": "lesson-photo-supermarket"
+        }
+      },
+      {
+        "target": "Go straight ahead.",
+        "turkish": "Dümdüz git.",
+        "tip": "Düz gitmek için bu kısa komutu kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Bu sokakta dümdüz yürüdüğünü hayal et.",
+          "illustration": "card-neighbor"
+        }
+      },
+      {
+        "target": "Turn left.",
+        "turkish": "Sola dön.",
+        "tip": "Sola dönmek için bu ifadeyi kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "arrow.turn.up.left",
+          "cue": "Bu sokaktan sola döneceğini hayal et.",
+          "illustration": "card-neighbor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-routine",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Günlük rutin",
+    "subtitle": "Her gün yaptıklarını anlat",
+    "icon": "sun.max",
+    "phrases": [
+      {
+        "target": "I get up at seven.",
+        "turkish": "Saat yedide kalkarım.",
+        "tip": "Günlük alışkanlığını anlatırken “I” veya “Ik” ile başla.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Sabah alarmın çaldığında yataktan kalktığını düşün.",
+          "illustration": "lesson-photo-alarm"
+        }
+      },
+      {
+        "target": "I drink coffee.",
+        "turkish": "Kahve içerim.",
+        "tip": "Kahve içmek günlük rutin için güzel bir örnektir.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Kahve içmek günlük rutin için güzel bir örnektir.",
+          "illustration": "card-coffee"
+        }
+      },
+      {
+        "target": "I go home.",
+        "turkish": "Eve giderim.",
+        "tip": "Eve gitmek için “go home” veya “naar huis” de.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "sun.max.fill",
+          "cue": "Eve gitmek için “go home” veya “naar huis” de.",
+          "illustration": "card-neighbor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-GB-a1-weather",
+    "language": "en-GB",
+    "level": "A1",
+    "title": "Hava durumu",
+    "subtitle": "Havayı sor ve cevapla",
+    "icon": "cloud.sun",
+    "phrases": [
+      {
+        "target": "The weather is nice.",
+        "turkish": "Hava güzel.",
+        "tip": "Havanın güzel olduğunu söylemenin basit yolu.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Havanın güzel olduğunu söylemenin basit yolu.",
+          "illustration": "lesson-photo-sunny"
+        }
+      },
+      {
+        "target": "It is raining today.",
+        "turkish": "Bugün yağmur yağıyor.",
+        "tip": "Yağmuru anlatırken “It is raining” veya “Het regent” kullan.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Yağmuru anlatırken “It is raining” veya “Het regent” kullan.",
+          "illustration": "card-umbrella"
+        }
+      },
+      {
+        "target": "It is cold outside.",
+        "turkish": "Dışarısı soğuk.",
+        "tip": "Dışarıdaki sıcaklığı böyle tarif edebilirsin.",
+        "alternatives": [],
+        "visual": {
+          "symbol": "cloud.sun.fill",
+          "cue": "Dışarıdaki sıcaklığı böyle tarif edebilirsin.",
+          "illustration": "card-understatement"
+        }
+      }
+    ]
   }
 ]

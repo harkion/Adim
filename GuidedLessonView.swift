@@ -11,6 +11,7 @@ struct GuidedLessonView: View {
     @State private var index = 0
     @State private var stage = 0
     @State private var selected: [Int] = []
+    @State private var dragSession = UUID().uuidString
     @State private var wordOrder: [Int] = []
     @State private var draft = ""
     @State private var feedback: String?
@@ -18,13 +19,15 @@ struct GuidedLessonView: View {
     @State private var finished = false
     @State private var leave = false
     @State private var help = false
-    @State private var cards = false
     @State private var hint = false
     @State private var listened = false
+    @State private var matchingDone = false
+    private var lessonWords: [PictureWord] { LessonCards.words(for: lesson) }
+    private var matchingNow: Bool { index == 0 && stage == 1 && !matchingDone && !lessonWords.isEmpty }
     private var phrase: Phrase { lesson.phrases[index] }
     private var words: [String] { phrase.target.split(separator: " ").map(String.init) }
     private var color: Color { lesson.level.color }
-    private var phase: String { ["Önce öğrenelim", "Birlikte kuralım", "Şimdi hatırlayalım"][stage] }
+    private var phase: String { matchingNow ? "Resimlerle eşleştirelim" : ["Önce öğrenelim", "Birlikte kuralım", "Şimdi hatırlayalım"][stage] }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -36,13 +39,15 @@ struct GuidedLessonView: View {
                         Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
                     } else {
                         HStack(spacing: 16) { Mascot(); VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
-                        ProgressView(value: Double(index * 3 + stage), total: Double(lesson.phrases.count * 3))
-                        if stage == 0 { teach }
+                        ProgressView(value: Double(index * 3 + stage + (matchingDone ? 1 : 0)), total: Double(lesson.phrases.count * 3 + (lessonWords.isEmpty ? 0 : 1)))
+                        if matchingNow {
+                            LessonMatchingStep(words: lessonWords, language: lesson.language) { matchingDone = true }
+                        } else if stage == 0 { teach }
                         else if stage == 1 { buildSentence }
                         else { recall }
                         if let feedback { Text(feedback).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 18)) }
                         if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
-                        if stage > 0 {
+                        if stage > 0 && !matchingNow {
                             Button(passed ? "Devam edelim" : "Birlikte kontrol edelim") {
                                 if passed { advance() }
                                 else {
@@ -54,8 +59,6 @@ struct GuidedLessonView: View {
                             }.buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }
                     }
-                    Button { speech.stop(); cards = true } label: { Label("Resimli kelime molası", systemImage: "rectangle.on.rectangle") }
-                    Text("Bu seviyeden kelimeleri eşleştir; sonra dersine dön.").font(.caption).foregroundStyle(Palette.muted)
                 }.padding(24).learningWidth()
                     .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: stage)
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(color).environment(\.lessonColor, color)
@@ -69,7 +72,6 @@ struct GuidedLessonView: View {
                 .alert("Derse ara verelim mi?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalışılan beceriler saklanır. Bu ders yeniden açıldığında baştan başlar.") }
-                .sheet(isPresented: $cards) { FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true).environmentObject(store) }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .onDisappear { speech.stop() }
                 .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
@@ -95,15 +97,48 @@ struct GuidedLessonView: View {
     }
     private var buildSentence: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Kelimelere sırayla dokun.").font(.title2.bold())
+            Text("Kelimelere dokun veya sürükle.").font(.title2.bold())
             Text(phrase.turkish).font(.title3)
-            Text(selected.isEmpty ? "Cümlen burada oluşacak…" : selected.map { words[$0] }.joined(separator: " "))
-                .font(.title3.bold()).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(.white, in: RoundedRectangle(cornerRadius: 20))
+            VStack(alignment: .leading, spacing: 12) {
+                if selected.isEmpty { Text("Kelimeleri buraya bırak…").foregroundStyle(Palette.muted) }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110))], spacing: 12) {
+                    ForEach(selected, id: \.self) { id in
+                        Button(words[id]) { removeWord(id) }
+                            .font(.headline).padding(14).frame(maxWidth: .infinity)
+                            .background(color.opacity(0.13), in: RoundedRectangle(cornerRadius: 14))
+                            .draggable(dragSession + ":" + String(id))
+                            .dropDestination(for: String.self) { items, _ in acceptDrop(items, before: id) }
+                            .accessibilityHint("Kelimeyi geri almak için dokun. Yerini değiştirmek için sürükle.")
+                            .accessibilityAction(named: "Sola taşı") {
+                                if let i = selected.firstIndex(of: id), i > 0 { placeWord(id, before: selected[i - 1]) }
+                            }
+                            .accessibilityAction(named: "Sağa taşı") {
+                                if let i = selected.firstIndex(of: id), i + 1 < selected.count {
+                                    placeWord(id, before: i + 2 < selected.count ? selected[i + 2] : nil)
+                                }
+                            }
+                            .disabled(passed)
+                    }
+                }
+                Text("Sona eklemek için buraya bırak").font(.caption).foregroundStyle(Palette.muted).frame(maxWidth: .infinity, minHeight: 35)
+                    .contentShape(Rectangle()).dropDestination(for: String.self) { items, _ in acceptDrop(items, before: nil) }
+            }.padding(20).frame(maxWidth: .infinity, minHeight: 110, alignment: .leading)
+                .background(.white, in: RoundedRectangle(cornerRadius: 20))
+                .dropDestination(for: String.self) { items, _ in acceptDrop(items, before: nil) }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 110))], spacing: 12) {
                 ForEach(wordOrder, id: \.self) { id in
-                    Button(words[id]) { selected.append(id); feedback = nil }.font(.headline).padding(16).frame(maxWidth: .infinity).background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 16)).disabled(selected.contains(id) || passed)
+                    Button(words[id]) { placeWord(id, before: nil) }
+                        .font(.headline).padding(16).frame(maxWidth: .infinity)
+                        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+                        .draggable(dragSession + ":" + String(id))
+                        .disabled(selected.contains(id) || passed)
                 }
-            }
+            }.padding(.vertical, 8).contentShape(Rectangle())
+                .dropDestination(for: String.self) { items, _ in
+                    guard !passed, let id = droppedID(items), selected.contains(id) else { return false }
+                    removeWord(id); return true
+                }
+            Text("Cümledeki kelimeye dokunarak veya aşağı sürükleyerek geri alabilirsin.").font(.footnote).foregroundStyle(Palette.muted)
             Button("Son kelimeyi geri al") { if !selected.isEmpty { selected.removeLast(); passed = false; feedback = nil } }.padding(.vertical, 8)
             Button(hint ? "Örneği gizle" : "Birlikte tekrar bakalım") { hint.toggle() }.padding(.vertical, 8)
             if hint { Text(phrase.target).font(.headline); Text(phrase.tip).foregroundStyle(Palette.muted) }
@@ -118,7 +153,26 @@ struct GuidedLessonView: View {
             if hint { MemoryPicture(phrase: phrase); Text(phrase.target).font(.headline) }
         }
     }
+    private func droppedID(_ items: [String]) -> Int? {
+        guard items.count == 1, items[0].hasPrefix(dragSession + ":"),
+              let id = Int(items[0].dropFirst(dragSession.count + 1)), words.indices.contains(id) else { return nil }
+        return id
+    }
+    private func acceptDrop(_ items: [String], before target: Int?) -> Bool {
+        guard !passed, let id = droppedID(items) else { return false }
+        placeWord(id, before: target); return true
+    }
+    private func placeWord(_ id: Int, before target: Int?) {
+        guard !passed else { return }
+        selected = SentenceTokens.moving(id, before: target, in: selected, wordCount: words.count)
+        feedback = nil
+    }
+    private func removeWord(_ id: Int) {
+        guard !passed else { return }
+        selected.removeAll { $0 == id }; feedback = nil
+    }
     private func advance() {
+        dragSession = UUID().uuidString
         speech.stop(); feedback = nil; passed = false; draft = ""; selected = []; hint = false
         if stage < 2 { stage += 1 }
         else if index + 1 < lesson.phrases.count { index += 1; stage = 0; listened = false }

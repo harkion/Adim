@@ -99,6 +99,7 @@ private enum LessonArtwork {
     static let images: [String: UIImage] = {
         let names = Set(Curriculum.lessons.flatMap(\.phrases).compactMap { $0.visual?.illustration })
         return Dictionary(uniqueKeysWithValues: names.compactMap { name in
+            if let image = UIImage(named: name) { return (name, image) }
             guard let url = Bundle.main.url(forResource: name, withExtension: "png"),
                   let image = UIImage(contentsOfFile: url.path) else { return nil }
             return (name, image)

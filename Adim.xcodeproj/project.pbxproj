@@ -1,58 +1,519 @@
 // !$*UTF8*$!
-{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
-000000000000000000000450 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flashcards.swift; sourceTree = "<group>"; };
-000000000000000000000451 = {isa = PBXBuildFile; fileRef = 000000000000000000000450; };
-0000000000000000000003E8 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-0000000000000000000003E9 = { isa = PBXBuildFile; fileRef = 0000000000000000000003E8; };
-000000000000000000000392 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-sources.png"; sourceTree = "<group>"; };
-000000000000000000000393 = { isa = PBXBuildFile; fileRef = 000000000000000000000392; };
-00000000000000000000038E = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-opinions.png"; sourceTree = "<group>"; };
-00000000000000000000038F = { isa = PBXBuildFile; fileRef = 00000000000000000000038E; };
-00000000000000000000038C = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-memories.png"; sourceTree = "<group>"; };
-00000000000000000000038D = { isa = PBXBuildFile; fileRef = 00000000000000000000038C; };
-00000000000000000000038A = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-planning.png"; sourceTree = "<group>"; };
-00000000000000000000038B = { isa = PBXBuildFile; fileRef = 00000000000000000000038A; };
-000000000000000000000388 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-directions.png"; sourceTree = "<group>"; };
-000000000000000000000389 = { isa = PBXBuildFile; fileRef = 000000000000000000000388; };
-000000000000000000000386 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-cafe.png"; sourceTree = "<group>"; };
-000000000000000000000387 = { isa = PBXBuildFile; fileRef = 000000000000000000000386; };
-000000000000000000000384 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/lesson-greetings.png"; sourceTree = "<group>"; };
-000000000000000000000385 = { isa = PBXBuildFile; fileRef = 000000000000000000000384; };
-000000000000000000000320 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Artwork/filiz-teacher.png"; sourceTree = "<group>"; };
-000000000000000000000321 = { isa = PBXBuildFile; fileRef = 000000000000000000000320; };
-00000000000000000000025A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedLessonView.swift; sourceTree = "<group>"; };
-0000000000000000000002BE = { isa = PBXBuildFile; fileRef = 00000000000000000000025A; };
-000000000000000000000259 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineTeacher.swift; sourceTree = "<group>"; };
-0000000000000000000002BD = { isa = PBXBuildFile; fileRef = 000000000000000000000259; };
-000000000000000000000258 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Experience.swift; sourceTree = "<group>"; };
-0000000000000000000002BC = { isa = PBXBuildFile; fileRef = 000000000000000000000258; };
-000000000000000000000064 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdimApp.swift; sourceTree = "<group>"; };
-0000000000000000000000C8 = { isa = PBXBuildFile; fileRef = 000000000000000000000064; };
-000000000000000000000065 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
-0000000000000000000000C9 = { isa = PBXBuildFile; fileRef = 000000000000000000000065; };
-000000000000000000000066 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-0000000000000000000000CA = { isa = PBXBuildFile; fileRef = 000000000000000000000066; };
-000000000000000000000067 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
-0000000000000000000000CB = { isa = PBXBuildFile; fileRef = 000000000000000000000067; };
-000000000000000000000068 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
-0000000000000000000000CC = { isa = PBXBuildFile; fileRef = 000000000000000000000068; };
-000000000000000000000069 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorView.swift; sourceTree = "<group>"; };
-0000000000000000000000CD = { isa = PBXBuildFile; fileRef = 000000000000000000000069; };
-00000000000000000000012C = { isa = PBXFileReference; lastKnownFileType = text.json; path = curriculum.json; sourceTree = "<group>"; };
-00000000000000000000012D = { isa = PBXBuildFile; fileRef = 00000000000000000000012C; };
-000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000003,000000000000000000000004,); sourceTree = "<group>"; };
-000000000000000000000003 = { isa = PBXGroup; children = (000000000000000000000450,000000000000000000000064,000000000000000000000065,000000000000000000000066,000000000000000000000067,000000000000000000000068,000000000000000000000069,00000000000000000000012C,000000000000000000000258,000000000000000000000259,00000000000000000000025A,000000000000000000000320,000000000000000000000384,000000000000000000000386,000000000000000000000388,00000000000000000000038A,00000000000000000000038C,00000000000000000000038E,000000000000000000000392,0000000000000000000003E8,); path = .; sourceTree = "<group>"; };
-000000000000000000000004 = { isa = PBXGroup; children = (000000000000000000000006,); name = Products; sourceTree = "<group>"; };
-000000000000000000000006 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Adim.app; sourceTree = BUILT_PRODUCTS_DIR; };
-000000000000000000000007 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000451,0000000000000000000000C8,0000000000000000000000C9,0000000000000000000000CA,0000000000000000000000CB,0000000000000000000000CC,0000000000000000000000CD,0000000000000000000002BC,0000000000000000000002BD,0000000000000000000002BE,); runOnlyForDeploymentPostprocessing = 0; };
-000000000000000000000008 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000012D,000000000000000000000321,000000000000000000000385,000000000000000000000387,000000000000000000000389,00000000000000000000038B,00000000000000000000038D,00000000000000000000038F,000000000000000000000393,0000000000000000000003E9,); runOnlyForDeploymentPostprocessing = 0; };
-000000000000000000000009 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-000000000000000000000005 = { isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000B; buildPhases = (000000000000000000000007,000000000000000000000009,000000000000000000000008,); buildRules = (); dependencies = (); name = Adim; productName = Adim; productReference = 000000000000000000000006; productType = "com.apple.product-type.application"; };
-000000000000000000000001 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = 00000000000000000000000A; compatibilityVersion = "Xcode 14.0"; developmentRegion = tr; hasScannedForEncodings = 0; knownRegions = (tr,en,Base,); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000005,); };
-000000000000000000000190 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
-000000000000000000000191 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
-00000000000000000000000A = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000190,000000000000000000000191,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-0000000000000000000001F4 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = com.adim.language; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; MARKETING_VERSION = 0.1.0; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
-0000000000000000000001F5 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = com.adim.language; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; MARKETING_VERSION = 0.1.0; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
-00000000000000000000000B = { isa = XCConfigurationList; buildConfigurations = (0000000000000000000001F4,0000000000000000000001F5,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-}; rootObject = 000000000000000000000001; }
+{
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"archiveVersion" = "1";
+	"objects" = {
+		"00000000000000000000038E" = {
+			"path" = "Artwork/lesson-opinions.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000387" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000386";
+		};
+		"000000000000000000000002" = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = ("000000000000000000000003", "000000000000000000000004");
+		};
+		"00000000000000000000038F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00000000000000000000038E";
+		};
+		"000000000000000000000388" = {
+			"path" = "Artwork/lesson-directions.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"00000000000000000000000A" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"buildConfigurations" = ("000000000000000000000190", "000000000000000000000191");
+		};
+		"000000000000000000000003" = {
+			"path" = ".";
+			"isa" = "PBXGroup";
+			"children" = ("000000000000000000000450", "000000000000000000000064", "000000000000000000000065", "000000000000000000000066", "000000000000000000000067", "000000000000000000000068", "000000000000000000000069", "00000000000000000000012C", "000000000000000000000258", "000000000000000000000259", "00000000000000000000025A", "000000000000000000000320", "000000000000000000000384", "000000000000000000000386", "000000000000000000000388", "00000000000000000000038A", "00000000000000000000038C", "00000000000000000000038E", "000000000000000000000392", "0000000000000000000003E8", "000000000000000000000901", "000000000000000000000902");
+			"sourceTree" = "<group>";
+		};
+		"0000000000000000000000CA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000066";
+		};
+		"000000000000000000000389" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000388";
+		};
+		"00000000000000000000000B" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"buildConfigurations" = ("0000000000000000000001F4", "0000000000000000000001F5");
+		};
+		"000000000000000000000004" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = ("000000000000000000000006", "000000000000000000000906");
+			"sourceTree" = "<group>";
+		};
+		"0000000000000000000000CB" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000067";
+		};
+		"000000000000000000000320" = {
+			"path" = "Artwork/filiz-teacher.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000005" = {
+			"buildConfigurationList" = "00000000000000000000000B";
+			"productReference" = "000000000000000000000006";
+			"productType" = "com.apple.product-type.application";
+			"productName" = "Adim";
+			"isa" = "PBXNativeTarget";
+			"buildPhases" = ("000000000000000000000007", "000000000000000000000009", "000000000000000000000008", "000000000000000000000911");
+			"dependencies" = ("00000000000000000000090F");
+			"name" = "Adim";
+			"buildRules" = ();
+		};
+		"0000000000000000000000CC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000068";
+		};
+		"000000000000000000000321" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000320";
+		};
+		"00000000000000000000012C" = {
+			"path" = "curriculum.json";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000006" = {
+			"path" = "Adim.app";
+			"isa" = "PBXFileReference";
+			"includeInIndex" = "0";
+			"explicitFileType" = "wrapper.application";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"0000000000000000000002BC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000258";
+		};
+		"0000000000000000000000CD" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000069";
+		};
+		"00000000000000000000012D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00000000000000000000012C";
+		};
+		"000000000000000000000007" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("000000000000000000000451", "0000000000000000000000C8", "0000000000000000000000C9", "0000000000000000000000CA", "0000000000000000000000CB", "0000000000000000000000CC", "0000000000000000000000CD", "0000000000000000000002BC", "0000000000000000000002BD", "0000000000000000000002BE", "000000000000000000000903");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"0000000000000000000002BD" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000259";
+		};
+		"00000000000000000000025A" = {
+			"path" = "GuidedLessonView.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000190" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SDKROOT" = "iphoneos";
+			};
+			"name" = "Debug";
+		};
+		"000000000000000000000064" = {
+			"path" = "AdimApp.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000008" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("00000000000000000000012D", "000000000000000000000321", "000000000000000000000385", "000000000000000000000387", "000000000000000000000389", "00000000000000000000038B", "00000000000000000000038D", "00000000000000000000038F", "000000000000000000000393", "0000000000000000000003E9");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"0000000000000000000002BE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00000000000000000000025A";
+		};
+		"0000000000000000000001F4" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"MARKETING_VERSION" = "0.1.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"INFOPLIST_FILE" = "Info.plist";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"SWIFT_VERSION" = "5.0";
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.adim.language";
+				"CODE_SIGN_ENTITLEMENTS" = "Adim.entitlements";
+				"COPY_PHASE_STRIP" = "NO";
+			};
+			"name" = "Debug";
+		};
+		"0000000000000000000000C8" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000064";
+		};
+		"000000000000000000000450" = {
+			"path" = "Flashcards.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000191" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SDKROOT" = "iphoneos";
+			};
+			"name" = "Release";
+		};
+		"000000000000000000000065" = {
+			"path" = "LessonView.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000009" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"0000000000000000000001F5" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "0.1.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"INFOPLIST_FILE" = "Info.plist";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"SWIFT_VERSION" = "5.0";
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.adim.language";
+				"CODE_SIGN_ENTITLEMENTS" = "Adim.entitlements";
+				"COPY_PHASE_STRIP" = "NO";
+			};
+			"name" = "Release";
+		};
+		"0000000000000000000000C9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000065";
+		};
+		"000000000000000000000451" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000450";
+		};
+		"000000000000000000000066" = {
+			"path" = "Models.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000067" = {
+			"path" = "SpeechService.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"00000000000000000000038A" = {
+			"path" = "Artwork/lesson-planning.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000068" = {
+			"path" = "Store.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"00000000000000000000038B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00000000000000000000038A";
+		};
+		"000000000000000000000384" = {
+			"path" = "Artwork/lesson-greetings.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000258" = {
+			"path" = "Experience.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000069" = {
+			"path" = "TutorView.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"0000000000000000000003E8" = {
+			"path" = "Assets.xcassets";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"sourceTree" = "<group>";
+		};
+		"00000000000000000000038C" = {
+			"path" = "Artwork/lesson-memories.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000385" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000384";
+		};
+		"000000000000000000000392" = {
+			"path" = "Artwork/lesson-sources.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000259" = {
+			"path" = "OfflineTeacher.swift";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"sourceTree" = "<group>";
+		};
+		"0000000000000000000003E9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "0000000000000000000003E8";
+		};
+		"00000000000000000000038D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "00000000000000000000038C";
+		};
+		"000000000000000000000386" = {
+			"path" = "Artwork/lesson-cafe.png";
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.png";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000393" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000392";
+		};
+		"000000000000000000000001" = {
+			"buildConfigurationList" = "00000000000000000000000A";
+			"targets" = ("000000000000000000000005", "00000000000000000000090D");
+			"developmentRegion" = "tr";
+			"knownRegions" = ("tr", "en", "Base");
+			"isa" = "PBXProject";
+			"compatibilityVersion" = "Xcode 14.0";
+			"productRefGroup" = "000000000000000000000004";
+			"projectDirPath" = "";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+				"TargetAttributes" = {
+					"000000000000000000000005" = {
+						"SystemCapabilities" = {
+							"com.apple.ApplicationGroups.iOS" = {
+								"enabled" = "1";
+							};
+						};
+					};
+					"00000000000000000000090D" = {
+						"SystemCapabilities" = {
+							"com.apple.ApplicationGroups.iOS" = {
+								"enabled" = "1";
+							};
+						};
+					};
+				};
+			};
+			"hasScannedForEncodings" = "0";
+			"projectRoot" = "";
+			"mainGroup" = "000000000000000000000002";
+		};
+		"000000000000000000000901" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "StreakSnapshot.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000902" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AdimWidgets/AdimWidgets.swift";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000903" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000901";
+		};
+		"000000000000000000000904" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000902";
+		};
+		"000000000000000000000905" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000901";
+		};
+		"000000000000000000000906" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = "0";
+			"path" = "AdimWidgets.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"000000000000000000000907" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("000000000000000000000904", "000000000000000000000905");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"000000000000000000000908" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"000000000000000000000909" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"00000000000000000000090A" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"MARKETING_VERSION" = "0.1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.adim.language.widgets";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"INFOPLIST_FILE" = "AdimWidgets/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "AdimWidgets/AdimWidgets.entitlements";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SKIP_INSTALL" = "YES";
+				"COPY_PHASE_STRIP" = "NO";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+			};
+			"name" = "Debug";
+		};
+		"00000000000000000000090B" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"MARKETING_VERSION" = "0.1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.adim.language.widgets";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"INFOPLIST_FILE" = "AdimWidgets/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "AdimWidgets/AdimWidgets.entitlements";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SKIP_INSTALL" = "YES";
+				"COPY_PHASE_STRIP" = "NO";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+			};
+			"name" = "Release";
+		};
+		"00000000000000000000090C" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("00000000000000000000090A", "00000000000000000000090B");
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"00000000000000000000090D" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "00000000000000000000090C";
+			"buildPhases" = ("000000000000000000000907", "000000000000000000000908", "000000000000000000000909");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "AdimWidgets";
+			"productName" = "AdimWidgets";
+			"productReference" = "000000000000000000000906";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"00000000000000000000090E" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "000000000000000000000001";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "00000000000000000000090D";
+			"remoteInfo" = "AdimWidgets";
+		};
+		"00000000000000000000090F" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "00000000000000000000090D";
+			"targetProxy" = "00000000000000000000090E";
+		};
+		"000000000000000000000910" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "000000000000000000000906";
+			"settings" = {
+				"ATTRIBUTES" = ("RemoveHeadersOnCopy");
+			};
+		};
+		"000000000000000000000911" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"dstPath" = "";
+			"dstSubfolderSpec" = "13";
+			"files" = ("000000000000000000000910");
+			"name" = "Embed App Extensions";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+	};
+	"rootObject" = "000000000000000000000001";
+}

@@ -2,16 +2,21 @@ import SwiftUI
 
 @main struct AdimApp: App {
     @StateObject private var store = LearningStore()
+    @Environment(\.scenePhase) private var phase
     var body: some Scene {
-        WindowGroup { RootView().environmentObject(store).environment(\.lessonColor, store.level.color).tint(store.level.color).preferredColorScheme(.light) }
+        WindowGroup { RootView().environmentObject(store).environment(\.lessonColor, store.level.color).tint(store.level.color).preferredColorScheme(.light)
+            .task { await StudyReminderSchedule.restore() }
+            .onChange(of: phase) { _, value in if value == .active { store.objectWillChange.send(); store.publishStreak(); Task { await StudyReminderSchedule.restore() } } } }
     }
 }
 enum Palette {
+    static let review = Color(red: 0.39, green: 0.29, blue: 0.61)
     static let green = Color(red: 0.18, green: 0.38, blue: 0.29)
     static let mint = Color(red: 0.88, green: 0.93, blue: 0.83)
     static let cream = Color(red: 0.98, green: 0.97, blue: 0.94)
     static let ink = Color(red: 0.16, green: 0.22, blue: 0.19)
     static let muted = Color(red: 0.39, green: 0.44, blue: 0.40)
+    static let completed = Color(red: 0.89, green: 0.95, blue: 0.87)
     static let peach = Color(red: 0.98, green: 0.88, blue: 0.78)
 }
 struct PrimaryButton: ButtonStyle {
@@ -27,7 +32,19 @@ struct Card<Content: View>: View {
     var body: some View { content.padding(20).frame(maxWidth: .infinity, alignment: .leading).background(.white, in: RoundedRectangle(cornerRadius: 24)) }
 }
 struct Sprout: View { var body: some View { Mascot() } }
+private enum MainTab: Int, CaseIterable, Identifiable {
+    case learn, teacher, cards, progress, settings
+    var id: Int { rawValue }
+    var title: String { ["Öğren", "Öğretmenim", "Kartlar", "Gelişimim", "Ayarlar"][rawValue] }
+}
 struct RootView: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var selectedTab: MainTab = .learn
+    @State private var navigationHeight: CGFloat = 70
+    @State private var teacherScrollFocus = false
+    @Namespace private var navigationSelection
+    @Environment(\.lessonColor) private var accent
+
     @AppStorage("onboarded") private var onboarded = false
     @State private var opening = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -50,16 +67,129 @@ struct RootView: View {
     }
     @ViewBuilder private var content: some View {
         if onboarded {
-            TabView {
-                HomeView().tabItem { Label("Öğren", systemImage: "house.fill") }
-                TutorView().tabItem { Label("Öğretmenim", systemImage: "bubble.left.and.bubble.right.fill") }
-                FlashcardsView().tabItem { Label("Kartlar", systemImage: "rectangle.on.rectangle") }
-                ProgressScreen().tabItem { Label("Gelişimim", systemImage: "chart.bar.fill") }
-                SettingsView().tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
+            ZStack(alignment: .bottom) {
+                MainPages(selection: selectedTab.rawValue, store: store, navigationHeight: navigationHeight, teacherScrollFocus: $teacherScrollFocus)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                HStack(spacing: 4) {
+                    ForEach(MainTab.allCases) { tab in
+                        Button {
+                            withAnimation(animations && !reduceMotion ? .spring(duration: 0.3, bounce: 0.12) : nil) { selectedTab = tab }
+                        } label: {
+                            Text(tab.title)
+                                .font(.title3.weight(.semibold))
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                                .padding(.horizontal, selectedTab == .teacher && teacherScrollFocus ? 10 : 18)
+                                .frame(minHeight: 44)
+                                .foregroundStyle(selectedTab == tab ? Palette.green : Color.primary)
+                                .background {
+                                    if selectedTab == tab {
+                                        Capsule().fill(Color.primary.opacity(0.065))
+                                            .matchedGeometryEffect(id: "selectedTab", in: navigationSelection)
+                                    }
+                                }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.title)
+                        .accessibilityAddTraits(selectedTab == tab ? [.isSelected] : [])
+                    }
+                }
+                .padding(5)
+                .modifier(NavigationGlass())
+                .padding(.horizontal, 16).padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(key: NavigationHeightKey.self, value: geometry.size.height)
+                    }
+                }
             }
+            .onPreferenceChange(NavigationHeightKey.self) { navigationHeight = $0 }
+            .background(Palette.cream)
+
         } else { WelcomeView { onboarded = true } }
     }
 }
+private struct NavigationHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 70
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+private struct NavigationGlass: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @ViewBuilder func body(content: Content) -> some View {
+        if reduceTransparency {
+            content.background(Palette.cream, in: Capsule())
+                .overlay(Capsule().stroke(Palette.muted.opacity(0.25), lineWidth: 1))
+        } else if #available(iOS 26.0, *) {
+            content.glassEffect(.regular.interactive(), in: Capsule())
+        } else {
+            content.background(.regularMaterial, in: Capsule())
+                .overlay(Capsule().stroke(.white.opacity(0.7), lineWidth: 1))
+                .shadow(color: .black.opacity(0.08), radius: 14, y: 5)
+        }
+    }
+}
+
+// Retain each page's navigation and chat state without creating a system tab bar.
+private struct MainPages: UIViewControllerRepresentable {
+    let selection: Int
+    let store: LearningStore
+    let navigationHeight: CGFloat
+    @Binding var teacherScrollFocus: Bool
+    private var pages: [AnyView] {
+        // Scroll margins let content pass behind the floating capsule while keeping
+        // the last row reachable. The teacher's fixed composer needs its own clearance.
+        [AnyView(HomeView().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
+         AnyView(TutorView(bottomNavigationClearance: navigationHeight, onScrollFocusChange: { teacherScrollFocus = $0 })),
+         AnyView(FlashcardsView().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
+         AnyView(ProgressScreen().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
+         AnyView(SettingsView().contentMargins(.bottom, navigationHeight, for: .scrollContent))].map {
+            AnyView($0.environmentObject(store).environment(\.lessonColor, store.level.color)
+                .tint(store.level.color).preferredColorScheme(.light))
+        }
+    }
+    func makeUIViewController(context: Context) -> MainPagesController {
+        let controller = MainPagesController(pages: pages)
+        controller.show(selection)
+        return controller
+    }
+    func updateUIViewController(_ controller: MainPagesController, context: Context) {
+        for (host, page) in zip(controller.hosts, pages) { host.rootView = page }
+        controller.show(selection)
+    }
+}
+private final class MainPagesController: UIViewController {
+    let hosts: [UIHostingController<AnyView>]
+    private var selected: Int?
+    init(pages: [AnyView]) {
+        hosts = pages.map { UIHostingController(rootView: $0) }
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    func show(_ index: Int) {
+        guard selected != index, hosts.indices.contains(index) else { return }
+        loadViewIfNeeded()
+        if let selected {
+            let previous = hosts[selected]
+            previous.willMove(toParent: nil)
+            previous.view.removeFromSuperview()
+            previous.removeFromParent()
+        }
+        selected = index
+        let next = hosts[index]
+        addChild(next)
+        next.view.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(next.view)
+        NSLayoutConstraint.activate([
+            next.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            next.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            next.view.topAnchor.constraint(equalTo: view.topAnchor),
+            next.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+        next.didMove(toParent: self)
+    }
+}
+
 struct WelcomeView: View {
     @EnvironmentObject private var store: LearningStore
     let start: () -> Void
@@ -107,7 +237,7 @@ struct HomeView: View {
                         Text("Az az, her gün. Senin hızında.").foregroundStyle(Palette.muted)
                     }
                     HStack(spacing: 12) {
-                        Label("\(store.streak) gün", systemImage: "sun.max.fill").foregroundStyle(accent)
+                        Label("\(store.streak) günlük seri", systemImage: "flame.fill").foregroundStyle(accent)
                         Spacer()
                         Text(store.practicedToday ? "Bugünkü adım tamam ✓" : "Bugünkü hedef: 1 ders").foregroundStyle(Palette.muted)
                     }.font(.subheadline).padding(16).background(accent.opacity(0.13).opacity(0.55), in: RoundedRectangle(cornerRadius: 18))
@@ -124,7 +254,9 @@ struct HomeView: View {
                                 Text("Sana soru soran, yanıtına göre ilerleyen ders").font(.subheadline)
                             }
                             Spacer(); Image(systemName: "chevron.right")
-                        }.padding(18).background(accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 20))
+                        }.padding(18).foregroundStyle(Palette.review)
+                                .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
+                                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
                     }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
@@ -136,7 +268,7 @@ struct HomeView: View {
                                 }.accessibilityLabel("\(level.rawValue), \(level.title)").accessibilityAddTraits(store.level == level ? [.isSelected] : [])
                             }
                         }
-                    }
+                    }.contentMargins(.bottom, 0, for: .scrollContent)
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {
                             Text("\(store.level.rawValue) · \(store.level.title)").font(.title2.bold())
@@ -145,21 +277,33 @@ struct HomeView: View {
                         Spacer()
                         Image(systemName: "leaf").font(.title).foregroundStyle(accent)
                     }
+                    if store.level == .a1 {
+                        NavigationLink { A1ReviewHub().environmentObject(store) } label: {
+                            Label("A1 · Mini ve seviye tekrarları", systemImage: "checkmark.seal")
+                                .font(.headline).padding(18).frame(maxWidth: .infinity, alignment: .leading)
+                                .foregroundStyle(Palette.review)
+                                .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
+                                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
+                        }
+                    }
                     ForEach(Array(store.lessons.enumerated()), id: \.element.id) { index, lesson in
+                        let completed = store.progress.completed.contains(lesson.id)
                         Button { selectedLesson = store.sessionLesson(lesson) } label: {
                             HStack(spacing: 16) {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 18).fill(index == 0 ? accent.opacity(0.13) : Palette.cream).frame(width: 58, height: 58)
-                                    Image(systemName: store.progress.completed.contains(lesson.id) ? "checkmark" : lesson.icon).font(.title2).foregroundStyle(accent)
+                                    RoundedRectangle(cornerRadius: 18).fill(completed ? Palette.green : index == 0 ? accent.opacity(0.13) : Palette.cream).frame(width: 58, height: 58)
+                                    Image(systemName: completed ? "checkmark" : lesson.icon).font(.title2).foregroundStyle(completed ? .white : accent)
                                 }
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text(lesson.title).font(.headline).foregroundStyle(Palette.ink)
                                     Text(lesson.subtitle).font(.subheadline).foregroundStyle(Palette.muted)
-                                    Text(store.progress.completed.contains(lesson.id) ? "Karışık tekrar · 5–10 dk" : teacherMode ? "Anlatım · cümle kurma · hatırlama" : "12 küçük adım · 5–10 dk").font(.caption).foregroundStyle(accent)
+                                    if completed { Label("Tamamlandı", systemImage: "checkmark.seal.fill").font(.subheadline.bold()).foregroundStyle(Palette.green) }
+                                    Text(completed ? "Karışık tekrar · 5–10 dk" : teacherMode ? "Anlatım · cümle kurma · hatırlama" : "\(lesson.practiceSteps.count) küçük adım · 5–10 dk").font(.caption).foregroundStyle(accent)
                                 }
                                 Spacer(minLength: 0)
                                 Image(systemName: "chevron.right").foregroundStyle(accent)
-                            }.padding(18).background(.white, in: RoundedRectangle(cornerRadius: 24))
+                            }.padding(18).background(completed ? Palette.completed : .white, in: RoundedRectangle(cornerRadius: 24))
+                                .overlay(RoundedRectangle(cornerRadius: 24).stroke(completed ? Palette.green.opacity(0.45) : .clear, lineWidth: 1.5))
                         }.buttonStyle(.plain)
                     }
                     HStack(alignment: .top, spacing: 14) {
@@ -174,10 +318,10 @@ struct HomeView: View {
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: store.level)
                 .onChange(of: store.language) { _, _ in FeedbackSound.shared.play(.change) }
                 .fullScreenCover(item: $selectedLesson) { lesson in
-                    if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store) }
-                    else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store) }
+                    if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
+                    else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                 }
-                .sheet(isPresented: $aiTeacher) { TutorView(startAsTeacher: true, presented: true).environmentObject(store) }
+                .sheet(isPresented: $aiTeacher) { TutorView(startAsTeacher: true, presented: true).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
         }
     }
 }

@@ -1,6 +1,18 @@
 import SwiftUI
 
 struct FlashcardsView: View {
+    private enum RoundDifficulty: String, CaseIterable, Identifiable {
+        case easy, medium, hard
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .easy: return "Kolay · 3 çift"
+            case .medium: return "Orta · 5 çift"
+            case .hard: return "Zor · 8 çift"
+            }
+        }
+        var pairCount: Int { switch self { case .easy: return 3; case .medium: return 5; case .hard: return 8 } }
+    }
     var lessonLevel: CEFR? = nil
     var lessonLanguage: LearningLanguage? = nil
     var presented = false
@@ -8,7 +20,7 @@ struct FlashcardsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var round: [PictureWord]?
     @State private var hidden = false
-    @State private var pairs = 3
+    @State private var difficulty: RoundDifficulty = .easy
     @AppStorage("pictureCardPractice") private var practice = ""
     @StateObject private var speech = SpeechService()
     private var level: CEFR { lessonLevel ?? store.level }
@@ -33,7 +45,11 @@ struct FlashcardsView: View {
                     Text("Resmi ve ona ait kelimeyi seç. Yanlış eşleşmede yeniden deneyebilirsin; süre ve can sınırı yok.")
                     Toggle("Kartları kapat · hafızamı deneyeyim", isOn: $hidden)
                     Text(hidden ? "Kartları çevirerek resim ve kelime çiftini bul." : "Önce açık kartlarla anlamı öğrenelim.").font(.subheadline).foregroundStyle(Palette.muted)
-                    Picker("Tur büyüklüğü", selection: $pairs) { Text("3 çift · rahat").tag(3); Text("5 çift · biraz zor").tag(5) }.pickerStyle(.segmented)
+                    Picker("Zorluk", selection: $difficulty) {
+                        ForEach(RoundDifficulty.allCases) { level in
+                            Text(level.title).tag(level)
+                        }
+                    }.pickerStyle(.segmented)
                     Button("Eşleştirmeye başla") { startRound() }.buttonStyle(PrimaryButton())
                     Text("Kelime kartları · \(deck.count)").font(.title2.bold())
                     Text("Resimler çevrim dışı kullanılabilir. Kelimeler iki dilde aynı resmi kullanır. Seviyeler pratik gruplarıdır; tam CEFR kursu değildir.").font(.footnote).foregroundStyle(Palette.muted)
@@ -58,7 +74,11 @@ struct FlashcardsView: View {
                 .environment(\.lessonColor, level.color).tint(level.color)
                 .toolbar { if presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } } }
                 .sheet(isPresented: Binding(get: { round != nil }, set: { if !$0 { round = nil } })) {
-                    if let round { PictureMatchView(words: round, language: language, level: level, hidden: hidden) }
+                    if let round {
+                        PictureMatchView(words: round, language: language, level: level, hidden: hidden)
+                            .contentMargins(.bottom, 0, for: .scrollContent)
+                            .modifier(MatchingSheetSize())
+                    }
                 }
                 .onChange(of: level) { _, _ in speech.stop(); round = nil }
                 .onChange(of: language) { _, _ in speech.stop(); round = nil }
@@ -70,7 +90,7 @@ struct FlashcardsView: View {
         // Prioritize concepts not yet matched, randomize within both groups.
         let unseen = playable.filter { !remembered.contains(language.rawValue + ":" + $0.id) }.shuffled()
         let seen = playable.filter { remembered.contains(language.rawValue + ":" + $0.id) }.shuffled()
-        round = Array((unseen + seen).prefix(pairs))
+        round = Array((unseen + seen).prefix(difficulty.pairCount))
     }
 }
 
@@ -100,6 +120,7 @@ struct PictureMatchView: View {
     }
     var body: some View {
         NavigationStack {
+            GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: 20) {
                     Text("\(game.matched.count) / \(words.count) çift").font(.headline)
@@ -111,21 +132,28 @@ struct PictureMatchView: View {
                         Button("Kartlara dön") { dismiss() }.buttonStyle(PrimaryButton())
                     } else {
                         Text(feedback).font(.headline).frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.updatesFrequently)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: geometry.size.width >= 650 && words.count >= 8 ? 4 : geometry.size.width >= 1000 && words.count == 5 ? 5 : geometry.size.width >= 650 ? 3 : 2), spacing: 16) {
                             ForEach(game.tiles) { tile in
                                 if let word = words.first(where: { $0.id == tile.concept }) { tileButton(tile, word: word) }
                             }
                         }
-                        if game.mismatch { Button("Bir daha deneyelim") { game.retry(); hint = false; feedback = "Sorun değil. Resmi ve kelimeyi yeniden seç." }.buttonStyle(PrimaryButton()) }
                         Toggle("Türkçe ipuçlarını göster", isOn: $hint)
                     }
                     if let message = speech.message { Text(message).font(.footnote).foregroundStyle(Palette.muted) }
-                }.padding(24).learningWidth()
+                }.padding(24).frame(maxWidth: 1200).frame(maxWidth: .infinity)
+            }
             }.background(Palette.cream).navigationTitle("Eşini bul").navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Ara ver") { dismiss() } } }
                 .environment(\.lessonColor, level.color).tint(level.color)
                 .onDisappear { speech.stop() }
                 .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
+                .task(id: game.mismatch) {
+                    guard game.mismatch else { return }
+                    do { try await Task.sleep(for: .milliseconds(800)) } catch { return }
+                    guard !Task.isCancelled else { return }
+                    game.retry()
+                    feedback = "Resmi ve kelimeyi yeniden seç."
+                }
         }
     }
     private func tileButton(_ tile: PictureMatch.Tile, word: PictureWord) -> some View {
@@ -139,21 +167,21 @@ struct PictureMatchView: View {
                     var saved = Set(practice.split(separator: "|").map(String.init)); saved.insert(language.rawValue + ":" + match); practice = saved.sorted().joined(separator: "|")
                     feedback = "Doğru! \(word.word(language)) · \(word.turkish)"
                     speech.stop(); FeedbackSound.shared.play(game.complete ? .complete : .correct)
-                } else if game.mismatch { feedback = "Bu ikisi eş değil. İstersen Türkçe ipucunu aç." }
+                } else if game.mismatch { feedback = "Bu ikisi eş değil. Tekrar deneyelim." }
                 else { feedback = "Şimdi bu kartın eşini seç." }
             }
             if !tile.picture && !game.matched.contains(word.id) { speech.speak(word.word(language), language: language) }
         } label: {
             VStack(spacing: 8) {
                 if visible {
-                    if tile.picture, let image = CardArtwork.image(word) { Image(uiImage: image).resizable().scaledToFit().frame(height: 105).accessibilityHidden(true) }
+                    if tile.picture, let image = CardArtwork.image(word) { Image(uiImage: image).resizable().scaledToFit().frame(height: 140).accessibilityHidden(true) }
                     else { Text(word.word(language)).font(.headline).multilineTextAlignment(.center).frame(minHeight: 105) }
                     if hint || matched { Text(word.turkish).font(.caption).foregroundStyle(Palette.muted) }
                     if matched { Label("Eşleşti", systemImage: "checkmark.circle.fill").font(.caption) }
-                } else { Image(systemName: "leaf.fill").font(.largeTitle).frame(height: 105); Text("Çevir").font(.caption) }
-            }.padding(12).frame(maxWidth: .infinity, minHeight: 150)
+                } else { Image(systemName: "leaf.fill").font(.largeTitle).frame(height: 140); Text("Çevir").font(.caption) }
+            }.padding(10).frame(maxWidth: .infinity, minHeight: 170)
                 .background(matched ? level.color.opacity(0.16) : .white, in: RoundedRectangle(cornerRadius: 20))
-                .overlay(RoundedRectangle(cornerRadius: 20).stroke(selected ? level.color : .clear, lineWidth: 3))
+                .overlay(RoundedRectangle(cornerRadius: 20).stroke(selected ? (game.mismatch ? .orange : level.color) : .clear, lineWidth: 3))
                 .foregroundStyle(Palette.ink)
                 .scaleEffect(selected && animations && !reduceMotion ? 1.025 : 1)
         }.buttonStyle(.plain).disabled(matched || game.mismatch || selected)
@@ -164,10 +192,10 @@ struct PictureMatchView: View {
 private struct CardCredit: Identifiable {
     let id, title, author, license, source, licenseURL: String
 }
-private struct CardCreditsView: View {
+struct CardCreditsView: View {
     var body: some View {
         List {
-            Text("Elma resmi Adım için yapay zekâyla üretildi. Diğer resimlerin kaynakları aşağıdadır. Küçük önizlemeler kullanılır; resimler kesilmeden gösterilir. Fotoğraflardaki kişiler uygulamayı destekliyor anlamına gelmez.")
+            Text("Ders ve kart görselleri Wikimedia Commons ve Pexels’ten alınmış, yeniden kullanıma izin veren fotoğraf ve çizimlerdir. Kaynak ve lisans bilgileri aşağıdadır. Küçük önizlemeler kullanılır; resimler kesilmeden gösterilir. Fotoğraflardaki kişiler uygulamayı destekliyor anlamına gelmez.")
             ForEach(cardCredits) { credit in
                 VStack(alignment: .leading, spacing: 8) {
                     Text(PictureWords.all.first(where: { $0.id == credit.id })?.turkish ?? credit.id).font(.headline)
@@ -182,6 +210,29 @@ private struct CardCreditsView: View {
     }
 }
 private let cardCredits: [CardCredit] = [
+    CardCredit(id: "lesson-photo-mother", title: "Mother and Son Hugging", author: "Ivan S", license: "Pexels License", source: "https://www.pexels.com/photo/mother-and-son-hugging-4624970/", licenseURL: "https://www.pexels.com/license/"),
+    CardCredit(id: "lesson-photo-brother", title: "Boys Playing with Rocks", author: "Sides Imagery", license: "Pexels License", source: "https://www.pexels.com/photo/boys-playing-with-rocks-3613900/", licenseURL: "https://www.pexels.com/license/"),
+    CardCredit(id: "lesson-photo-family", title: "Family Picnic (52842627487).jpg", author: "Reba Spike", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Family_Picnic_%2852842627487%29.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0/"),
+    CardCredit(id: "lesson-photo-kitchen", title: "Kitchen (Unsplash).jpg", author: "Naomi Hébert", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Kitchen_%28Unsplash%29.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/"),
+    CardCredit(id: "lesson-photo-bathroom", title: "Villeroy & Boch Colani bathroom.jpg", author: "CheminduCret", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Villeroy_%26_Boch_Colani_bathroom.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/"),
+    CardCredit(id: "lesson-photo-supermarket", title: "Shopping Cart Supermarket.jpg", author: "safaritravelplus", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Shopping_Cart_Supermarket.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/"),
+    CardCredit(id: "lesson-photo-sunny", title: "On a sunny day.jpg", author: "Vsatinet", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:On_a_sunny_day.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/"),
+    CardCredit(id: "lesson-photo-alarm", title: "Seiko alarm clock.jpg", author: "Jon Sullivan", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Seiko_alarm_clock.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
+    CardCredit(id: "banana", title: "File:Banana-Sitia-Crete.jpg", author: "Wikimedia Commons contributor", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Banana-Sitia-Crete.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "milk", title: "File:Milk glass1.jpg", author: "Stefan Kühn", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Milk_glass1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "egg", title: "File:Chicken Egg without Eggshell 5859.jpg", author: "Wikimedia Commons contributor", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg", licenseURL: "https://creativecommons.org/licenses/by/3.0"),
+    CardCredit(id: "cheese", title: "File:Cheese.jpg", author: "Renee Comet / National Cancer Institute", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Cheese.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
+    CardCredit(id: "tomato", title: "File:Organic home-grown tomatoes - unripe to ripe.jpg", author: "Wikimedia Commons contributor", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "carrot", title: "File:Preparing and slicing carrots.jpg", author: "Wikimedia Commons contributor", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "dog", title: "File:DSC09611a Search and Rescue Dog.jpg", author: "Wikimedia Commons contributor", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:DSC09611a_Search_and_Rescue_Dog,_Austrian_Red_Cross_Perchtoldsdorf,_2024-10.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "table", title: "File:Wooden table with two chairs.jpg", author: "JesusisGreat7", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Wooden_table_with_two_chairs.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "door", title: "File:Houten deur van een woonhuis in Guarda.jpg", author: "Agnes Monkelbaan", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Houten_deur_van_een_woonhuis_in_Guarda._20-09-2019._(actm.).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "key", title: "File:Photo of a key.jpg", author: "Mikael Häggström", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Photo_of_a_key.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "bed", title: "File:Gfp-bed.jpg", author: "Yinan Chen", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Gfp-bed.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
+    CardCredit(id: "bag", title: "File:Yellow handbag.jpg", author: "Waqar Enterprises (Wakazmi)", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Yellow_handbag.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
+    CardCredit(id: "shoe", title: "File:Platform shoe.jpg", author: "Bernd Ebersberger", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Platform_shoe.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
+    CardCredit(id: "bus", title: "File:London bus.jpg", author: "Ypsilonatshared", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:London_bus.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "clock", title: "File:Wall Clock.JPG", author: "Ricce", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Wall_Clock.JPG", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
     CardCredit(id: "adaptability", title: "File:Willow tree in the wind, Brynleaze Farm - geograph.org.uk - 2628327.jpg", author: "Robin Stott", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Willow_tree_in_the_wind,_Brynleaze_Farm_-_geograph.org.uk_-_2628327.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
     CardCredit(id: "advantage", title: "File:A backpack with trekking poles and shoes.jpg", author: "SGrabarczuk (WMF)", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:A_backpack_with_trekking_poles_and_shoes.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
     CardCredit(id: "ambiguity", title: "File:PSM V54 D328 Optical illusion of a duck or a rabbit head (cropped).png", author: "Unknown authorUnknown author", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:PSM_V54_D328_Optical_illusion_of_a_duck_or_a_rabbit_head_(cropped).png", licenseURL: ""),
@@ -242,3 +293,95 @@ private let cardCredits: [CardCredit] = [
     CardCredit(id: "weigh", title: "File:Simple balance scales-02.jpg", author: "Lilly_M", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Simple_balance_scales-02.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
     CardCredit(id: "worry", title: "File:Thunder cloud over Gåseberg.jpg", author: "W.carter", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Thunder_cloud_over_G%C3%A5seberg.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
 ]
+
+// Size the presentation itself; a content maxWidth cannot widen an iPad form sheet.
+struct MatchingSheetSize: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.presentationSizing(MatchingPresentationSize())
+        } else {
+            content.presentationDetents([.large])
+        }
+    }
+}
+@available(iOS 18.0, *)
+private struct MatchingPresentationSize: PresentationSizing {
+    func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
+        ProposedViewSize(width: 1100, height: 760)
+    }
+}
+
+// Embedded in the lesson: completing all pairs unlocks the next counted step.
+struct LessonMatchingStep: View {
+    let words: [PictureWord]
+    let language: LearningLanguage
+    let onContinue: () -> Void
+    @State private var studying = true
+    @State private var game: PictureMatch
+    @StateObject private var speech = SpeechService()
+    @Environment(\.lessonColor) private var accent
+    init(words: [PictureWord], language: LearningLanguage, onContinue: @escaping () -> Void) {
+        self.words = words; self.language = language; self.onContinue = onContinue
+        _game = State(initialValue: PictureMatch(words: words))
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Label("Eşleştir", systemImage: "rectangle.on.rectangle").font(.headline).foregroundStyle(accent)
+            Text(studying ? "Önce bu konunun kelimelerini tanıyalım." : "Resmi ve kelimeyi eşleştir.").font(.title2.bold())
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 16)], spacing: 16) {
+                if studying {
+                    ForEach(words) { word in
+                        VStack(spacing: 10) {
+                            picture(word)
+                            Text(word.word(language)).font(.headline)
+                            Text(word.turkish).foregroundStyle(Palette.muted)
+                            Button("Dinle") { speech.speak(word.word(language), language: language) }
+                        }.padding(16).frame(maxWidth: .infinity).background(.white, in: RoundedRectangle(cornerRadius: 20))
+                    }
+                } else {
+                    ForEach(game.tiles) { tile in
+                        if let word = words.first(where: { $0.id == tile.concept }) {
+                            Button {
+                                speech.stop()
+                                if game.choose(tile.id) != nil { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
+                            } label: {
+                                Group {
+                                    if tile.picture { picture(word) }
+                                    else { Text(word.word(language)).font(.headline).multilineTextAlignment(.center).frame(height: 130) }
+                                }.padding(14).frame(maxWidth: .infinity)
+                                    .background(game.matched.contains(word.id) ? accent.opacity(0.15) : .white, in: RoundedRectangle(cornerRadius: 20))
+                                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(game.selected.contains(tile.id) ? (game.mismatch ? .orange : accent) : .clear, lineWidth: 3))
+                            }.buttonStyle(.plain)
+                                .disabled(game.matched.contains(word.id) || game.mismatch)
+                                .accessibilityLabel(tile.picture ? "Resim: " + word.turkish : word.word(language))
+                                .accessibilityValue(game.matched.contains(word.id) ? "Eşleşti" : "")
+                        }
+                    }
+                }
+            }
+            if studying {
+                Button("Hazırım, eşleştirelim") { speech.stop(); studying = false }.buttonStyle(PrimaryButton())
+            } else {
+                Text("\(game.matched.count) / \(words.count) çift").monospacedDigit()
+                if game.mismatch {
+                    Text("Bu ikisi eş değil. Tekrar deneyelim.").accessibilityAddTraits(.updatesFrequently)
+                }
+                if game.complete {
+                    Label("Hepsini eşleştirdin!", systemImage: "checkmark.circle.fill").foregroundStyle(accent)
+                    Button("Derse devam et") { speech.stop(); onContinue() }.buttonStyle(PrimaryButton())
+                }
+            }
+        }.onDisappear { speech.stop() }
+            .task(id: game.mismatch) {
+                guard game.mismatch else { return }
+                do { try await Task.sleep(for: .milliseconds(800)) } catch { return }
+                guard !Task.isCancelled else { return }
+                game.retry()
+            }
+    }
+    @ViewBuilder private func picture(_ word: PictureWord) -> some View {
+        if let image = UIImage(named: word.imageName) {
+            Image(uiImage: image).resizable().scaledToFit().frame(height: 130).accessibilityHidden(true)
+        }
+    }
+}

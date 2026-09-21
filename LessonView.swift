@@ -21,14 +21,13 @@ struct LessonView: View {
     @State private var skipped = 0
     @State private var leave = false
     @State private var help = false
-    @State private var cards = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
     @FocusState private var inputFocused: Bool
-    private var phrase: Phrase { lesson.phrases[min(step / 4, lesson.phrases.count - 1)] }
-    private var kind: ExerciseKind { ExerciseKind.allCases[step % 4] }
+    private var phrase: Phrase { lesson.phrases[lesson.practiceSteps[min(step, total - 1)].phraseIndex] }
+    private var kind: ExerciseKind { lesson.practiceSteps[min(step, total - 1)].skill ?? .reading }
     private var introduction: Bool { teacherMode && !introduced }
-    private var total: Int { lesson.phrases.count * 4 }
+    private var total: Int { lesson.practiceSteps.count }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -37,11 +36,11 @@ struct LessonView: View {
                     else {
                         HStack { Text("\(lesson.level.rawValue) · \(lesson.title)").font(.subheadline); Spacer(); Text("\(step + 1) / \(total)").monospacedDigit() }.foregroundStyle(Palette.muted)
                         ProgressView(value: Double(step), total: Double(total)).tint(accent)
-                        if introduction { introductionCard }
+                        if lesson.practiceSteps[step].skill == nil {
+                            LessonMatchingStep(words: LessonCards.words(for: lesson), language: lesson.language, onContinue: advance)
+                        } else if introduction { introductionCard }
                         else { exercise.id(step).transition(.opacity.combined(with: .move(edge: .trailing))) }
                     }
-                    Button { speech.stop(); cards = true } label: { Label("Resimli kelime molası", systemImage: "rectangle.on.rectangle") }
-                    Text("Bu seviyeden kelimeleri eşleştir; sonra dersine dön.").font(.caption).foregroundStyle(Palette.muted)
                 }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(accent).environment(\.lessonColor, accent)
                 .navigationTitle(teacherMode ? "Bire bir ders" : "Küçük adımlar").navigationBarTitleDisplayMode(.inline)
@@ -55,7 +54,6 @@ struct LessonView: View {
                     Button("Ara ver") { dismiss() }
                     Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalıştığın beceriler saklanır. Dersin kendisi bir sonraki açılışta baştan başlar.") }
-                .sheet(isPresented: $cards) { FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true).environmentObject(store) }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .sheet(isPresented: $challenge) { BonusView(phrase: lesson.phrases.last!, language: lesson.language) }
                 .onAppear { reshuffleChoices() }
@@ -166,7 +164,7 @@ struct LessonView: View {
         if step + 1 == total {
             if skipped == 0 { store.complete(lesson) }
             finished = true
-        } else { step += 1; if step % 4 == 0 { introduced = false } }
+        } else { step += 1; if kind == .reading { introduced = false } }
     }
     private var completion: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -201,5 +199,163 @@ struct BonusView: View {
                 Button("Bu kadar yeter") { dismiss() }.frame(maxWidth: .infinity).padding()
             }.padding(24) }.background(Palette.cream).toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } }
         }
+    }
+}
+
+struct A1ReviewHub: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var selected: ReviewPlan?
+    @AppStorage("reviewHistory") private var historyJSON = "[]"
+    private var history: [ReviewResult] { (try? JSONDecoder().decode([ReviewResult].self, from: Data(historyJSON.utf8))) ?? [] }
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Text("A1 · Bilgini dene").font(.largeTitle.bold())
+                Text("Süre sınırı yok. Tekrar deneyebilirsin. Sonuçlar yalnızca uygulamada çalıştığın konuları gösterir; resmî seviye belgesi değildir.").foregroundStyle(Palette.muted)
+                ForEach(ReviewPlan.a1(language: store.language, curriculum: Curriculum.lessons)) { plan in
+                    let available = plan.available(completed: store.progress.completed)
+                    Card {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(plan.title).font(.title2.bold())
+                            Text("\(plan.questionCount) soru · okuma, dinleme ve yazma")
+                            Text(plan.lessons.map(\.title).joined(separator: " · ")).font(.subheadline).foregroundStyle(Palette.muted)
+                            if let last = history.last(where: { $0.planID == plan.id }) {
+                                Text("Son deneme: \(last.correct) / \(last.total)").font(.headline)
+                                Text(last.date, style: .date).font(.caption)
+                            }
+                            if available {
+                                Button("Başla") { selected = plan }.buttonStyle(PrimaryButton())
+                            } else {
+                                Label("Önce bu bölümün derslerini tamamla: \(plan.lessons.filter { store.progress.completed.contains($0.id) }.count) / \(plan.lessons.count)", systemImage: "lock").font(.subheadline)
+                            }
+                        }
+                    }
+                }
+            }.padding(24).learningWidth()
+        }.background(Palette.cream).tint(Palette.review).environment(\.lessonColor, Palette.review).navigationTitle("A1 tekrarları").navigationBarTitleDisplayMode(.inline)
+            .toolbar(.visible, for: .navigationBar)
+            .fullScreenCover(item: $selected) { plan in
+                A1ReviewSession(plan: plan) { result in
+                    var saved = history; saved.append(result)
+                    if let data = try? JSONEncoder().encode(Array(saved.suffix(100))), let text = String(data: data, encoding: .utf8) { historyJSON = text }
+                }
+            }
+    }
+}
+struct A1ReviewSession: View {
+    let plan: ReviewPlan
+    let save: (ReviewResult) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @StateObject private var speech = SpeechService()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var questions: [ReviewQuestion]
+    @State private var choices: [String] = []
+    @State private var index = 0
+    @State private var answer = ""
+    @State private var checked = false
+    @State private var correct = false
+    @State private var hits = 0
+    @State private var missed: [ReviewQuestion] = []
+    @State private var finished = false
+    @State private var leaving = false
+    @State private var targetedRetry = false
+    @FocusState private var typing: Bool
+    init(plan: ReviewPlan, save: @escaping (ReviewResult) -> Void) {
+        self.plan = plan; self.save = save
+        _questions = State(initialValue: plan.questions())
+    }
+    private var question: ReviewQuestion { questions[min(index, questions.count - 1)] }
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    if finished { results }
+                    else if !questions.isEmpty {
+                        Text("\(index + 1) / \(questions.count)").font(.headline).monospacedDigit()
+                        ProgressView(value: Double(index), total: Double(questions.count))
+                        Label(question.kind.title, systemImage: question.kind.icon).foregroundStyle(Palette.green)
+                        Text(question.lesson.title).font(.subheadline).foregroundStyle(Palette.muted)
+                        Card {
+                            VStack(alignment: .leading, spacing: 18) {
+                                if question.kind == .listening {
+                                    Text("Dinle ve Türkçe anlamını seç.").font(.title2.bold())
+                                    Button { speech.speak(question.phrase.target, language: question.lesson.language) } label: { Label("Dinle", systemImage: "speaker.wave.2.fill").font(.title2) }
+                                } else {
+                                    Text(question.kind == .writing ? question.phrase.turkish : question.phrase.target).font(.title2.bold())
+                                }
+                                if question.kind == .writing {
+                                    TextField("\(question.lesson.language.title) yaz…", text: $answer, axis: .vertical)
+                                        .lineLimit(2...5).autocorrectionDisabled().textInputAutocapitalization(.sentences)
+                                        .focused($typing).disabled(checked)
+                                } else {
+                                    ForEach(choices, id: \.self) { choice in
+                                        Button { answer = choice } label: {
+                                            HStack { Text(choice); Spacer(); Image(systemName: answer == choice ? "checkmark.circle.fill" : "circle") }
+                                                .padding(16).background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
+                                        }.disabled(checked)
+                                    }
+                                }
+                            }
+                        }
+                        if let message = speech.message { Text(message).font(.footnote) }
+                        if checked {
+                            Text(correct ? "Doğru!" : "Bu konuyu bir daha çalışalım.").font(.headline)
+                            Text(question.phrase.target + " — " + question.phrase.turkish)
+                            Text(question.phrase.tip).foregroundStyle(Palette.muted)
+                        }
+                        Button(checked ? "Devam et" : "Kontrol et") { checked ? next() : check() }
+                            .buttonStyle(PrimaryButton()).disabled(!checked && answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        if !checked { Button("Bilmiyorum, tekrar listesine ekle") { answer = ""; check() } }
+                    }
+                }.padding(24).learningWidth()
+            }.background(Palette.cream).tint(Palette.review).environment(\.lessonColor, Palette.review)
+                .navigationTitle(targetedRetry ? "Yanlışları tekrar et" : plan.title).navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Kapat") { if finished { dismiss() } else { leaving = true } } } }
+                .alert("Tekrara ara verelim mi?", isPresented: $leaving) {
+                    Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
+                } message: { Text("Bitmemiş deneme kaydedilmez. Ders ilerlemen korunur.") }
+                .onAppear { prepareChoices() }.onDisappear { speech.stop() }
+                .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
+        }
+    }
+    private var results: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Text("Tekrar tamamlandı").font(.largeTitle.bold())
+            Text("\(hits) / \(questions.count) doğru").font(.title.bold())
+            Text(missed.isEmpty ? "Bu turdaki tüm soruları doğru yanıtladın." : "Şu konulara yeniden göz at:").foregroundStyle(Palette.muted)
+            ForEach(plan.lessons.filter { lesson in missed.contains { $0.lesson.id == lesson.id } }) { lesson in
+                Text("• " + lesson.title).font(.headline)
+                ForEach(missed.filter { $0.lesson.id == lesson.id }) { item in
+                    Text(item.phrase.target + " — " + item.phrase.turkish).font(.subheadline)
+                }
+            }
+            if !missed.isEmpty { Button("Yanlışları tekrar et") { restart(questions: missed.shuffled(), targeted: true) }.buttonStyle(PrimaryButton()) }
+            Button("Yeni deneme") { restart(questions: plan.questions(), targeted: false) }.buttonStyle(PrimaryButton())
+            Button("Tekrarlara dön") { dismiss() }
+        }
+    }
+    private func prepareChoices() {
+        guard !questions.isEmpty else { return }
+        let correct = question.phrase.turkish
+        let alternatives = Array(Set(plan.lessons.flatMap(\.phrases).map(\.turkish))).filter { $0 != correct }.shuffled()
+        choices = (Array(alternatives.prefix(2)) + [correct]).shuffled()
+    }
+    private func check() {
+        guard !checked else { return }
+        typing = false; speech.stop()
+        correct = question.kind == .writing ? AnswerChecker.accepts(answer, phrase: question.phrase) : answer == question.phrase.turkish
+        if correct { hits += 1 } else { missed.append(question) }
+        checked = true
+    }
+    private func next() {
+        guard checked else { return }
+        if index + 1 == questions.count {
+            finished = true
+            save(ReviewResult(planID: plan.id + (targetedRetry ? ":retry" : ""), date: Date(), correct: hits, total: questions.count, missedLessonIDs: Array(Set(missed.map { $0.lesson.id })).sorted()))
+        } else { index += 1; answer = ""; checked = false; correct = false; prepareChoices() }
+    }
+    private func restart(questions newQuestions: [ReviewQuestion], targeted: Bool) {
+        questions = newQuestions; targetedRetry = targeted; index = 0; answer = ""; checked = false; correct = false
+        hits = 0; missed = []; finished = false; prepareChoices()
     }
 }

@@ -161,7 +161,8 @@ struct PictureWord: Identifiable, Equatable {
     let dutch: String
     let english: String
     let cue: String
-    var imageName: String { "card-" + id }
+    var artwork: String? = nil
+    var imageName: String { artwork ?? "card-" + id }
     func word(_ language: LearningLanguage) -> String { language == .dutch ? dutch : english }
 }
 enum PictureWords {
@@ -176,6 +177,21 @@ enum PictureWords {
         PictureWord(id: "chair", level: .a1, turkish: "sandalye", dutch: "de stoel", english: "the chair", cue: "Sandalyeye otur."),
         PictureWord(id: "cat", level: .a1, turkish: "kedi", dutch: "de kat", english: "the cat", cue: "Kedi sessizce dinleniyor."),
         PictureWord(id: "bicycle", level: .a1, turkish: "bisiklet", dutch: "de fiets", english: "the bicycle", cue: "Bisikletle kısa bir yolculuk yap."),
+        PictureWord(id: "banana", level: .a1, turkish: "muz", dutch: "de banaan", english: "the banana", cue: "Soyup yediğin sarı muzu düşün."),
+        PictureWord(id: "milk", level: .a1, turkish: "süt", dutch: "de melk", english: "the milk", cue: "Kahvaltıda bir bardak süt iç."),
+        PictureWord(id: "egg", level: .a1, turkish: "yumurta", dutch: "het ei", english: "the egg", cue: "Tavuk yumurtasını düşün."),
+        PictureWord(id: "cheese", level: .a1, turkish: "peynir", dutch: "de kaas", english: "the cheese", cue: "Ekmeğin üstündeki peyniri düşün."),
+        PictureWord(id: "tomato", level: .a1, turkish: "domates", dutch: "de tomaat", english: "the tomato", cue: "Kırmızı domatesi dilimle."),
+        PictureWord(id: "carrot", level: .a1, turkish: "havuç", dutch: "de wortel", english: "the carrot", cue: "Turuncu havucu düşün."),
+        PictureWord(id: "dog", level: .a1, turkish: "köpek", dutch: "de hond", english: "the dog", cue: "Sadık bir köpeğin kuyruğunu salladığını düşün."),
+        PictureWord(id: "table", level: .a1, turkish: "masa", dutch: "de tafel", english: "the table", cue: "Yemeği masanın üzerine koy."),
+        PictureWord(id: "door", level: .a1, turkish: "kapı", dutch: "de deur", english: "the door", cue: "Kapıyı açıp içeri gir."),
+        PictureWord(id: "key", level: .a1, turkish: "anahtar", dutch: "de sleutel", english: "the key", cue: "Anahtarı kapının kilidine tak."),
+        PictureWord(id: "bed", level: .a1, turkish: "yatak", dutch: "het bed", english: "the bed", cue: "Gece yatağında dinlen."),
+        PictureWord(id: "bag", level: .a1, turkish: "çanta", dutch: "de tas", english: "the bag", cue: "Çantanı omzuna as."),
+        PictureWord(id: "shoe", level: .a1, turkish: "ayakkabı", dutch: "de schoen", english: "the shoe", cue: "Ayakkabını giy."),
+        PictureWord(id: "bus", level: .a1, turkish: "otobüs", dutch: "de bus", english: "the bus", cue: "Otobüs durağında bekle."),
+        PictureWord(id: "clock", level: .a1, turkish: "saat", dutch: "de klok", english: "the clock", cue: "Duvar saatine bak."),
         PictureWord(id: "ticket", level: .a2, turkish: "bilet", dutch: "het kaartje", english: "the ticket", cue: "Trene binmeden biletini hazırla."),
         PictureWord(id: "station", level: .a2, turkish: "istasyon", dutch: "het station", english: "the station", cue: "İstasyonda tren bekliyorsun."),
         PictureWord(id: "umbrella", level: .a2, turkish: "şemsiye", dutch: "de paraplu", english: "the umbrella", cue: "Yağmurda şemsiyeni aç."),
@@ -255,4 +271,98 @@ struct PictureMatch {
         return nil
     }
     mutating func retry() { selected = [] }
+}
+
+// Curated topic decks only: do not substitute random level-wide vocabulary.
+enum LessonCards {
+    static func words(for lesson: Lesson) -> [PictureWord] {
+        guard lesson.level == .a1 else { return [] }
+        if lesson.id.hasSuffix("-a1-family") {
+            return [
+                PictureWord(id: "lesson-family", level: .a1, turkish: "aile", dutch: "de familie", english: "the family", cue: "", artwork: "lesson-photo-family"),
+                PictureWord(id: "lesson-mother", level: .a1, turkish: "anne", dutch: "de moeder", english: "the mother", cue: "", artwork: "lesson-photo-mother"),
+                PictureWord(id: "lesson-brother", level: .a1, turkish: "erkek kardeş", dutch: "de broer", english: "the brother", cue: "", artwork: "lesson-photo-brother")]
+        }
+        if lesson.id.hasSuffix("-a1-home") {
+            return [
+                PictureWord(id: "lesson-house", level: .a1, turkish: "ev", dutch: "het huis", english: "the house", cue: "", artwork: "card-neighbor"),
+                PictureWord(id: "lesson-kitchen", level: .a1, turkish: "mutfak", dutch: "de keuken", english: "the kitchen", cue: "", artwork: "lesson-photo-kitchen"),
+                PictureWord(id: "lesson-bathroom", level: .a1, turkish: "banyo", dutch: "de badkamer", english: "the bathroom", cue: "", artwork: "lesson-photo-bathroom")]
+        }
+        if lesson.id.hasSuffix("-a1-weather") {
+            return [
+                PictureWord(id: "lesson-sunny", level: .a1, turkish: "güneşli", dutch: "zonnig", english: "sunny", cue: "", artwork: "lesson-photo-sunny"),
+                PictureWord(id: "lesson-rain", level: .a1, turkish: "yağmur", dutch: "de regen", english: "the rain", cue: "", artwork: "card-umbrella"),
+                PictureWord(id: "lesson-cold", level: .a1, turkish: "soğuk", dutch: "koud", english: "cold", cue: "", artwork: "card-understatement")]
+        }
+        let ids: [String]
+        if lesson.id.hasSuffix("-a1-shopping") { ids = ["apple", "tomato", "carrot"] }
+        else if lesson.id.hasSuffix("-a1-routine") { ids = ["bed", "coffee", "clock"] }
+        else if lesson.id == lesson.language.rawValue + "-1" || lesson.id.hasSuffix("-unit-cafe-order") { ids = ["coffee", "water", "milk"] }
+        else { return [] }
+        return ids.compactMap { id in PictureWords.all.first { $0.id == id } }
+    }
+}
+struct LessonPracticeStep {
+    let phraseIndex: Int
+    let skill: ExerciseKind? // nil is one three-pair matching step
+}
+extension Lesson {
+    var practiceSteps: [LessonPracticeStep] {
+        let receptive: [LessonPracticeStep] = phrases.indices.flatMap { i -> [LessonPracticeStep] in [ExerciseKind.reading, .listening].map { LessonPracticeStep(phraseIndex: i, skill: $0) } }
+        let matching = LessonCards.words(for: self).isEmpty ? [] : [LessonPracticeStep(phraseIndex: 0, skill: nil)]
+        let productive: [LessonPracticeStep] = phrases.indices.flatMap { i -> [LessonPracticeStep] in [ExerciseKind.writing, .speaking].map { LessonPracticeStep(phraseIndex: i, skill: $0) } }
+        return receptive + matching + productive
+    }
+}
+
+// Token identity is its original index, so repeated words remain separate tiles.
+enum SentenceTokens {
+    static func moving(_ id: Int, before target: Int?, in selected: [Int], wordCount: Int) -> [Int] {
+        guard (0..<wordCount).contains(id), target != id else { return selected }
+        var result = selected.filter { $0 != id }
+        let position = target.flatMap { result.firstIndex(of: $0) } ?? result.endIndex
+        result.insert(id, at: position)
+        return result
+    }
+}
+struct ReviewQuestion: Identifiable {
+    let lesson: Lesson
+    let phrase: Phrase
+    let kind: ExerciseKind
+    var id: String { lesson.id + ":" + phrase.target + ":" + kind.rawValue }
+}
+struct ReviewPlan: Identifiable {
+    let id: String
+    let title: String
+    let lessons: [Lesson]
+    var questionCount: Int { lessons.count * 2 }
+    func available(completed: Set<String>) -> Bool { !lessons.isEmpty && lessons.allSatisfy { completed.contains($0.id) } }
+    func questions() -> [ReviewQuestion] {
+        let kinds: [ExerciseKind] = [.reading, .listening, .writing]
+        return lessons.enumerated().flatMap { index, lesson -> [ReviewQuestion] in
+            Array(lesson.phrases.shuffled().prefix(2)).enumerated().map { offset, phrase in
+                ReviewQuestion(lesson: lesson, phrase: phrase, kind: kinds[(index * 2 + offset) % kinds.count])
+            }
+        }.shuffled()
+    }
+    static func a1(language: LearningLanguage, curriculum: [Lesson]) -> [ReviewPlan] {
+        let lessons = curriculum.filter { $0.language == language && $0.level == .a1 }
+        var plans: [ReviewPlan] = []
+        for start in stride(from: 0, to: lessons.count, by: 3) {
+            let group = Array(lessons[start..<min(start + 3, lessons.count)])
+            guard group.count == 3 else { continue }
+            plans.append(ReviewPlan(id: language.rawValue + ":mini:\(start / 3)", title: "Mini tekrar \(start / 3 + 1)", lessons: group))
+        }
+        if !lessons.isEmpty { plans.append(ReviewPlan(id: language.rawValue + ":level:A1", title: "A1 seviye tekrarı", lessons: lessons)) }
+        return plans
+    }
+}
+struct ReviewResult: Codable, Identifiable {
+    var id: UUID = UUID()
+    let planID: String
+    let date: Date
+    let correct: Int
+    let total: Int
+    let missedLessonIDs: [String]
 }

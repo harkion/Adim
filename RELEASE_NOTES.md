@@ -1,3 +1,35 @@
+# Eight A1 photo replacements
+
+Replaced milk, cheese, table, bed, shoe, clock, key and bag with matching web photographs. Visually inspected all eight files and updated their source and license credits. Shared assets apply to both languages and remain available offline.
+
+# A1 flashcard visual and layout correction
+
+Corrected the mismatched fallback imagery for all fifteen added A1 concepts with matching licensed web photos and drawings: banana, milk, egg, cheese, tomato, carrot, dog, table, door, key, bed, bag, shoe, bus and clock. Matching cards now use the correct concept image, bundled for offline use with source and license credits in the app. The matching sheet uses a wider content frame, a four-column-capable adaptive grid and slightly shorter tiles. Round labels now clearly indicate difficulty: Kolay · 3 çift, Orta · 5 çift, and Zor · 10 kart (5 çift); the hard round also starts with face-down cards. Lessons now expose the same level-specific matching activity near the top of both lesson modes.
+
+Xcode build passed with zero errors and warnings.
+
+# A1 curriculum expansion
+
+A1 now contains twelve offline lessons per language (Dutch and English), covering introductions, family, home, time, shopping, directions, routines and weather. New lesson expressions reuse bundled lesson illustrations and remain available offline.
+
+A1 flashcards now contain 25 shared concepts. The matching round offers 3 pairs, 5 pairs, or a clearly labelled 10-card round (5 word tiles plus 5 picture tiles). Existing matched progress and unseen-first shuffling are preserved. All card images are bundled for offline use; the fifteen added A1 images are licensed web photographs or drawings with in-app credits. A1 content is practice material, not a complete CEFR course.
+
+Xcode build passed with zero errors and warnings.
+
+# Scroll-responsive teacher controls
+
+Scrolling more than 100 points down the teacher conversation narrows the navigation capsule's horizontal tab padding and expands the input field from a 44-point to a 64-point minimum height. Returning within 40 points of the top restores the compact composer and normal navigation. The separate thresholds avoid flicker. Tab labels and 44-point tap height remain intact. The transition respects Reduce Motion and the app's animation setting; other tabs retain normal navigation sizing. Build passed with zero warnings/errors; interactive iPad verification remains pending.
+
+# Compact teacher composer
+
+The teacher input and spoken-reply toggle now share a compact translucent rounded panel floating over the conversation. Removed the full-width opaque composer band, reduced padding, and retained 44-point send targets. Measured scroll clearance follows multiline input size and keeps the final reply reachable above the composer and navigation. Reduce Transparency uses an opaque panel for readability. Xcode build passed with zero warnings/errors; visual and keyboard verification on iPad remains pending because Device Hub inspection is unavailable.
+
+# Bottom navigation and completion visibility
+
+The main navigation uses a text-only glass capsule at the bottom, with native interactive Liquid Glass on iOS 26, a sliding neutral selected pill and green selected text. Reduce Motion and Reduce Transparency preferences remain respected. Kartlar remains available alongside the other destinations. A retained page container preserves tab state without a native top tab bar. The capsule floats over full-height pages without an opaque full-width backing strip. Measured scroll margins keep the last rows reachable, and the teacher composer clears the capsule. The original cream backgrounds and language-selector appearance are restored for both languages. Completed lessons have a green highlight, checkmark and Tamamlandı label.
+
+The current source builds with zero warnings/errors. Device Hub accessibility inspection times out, so final visual comparison on iPad remains pending.
+
 # Picture matching cards
 
 Added Kartlar, an offline picture-to-word matching activity with 60 illustrated/photo concepts (10 per A1–C2 practice group), Turkish meanings and memory cues, and Dutch/English words sharing each image. Start with three open pairs; optionally choose five pairs or face-down memory play. There are no timers or lives. Wrong pairs remain visible until retry; completed pairs are saved per language, and unseen concepts are prioritized in shuffled rounds. Completion uses the existing optional animation and sound settings.
@@ -89,3 +121,53 @@ Content remains 16 sample lessons / 48 expressions. This update improves the exp
 - **Öğretmenim → Diğer sorular**: additional offline help.
 - **Öğretmenim → Bana öğret → Derse başla**: prepared offline teaching or live AI when enabled.
 - Finish a lesson, return to the path and reopen it to check repeat variation.
+
+## 2026-09-19 — Wider matching game, daily reminders, A1 lesson photos
+
+- Size the iPad matching presentation itself to a preferred 1100 × 760 points (system constrained on smaller screens), including the cards opened from lessons. Six cards use three columns; ten cards use five columns when the window is wide enough. Card pictures are taller.
+- Settings now offer an opt-in daily local notification, a time picker, permission recovery link, and a 10-second test notification. Reminders work offline and use one stable request identifier, so changing the time replaces the existing schedule. Disabling removes pending daily/test requests.
+- Replace the reused A1 expansion artwork across 14 lessons / 42 phrases with subject-relevant bundled photos. Six new Commons images have in-app source/license links. Correct the Dutch family hint to “Moeder.” See Artwork/LESSON_PHOTO_NOTES.md.
+- Core checks pass for 54 lessons, 162 expressions, existing card matching behavior, and all referenced image files. Final Xcode Debug build succeeded with no issues (19 September, 17:40). Simulator UI access currently times out; actual notification delivery and final layout still need a device check.
+
+## Lesson matching steps
+
+- Practice lessons now sequence reading/listening, one topic matching step where available, then writing/speaking. The home screen and lesson progress use the actual step count.
+- Three-pair matching includes a vocabulary preview, retries, and a completion gate; it resumes the current lesson without a modal. Guided lessons include it after the initial teaching stage.
+- Curated A1 decks cover both café lessons, home, shopping, routine and weather in both languages. Other lessons retain their regular activities until three distinct suitable images are available. No random level-wide cards are inserted.
+- Core checks verify order, optional step count, distinct images, bundled assets and round completion. Exams remain a proposal, not an implemented feature.
+- Final Xcode build succeeded with no issues (19 September, 18:00). Simulator interaction remains unavailable; the embedded step needs a device walkthrough.
+
+## 2026-09-19 — Family matching, A1 reviews, draggable sentences
+
+- Family lessons in both languages now use distinct family, mother and brother photos, with a three-pair matching step. The two new Pexels photos are bundled offline and credited in the app.
+- Öğren → A1 → Mini ve seviye tekrarları offers four six-question mini reviews and one 24-question level review per language. Each unlocks after its covered lessons are completed. Attempts are untimed, cover reading/listening/writing, save results locally, and offer topic feedback, missed-question practice and fresh retries. These are practice reviews, not CEFR certification.
+- Guided sentence building supports tapping and dragging words into the answer, reordering words, and returning them to the bank. Accessibility actions also support left/right movement.
+- Core checks cover review coverage/unlocking/result encoding, family artwork, matching, and sentence reordering. Xcode Debug build succeeded with no issues at 23:52. Simulator UI automation remains unavailable; gesture feel and the review walkthrough still need device testing.
+
+## 2026-09-20 — Streak widgets and twice-daily reminders
+
+- Added a WidgetKit extension with small/medium Home Screen widgets and inline/circular/rectangular Lock Screen widgets. Both use the app's completed-lesson days via the `group.com.adim.language` App Group. Completing a lesson publishes the new history and requests a widget refresh. Midnight timeline entries update today's completion state and expired streaks.
+- Home now explicitly labels the daily streak. Review entry and review controls use a soft purple accent on the existing cream background.
+- Opt-in reminders now schedule two daily local alerts, at 09:30 and 17:30 by default, with separate editable times in Settings. Existing enabled reminders migrate on app activation. The legacy single alert is removed; disabling removes both alerts and the test request.
+- Streak tests cover today, yesterday, missed days, gaps and the Amsterdam daylight-saving transition. Existing core checks pass. App and widget extension compile in Xcode. Widget placement/sync and notification delivery need a real-device check.
+
+### Widget setup and testing
+
+Build/run the Adim app target, which embeds AdimWidgets. Both targets must use the same signing team with the `group.com.adim.language` App Group enabled in their provisioning profiles. Xcode's automatic signing is configured; if device signing requests App Group registration, complete that setup with your developer account.
+
+Add “Adım / Günlük adım” from the Home Screen widget gallery or Lock Screen customization. Complete a lesson and check the streak and today's checkmark. Widgets refresh on the system's schedule, not necessarily instantly. The shared data is only the set of completed-lesson dates; existing app progress stays in its original storage.
+
+In Ayarlar, enable “Sabah ve akşam hatırlat,” grant notification permission, and check both times. Use the test button with the app in the background to check delivery. Focus and system notification settings can affect presentation.
+
+## Widget contrast fix
+
+- Home Screen widgets now pair explicit foreground/background colors: deep green text on cream in light appearance, warm white text on dark forest green in dark appearance. The smaller labels use stronger weights and the streak number uses bold rounded, monospaced digits.
+- Lock Screen and tinted rendering retain system-controlled foregrounds. Added small/medium light/dark widget previews.
+- Calculated full-color text contrast is at least 5.8:1 in light mode and 10.1:1 in dark mode.
+
+## Matching round flow — 20 September
+
+- Easy/medium/hard now use 3/5/8 pairs. Face-down mode remains an independent option; choosing Hard no longer forces it on.
+- Eight-pair rounds use four columns at iPad widths; smaller windows retain the readable two-column layout.
+- Incorrect pairs show “Tekrar deneyelim” with an orange selection outline and reset automatically after 0.8 seconds. Removed retry buttons from standalone and embedded lesson matching. Correct matches remain, and leaving the view cancels the pending reset.
+- Core checks pass. Xcode build succeeded with no issues at 12:41; automatic reset timing and layout need device walkthrough.

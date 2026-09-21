@@ -1,12 +1,27 @@
 # Flashcard artwork
 
-60 concepts, ten per practice level, shared between Dutch and English. These groupings are not a complete or accredited CEFR syllabus. Abstract words use visual associations explained in Turkish, not literal definitions.
+75 concepts, with 25 A1 concepts and ten concepts per later practice level, shared between Dutch and English. These groupings are not a complete or accredited CEFR syllabus. Abstract words use visual associations explained in Turkish, not literal definitions.
 
-The apple is an original AI-generated illustration. Other assets are licensed photographs, drawings or diagrams sourced from Wikimedia Commons and Pexels. Attribution is bundled in the app under Kartlar → Resim kaynakları ve lisanslar. Each image retains its own license; CC BY-SA images remain available under that license. Source links identify the original. No endorsement by depicted people is implied.
+A1 card images are licensed photographs or drawings sourced from Wikimedia Commons and Pexels. Other assets are licensed photographs, drawings or diagrams sourced from Wikimedia Commons and Pexels. Attribution is bundled in the app under Kartlar → Resim kaynakları ve lisanslar. Each image retains its own license; CC BY-SA images remain available under that license. Source links identify the original. No endorsement by depicted people is implied.
 
-Apple generation prompt: Create one square vocabulary flashcard illustration for an adult Turkish-speaking language learner. Subject: one red apple with a green leaf. Warm hand-painted gouache and colored pencil, refined friendly editorial illustration, cream paper background, sage green and terracotta accents, soft light, clearly recognizable silhouette. Single centered subject, generous padding, no words, letters, border, logo or watermark. This is a standalone app asset, not a card mockup.
+Stock thumbnails are bundled offline and displayed aspect-fit. Retrieved 2026-09-19.
 
-Apple resized to 640px with sips. Stock thumbnails are bundled unchanged and displayed aspect-fit. Retrieved 2026-09-14.
+## Updated A1 photographs — 2026-09-19
+
+Visually checked replacement photographs for milk, cheese, table, bed, shoe, clock, key and bag. Files are bundled unchanged and displayed aspect-fit.
+
+- **milk**: File:Milk glass1.jpg — Stefan Kühn. CC BY-SA 3.0. [Source](https://commons.wikimedia.org/wiki/File:Milk_glass1.jpg); [license](https://creativecommons.org/licenses/by-sa/3.0).
+- **cheese**: File:Cheese.jpg — Renee Comet / National Cancer Institute. Public domain. [Source](https://commons.wikimedia.org/wiki/File:Cheese.jpg); [license](https://creativecommons.org/publicdomain/mark/1.0/).
+- **table**: File:Wooden table with two chairs.jpg — JesusisGreat7. CC0. [Source](https://commons.wikimedia.org/wiki/File:Wooden_table_with_two_chairs.jpg); [license](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- **bed**: File:Gfp-bed.jpg — Yinan Chen. Public domain. [Source](https://commons.wikimedia.org/wiki/File:Gfp-bed.jpg); [license](https://creativecommons.org/publicdomain/mark/1.0/).
+- **shoe**: File:Platform shoe.jpg — Bernd Ebersberger. Public domain. [Source](https://commons.wikimedia.org/wiki/File:Platform_shoe.jpg); [license](https://creativecommons.org/publicdomain/mark/1.0/).
+- **clock**: File:Wall Clock.JPG — Ricce. Public domain. [Source](https://commons.wikimedia.org/wiki/File:Wall_Clock.JPG); [license](https://creativecommons.org/publicdomain/mark/1.0/).
+- **key**: File:Photo of a key.jpg — Mikael Häggström. CC0. [Source](https://commons.wikimedia.org/wiki/File:Photo_of_a_key.jpg); [license](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- **bag**: File:Yellow handbag.jpg — Waqar Enterprises (Wakazmi). Public domain. [Source](https://commons.wikimedia.org/wiki/File:Yellow_handbag.jpg); [license](https://creativecommons.org/publicdomain/mark/1.0/).
+
+## A1 additions
+
+The fifteen added A1 images are bundled under `card-banana` through `card-clock`. Each entry is a Wikimedia Commons photograph or drawing with its source page and license recorded in the app's `Kartlar → Resim kaynakları ve lisanslar` screen. No image is fetched at runtime.
 
 ## adaptability — card-adaptability
 

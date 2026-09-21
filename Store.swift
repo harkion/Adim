@@ -1,5 +1,6 @@
 import SwiftUI
 import Security
+import WidgetKit
 
 @MainActor final class LearningStore: ObservableObject {
     @Published var language: LearningLanguage { didSet { defaults.set(language.rawValue, forKey: "language") } }
@@ -10,6 +11,7 @@ import Security
         self.defaults = defaults
         language = LearningLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .dutch
         progress = defaults.data(forKey: "progress").flatMap { try? JSONDecoder().decode(ProgressRecord.self, from: $0) } ?? ProgressRecord()
+        publishStreak()
     }
     @Published private var ordering: [String] = []
     var lessons: [Lesson] {
@@ -31,16 +33,10 @@ import Security
     }
     var languageCompleted: Int { Curriculum.lessons.filter { $0.language == language && progress.completed.contains($0.id) }.count }
     var practicedToday: Bool { progress.practiceDays.contains(dayKey(Date())) }
-    var streak: Int {
-        let calendar = Calendar.current
-        var date = Date()
-        if !practicedToday { date = calendar.date(byAdding: .day, value: -1, to: date)! }
-        var count = 0
-        while progress.practiceDays.contains(dayKey(date)) {
-            count += 1
-            date = calendar.date(byAdding: .day, value: -1, to: date)!
-        }
-        return count
+    var streak: Int { StreakSnapshot(days: progress.practiceDays).count(on: Date()) }
+    func publishStreak() {
+        UserDefaults(suiteName: StreakSnapshot.group)?.set(Array(progress.practiceDays), forKey: StreakSnapshot.key)
+        WidgetCenter.shared.reloadTimelines(ofKind: "AdimStreak")
     }
     func markSkill(lesson: Lesson, phrase: Phrase, kind: ExerciseKind) {
         let key = "\(lesson.language.rawValue):\(kind.rawValue)"
@@ -53,6 +49,7 @@ import Security
         progress.completed.insert(lesson.id)
         progress.practiceDays.insert(dayKey(Date()))
         save()
+        publishStreak()
     }
     func dayKey(_ date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
