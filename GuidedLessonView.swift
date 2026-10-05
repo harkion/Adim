@@ -22,6 +22,7 @@ struct GuidedLessonView: View {
     @State private var hint = false
     @State private var listened = false
     @State private var matchingDone = false
+    @State private var showLessonCards = false
     private var lessonWords: [PictureWord] { LessonCards.words(for: lesson) }
     private var matchingNow: Bool { index == 0 && stage == 1 && !matchingDone && !lessonWords.isEmpty }
     private var phrase: Phrase { lesson.phrases[index] }
@@ -40,6 +41,12 @@ struct GuidedLessonView: View {
                     } else {
                         HStack(spacing: 16) { Mascot(); VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
                         ProgressView(value: Double(index * 3 + stage + (matchingDone ? 1 : 0)), total: Double(lesson.phrases.count * 3 + (lessonWords.isEmpty ? 0 : 1)))
+                        if LessonCards.topic(for: lesson) != nil {
+                            Button { speech.stop(); showLessonCards = true } label: {
+                                Label("Kartlarla konuyu pekiştir", systemImage: "rectangle.on.rectangle")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }.padding(16).background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
+                        }
                         if matchingNow {
                             LessonMatchingStep(words: lessonWords, language: lesson.language) { matchingDone = true }
                         } else if stage == 0 { teach }
@@ -73,6 +80,9 @@ struct GuidedLessonView: View {
                     Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalışılan beceriler saklanır. Bu ders yeniden açıldığında baştan başlar.") }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
+                .sheet(isPresented: $showLessonCards) {
+                    FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true, lessonTopic: LessonCards.topic(for: lesson), lessonCardIDs: LessonCards.deckIDs(for: lesson))
+                }
                 .onDisappear { speech.stop() }
                 .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
         }

@@ -23,6 +23,7 @@ struct LessonView: View {
     @State private var help = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
+    @State private var showLessonCards = false
     @FocusState private var inputFocused: Bool
     private var phrase: Phrase { lesson.phrases[lesson.practiceSteps[min(step, total - 1)].phraseIndex] }
     private var kind: ExerciseKind { lesson.practiceSteps[min(step, total - 1)].skill ?? .reading }
@@ -36,6 +37,12 @@ struct LessonView: View {
                     else {
                         HStack { Text("\(lesson.level.rawValue) · \(lesson.title)").font(.subheadline); Spacer(); Text("\(step + 1) / \(total)").monospacedDigit() }.foregroundStyle(Palette.muted)
                         ProgressView(value: Double(step), total: Double(total)).tint(accent)
+                        if LessonCards.topic(for: lesson) != nil {
+                            Button { speech.stop(); showLessonCards = true } label: {
+                                Label("Kartlarla konuyu pekiştir", systemImage: "rectangle.on.rectangle")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }.padding(16).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
+                        }
                         if lesson.practiceSteps[step].skill == nil {
                             LessonMatchingStep(words: LessonCards.words(for: lesson), language: lesson.language, onContinue: advance)
                         } else if introduction { introductionCard }
@@ -56,6 +63,9 @@ struct LessonView: View {
                 } message: { Text("Çalıştığın beceriler saklanır. Dersin kendisi bir sonraki açılışta baştan başlar.") }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .sheet(isPresented: $challenge) { BonusView(phrase: lesson.phrases.last!, language: lesson.language) }
+                .sheet(isPresented: $showLessonCards) {
+                    FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true, lessonTopic: LessonCards.topic(for: lesson), lessonCardIDs: LessonCards.deckIDs(for: lesson))
+                }
                 .onAppear { reshuffleChoices() }
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: step)
                 .animation(animations && !reduceMotion ? .spring(duration: 0.4) : nil, value: checked)
@@ -162,7 +172,10 @@ struct LessonView: View {
     private func advance() {
         speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false
         if step + 1 == total {
-            if skipped == 0 { store.complete(lesson) }
+            // Reaching the end counts the lesson as completed. Skipped steps
+            // remain unmastered because skills are only saved on a correct
+            // answer, so the learner can practise them again later.
+            store.finish(lesson)
             finished = true
         } else { step += 1; if kind == .reading { introduced = false } }
     }
@@ -170,7 +183,7 @@ struct LessonView: View {
         VStack(alignment: .leading, spacing: 24) {
             CompletionCelebration()
             Text(skipped == 0 ? "Bugünkü adımın\ntamam!" : "Güzel bir çalışma oldu.").font(.system(.largeTitle, design: .rounded, weight: .bold))
-            Text(skipped == 0 ? "Kendine zaman ayırdın. Öğrendiğin her ifade yeni bir kapı açar." : "\(skipped) adımı geçtin. Çalıştığın beceriler kaydedildi; dersi tamamlamak için daha sonra yeniden deneyebilirsin.").foregroundStyle(Palette.muted)
+            Text(skipped == 0 ? "Kendine zaman ayırdın. Öğrendiğin her ifade yeni bir kapı açar." : "\(skipped) adımı geçtin. Ders tamamlandı; çalıştığın beceriler kaydedildi. Atladığın adımları daha sonra yeniden çalışabilirsin.").foregroundStyle(Palette.muted)
             Card { VStack(alignment: .leading, spacing: 14) {
                 Text("Harika gidiyorsun.").font(.headline)
                 Text("İpuçları olmadan bir ifade yazmayı denemek ister misin? Biraz daha zor olabilir.")

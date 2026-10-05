@@ -41,12 +41,26 @@ import Foundation
                 precondition(steps[..<matchIndex].allSatisfy { $0.skill == .reading || $0.skill == .listening })
                 precondition(steps[(matchIndex + 1)...].allSatisfy { $0.skill == .writing || $0.skill == .speaking })
                 for card in cards {
-                    precondition(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/\(card.imageName).imageset/Contents.json").path))
+                    let bundled = FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/\(card.imageName).imageset/Contents.json").path)
+                    precondition(card.face != nil || bundled, "Missing lesson card artwork: \(card.id)")
                 }
                 var round = PictureMatch(words: cards)
                 for card in cards { _ = round.choose(card.id + ":picture"); _ = round.choose(card.id + ":word") }
                 precondition(round.complete)
             }
+        }
+        precondition(A1Expansion.lessons.count == 40)
+        precondition(Set(A1Expansion.lessons.map(\.id)).count == 40)
+        for lesson in A1Expansion.lessons {
+            precondition(lesson.phrases.count == 3)
+            precondition(lesson.level == .a1)
+            precondition(LessonCards.topic(for: lesson) != nil)
+            let cards = LessonCards.words(for: lesson)
+            let deckIDs = LessonCards.deckIDs(for: lesson) ?? []
+            precondition(cards.count >= 3 && deckIDs.count >= cards.count)
+            precondition(Set(deckIDs).isSubset(of: Set(PictureWords.all.map(\.id))))
+            precondition(Set(cards.map(\.id)).isSubset(of: Set(deckIDs)))
+            precondition(lesson.practiceSteps.filter { $0.skill == nil }.count == 1)
         }
         // Reordering uses token indices, including duplicate-spelling tokens.
         precondition(SentenceTokens.moving(2, before: 0, in: [0, 1, 2], wordCount: 3) == [2, 0, 1])
@@ -76,15 +90,61 @@ import Foundation
         let review = ReviewResult(planID: "nl-NL:mini:0", date: Date(), correct: 4, total: 6, missedLessonIDs: ["nl-NL-0"])
         let decodedReview = try JSONDecoder().decode(ReviewResult.self, from: JSONEncoder().encode(review))
         precondition(decodedReview.correct == 4 && decodedReview.missedLessonIDs == review.missedLessonIDs)
-        precondition(PictureWords.all.count == 75)
-        precondition(Set(PictureWords.all.map(\.id)).count == 75)
+        precondition(PictureWords.all.count == 300)
+        precondition(Set(PictureWords.all.map(\.id)).count == 300)
         for level in CEFR.allCases {
-            let expected = level == .a1 ? 25 : 10
+            let expected = level == .a1 ? 250 : 10
             precondition(PictureWords.deck(level).count == expected)
             for language in LearningLanguage.allCases {
                 precondition(Set(PictureWords.deck(level).map { $0.word(language) }).count == expected)
             }
         }
+        // Every photo-backed concept must resolve to an actual bundled image.
+        for word in PictureWords.all where word.face == nil {
+            let catalog = url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/\(word.imageName).imageset")
+            let data = try Data(contentsOf: catalog.appendingPathComponent("Contents.json"))
+            let manifest = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+            let images = manifest["images"] as! [[String: Any]]
+            let filename = images.first!["filename"] as! String
+            precondition(FileManager.default.fileExists(atPath: catalog.appendingPathComponent(filename).path), "Missing card image: \(word.id)")
+        }
+        precondition(A1Vocabulary.numbers.count == 100)
+        precondition(Set(A1Vocabulary.numbers.compactMap(\.face)) == Set((1...100).map(String.init)))
+        precondition(A1Vocabulary.number(22, language: "nl") == "tweeëntwintig")
+        precondition(A1Vocabulary.number(33, language: "nl") == "drieëndertig")
+        precondition(A1Vocabulary.number(81, language: "nl") == "eenentachtig")
+        precondition(A1Vocabulary.number(40, language: "en") == "forty")
+        precondition(A1Vocabulary.number(99, language: "tr") == "doksan dokuz")
+        precondition(A1Vocabulary.number(100, language: "en") == "one hundred")
+        for group in 1...10 {
+            let numbers = A1Vocabulary.deck(topic: "numbers", numberGroup: group)
+            precondition(numbers.count == 10)
+            precondition(numbers.first?.face == String((group - 1) * 10 + 1))
+            precondition(numbers.last?.face == String(group * 10))
+        }
+        precondition(A1Vocabulary.deck(topic: "all").count == 250)
+        precondition(A1Vocabulary.deck(topic: "calendar").count == 23)
+        for topic in A1Vocabulary.topics where topic.id != "all" {
+            let deck = PictureWords.deck(.a1).filter { A1Vocabulary.topic(of: $0) == topic.id }
+            precondition(deck.count >= 8)
+            let words = Array(deck.prefix(8))
+            var game = PictureMatch(words: words)
+            precondition(game.tiles.count == 16)
+            for word in words { _ = game.choose(word.id + ":picture"); precondition(game.choose(word.id + ":word") == word.id) }
+            precondition(game.complete)
+        }
+        precondition(A1Vocabulary.maths.count == 9)
+        let pool = A1Vocabulary.numbers
+        for size in [3, 5, 8] {
+            let first = PictureRounds.next(from: pool, count: size, excluding: [], remembered: [])
+            let second = PictureRounds.next(from: pool, count: size, excluding: Set(first.map(\.id)), remembered: Set(first.map(\.id)))
+            precondition(second.count == size && Set(second.map(\.id)).count == size)
+            precondition(Set(first.map(\.id)).isDisjoint(with: Set(second.map(\.id))))
+        }
+        let smallPool = Array(pool.prefix(10))
+        let next = PictureRounds.next(from: smallPool, count: 8, excluding: Set(smallPool.prefix(8).map(\.id)), remembered: [])
+        precondition(next.count == 8 && Set(next.map(\.id)).count == 8)
+        precondition(Set(smallPool.suffix(2).map(\.id)).isSubset(of: Set(next.map(\.id))))
         let roundWords = Array(PictureWords.all.prefix(3))
         var match = PictureMatch(words: roundWords)
         precondition(match.tiles.count == 6 && Set(match.tiles.map(\.id)).count == 6)
@@ -141,6 +201,6 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
-        print("Core checks passed: 54 lessons, 162 expressions, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
+        print("Core checks passed: 54 base lessons, 40 expanded A1 lessons, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
     }
 }

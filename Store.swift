@@ -44,13 +44,18 @@ import WidgetKit
         save()
     }
     func skillCount(_ kind: ExerciseKind) -> Int { progress.skills["\(language.rawValue):\(kind.rawValue)"]?.count ?? 0 }
-    func complete(_ lesson: Lesson) {
+    /// Records that the learner reached the end of a lesson and updates the
+    /// daily practice streak. Skill mastery is recorded separately as each
+    /// exercise is answered, so a lesson can be finished even when some steps
+    /// were skipped without pretending those skills were mastered.
+    func finish(_ lesson: Lesson) {
         ordering = PracticeOrder.next(lessons.map(\.id), avoiding: lessons.map(\.id))
         progress.completed.insert(lesson.id)
         progress.practiceDays.insert(dayKey(Date()))
         save()
         publishStreak()
     }
+    func complete(_ lesson: Lesson) { finish(lesson) }
     func dayKey(_ date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return "\(c.year!)-\(c.month!)-\(c.day!)"

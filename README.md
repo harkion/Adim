@@ -6,7 +6,7 @@ See **RELEASE_NOTES.md** for the feedback update, illustrated teacher, female vo
 
 ## Picture matching cards
 
-Open **Kartlar** for 60 offline picture cards, ten per A1–C2 practice group. The same image has Dutch and English vocabulary with Turkish support. Choose three or five pairs and optionally turn on face-down memory mode. Unseen words are prioritized on subsequent rounds; unlimited retry and Turkish hints keep practice gentle. In either lesson mode, **Resimli kelime molası** opens the level’s cards without changing lesson completion.
+Open **Kartlar** for **300 offline vocabulary cards**: 250 A1 concepts and ten at each of A2–C2. A1 has topic filters for numbers 1–100 (with groups of ten), maths, calendar/seasons, fruit/vegetables, home items and everyday vocabulary. Both languages share the same photos or numeral/symbol/calendar faces, with Turkish support and speech. Choose 3, 5 or 8 pairs and optionally enable face-down memory mode. Unseen words are prioritized; mismatches reset automatically. A1 vocabulary is also practised inside focused number, calendar, household, produce and everyday-life lessons; each linked lesson opens its matching group with “Kartlarla konuyu pekiştir”.
 
 Image credits are available inside Kartlar and in `Artwork/FLASHCARD_ASSET_NOTES.md`. Licensed images retain their individual licenses. Upper-level images are memory associations, not literal definitions or proof of CEFR mastery. No backend update is required.
 
@@ -33,15 +33,15 @@ The project has no third-party iOS dependencies. Device signing and distribution
 
 ## Content and CEFR scope
 
-There are **40 original practice lessons and 120 expressions**: five A1 lessons plus three at each of A2, B1, B2, C1 and C2, in each language. Each expression has a Turkish meaning and teaching hint. The upper-level samples illustrate language complexity, but sentence drills alone cannot assess those levels.
+There are **94 offline practice lessons and 282 expressions**: 32 A1 lessons per language, plus three at each of A2, B1, B2, C1 and C2. A1 is divided into short number ranges, maths, calendar, household, produce and everyday-life groups. Each expression has a Turkish meaning and teaching hint. The upper-level samples illustrate language complexity, but sentence drills alone cannot assess those levels.
 
-The six-level journey uses CEFR learning goals. This is **not a complete A1–C2 course, placement test, CEFR certification, or validated proficiency score**. All levels are manually explorable; completing or repeating a lesson never certifies a level. In exercise mode, a lesson is complete when every exercise is answered successfully; skipped exercises leave it incomplete. In guided mode, completing the explanations, word construction and written recall completes the lesson; speaking is practised separately. Successful skill practice is retained. Repeating identical expressions does not inflate unique skill counts. An interrupted lesson starts again when reopened.
+The six-level journey uses CEFR learning goals. This is **not a complete A1–C2 course, placement test, CEFR certification, or validated proficiency score**. All levels are manually explorable; completing or repeating a lesson never certifies a level. In exercise mode, reaching the end records the lesson as complete; skipped exercises remain unmastered and can be practised again. In guided mode, completing the explanations, word construction and written recall completes the lesson; speaking is practised separately. Successful skill practice is retained. Repeating identical expressions does not inflate unique skill counts. An interrupted lesson starts again when reopened.
 
 Writing compares the taught expression and curated alternatives, ignoring case, punctuation and whitespace. It does not grade unrestricted writing or accept every possible valid translation. Speech matches the recognized words; it is not a pronunciation assessment. The UI explains this distinction.
 
 For a full course, add teacher-reviewed units covering CEFR reception, production, interaction and mediation; varied real-life listening; open-ended writing; extended dialogue; review scheduling; and validated assessment rubrics. Dutch and English educators should review the samples before treating them as production course material.
 
-Content lives in `Adim/curriculum.json`. Keep lesson IDs stable to preserve saved progress. Each lesson currently needs three expressions with distinct Turkish answers because its choice exercises use those expressions as distractors. Add a curriculum validation test if changing this structure.
+The original curriculum lives in `Adim/curriculum.json`; the focused A1 expansion is defined in `Models.swift` so its number ranges and card groups stay alongside their matching logic. Keep lesson IDs stable to preserve saved progress. Each lesson needs three expressions with distinct Turkish answers because its choice exercises use those expressions as distractors. Add a curriculum validation test if changing this structure.
 
 ## Optional online teacher
 

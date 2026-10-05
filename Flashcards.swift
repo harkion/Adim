@@ -16,17 +16,28 @@ struct FlashcardsView: View {
     var lessonLevel: CEFR? = nil
     var lessonLanguage: LearningLanguage? = nil
     var presented = false
+    var lessonTopic: String? = nil
+    var lessonCardIDs: [String]? = nil
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
     @State private var round: [PictureWord]?
+    @State private var roundID = UUID()
     @State private var hidden = false
+    @State private var topic = "all"
+    @State private var numberGroup = 0
     @State private var difficulty: RoundDifficulty = .easy
     @AppStorage("pictureCardPractice") private var practice = ""
     @StateObject private var speech = SpeechService()
     private var level: CEFR { lessonLevel ?? store.level }
     private var language: LearningLanguage { lessonLanguage ?? store.language }
-    private var deck: [PictureWord] { PictureWords.deck(level) }
-    private var ready: [PictureWord] { deck.filter { CardArtwork.image($0) != nil } }
+    private var deck: [PictureWord] {
+        let base = level == .a1 ? A1Vocabulary.deck(topic: topic, numberGroup: numberGroup) : PictureWords.deck(level)
+        guard let lessonCardIDs, topic == lessonTopic else { return base }
+        let selected = Set(lessonCardIDs)
+        return base.filter { selected.contains($0.id) }
+    }
+
+    private var ready: [PictureWord] { deck.filter { $0.face != nil || CardArtwork.image($0) != nil } }
     private var playable: [PictureWord] { ready }
     private var remembered: Set<String> { Set(practice.split(separator: "|").map(String.init)) }
     var body: some View {
@@ -42,23 +53,27 @@ struct FlashcardsView: View {
                         Picker("Seviye", selection: $store.level) { ForEach(CEFR.allCases) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented)
                     }
                     Text("\(language.flag) \(language.title) · \(level.rawValue)").font(.headline).foregroundStyle(level.color)
-                    Text("Resmi ve ona ait kelimeyi seç. Yanlış eşleşmede yeniden deneyebilirsin; süre ve can sınırı yok.")
+                    if let lessonTopic, let title = A1Vocabulary.topics.first(where: { $0.id == lessonTopic })?.title {
+                        Label("Bu dersin kelimeleri · \(title)", systemImage: "link").font(.subheadline.bold()).foregroundStyle(level.color)
+                    }
+                    Text("Kartı ve ona ait kelimeyi seç. Yanlış eşleşmede yeniden deneyebilirsin; süre ve can sınırı yok.")
                     Toggle("Kartları kapat · hafızamı deneyeyim", isOn: $hidden)
-                    Text(hidden ? "Kartları çevirerek resim ve kelime çiftini bul." : "Önce açık kartlarla anlamı öğrenelim.").font(.subheadline).foregroundStyle(Palette.muted)
+                    Text(hidden ? "Kartları çevirerek anlam ve kelime çiftini bul." : "Önce açık kartlarla anlamı öğrenelim.").font(.subheadline).foregroundStyle(Palette.muted)
                     Picker("Zorluk", selection: $difficulty) {
                         ForEach(RoundDifficulty.allCases) { level in
                             Text(level.title).tag(level)
+                                .disabled(playable.count < level.pairCount)
                         }
                     }.pickerStyle(.segmented)
-                    Button("Eşleştirmeye başla") { startRound() }.buttonStyle(PrimaryButton())
+                    Button("Eşleştirmeye başla") { startRound() }.buttonStyle(PrimaryButton()).disabled(playable.count < difficulty.pairCount)
+                    if playable.count < difficulty.pairCount { Text("Bu konuda \(playable.count) çift var. Daha küçük bir tur seç.").font(.footnote) }
+                    if level == .a1 { topicFilters }
                     Text("Kelime kartları · \(deck.count)").font(.title2.bold())
-                    Text("Resimler çevrim dışı kullanılabilir. Kelimeler iki dilde aynı resmi kullanır. Seviyeler pratik gruplarıdır; tam CEFR kursu değildir.").font(.footnote).foregroundStyle(Palette.muted)
+                    Text("Kartlar çevrim dışı kullanılabilir. İki dilde aynı görseller kullanılır. Seviyeler pratik gruplarıdır; tam CEFR kursu değildir.").font(.footnote).foregroundStyle(Palette.muted)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
                         ForEach(deck) { word in
                             VStack(alignment: .leading, spacing: 12) {
-                                if let image = CardArtwork.image(word) {
-                                    Image(uiImage: image).resizable().scaledToFit().frame(height: 170).frame(maxWidth: .infinity).accessibilityHidden(true)
-                                } else { Text("Resim hazırlanıyor").font(.caption).foregroundStyle(Palette.muted) }
+                                VocabularyFace(word: word, height: 170).accessibilityHidden(true)
                                 Text(word.word(language)).font(.title3.bold())
                                 Text(word.turkish).foregroundStyle(Palette.muted)
                                 Text(word.cue).font(.subheadline)
@@ -75,28 +90,88 @@ struct FlashcardsView: View {
                 .toolbar { if presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } } }
                 .sheet(isPresented: Binding(get: { round != nil }, set: { if !$0 { round = nil } })) {
                     if let round {
-                        PictureMatchView(words: round, language: language, level: level, hidden: hidden)
+                        PictureMatchView(words: round, language: language, level: level, hidden: hidden, onNextRound: { startRound() })
+                            .id(roundID)
                             .contentMargins(.bottom, 0, for: .scrollContent)
                             .modifier(MatchingSheetSize())
                     }
                 }
-                .onChange(of: level) { _, _ in speech.stop(); round = nil }
+                .onChange(of: level) { _, _ in speech.stop(); round = nil; topic = "all"; numberGroup = 0 }
+                .onChange(of: topic) { _, _ in speech.stop(); round = nil; if playable.count < difficulty.pairCount { difficulty = .easy } }
+                .onChange(of: numberGroup) { _, _ in speech.stop(); round = nil }
                 .onChange(of: language) { _, _ in speech.stop(); round = nil }
+                .onAppear { if let lessonTopic { topic = lessonTopic } }
                 .onDisappear { speech.stop() }
         }
     }
+    private var topicFilters: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Kartları konuya göre seç", systemImage: "line.3.horizontal.decrease").font(.headline)
+            Text("Seçtiğin konu hem kart listesini hem de sonraki turları belirler.")
+                .font(.subheadline).foregroundStyle(Palette.muted)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 10)], spacing: 10) {
+                ForEach(A1Vocabulary.topics, id: \.id) { item in
+                    Button { topic = item.id } label: {
+                        HStack(spacing: 6) {
+                            Text(item.title).font(.subheadline.weight(.semibold))
+                            if topic == item.id { Image(systemName: "checkmark.circle.fill") }
+                        }.frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 10)
+                            .foregroundStyle(topic == item.id ? Color.white : Palette.green)
+                            .background(topic == item.id ? Palette.green : Color.white, in: RoundedRectangle(cornerRadius: 14))
+                    }.buttonStyle(.plain)
+                        .accessibilityAddTraits(topic == item.id ? .isSelected : [])
+                }
+            }
+            if topic == "numbers" {
+                HStack {
+                    Text("Sayı grubu").font(.subheadline.bold())
+                    Spacer()
+                    Picker("Sayı grubu", selection: $numberGroup) {
+                        Text("1–100 · tümü").tag(0)
+                        ForEach(1...10, id: \.self) { group in
+                            Text("\((group - 1) * 10 + 1)–\(group * 10)").tag(group)
+                        }
+                    }.pickerStyle(.menu)
+                }.padding(10).background(.white, in: RoundedRectangle(cornerRadius: 14))
+            }
+        }.padding(18).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.green.opacity(0.09), in: RoundedRectangle(cornerRadius: 22))
+    }
     private func startRound() {
         speech.stop()
-        // Prioritize concepts not yet matched, randomize within both groups.
-        let unseen = playable.filter { !remembered.contains(language.rawValue + ":" + $0.id) }.shuffled()
-        let seen = playable.filter { remembered.contains(language.rawValue + ":" + $0.id) }.shuffled()
-        round = Array((unseen + seen).prefix(difficulty.pairCount))
+        round = PictureRounds.next(from: playable, count: difficulty.pairCount,
+            excluding: Set((round ?? []).map(\.id)),
+            remembered: Set(playable.filter { remembered.contains(language.rawValue + ":" + $0.id) }.map(\.id)))
+        roundID = UUID()
     }
+
 }
 
 private enum CardArtwork {
     static func image(_ word: PictureWord) -> UIImage? {
         UIImage(named: word.imageName)
+    }
+}
+
+// Numerals, symbols and calendar labels stay crisp at every device size.
+private struct VocabularyFace: View {
+    let word: PictureWord
+    let height: CGFloat
+    var body: some View {
+        Group {
+            if let face = word.face {
+                VStack(spacing: 8) {
+                    if word.topicID == "calendar" {
+                        Image(systemName: "calendar").font(.title2).foregroundStyle(Palette.green)
+                    }
+                    Text(face).font(.system(size: word.topicID == "calendar" ? 26 : 56, weight: .bold, design: .rounded))
+                        .minimumScaleFactor(0.55).lineLimit(1).foregroundStyle(Palette.ink)
+                }.padding(12).frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+                    .background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
+            } else if let image = CardArtwork.image(word) {
+                Image(uiImage: image).resizable().scaledToFit().frame(height: height).frame(maxWidth: .infinity)
+            } else { Text("Resim hazırlanıyor").font(.caption).frame(height: height) }
+        }
     }
 }
 
@@ -114,7 +189,9 @@ struct PictureMatchView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
     @AppStorage("pictureCardPractice") private var practice = ""
-    init(words: [PictureWord], language: LearningLanguage, level: CEFR, hidden: Bool) {
+    let onNextRound: (() -> Void)?
+    init(words: [PictureWord], language: LearningLanguage, level: CEFR, hidden: Bool, onNextRound: (() -> Void)? = nil) {
+        self.onNextRound = onNextRound
         self.words = words; self.language = language; self.level = level; self.hidden = hidden
         _game = State(initialValue: PictureMatch(words: words))
     }
@@ -129,7 +206,12 @@ struct PictureMatchView: View {
                         CompletionCelebration()
                         Text("Hepsini buldun!").font(.largeTitle.bold())
                         Text("Bugün bu kelimelere bir kez daha dokundun. İstersen ara ver, istersen başka kartlar seç.").multilineTextAlignment(.center)
-                        Button("Kartlara dön") { dismiss() }.buttonStyle(PrimaryButton())
+                        if let onNextRound {
+                            Button("Sonraki tur · \(words.count) çift") { speech.stop(); onNextRound() }.buttonStyle(PrimaryButton())
+                            Button("Kartlara dön") { dismiss() }
+                        } else {
+                            Button("Kartlara dön") { dismiss() }.buttonStyle(PrimaryButton())
+                        }
                     } else {
                         Text(feedback).font(.headline).frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.updatesFrequently)
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: geometry.size.width >= 650 && words.count >= 8 ? 4 : geometry.size.width >= 1000 && words.count == 5 ? 5 : geometry.size.width >= 650 ? 3 : 2), spacing: 16) {
@@ -152,7 +234,7 @@ struct PictureMatchView: View {
                     do { try await Task.sleep(for: .milliseconds(800)) } catch { return }
                     guard !Task.isCancelled else { return }
                     game.retry()
-                    feedback = "Resmi ve kelimeyi yeniden seç."
+                    feedback = "Kartı ve kelimeyi yeniden seç."
                 }
         }
     }
@@ -174,7 +256,7 @@ struct PictureMatchView: View {
         } label: {
             VStack(spacing: 8) {
                 if visible {
-                    if tile.picture, let image = CardArtwork.image(word) { Image(uiImage: image).resizable().scaledToFit().frame(height: 140).accessibilityHidden(true) }
+                    if tile.picture { VocabularyFace(word: word, height: 140).accessibilityHidden(true) }
                     else { Text(word.word(language)).font(.headline).multilineTextAlignment(.center).frame(minHeight: 105) }
                     if hint || matched { Text(word.turkish).font(.caption).foregroundStyle(Palette.muted) }
                     if matched { Label("Eşleşti", systemImage: "checkmark.circle.fill").font(.caption) }
@@ -210,6 +292,103 @@ struct CardCreditsView: View {
     }
 }
 private let cardCredits: [CardCredit] = [
+    CardCredit(id: "strawberry", title: "File:FraiseFruitPhoto.jpg", author: "FoeNyx , France", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:FraiseFruitPhoto.jpg", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "orange", title: "File:Orange-Fruit-Pieces.jpg", author: "Evan-Amos", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "lemon", title: "File:Lemon.jpg", author: "André Karwath aka Aka", license: "CC BY-SA 2.5", source: "https://commons.wikimedia.org/wiki/File:Lemon.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.5"),
+    CardCredit(id: "pear", title: "File:Four pears.jpg", author: "Rhododendrites", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Four_pears.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "peach", title: "File:Autumn Red peaches.jpg", author: "Jack Dykinga, USDA", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg", licenseURL: ""),
+    CardCredit(id: "apricot", title: "File:Apricots.jpg", author: "Fir0002", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Apricots.jpg", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "plum", title: "File:Plum - fruit x1.jpg", author: "Unuplusunu", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Plum_-_fruit_x1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "cherry", title: "File:Cherry Stella444.jpg", author: "Benjamint444 , edited by Fir0002", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "pineapple", title: "File:കൈതച്ചക്ക.jpg", author: "Suniltg at Malayalam Wikipedia", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg", licenseURL: "https://creativecommons.org/licenses/by/3.0"),
+    CardCredit(id: "watermelon", title: "File:Sliced Watermelon.jpg", author: "Harsha K R", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Sliced_Watermelon.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "melon", title: "File:Nationalist product labeling of a cantaloupe 2024.jpg", author: "Bartleby08", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Nationalist_product_labeling_of_a_cantaloupe_2024.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "kiwi", title: "File:A half cut kiwifruit in West Bengal, India.jpg", author: "Billjones94", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:A_half_cut_kiwifruit_in_West_Bengal,_India.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "mango", title: "File:Mangos - single and halved.jpg", author: "Ivar Leidus", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "avocado", title: "File:Avocado cut into two.jpg", author: "Denis kasozi", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Avocado_cut_into_two.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "pomegranate", title: "File:Pomegranate (opened).jpg", author: "Ivar Leidus", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pomegranate_(opened).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "mandarin", title: "File:Mandarin Oranges (Citrus Reticulata).jpg", author: "Joe Ravi", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "fig", title: "File:Fig (Ficus carica) fruit halved.jpg", author: "Ivar Leidus", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_fruit_halved.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "coconut", title: "File:Raw and freshly cut coconut (27814).jpg", author: "Fredericknoronha", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Raw_and_freshly_cut_coconut_(27814).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "raspberry", title: "File:Raspberry - halved (Rubus idaeus).jpg", author: "Ivar Leidus", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Raspberry_-_halved_(Rubus_idaeus).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "blueberry", title: "File:Dish of blueberries.jpg", author: "Petar Milošević", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Dish_of_blueberries.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "potato", title: "File:Four Maris Piper potatoes, one halved.jpg", author: "Ben Harris", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Four_Maris_Piper_potatoes,_one_halved.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "onion", title: "File:BlueOnionCut.png", author: "Attys", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:BlueOnionCut.png", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "cucumber", title: "File:Ryerson Market cucumbers on sale.jpg", author: "Jason Zhang", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "pepper", title: "File:Red bell pepper.jpg", author: "AntanO", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "eggplant", title: "File:Aubergine-Varianten.JPG", author: "Grey Geezer", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "courgette", title: "File:Calabacín, Múnich, Alemania, 2013-03-30, DD 01.JPG", author: "Diego Delso", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Calabac%C3%ADn,_M%C3%BAnich,_Alemania,_2013-03-30,_DD_01.JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "broccoli", title: "File:Fire-Tuscarora Organic Growers - Broccoli head.jpg", author: "U.S. Department of Agriculture", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Fire-Tuscarora_Organic_Growers_-_Broccoli_head.jpg", licenseURL: ""),
+    CardCredit(id: "cauliflower", title: "File:Brassica oleracea var. botrytis (Coliflor).jpg", author: "Rjcastillo", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "cabbage", title: "File:Fresh green cabbage heads.jpg", author: "CharlesPoterai", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Fresh_green_cabbage_heads.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "lettuce", title: "File:Iceberg lettuce in SB.jpg", author: "en:User:Geographer", license: "CC BY 1.0", source: "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_SB.jpg", licenseURL: "https://creativecommons.org/licenses/by/1.0"),
+    CardCredit(id: "pumpkin", title: "File:FrenchMarketPumpkinsB.jpg", author: "Infrogmation of New Orleans", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "window", title: "File:Window in a cafe in San Gimignano (02182)2.jpg", author: "Rhododendrites", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "sofa", title: "File:Sofa MET 1999.396.jpg", author: "John Henry Belter", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Sofa_MET_1999.396.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "lamp", title: "File:Retro desk lamp.jpg", author: "WANGYIFAN2024", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Retro_desk_lamp.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "mirror", title: "File:Mirror, mirror on the wall - geograph.org.uk - 6462480.jpg", author: "Evelyn Simak", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Mirror,_mirror_on_the_wall_-_geograph.org.uk_-_6462480.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "pillow", title: "File:Soft pillow on a comfortable bed.JPG", author: "PenCooper93", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Soft_pillow_on_a_comfortable_bed.JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "blanket", title: "File:Grey knitted blanket.jpg", author: "Hannah Clover", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Grey_knitted_blanket.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "wardrobe", title: "File:Empty wooden wardrobe closeup.jpg", author: "Shixart1985", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Empty_wooden_wardrobe_closeup.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
+    CardCredit(id: "shelf", title: "File:Carl Keksi, Wall Shelf, c. 1937, NGA 17803.jpg", author: "Carl Keksi", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Carl_Keksi,_Wall_Shelf,_c._1937,_NGA_17803.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "carpet", title: "File:EB1911 Carpet - Fig. 4.—Persian rug using tapestry weave.jpg", author: "Anonymous Unknown author", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:EB1911_Carpet_-_Fig._4.%E2%80%94Persian_rug_using_tapestry_weave.jpg", licenseURL: ""),
+    CardCredit(id: "curtain", title: "File:Gordijnen aan venster.JPG", author: "Nieuw~commonswiki", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Gordijnen_aan_venster.JPG", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "plate", title: "File:Obama china service dinner plate 2015.jpeg", author: "The White House", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Obama_china_service_dinner_plate_2015.jpeg", licenseURL: ""),
+    CardCredit(id: "bowl", title: "File:Light green ceramic bowl 1.jpg", author: "W.carter", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Light_green_ceramic_bowl_1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "cup", title: "File:Cup of tea isolated on white background - Petr Kratochvil.jpg", author: "Petr Kratochvil", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Cup_of_tea_isolated_on_white_background_-_Petr_Kratochvil.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "glass", title: "File:Water Glass (6579974749).jpg", author: "Kurt Bauschardt", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Water_Glass_(6579974749).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "spoon", title: "File:Soup Spoon.jpg", author: "Donovan Govan.", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Soup_Spoon.jpg", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "fork", title: "File:Assorted forks.jpg", author: "Mark A. Taff — www.MarkTaff.com", license: "CC BY-SA 3.0 us", source: "https://commons.wikimedia.org/wiki/File:Assorted_forks.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en"),
+    CardCredit(id: "knife", title: "File:Cucina 012.jpg", author: "Kagor", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Cucina_012.jpg", licenseURL: "http://creativecommons.org/licenses/by-sa/3.0/"),
+    CardCredit(id: "pan", title: "File:Pfanne (Edelstahl).jpg", author: "Suricata; crop and brightness by Soerfm", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Pfanne_(Edelstahl).jpg", licenseURL: ""),
+    CardCredit(id: "pot", title: "File:All-Clad Copper Core pots.jpeg", author: "Didriks from Cambridge, MA, USA", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:All-Clad_Copper_Core_pots.jpeg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
+    CardCredit(id: "fridge", title: "File:US Domestic Refrigerator - Frigidaire.jpg", author: "Infrogmation of New Orleans", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:US_Domestic_Refrigerator_-_Frigidaire.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "oven", title: "File:Grilled chicken in electric oven, Rostov-on-Don, Russia.jpg", author: "Vyacheslav Argenberg", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Grilled_chicken_in_electric_oven,_Rostov-on-Don,_Russia.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "kettle", title: "File:2023 Czajnik elektryczny N'OVEEN.jpg", author: "Jacek Halicki", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N%27OVEEN.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "washing-machine", title: "File:Washing machine LG.png", author: "washing", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Washing_machine_LG.png", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0/"),
+    CardCredit(id: "vacuum", title: "File:Numatic Henry vacuum cleaner (3308986870) (cropped).jpg", author: "Tnarik Innael from London", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Numatic_Henry_vacuum_cleaner_(3308986870)_(cropped).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "broom", title: "File:Hue Vietnam Broom-in-Càn-Thành-Palace-01.jpg", author: "CEphoto, Uwe Aranas", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Hue_Vietnam_Broom-in-C%C3%A0n-Th%C3%A0nh-Palace-01.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "bucket", title: "File:Brass bucket 05.jpg", author: "Gurnoor ghuman", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Brass_bucket_05.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0/"),
+    CardCredit(id: "soap", title: "File:Aleppo soap 01.jpg", author: "Bernard Gagnon", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Aleppo_soap_01.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "towel", title: "File:Good morning towels.jpg", author: "ProjectManhattan", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Good_morning_towels.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "toothbrush", title: "File:Toothbrush x3 20050716 002.jpg", author: "Jonas Bergsten", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Toothbrush_x3_20050716_002.jpg", licenseURL: ""),
+    CardCredit(id: "toothpaste", title: "File:Vitis Dentaid toothpaste tube, Hillegersberg, Rotterdam (2021) 01.jpg", author: "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International . ( Want to use this image? ) Original publication 📤: -- Donald Trung 『徵國單』 ( No Fake News 💬 ) ( WikiProject Numismatics 💴) ( Articles 📚 ) 19:35, 9 August 2021 (UTC)", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Vitis_Dentaid_toothpaste_tube,_Hillegersberg,_Rotterdam_(2021)_01.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "napkin", title: "File:Napkin ring.jpg", author: "Neeta Lind", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Napkin_ring.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
+    CardCredit(id: "bin", title: "File:Waste container, Herzliya.jpg", author: "דוד שי", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Waste_container,_Herzliya.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "shirt", title: "File:Camisade puño doble.jpg", author: "Incal", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Camisade_pu%C3%B1o_doble.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "trousers", title: "File:Trousers-colourisolated.jpg", author: "Dressed_for_summer.jpg : Ed Yourdon derivative work: Themightyquill ( talk )", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Trousers-colourisolated.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "dress", title: "File:Afternoon ensemble MET 63.212a-b CP4.jpg", author: "Lea Christiano / The Metropolitan Museum of Art", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Afternoon_ensemble_MET_63.212a-b_CP4.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "coat", title: "File:Coat, child's (AM 2017.93.11-1).jpg", author: "Unknown author Unknown author", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Coat,_child%27s_(AM_2017.93.11-1).jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "hat", title: "File:PilgrimsHat.jpg", author: "BrittonWesley", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:PilgrimsHat.jpg", licenseURL: ""),
+    CardCredit(id: "sock", title: "File:Villased sokid, STM 1998.jpg", author: "Venemaa; Petseri rajoon, Põrste küla; valmistaja: Helü, Linda; fotograaf: Tuul, Toomas", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Villased_sokid,_STM_1998.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "scarf", title: "File:Scarf, Victoria and Albert museum.jpg", author: "Robert-brook", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Scarf,_Victoria_and_Albert_museum.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "phone", title: "File:Smart phone device.jpg", author: "Bisasco baby", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Smart_phone_device.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0/"),
+    CardCredit(id: "computer", title: "File:Laptop computer.jpeg", author: "George Chernilevsky", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0/"),
+    CardCredit(id: "pen", title: "File:Macro Biro writing2.jpg", author: "Daniel Schwen", license: "CC BY-SA 2.5", source: "https://commons.wikimedia.org/wiki/File:Macro_Biro_writing2.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.5"),
+    CardCredit(id: "pencil", title: "File:Pencils hb.jpg", author: "Original uploader was Dmgerman at en.wikipedia", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pencils_hb.jpg", licenseURL: "https://creativecommons.org/licenses/by/3.0"),
+    CardCredit(id: "eraser", title: "File:Eraser shreddings.jpg", author: "Pixabay", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Eraser_shreddings.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "notebook", title: "File:Working on a planning session with stationery items, notebook, and colorful pencils on a wooden desk.jpg", author: "Shixart1985", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Working_on_a_planning_session_with_stationery_items,_notebook,_and_colorful_pencils_on_a_wooden_desk.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
+    CardCredit(id: "scissors", title: "File:Pair of scissors with black handle, 2015-06-07.jpg", author: "Crisco 1492", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pair_of_scissors_with_black_handle,_2015-06-07.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "wallet", title: "File:I-CLIP Slim Wallet 03.jpg", author: "www.kartenetui.info", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:I-CLIP_Slim_Wallet_03.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "car", title: "File:VW Golf R, Berlin (1X7A3939).jpg", author: "Matti Blume", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:VW_Golf_R,_Berlin_(1X7A3939).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "train", title: "File:SNCB Desiro ML (Class AM08 08197) at Antwerp Central Station level -2 platform 22 looking towards the main hall (DSCF4782).jpg", author: "Trougnouf", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:SNCB_Desiro_ML_(Class_AM08_08197)_at_Antwerp_Central_Station_level_-2_platform_22_looking_towards_the_main_hall_(DSCF4782).jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "boat", title: "File:Rowing boat on a house roof - Fira - Santorini - Greece - 02.jpg", author: "Norbert Nagel", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Rowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "plane", title: "File:United A320 N405UA at BOS (33787222465).jpg", author: "G B_NZ", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:United_A320_N405UA_at_BOS_(33787222465).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "road", title: "File:Road CS-240 at Coll d'Ordino (2).jpg", author: "Krzysztof Golik", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Road_CS-240_at_Coll_d%27Ordino_(2).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "bridge", title: "File:Indian River Inlet Bridge DE1.jpg", author: "Acroterion", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Indian_River_Inlet_Bridge_DE1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "tea", title: "File:Cup of black tea.JPG", author: "AntanO", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Cup_of_black_tea.JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "rice", title: "File:Thai jasmine rice uncooked periodic.jpg", author: "Seb35", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Thai_jasmine_rice_uncooked_periodic.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "pasta", title: "File:A plate of red sauce pasta.jpg", author: "Rocky Masum This work was made by Masum-al-Hasan Rocky and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Masum-al-Hasan Rocky as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "soup", title: "File:Asparagus soup (spargelsuppe).jpg", author: "Petar Milošević", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Asparagus_soup_(spargelsuppe).jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "butter", title: "File:Švédský koláč naruby 904 (cropped).JPG", author: "Matěj Baťha", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_(cropped).JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
+    CardCredit(id: "honey", title: "File:Three French monofloral honey jars.jpg", author: "Hayden Soloviev", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Three_French_monofloral_honey_jars.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
+    CardCredit(id: "salt", title: "File:Salt shaker on white background.jpg", author: "Dubravko Sorić SoraZG on Flickr", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Salt_shaker_on_white_background.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
+    CardCredit(id: "sugar", title: "File:Würfelzucker -- 2018 -- 3564.jpg", author: "Dietmar Rabich", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3564.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "bread-roll", title: "File:Almtaler Zwieballen Mittermair Scharnstein-3374.jpg", author: "Isiwal", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Almtaler_Zwieballen_Mittermair_Scharnstein-3374.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "spring", title: "File:Spring cherry blossoms in Hagley Park.jpg", author: "Bernard Spragg. NZ from Christchurch, New Zealand", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Spring_cherry_blossoms_in_Hagley_Park.jpg", licenseURL: ""),
+    CardCredit(id: "summer", title: "File:The empty beach of Sunny Beach in 2020.jpg", author: "Ivano Giambattista", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:The_empty_beach_of_Sunny_Beach_in_2020.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
+    CardCredit(id: "autumn", title: "File:Red aspen leaves by Myrstigen 1.jpg", author: "W.carter", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Red_aspen_leaves_by_Myrstigen_1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "winter", title: "File:New snow on young oaks in Tuntorp.jpg", author: "W.carter", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:New_snow_on_young_oaks_in_Tuntorp.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
     CardCredit(id: "lesson-photo-mother", title: "Mother and Son Hugging", author: "Ivan S", license: "Pexels License", source: "https://www.pexels.com/photo/mother-and-son-hugging-4624970/", licenseURL: "https://www.pexels.com/license/"),
     CardCredit(id: "lesson-photo-brother", title: "Boys Playing with Rocks", author: "Sides Imagery", license: "Pexels License", source: "https://www.pexels.com/photo/boys-playing-with-rocks-3613900/", licenseURL: "https://www.pexels.com/license/"),
     CardCredit(id: "lesson-photo-family", title: "Family Picnic (52842627487).jpg", author: "Reba Spike", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Family_Picnic_%2852842627487%29.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0/"),
@@ -380,8 +559,6 @@ struct LessonMatchingStep: View {
             }
     }
     @ViewBuilder private func picture(_ word: PictureWord) -> some View {
-        if let image = UIImage(named: word.imageName) {
-            Image(uiImage: image).resizable().scaledToFit().frame(height: 130).accessibilityHidden(true)
-        }
+        VocabularyFace(word: word, height: 130).accessibilityHidden(true)
     }
 }

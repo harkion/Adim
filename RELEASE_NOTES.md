@@ -1,3 +1,27 @@
+# 2026-10-02 — A1 lesson vocabulary links and refreshed photos
+
+- Add 40 focused A1 lessons (20 per language): five number ranges covering 1–100, two maths groups, three calendar groups, four household groups, two produce groups and four everyday-life groups. Each lesson links its focused cards while the linked Kartlar view exposes the full group for extra practice.
+- Mark an exercise lesson complete as soon as the learner reaches its finished screen, including when they use “Bugünlük bu kadar” after skipping steps. Skipped skills are still left unmastered so they can be practised again later; exiting before the finished screen still leaves the lesson unfinished.
+- Replace the glass, washing machine, bucket, pillow, computer and phone card photos with clearer matching openly licensed images. Update the bundled source and license credits and keep all six assets offline.
+- Connect shared A1 vocabulary to curated lesson matching steps: home uses glass, washing machine and bucket; routine uses bed, pillow and clock; directions uses phone, bag and shoe; introductions uses phone, computer and bag.
+- Add a lesson-level “Kartlarla konuyu pekiştir” action in both lesson modes. It opens the lesson’s matching A1 card group so the full range or category can be practised without enlarging the lesson’s focused six-card matching step.
+- Reuse the same `PictureWord` IDs in lessons and flashcards so speech, Turkish meanings and progress stay consistent.
+
+# 2026-10-01 — Continuous flashcard rounds
+
+- Add “not equal to” (≠), bringing A1 to 250 cards.
+- Add a next-round button after completion, preserving topic, language, memory mode and 3/5/8-pair size. Prefer unseen cards and avoid the previous round where possible; small topics reuse only enough cards to fill the round.
+- Move A1 filters below Start and display topics as large selected-state buttons, with a clearly labelled number-group control.
+- Validate all three round sizes and small-topic fallback in core tests.
+
+# 2026-10-01 — A1 vocabulary library
+
+- Add 224 A1 concepts, bringing A1 to 249 cards: 100 numbers, 8 maths symbols, 23 calendar/season concepts, 35 fruit/vegetable words, 40 home words and 43 everyday words.
+- Add A1 topic selection and ten smaller number groups. Preserve 3/5/8-pair rounds, automatic mismatch retry, speech and existing progress IDs.
+- Bundle 97 additional visually checked web images with in-app source and license credits. Numerals, maths symbols and calendar labels are rendered locally as crisp text faces.
+- Preserve existing lesson decks. New card IDs are ready for future lesson connections, but this release does not add those links.
+- Add core checks for vocabulary uniqueness, number spellings and groups, all photo assets, and matching completion in each topic.
+
 # Eight A1 photo replacements
 
 Replaced milk, cheese, table, bed, shoe, clock, key and bag with matching web photographs. Visually inspected all eight files and updated their source and license credits. Shared assets apply to both languages and remain available offline.
