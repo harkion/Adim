@@ -14,7 +14,10 @@ import Foundation
             precondition(Set(lesson.phrases.map(\.turkish)).count == 3)
             for phrase in lesson.phrases {
                 precondition(!phrase.tip.isEmpty && !phrase.target.isEmpty)
-                guard let artwork = phrase.visual?.illustration else { preconditionFailure("Missing illustration") }
+                guard let artwork = phrase.visual?.illustration else {
+                    precondition(phrase.visual?.face != nil, "Missing lesson visual")
+                    continue
+                }
                 let root = url.deletingLastPathComponent()
                 let legacyImage = root.appendingPathComponent("Artwork/\(artwork).png")
                 let catalog = root.appendingPathComponent("Assets.xcassets/\(artwork).imageset")
@@ -49,8 +52,8 @@ import Foundation
                 precondition(round.complete)
             }
         }
-        precondition(A1Expansion.lessons.count == 40)
-        precondition(Set(A1Expansion.lessons.map(\.id)).count == 40)
+        precondition(A1Expansion.lessons.count == 42)
+        precondition(Set(A1Expansion.lessons.map(\.id)).count == 42)
         for lesson in A1Expansion.lessons {
             precondition(lesson.phrases.count == 3)
             precondition(lesson.level == .a1)
@@ -60,7 +63,77 @@ import Foundation
             precondition(cards.count >= 3 && deckIDs.count >= cards.count)
             precondition(Set(deckIDs).isSubset(of: Set(PictureWords.all.map(\.id))))
             precondition(Set(cards.map(\.id)).isSubset(of: Set(deckIDs)))
+            precondition(Set(cards.map(\.id)) == Set(deckIDs), "Lesson matching omits linked vocabulary")
+            let rounds = LessonCards.rounds(for: cards)
+            precondition(rounds.flatMap { $0 }.map(\.id) == cards.map(\.id))
+            precondition(rounds.allSatisfy { !$0.isEmpty && $0.count <= 5 })
+            for words in rounds {
+                var round = PictureMatch(words: words)
+                for word in words { _ = round.choose(word.id + ":picture"); _ = round.choose(word.id + ":word") }
+                precondition(round.complete)
+            }
+            for phrase in lesson.phrases {
+                precondition(phrase.visual?.illustration != nil || phrase.visual?.face != nil)
+                if let artwork = phrase.visual?.illustration {
+                    let catalog = url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/\(artwork).imageset")
+                    let manifest = try JSONSerialization.jsonObject(with: Data(contentsOf: catalog.appendingPathComponent("Contents.json"))) as! [String: Any]
+                    let filename = (manifest["images"] as! [[String: Any]]).first!["filename"] as! String
+                    precondition(FileManager.default.fileExists(atPath: catalog.appendingPathComponent(filename).path))
+                }
+            }
             precondition(lesson.practiceSteps.filter { $0.skill == nil }.count == 1)
+        }
+        precondition(LessonCards.rounds(for: []).isEmpty)
+        for count in 1...25 {
+            let words = Array(PictureWords.deck(.a1).prefix(count))
+            let rounds = LessonCards.rounds(for: words)
+            precondition(rounds.flatMap { $0 }.map(\.id) == words.map(\.id))
+            precondition(rounds.allSatisfy { (1...5).contains($0.count) })
+        }
+        // Every A1 card must be reachable from a lesson in each language.
+        let requiredCardIDs = Set(PictureWords.deck(.a1).map(\.id))
+        for language in LearningLanguage.allCases {
+            let a1Lessons = (lessons + A1Expansion.lessons).filter { $0.level == .a1 && $0.language == language }
+            let linkedIDs = Set(a1Lessons.flatMap { (LessonCards.deckIDs(for: $0) ?? []) + LessonCards.words(for: $0).map(\.id) })
+            let missing = requiredCardIDs.subtracting(linkedIDs)
+            precondition(missing.isEmpty, "Unlinked A1 cards in \(language): \(missing.sorted())")
+            for lesson in a1Lessons {
+                if let ids = LessonCards.deckIDs(for: lesson) {
+                    precondition(ids.count == Set(ids).count, "Duplicate lesson card links")
+                    precondition(Set(ids).isSubset(of: requiredCardIDs), "Invalid A1 lesson card link")
+                }
+            }
+        }
+        // Speech recognizers emit digits and symbols even when the learner speaks words.
+        for language in LearningLanguage.allCases {
+            for number in 1...100 {
+                let target = A1Vocabulary.number(number, language: language == .dutch ? "nl" : "en")
+                let phrase = Phrase(target: target, turkish: "", tip: "", alternatives: [])
+                precondition(AnswerChecker.acceptsSpoken(String(number), phrase: phrase, language: language))
+                precondition(!AnswerChecker.acceptsSpoken(String(number + 1), phrase: phrase, language: language))
+            }
+            let equations = A1Expansion.lessons.filter { $0.language == language && $0.id.contains("-a1-maths-") }.flatMap(\.phrases)
+            let transcripts = ["2+3=5", "7-2=5", "4×3=12", "12/3=4", "8>5", "3<9"]
+            for (phrase, transcript) in zip(equations, transcripts) {
+                precondition(AnswerChecker.acceptsSpoken(transcript, phrase: phrase, language: language), "Rejected equation: \(transcript)")
+                precondition(AnswerChecker.acceptsSpoken(phrase.target, phrase: phrase, language: language))
+                precondition(!AnswerChecker.acceptsSpoken("2-3=5", phrase: phrase, language: language))
+                precondition(!AnswerChecker.acceptsSpoken("", phrase: phrase, language: language))
+            }
+            for word in A1Vocabulary.maths {
+                let phrase = Phrase(target: word.word(language), turkish: "", tip: "", alternatives: [])
+                precondition(AnswerChecker.acceptsSpoken(word.face!, phrase: phrase, language: language), "Rejected math symbol \(word.id)")
+            }
+            let addition = equations[0]
+            for wrong in ["2+3=6", "2-3=5", "2+3", "2+3≠5", "3+2=5"] {
+                precondition(!AnswerChecker.acceptsSpoken(wrong, phrase: addition, language: language), "Incorrect equation accepted")
+            }
+            let numberLesson = A1Expansion.lessons.first { $0.language == language && $0.id.hasSuffix("-a1-numbers-1") }!
+            precondition(AnswerChecker.acceptsSpoken(language == .dutch ? "Ik tel van 1 tot 20" : "I count from 1 to 20", phrase: numberLesson.phrases[0], language: language))
+            let twelve = Phrase(target: language == .dutch ? "Ik heb twaalf appels." : "I have twelve apples.", turkish: "", tip: "", alternatives: [])
+            precondition(AnswerChecker.acceptsSpoken(language == .dutch ? "Ik heb 12 appels" : "I have 12 apples", phrase: twelve, language: language))
+            precondition(!AnswerChecker.acceptsSpoken("12", phrase: twelve, language: language))
+            precondition(!AnswerChecker.accepts(language == .dutch ? "Ik heb 12 appels" : "I have 12 apples", phrase: twelve))
         }
         // Reordering uses token indices, including duplicate-spelling tokens.
         precondition(SentenceTokens.moving(2, before: 0, in: [0, 1, 2], wordCount: 3) == [2, 0, 1])
@@ -201,6 +274,6 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
-        print("Core checks passed: 54 base lessons, 40 expanded A1 lessons, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
+        print("Core checks passed: 54 base lessons, 42 expanded A1 lessons, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
     }
 }

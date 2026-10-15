@@ -115,3 +115,7 @@ Render's free instances sleep after idle periods, so the first response can be s
 ## Offline expansion
 
 24 additional lessons bring the total to 40 lessons and 120 expressions. Every expression includes an illustration filename, a Turkish meaning, a teaching hint and a memory cue. Seven bundled scenes are reused by topic, not 120 unique pictures. Existing lesson IDs are preserved. The new content has not been reviewed by language educators and does not constitute a complete or certified A1–C2 course.
+
+### A1 vocabulary practice (October 2026)
+
+All 250 A1 cards link to lessons in both languages. Expanded lesson matching covers each linked group in consecutive rounds of up to five pairs, each preceded by meanings and listening. Object phrases use bundled subject photos; number, maths and calendar phrases use readable text visuals. Photos cue the subject rather than depicting every sentence action or spatial relationship.

@@ -77,6 +77,55 @@ enum AnswerChecker {
     static func accepts(_ answer: String, phrase: Phrase) -> Bool {
         ([phrase.target] + phrase.alternatives).contains { keyboardFriendly($0) == keyboardFriendly(answer) }
     }
+    /// Speech recognition can format spoken quantities as digits and equations.
+    /// Keep this separate from spelling checks in writing exercises.
+    static func acceptsSpoken(_ answer: String, phrase: Phrase, language: LearningLanguage) -> Bool {
+        guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        let actual = spokenForm(answer, language: language)
+        return ([phrase.target] + phrase.alternatives).contains {
+            spokenForm($0, language: language) == actual
+        }
+    }
+
+    private static let spokenNumbers: [LearningLanguage: [(String, String)]] =
+        Dictionary(uniqueKeysWithValues: LearningLanguage.allCases.map { language in
+            var entries = (1...100).map { number in
+                (A1Vocabulary.number(number, language: language == .dutch ? "nl" : "en")
+                    .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+                    .replacingOccurrences(of: "-", with: " "), String(number))
+            }
+            if language == .english { entries.append(("a hundred", "100")) }
+            return (language, entries.sorted { $0.0.count > $1.0.count })
+        })
+
+    private static func spokenForm(_ text: String, language: LearningLanguage) -> String {
+        var value = text.replacingOccurrences(of: "≠", with: " opnotequal ").folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+        // Preserve subtraction before normal punctuation normalization removes it.
+        value = value.replacingOccurrences(of: #"(?<=\d)\s*-\s*(?=\d)"#, with: " − ", options: .regularExpression)
+        value = value.replacingOccurrences(of: "-", with: " ")
+        for (word, number) in spokenNumbers[language] ?? [] {
+            let pattern = #"(?<![\p{L}\p{N}])"# + NSRegularExpression.escapedPattern(for: word) + #"(?![\p{L}\p{N}])"#
+            value = value.replacingOccurrences(of: pattern, with: number, options: .regularExpression)
+        }
+        let operators: [(String, String)] = language == .dutch
+            ? [("is niet gelijk aan", "≠"), ("niet gelijk aan", "≠"), ("is gelijk aan", "="), ("gelijk aan", "="), ("gedeeld door", "÷"), ("groter dan", ">"), ("kleiner dan", "<"), ("plus", "+"), ("minus", "−"), ("min", "−"), ("keer", "×"), ("procent", "%")]
+            : [("is not equal to", "≠"), ("not equal to", "≠"), ("is equal to", "="), ("equal to", "="), ("divided by", "÷"), ("multiplied by", "×"), ("greater than", ">"), ("less than", "<"), ("equals", "="), ("plus", "+"), ("minus", "−"), ("times", "×"), ("per cent", "%"), ("percent", "%")]
+        for (word, symbol) in operators {
+            value = value.replacingOccurrences(of: #"\b"# + word + #"\b"#, with: " " + symbol + " ", options: .regularExpression)
+        }
+        value = value.replacingOccurrences(of: #"(?<=\d)\s*[x*]\s*(?=\d)"#, with: " × ", options: .regularExpression)
+        value = value.replacingOccurrences(of: "/", with: " ÷ ")
+        // 'is' is equivalent to '=' only inside a numerical comparison/equation.
+        value = value.replacingOccurrences(of: #"(?<=\d)\s+is\s+(?=[\d><])"#, with: " = ", options: .regularExpression)
+        value = value.replacingOccurrences(of: "= >", with: ">").replacingOccurrences(of: "= <", with: "<")
+        value = value.replacingOccurrences(of: "€", with: language == .dutch ? " euro " : " euros ")
+        // Tokenize operators first so punctuation removal cannot erase their meaning.
+        for (symbol, token) in [("+", "opplus"), ("−", "opminus"), ("×", "optimes"), ("÷", "opdivide"), ("≠", "opnotequal"), ("=", "opequal"), (">", "opgreater"), ("<", "opless"), ("%", "oppercent")] {
+            value = value.replacingOccurrences(of: symbol, with: " " + token + " ")
+        }
+        return keyboardFriendly(value)
+    }
+
     private static func keyboardFriendly(_ text: String) -> String {
         // Accept ASCII spellings of these Turkish proper names, preserving Dutch accents.
         normalized(text).split(separator: " ").map { word in
@@ -94,6 +143,7 @@ struct MemoryVisual: Codable {
     let symbol: String
     let cue: String
     var illustration: String? = nil
+    var face: String? = nil
 }
 struct SpokenPart: Equatable {
     let text: String
@@ -303,14 +353,13 @@ enum LessonCards {
         else if lesson.id.hasSuffix("-a1-directions") { ids = ["phone", "train", "bus"] }
         else if lesson.id.hasSuffix("-unit-introductions") { ids = ["phone", "computer", "bag"] }
         else if lesson.id == lesson.language.rawValue + "-1" || lesson.id.hasSuffix("-unit-cafe-order") { ids = ["glass", "milk", "tea"] }
-        else if let grouped = groupedIDs(for: lesson) { return vocabulary(Array(grouped.prefix(6))) }
+        else if let grouped = groupedIDs(for: lesson) { return vocabulary(grouped) }
         else { return [] }
         return vocabulary(ids)
     }
 
     /// Full card groups shown when a segmented vocabulary lesson opens Kartlar.
-    /// The embedded lesson matching step uses only the first six cards so the
-    /// lesson stays short; the linked deck still exposes the entire group.
+    /// Lesson matching teaches the entire group in small consecutive rounds.
     static func deckIDs(for lesson: Lesson) -> [String]? { groupedIDs(for: lesson) }
 
     private static func groupedIDs(for lesson: Lesson) -> [String]? {
@@ -322,21 +371,36 @@ enum LessonCards {
             return groups[group - 1].map { "number-\($0)" }
         }
         if id.hasSuffix("-a1-maths-1") { return ["math-plus", "math-minus", "math-times"] }
-        if id.hasSuffix("-a1-maths-2") { return ["math-divide", "math-equals", "math-greater", "math-less"] }
+        if id.hasSuffix("-a1-maths-2") { return ["math-divide", "math-equals", "math-greater", "math-less", "math-not-equal", "math-percent"] }
         if id.hasSuffix("-a1-calendar-1") { return (1...6).map { "month-\($0)" } }
         if id.hasSuffix("-a1-calendar-2") { return (7...12).map { "month-\($0)" } }
         if id.hasSuffix("-a1-calendar-3") { return (1...7).map { "weekday-\($0)" } + ["spring", "summer", "autumn", "winter"] }
-        if id.hasSuffix("-a1-household-1") { return ["house", "chair", "table", "sofa", "lamp", "mirror"] }
-        if id.hasSuffix("-a1-household-2") { return ["plate", "bowl", "cup", "glass", "spoon", "fork", "knife"] }
-        if id.hasSuffix("-a1-household-3") { return ["bed", "pillow", "blanket", "washing-machine", "bucket", "soap", "towel"] }
-        if id.hasSuffix("-a1-household-4") { return ["fridge", "oven", "kettle", "wardrobe", "shelf"] }
+        if id.hasSuffix("-a1-household-1") { return ["house", "chair", "table", "sofa", "lamp", "mirror", "door", "key", "window", "carpet", "curtain"] }
+        if id.hasSuffix("-a1-household-2") { return ["plate", "bowl", "cup", "glass", "spoon", "fork", "knife", "pan", "pot", "napkin"] }
+        if id.hasSuffix("-a1-household-3") { return ["bed", "pillow", "blanket", "washing-machine", "bucket", "soap", "towel", "vacuum", "broom", "toothbrush", "toothpaste", "bin"] }
+        if id.hasSuffix("-a1-household-4") { return ["fridge", "oven", "kettle", "wardrobe", "shelf", "book"] }
         if id.hasSuffix("-a1-produce-1") { return ["apple", "banana", "strawberry", "orange", "lemon", "pear", "peach", "apricot", "plum", "cherry", "pineapple", "watermelon", "melon", "kiwi", "mango", "avocado", "pomegranate", "mandarin", "fig", "coconut", "raspberry", "blueberry"] }
         if id.hasSuffix("-a1-produce-2") { return ["tomato", "carrot", "potato", "onion", "cucumber", "pepper", "eggplant", "courgette", "broccoli", "cauliflower", "cabbage", "lettuce", "pumpkin"] }
-        if id.hasSuffix("-a1-everyday-1") { return ["shirt", "trousers", "dress", "coat", "hat", "sock", "scarf"] }
-        if id.hasSuffix("-a1-everyday-2") { return ["bread", "tea", "rice", "pasta", "soup", "butter", "honey", "salt", "sugar", "milk", "egg"] }
+        if id.hasSuffix("-a1-everyday-1") { return ["shirt", "trousers", "dress", "coat", "hat", "sock", "scarf", "shoe", "wallet"] }
+        if id.hasSuffix("-a1-everyday-2") { return ["bread", "tea", "rice", "pasta", "soup", "butter", "honey", "salt", "sugar", "milk", "egg", "water", "coffee", "cheese", "bread-roll"] }
         if id.hasSuffix("-a1-everyday-3") { return ["car", "bicycle", "train", "boat", "plane", "bus", "road", "bridge"] }
-        if id.hasSuffix("-a1-everyday-4") { return ["phone", "computer", "pen", "pencil", "notebook"] }
+        if id.hasSuffix("-a1-everyday-4") { return ["phone", "computer", "pen", "pencil", "notebook", "eraser", "scissors"] }
+        if id.hasSuffix("-a1-everyday-5") { return ["cat", "dog", "flower"] }
         return nil
+    }
+
+    /// Keep every word while avoiding an oversized matching board.
+    static func rounds(for words: [PictureWord]) -> [[PictureWord]] {
+        guard !words.isEmpty else { return [] }
+        let count = (words.count + 4) / 5
+        let size = words.count / count
+        let extra = words.count % count
+        var offset = 0
+        return (0..<count).map { index in
+            let length = size + (index < extra ? 1 : 0)
+            defer { offset += length }
+            return Array(words[offset..<(offset + length)])
+        }
     }
 
     static func topic(for lesson: Lesson) -> String? {
@@ -379,13 +443,43 @@ enum A1Expansion {
             Lesson(
                 id: "\(language.rawValue)-\(seed.id)", language: language, level: .a1,
                 title: seed.title, subtitle: seed.subtitle, icon: seed.icon,
-                phrases: seed.phrases.map { item in
+                phrases: seed.phrases.enumerated().map { index, item in
                     Phrase(target: language == .dutch ? item.dutch : item.english,
                            turkish: item.turkish, tip: item.tip, alternatives: [],
-                           visual: MemoryVisual(symbol: item.symbol, cue: item.tip))
+                           visual: visual(for: seed.id, index: index, item: item))
                 }
             )
         }
+    }
+
+    private static func visual(for id: String, index: Int, item: PhraseSeed) -> MemoryVisual {
+        let photos: [String: [String]] = [
+            "a1-household-1": ["chair", "lamp", "mirror"],
+            "a1-household-2": ["plate", "spoon", "glass"],
+            "a1-household-3": ["bed", "blanket", "pillow"],
+            "a1-household-4": ["fridge", "oven", "kettle"],
+            "a1-produce-1": ["apple", "banana", "strawberry"],
+            "a1-produce-2": ["tomato", "carrot", "cucumber"],
+            "a1-everyday-1": ["shirt", "trousers", "coat"],
+            "a1-everyday-2": ["bread", "tea", "rice"],
+            "a1-everyday-3": ["bicycle", "train", "bus"],
+            "a1-everyday-4": ["phone", "computer", "pen"],
+            "a1-everyday-5": ["cat", "dog", "flower"]
+        ]
+        let faces: [String: [String]] = [
+            "a1-numbers-1": ["1 → 20", "12", "20 €"],
+            "a1-numbers-2": ["21 → 40", "25 €", "40 min"],
+            "a1-numbers-3": ["41 → 60", "50", "60 s"],
+            "a1-numbers-4": ["61 → 80", "70", "80"],
+            "a1-numbers-5": ["81 → 100", "90", "100 %"],
+            "a1-maths-1": ["2 + 3 = 5", "7 − 2 = 5", "4 × 3 = 12"],
+            "a1-maths-2": ["12 ÷ 3 = 4", "8 > 5", "3 < 9"],
+            "a1-calendar-1": ["01", "05", "05 → 06"],
+            "a1-calendar-2": ["07", "08", "12"],
+            "a1-calendar-3": ["Pazartesi", "Cumartesi → Pazar", "Kış"]
+        ]
+        return MemoryVisual(symbol: item.symbol, cue: item.tip,
+            illustration: photos[id].map { "card-" + $0[index] }, face: faces[id]?[index])
     }
 
     private static let seeds: [LessonSeed] = [
@@ -488,6 +582,11 @@ enum A1Expansion {
             p("Ik bel met mijn telefoon.", "I call with my phone.", "Telefonumla ararım.", "Telefonu arama eylemiyle eşleştir.", "phone"),
             p("Ik werk op de computer.", "I work on the computer.", "Bilgisayarda çalışırım.", "Bilgisayarı günlük çalışma ile eşleştir.", "desktopcomputer"),
             p("Ik schrijf met een pen.", "I write with a pen.", "Kalemle yazarım.", "Kalemi yazma eylemiyle eşleştir.", "pencil")
+        ]),
+        LessonSeed(id: "a1-everyday-5", title: "Günlük yaşam 5", subtitle: "Evcil hayvanlar ve çiçekler", icon: "leaf", phrases: [
+            p("Ik heb een kat.", "I have a cat.", "Bir kedim var.", "Evcil hayvanını tanıtırken bu cümleyi kullan.", "cat"),
+            p("De hond speelt.", "The dog is playing.", "Köpek oynuyor.", "Oynayan bir köpeği düşün.", "dog"),
+            p("Ik geef de bloem water.", "I water the flower.", "Çiçeği sularım.", "Çiçeğe su verirken bu cümleyi söyle.", "leaf")
         ])
     ]
 

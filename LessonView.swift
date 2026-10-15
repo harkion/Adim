@@ -149,7 +149,11 @@ struct LessonView: View {
                 else {
                     inputFocused = false
                     speech.stop()
-                    correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(kind == .speaking ? speech.transcript : answer, phrase: phrase)
+                    if kind == .speaking {
+                        correct = AnswerChecker.acceptsSpoken(speech.transcript, phrase: phrase, language: lesson.language)
+                    } else {
+                        correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(answer, phrase: phrase)
+                    }
                     checked = true
                     if correct { store.markSkill(lesson: lesson, phrase: phrase, kind: kind); FeedbackSound.shared.play(.correct) }
                 }

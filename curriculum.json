@@ -1841,7 +1841,8 @@
         "visual": {
           "symbol": "clock.fill",
           "cue": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
-          "illustration": "card-appointment"
+          "illustration": null,
+          "face": "Pazartesi"
         }
       },
       {
@@ -1873,7 +1874,7 @@
         "visual": {
           "symbol": "cart.fill",
           "cue": "Bir şeyi almak istediğini böyle söylersin.",
-          "illustration": "card-compare"
+          "illustration": "card-apple"
         }
       },
       {
@@ -1927,7 +1928,8 @@
         "visual": {
           "symbol": "arrow.turn.up.left",
           "cue": "Bu sokakta dümdüz yürüdüğünü hayal et.",
-          "illustration": "card-neighbor"
+          "illustration": null,
+          "face": "↑"
         }
       },
       {
@@ -1938,7 +1940,8 @@
         "visual": {
           "symbol": "arrow.turn.up.left",
           "cue": "Bu sokaktan sola döneceğini hayal et.",
-          "illustration": "card-neighbor"
+          "illustration": null,
+          "face": "←"
         }
       }
     ]
@@ -2142,7 +2145,8 @@
         "visual": {
           "symbol": "clock.fill",
           "cue": "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan.",
-          "illustration": "card-appointment"
+          "illustration": null,
+          "face": "Pazartesi"
         }
       },
       {
@@ -2174,7 +2178,7 @@
         "visual": {
           "symbol": "cart.fill",
           "cue": "Bir şeyi almak istediğini böyle söylersin.",
-          "illustration": "card-compare"
+          "illustration": "card-apple"
         }
       },
       {
@@ -2228,7 +2232,8 @@
         "visual": {
           "symbol": "arrow.turn.up.left",
           "cue": "Bu sokakta dümdüz yürüdüğünü hayal et.",
-          "illustration": "card-neighbor"
+          "illustration": null,
+          "face": "↑"
         }
       },
       {
@@ -2239,7 +2244,8 @@
         "visual": {
           "symbol": "arrow.turn.up.left",
           "cue": "Bu sokaktan sola döneceğini hayal et.",
-          "illustration": "card-neighbor"
+          "illustration": null,
+          "face": "←"
         }
       }
     ]

@@ -1,3 +1,24 @@
+# Speaking answers — numbers and maths
+
+- Accept speech-recognition digit and operator formatting for English and Dutch answers (for example, twelve / 12 and two plus three is five / 2 + 3 = 5).
+- Preserve operator meaning, including subtraction and not-equal, and still reject incorrect values, operators and incomplete sentences.
+- Keep writing checks unchanged. Add speech regression checks for numbers 1–100, every maths card and all current maths lesson equations.
+
+# 2026-10-15 — Full lesson matching rounds and clearer visuals
+
+- Teach and match the full linked vocabulary group in both lesson modes, split into balanced rounds of at most five pairs. Each round starts with word meanings and listening; the last round returns to the lesson.
+- Replace generic symbols in expanded object lessons with subject-matched bundled photos. Show readable number ranges, equations and calendar labels for abstract concepts.
+- Replace misleading direction photos with arrows and the unrelated Monday calendar photo with a day label.
+- Replace mirror, trousers and tomato photos with visually checked reusable Wikimedia images; update in-app credits and source notes.
+- Add tests for full round coverage, round sizes, successful matching and bundled expansion artwork. Core checks pass; full Simulator build remains blocked by local SwiftUI macro-plugin/Simulator service failures.
+
+# 2026-10-15 — Complete A1 card-to-lesson links
+
+- Link all 250 A1 cards to lessons in both Dutch and English, including the remaining 27 maths, household and everyday cards.
+- Add Günlük yaşam 5 in both languages for cat, dog and flower, with three translated example phrases.
+- Add regression checks for complete per-language coverage, valid card IDs and duplicate-free lesson decks.
+- This completes explicit lesson links; broader exercise coverage and lesson image review remain separate follow-ups.
+
 # 2026-10-02 — A1 lesson vocabulary links and refreshed photos
 
 - Add 40 focused A1 lessons (20 per language): five number ranges covering 1–100, two maths groups, three calendar groups, four household groups, two produce groups and four everyday-life groups. Each lesson links its focused cards while the linked Kartlar view exposes the full group for extra practice.

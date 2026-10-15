@@ -326,7 +326,7 @@ private let cardCredits: [CardCredit] = [
     CardCredit(id: "window", title: "File:Window in a cafe in San Gimignano (02182)2.jpg", author: "Rhododendrites", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
     CardCredit(id: "sofa", title: "File:Sofa MET 1999.396.jpg", author: "John Henry Belter", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Sofa_MET_1999.396.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
     CardCredit(id: "lamp", title: "File:Retro desk lamp.jpg", author: "WANGYIFAN2024", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Retro_desk_lamp.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
-    CardCredit(id: "mirror", title: "File:Mirror, mirror on the wall - geograph.org.uk - 6462480.jpg", author: "Evelyn Simak", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Mirror,_mirror_on_the_wall_-_geograph.org.uk_-_6462480.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "mirror", title: "File:Mirror.jpg", author: "Cgs", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Mirror.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0/"),
     CardCredit(id: "pillow", title: "File:Soft pillow on a comfortable bed.JPG", author: "PenCooper93", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Soft_pillow_on_a_comfortable_bed.JPG", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0/"),
     CardCredit(id: "blanket", title: "File:Grey knitted blanket.jpg", author: "Hannah Clover", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Grey_knitted_blanket.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
     CardCredit(id: "wardrobe", title: "File:Empty wooden wardrobe closeup.jpg", author: "Shixart1985", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Empty_wooden_wardrobe_closeup.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
@@ -356,7 +356,7 @@ private let cardCredits: [CardCredit] = [
     CardCredit(id: "napkin", title: "File:Napkin ring.jpg", author: "Neeta Lind", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Napkin_ring.jpg", licenseURL: "https://creativecommons.org/licenses/by/2.0"),
     CardCredit(id: "bin", title: "File:Waste container, Herzliya.jpg", author: "דוד שי", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Waste_container,_Herzliya.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
     CardCredit(id: "shirt", title: "File:Camisade puño doble.jpg", author: "Incal", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Camisade_pu%C3%B1o_doble.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
-    CardCredit(id: "trousers", title: "File:Trousers-colourisolated.jpg", author: "Dressed_for_summer.jpg : Ed Yourdon derivative work: Themightyquill ( talk )", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Trousers-colourisolated.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/2.0"),
+    CardCredit(id: "trousers", title: "File:Jeans.jpg", author: "Oktaeder", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Jeans.jpg", licenseURL: ""),
     CardCredit(id: "dress", title: "File:Afternoon ensemble MET 63.212a-b CP4.jpg", author: "Lea Christiano / The Metropolitan Museum of Art", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Afternoon_ensemble_MET_63.212a-b_CP4.jpg", licenseURL: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"),
     CardCredit(id: "coat", title: "File:Coat, child's (AM 2017.93.11-1).jpg", author: "Unknown author Unknown author", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Coat,_child%27s_(AM_2017.93.11-1).jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
     CardCredit(id: "hat", title: "File:PilgrimsHat.jpg", author: "BrittonWesley", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:PilgrimsHat.jpg", licenseURL: ""),
@@ -401,7 +401,7 @@ private let cardCredits: [CardCredit] = [
     CardCredit(id: "milk", title: "File:Milk glass1.jpg", author: "Stefan Kühn", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Milk_glass1.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/3.0"),
     CardCredit(id: "egg", title: "File:Chicken Egg without Eggshell 5859.jpg", author: "Wikimedia Commons contributor", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg", licenseURL: "https://creativecommons.org/licenses/by/3.0"),
     CardCredit(id: "cheese", title: "File:Cheese.jpg", author: "Renee Comet / National Cancer Institute", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Cheese.jpg", licenseURL: "https://creativecommons.org/publicdomain/mark/1.0/"),
-    CardCredit(id: "tomato", title: "File:Organic home-grown tomatoes - unripe to ripe.jpg", author: "Wikimedia Commons contributor", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0"),
+    CardCredit(id: "tomato", title: "File:Red Tomato with red background.jpg", author: "Deepakfly", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Red_Tomato_with_red_background.jpg", licenseURL: "https://creativecommons.org/licenses/by-sa/4.0/"),
     CardCredit(id: "carrot", title: "File:Preparing and slicing carrots.jpg", author: "Wikimedia Commons contributor", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
     CardCredit(id: "dog", title: "File:DSC09611a Search and Rescue Dog.jpg", author: "Wikimedia Commons contributor", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:DSC09611a_Search_and_Rescue_Dog,_Austrian_Red_Cross_Perchtoldsdorf,_2024-10.jpg", licenseURL: "https://creativecommons.org/licenses/by/4.0"),
     CardCredit(id: "table", title: "File:Wooden table with two chairs.jpg", author: "JesusisGreat7", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Wooden_table_with_two_chairs.jpg", licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"),
@@ -495,21 +495,27 @@ struct LessonMatchingStep: View {
     let words: [PictureWord]
     let language: LearningLanguage
     let onContinue: () -> Void
+    @State private var roundIndex = 0
+    private var rounds: [[PictureWord]] { LessonCards.rounds(for: words) }
+    private var currentWords: [PictureWord] { rounds.isEmpty ? [] : rounds[roundIndex] }
     @State private var studying = true
     @State private var game: PictureMatch
     @StateObject private var speech = SpeechService()
     @Environment(\.lessonColor) private var accent
     init(words: [PictureWord], language: LearningLanguage, onContinue: @escaping () -> Void) {
         self.words = words; self.language = language; self.onContinue = onContinue
-        _game = State(initialValue: PictureMatch(words: words))
+        _game = State(initialValue: PictureMatch(words: LessonCards.rounds(for: words).first ?? []))
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             Label("Eşleştir", systemImage: "rectangle.on.rectangle").font(.headline).foregroundStyle(accent)
+            if rounds.count > 1 {
+                Text("Kelime grubu \(roundIndex + 1) / \(rounds.count)").font(.subheadline).foregroundStyle(Palette.muted)
+            }
             Text(studying ? "Önce bu konunun kelimelerini tanıyalım." : "Resmi ve kelimeyi eşleştir.").font(.title2.bold())
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 16)], spacing: 16) {
                 if studying {
-                    ForEach(words) { word in
+                    ForEach(currentWords) { word in
                         VStack(spacing: 10) {
                             picture(word)
                             Text(word.word(language)).font(.headline)
@@ -519,7 +525,7 @@ struct LessonMatchingStep: View {
                     }
                 } else {
                     ForEach(game.tiles) { tile in
-                        if let word = words.first(where: { $0.id == tile.concept }) {
+                        if let word = currentWords.first(where: { $0.id == tile.concept }) {
                             Button {
                                 speech.stop()
                                 if game.choose(tile.id) != nil { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
@@ -541,13 +547,20 @@ struct LessonMatchingStep: View {
             if studying {
                 Button("Hazırım, eşleştirelim") { speech.stop(); studying = false }.buttonStyle(PrimaryButton())
             } else {
-                Text("\(game.matched.count) / \(words.count) çift").monospacedDigit()
+                Text("\(game.matched.count) / \(currentWords.count) çift").monospacedDigit()
                 if game.mismatch {
                     Text("Bu ikisi eş değil. Tekrar deneyelim.").accessibilityAddTraits(.updatesFrequently)
                 }
                 if game.complete {
                     Label("Hepsini eşleştirdin!", systemImage: "checkmark.circle.fill").foregroundStyle(accent)
-                    Button("Derse devam et") { speech.stop(); onContinue() }.buttonStyle(PrimaryButton())
+                    Button(roundIndex + 1 < rounds.count ? "Sonraki kelimeler" : "Derse devam et") {
+                        speech.stop()
+                        if roundIndex + 1 < rounds.count {
+                            roundIndex += 1
+                            game = PictureMatch(words: rounds[roundIndex])
+                            studying = true
+                        } else { onContinue() }
+                    }.buttonStyle(PrimaryButton())
                 }
             }
         }.onDisappear { speech.stop() }

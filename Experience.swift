@@ -85,6 +85,10 @@ struct MemoryPicture: View {
                 RoundedRectangle(cornerRadius: 24).fill(color.opacity(0.09))
                 if let illustration {
                     Image(uiImage: illustration).resizable().scaledToFit().padding(6)
+                } else if let face = phrase.visual?.face {
+                    Text(face).font(.system(size: 48, weight: .semibold, design: .rounded))
+                        .minimumScaleFactor(0.4).lineLimit(2).multilineTextAlignment(.center)
+                        .foregroundStyle(color).padding(20)
                 } else {
                     Image(systemName: phrase.visualSymbol).font(.system(size: 44, weight: .medium)).foregroundStyle(color)
                 }
