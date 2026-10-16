@@ -327,6 +327,65 @@ struct HomeView: View {
 }
 struct ProgressScreen: View {
     @EnvironmentObject private var store: LearningStore
+    private var weak: [PracticeEvidence] { store.practiceHistory.entries(language: store.language, strength: .needsPractice) }
+    private var strong: [PracticeEvidence] { store.practiceHistory.entries(language: store.language, strength: .strong) }
+    private var learningCount: Int { store.practiceHistory.entries(language: store.language, strength: .learning).count }
+
+    private var practiceFeedback: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Filiz’den çalışma önerisi").font(.title2.bold())
+            Card {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(weak.isEmpty ? "Küçük adımlarla devam edelim." : "Şu kelime ve ifadeleri birlikte pekiştirelim.").font(.headline)
+                    Text(weak.isEmpty
+                        ? "Tek bir hata seni tanımlamaz. Farklı çalışmalarda tekrar eden zorlanmalar olduğunda burada öneriler göreceksin."
+                        : "Bu konularda son beş çalışmanın en az üçünde zorlandın. Aşağıdaki önerilerden biriyle başlayabilirsin.")
+                    Text("Öneriler bu cihazdaki yeni çalışmalarına dayanır. Önceki sonuçların değişmez.").font(.footnote).foregroundStyle(Palette.muted)
+                }
+            }
+            if !weak.isEmpty {
+                Text("Biraz daha çalışalım · \(weak.count)").font(.headline)
+                ForEach(weak) { entry in
+                    Card {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(entry.label).font(.headline)
+                            Text(entry.translation).foregroundStyle(Palette.muted)
+                            Text(entry.skill?.title ?? "Kelimeyi tanıma").font(.caption).foregroundStyle(Palette.green)
+                            Text(entry.advice)
+                            practiceLink(entry)
+                        }
+                    }
+                }
+            }
+            if !strong.isEmpty {
+                Text("Güçlenen kelime ve ifadeler · \(strong.count)").font(.headline)
+                Text("Son üç ayrı çalışmada ilk denemede doğru yaptın. Kart eşleştirmek kelimeyi tanımayı gösterir; konuşmada kullanmak ayrı bir beceridir.").font(.subheadline).foregroundStyle(Palette.muted)
+                ForEach(strong) { entry in
+                    Card { VStack(alignment: .leading, spacing: 6) {
+                        Text(entry.label).font(.headline)
+                        Text(entry.translation).foregroundStyle(Palette.muted)
+                        Text(entry.skill?.title ?? "Kelimeyi tanıma").font(.caption)
+                    } }
+                }
+            }
+            if learningCount > 0 {
+                Text("\(learningCount) kelime veya beceri için çalışmaların birikiyor. Acelemiz yok.").font(.footnote).foregroundStyle(Palette.muted)
+            }
+        }
+    }
+    @ViewBuilder private func practiceLink(_ entry: PracticeEvidence) -> some View {
+        if let lessonID = entry.lessonID, let lesson = Curriculum.lessons.first(where: { $0.id == lessonID }) {
+            NavigationLink("Bu dersi tekrar çalış") { LessonView(lesson: lesson, teacherMode: false) }
+        } else if let wordID = entry.wordID, let word = PictureWords.all.first(where: { $0.id == wordID }) {
+            let ids = [wordID] + PictureWords.deck(word.level).filter { $0.id != wordID }.prefix(2).map(\.id)
+            NavigationLink("Bu kelimeyi kartlarla çalış") {
+                FlashcardsView(lessonLevel: word.level, lessonLanguage: entry.language, presented: true, lessonTopic: "all", lessonCardIDs: ids)
+            }
+        } else if let wordID = entry.wordID,
+                  let lesson = Curriculum.lessons.first(where: { $0.language == entry.language && LessonCards.words(for: $0).contains(where: { $0.id == wordID }) }) {
+            NavigationLink("Bu kelimenin dersini çalış") { LessonView(lesson: lesson, teacherMode: false) }
+        }
+    }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -336,6 +395,7 @@ struct ProgressScreen: View {
                     Card {
                         HStack { Sprout(); Spacer(); VStack(alignment: .leading, spacing: 8) { Text("\(store.languageCompleted) ders").font(.title.bold()); Text("tamamladın").foregroundStyle(Palette.muted) }; Spacer() }
                     }
+                    practiceFeedback
                     Text("Çalıştığın beceriler").font(.title2.bold())
                     ForEach(ExerciseKind.allCases, id: \.self) { kind in
                         Card { HStack { Label(kind.title, systemImage: kind.icon).font(.headline); Spacer(); Text("\(store.skillCount(kind)) ifade").foregroundStyle(Palette.muted) } }

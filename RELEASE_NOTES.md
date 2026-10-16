@@ -1,3 +1,12 @@
+# 2026-10-16 — Practice feedback in Gelişimim
+
+- Record new phrase exercises and word matching locally, separately for Dutch and English.
+- Suggest practice after mistakes in at least three of the latest five separate sessions. Three consecutive independent correct first attempts mark an item as stronger.
+- Count only the first scored attempt per item and skill in each session; hints remain marked as assistance even after being hidden.
+- Add skill-specific Turkish advice and links to repeat the lesson or practise the word. Matching evidence describes word recognition, not speaking mastery.
+- Preserve existing lesson progress. Store at most 20 outcomes per item without raw answers, recordings or transcripts.
+- Add regression checks for thresholds, retries, recovery, hints, persistence and language separation.
+
 # Speaking answers — numbers and maths
 
 - Accept speech-recognition digit and operator formatting for English and Dutch answers (for example, twelve / 12 and two plus three is five / 2 + 3 = 5).

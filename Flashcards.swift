@@ -176,6 +176,8 @@ private struct VocabularyFace: View {
 }
 
 struct PictureMatchView: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var practiceSession = UUID().uuidString
     let words: [PictureWord]
     let language: LearningLanguage
     let level: CEFR
@@ -183,6 +185,7 @@ struct PictureMatchView: View {
     @State private var game: PictureMatch
     @State private var feedback = "Önce bir kart seç. Sonra eşini bul."
     @State private var hint = false
+    @State private var usedHint = false
     @StateObject private var speech = SpeechService()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
@@ -220,6 +223,7 @@ struct PictureMatchView: View {
                             }
                         }
                         Toggle("Türkçe ipuçlarını göster", isOn: $hint)
+                            .onChange(of: hint) { _, value in if value { usedHint = true } }
                     }
                     if let message = speech.message { Text(message).font(.footnote).foregroundStyle(Palette.muted) }
                 }.padding(24).frame(maxWidth: 1200).frame(maxWidth: .infinity)
@@ -245,6 +249,7 @@ struct PictureMatchView: View {
         return Button {
             withAnimation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil) {
                 let match = game.choose(tile.id)
+                store.recordMatch(game, match: match, words: words, language: language, independent: !usedHint, session: practiceSession)
                 if let match {
                     var saved = Set(practice.split(separator: "|").map(String.init)); saved.insert(language.rawValue + ":" + match); practice = saved.sorted().joined(separator: "|")
                     feedback = "Doğru! \(word.word(language)) · \(word.turkish)"
@@ -492,6 +497,8 @@ private struct MatchingPresentationSize: PresentationSizing {
 
 // Embedded in the lesson: completing all pairs unlocks the next counted step.
 struct LessonMatchingStep: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var practiceSession = UUID().uuidString
     let words: [PictureWord]
     let language: LearningLanguage
     let onContinue: () -> Void
@@ -528,7 +535,9 @@ struct LessonMatchingStep: View {
                         if let word = currentWords.first(where: { $0.id == tile.concept }) {
                             Button {
                                 speech.stop()
-                                if game.choose(tile.id) != nil { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
+                                let match = game.choose(tile.id)
+                                store.recordMatch(game, match: match, words: currentWords, language: language, independent: true, session: practiceSession)
+                                if match != nil { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
                             } label: {
                                 Group {
                                     if tile.picture { picture(word) }

@@ -274,6 +274,32 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
+        var history = PracticeHistory()
+        let evidence = PracticeEvidence(id: "nl:apple", language: .dutch, label: "de appel", translation: "elma", wordID: "apple", lessonID: nil, skill: nil)
+        precondition(evidence.strength == .learning)
+        for index in 0..<3 {
+            history.record(evidence, correct: false, independent: true, session: "mistake-\(index)")
+            if index < 2 { precondition(history.items[evidence.id]?.strength == .learning) }
+        }
+        precondition(history.items[evidence.id]?.strength == .needsPractice)
+        history.record(evidence, correct: true, independent: true, session: "mistake-2")
+        precondition(history.items[evidence.id]?.attempts.count == 3)
+        precondition(history.entries(language: .english, strength: .needsPractice).isEmpty)
+        for index in 0..<3 {
+            history.record(evidence, correct: true, independent: false, session: "hint-\(index)")
+        }
+        precondition(history.items[evidence.id]?.strength == .learning)
+        for index in 0..<3 {
+            history.record(evidence, correct: true, independent: true, session: "success-\(index)")
+        }
+        precondition(history.items[evidence.id]?.strength == .strong)
+        let savedHistory = try JSONDecoder().decode(PracticeHistory.self, from: JSONEncoder().encode(history))
+        precondition(savedHistory.entries(language: .dutch, strength: .strong).count == 1)
+        for index in 0..<30 {
+            history.record(evidence, correct: true, independent: true, session: "extra-\(index)")
+        }
+        precondition(history.items[evidence.id]?.attempts.count == 20)
+        print("Practice history checks passed: repeated mistakes, session deduplication, hints, recovery, language separation, persistence and bounded storage.")
         print("Core checks passed: 54 base lessons, 42 expanded A1 lessons, all CEFR levels, answer normalization, alternatives, progress round-trip, Turkish speech segments, memory cues, non-repeating shuffle and offline help.")
     }
 }

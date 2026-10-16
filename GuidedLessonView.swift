@@ -8,6 +8,7 @@ struct GuidedLessonView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
     @StateObject private var speech = SpeechService()
+    @State private var practiceSession = UUID().uuidString
     @State private var index = 0
     @State private var stage = 0
     @State private var selected: [Int] = []
@@ -20,6 +21,7 @@ struct GuidedLessonView: View {
     @State private var leave = false
     @State private var help = false
     @State private var hint = false
+    @State private var usedHint = false
     @State private var listened = false
     @State private var matchingDone = false
     @State private var showLessonCards = false
@@ -60,6 +62,7 @@ struct GuidedLessonView: View {
                                 else {
                                     let answer = stage == 1 ? selected.map { words[$0] }.joined(separator: " ") : draft
                                     passed = AnswerChecker.accepts(answer, phrase: phrase)
+                                    if stage == 2 { store.recordPhrase(lesson: lesson, phrase: phrase, skill: .writing, correct: passed, independent: !usedHint, session: practiceSession) }
                                     feedback = passed ? "Çok güzel! Bu ifade artık biraz daha tanıdık." : "Bir daha bakalım. Acelemiz yok; istersen ipucunu aç."
                                     if passed { speech.stop(); FeedbackSound.shared.play(.correct); if stage == 2 { store.markSkill(lesson: lesson, phrase: phrase, kind: .writing) } }
                                 }
@@ -150,7 +153,7 @@ struct GuidedLessonView: View {
                 }
             Text("Cümledeki kelimeye dokunarak veya aşağı sürükleyerek geri alabilirsin.").font(.footnote).foregroundStyle(Palette.muted)
             Button("Son kelimeyi geri al") { if !selected.isEmpty { selected.removeLast(); passed = false; feedback = nil } }.padding(.vertical, 8)
-            Button(hint ? "Örneği gizle" : "Birlikte tekrar bakalım") { hint.toggle() }.padding(.vertical, 8)
+            Button(hint ? "Örneği gizle" : "Birlikte tekrar bakalım") { hint.toggle(); if hint { usedHint = true } }.padding(.vertical, 8)
             if hint { Text(phrase.target).font(.headline); Text(phrase.tip).foregroundStyle(Palette.muted) }
         }
     }
@@ -159,7 +162,7 @@ struct GuidedLessonView: View {
             Text("Bu kez sen hatırla.").font(.title2.bold())
             Text("\(lesson.language.title) yaz: \(phrase.turkish)").font(.title3)
             TextField("Hatırladığın kadarıyla…", text: $draft, axis: .vertical).lineLimit(2...6).padding(18).background(.white, in: RoundedRectangle(cornerRadius: 18)).autocorrectionDisabled().disabled(passed)
-            Button(hint ? "İpucunu gizle" : "Resimli bir ipucu") { hint.toggle() }.padding(.vertical, 8)
+            Button(hint ? "İpucunu gizle" : "Resimli bir ipucu") { hint.toggle(); if hint { usedHint = true } }.padding(.vertical, 8)
             if hint { MemoryPicture(phrase: phrase); Text(phrase.target).font(.headline) }
         }
     }
@@ -183,7 +186,7 @@ struct GuidedLessonView: View {
     }
     private func advance() {
         dragSession = UUID().uuidString
-        speech.stop(); feedback = nil; passed = false; draft = ""; selected = []; hint = false
+        speech.stop(); feedback = nil; passed = false; draft = ""; selected = []; hint = false; usedHint = false
         if stage < 2 { stage += 1 }
         else if index + 1 < lesson.phrases.count { index += 1; stage = 0; listened = false }
         else { store.complete(lesson); finished = true }

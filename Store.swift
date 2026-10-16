@@ -5,12 +5,14 @@ import WidgetKit
 @MainActor final class LearningStore: ObservableObject {
     @Published var language: LearningLanguage { didSet { defaults.set(language.rawValue, forKey: "language") } }
     @Published private(set) var progress: ProgressRecord
+    @Published private(set) var practiceHistory: PracticeHistory
     @Published var level: CEFR = .a1
     private let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         language = LearningLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .dutch
         progress = defaults.data(forKey: "progress").flatMap { try? JSONDecoder().decode(ProgressRecord.self, from: $0) } ?? ProgressRecord()
+        practiceHistory = defaults.data(forKey: "practiceHistory.v1").flatMap { try? JSONDecoder().decode(PracticeHistory.self, from: $0) } ?? PracticeHistory()
         publishStreak()
     }
     @Published private var ordering: [String] = []
@@ -42,6 +44,29 @@ import WidgetKit
         let key = "\(lesson.language.rawValue):\(kind.rawValue)"
         progress.skills[key, default: []].insert("\(lesson.id):\(phrase.target)")
         save()
+    }
+    func recordPhrase(lesson: Lesson, phrase: Phrase, skill: ExerciseKind, correct: Bool, independent: Bool, session: String) {
+        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):phrase:\(lesson.id):\(phrase.target):\(skill.rawValue)",
+            language: lesson.language, label: phrase.target, translation: phrase.turkish,
+            wordID: nil, lessonID: lesson.id, skill: skill)
+        record(entry, correct: correct, independent: independent, session: session)
+    }
+    func recordWord(_ word: PictureWord, language: LearningLanguage, correct: Bool, independent: Bool, session: String) {
+        let entry = PracticeEvidence(id: "\(language.rawValue):word:\(word.id)", language: language,
+            label: word.word(language), translation: word.turkish, wordID: word.id, lessonID: nil, skill: nil)
+        record(entry, correct: correct, independent: independent, session: session)
+    }
+    private func record(_ entry: PracticeEvidence, correct: Bool, independent: Bool, session: String) {
+        practiceHistory.record(entry, correct: correct, independent: independent, session: session)
+        if let data = try? JSONEncoder().encode(practiceHistory) { defaults.set(data, forKey: "practiceHistory.v1") }
+    }
+    func recordMatch(_ game: PictureMatch, match: String?, words: [PictureWord], language: LearningLanguage, independent: Bool, session: String) {
+        let ids = match.map { [$0] } ?? (game.mismatch ? game.selected.compactMap { id in game.tiles.first { $0.id == id }?.concept } : [])
+        for id in Set(ids) {
+            if let word = words.first(where: { $0.id == id }) {
+                recordWord(word, language: language, correct: match != nil, independent: independent, session: session)
+            }
+        }
     }
     func skillCount(_ kind: ExerciseKind) -> Int { progress.skills["\(language.rawValue):\(kind.rawValue)"]?.count ?? 0 }
     /// Records that the learner reached the end of a lesson and updates the

@@ -9,6 +9,7 @@ struct LessonView: View {
     @StateObject private var speech = SpeechService()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
+    @State private var practiceSession = UUID().uuidString
     @State private var choiceOrders: [[String]] = []
     private var accent: Color { lesson.level.color }
     @State private var step = 0
@@ -16,6 +17,7 @@ struct LessonView: View {
     @State private var checked = false
     @State private var correct = false
     @State private var showTip = false
+    @State private var usedHint = false
     @State private var introduced = false
     @State private var finished = false
     @State private var skipped = 0
@@ -154,12 +156,13 @@ struct LessonView: View {
                     } else {
                         correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(answer, phrase: phrase)
                     }
+                    store.recordPhrase(lesson: lesson, phrase: phrase, skill: kind, correct: correct, independent: !usedHint, session: practiceSession)
                     checked = true
                     if correct { store.markSkill(lesson: lesson, phrase: phrase, kind: kind); FeedbackSound.shared.play(.correct) }
                 }
             }.buttonStyle(PrimaryButton()).disabled((kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || speech.isRecording || requestingMicrophone)
             HStack {
-                Button(showTip ? "İpucunu gizle" : "Bir ipucu al") { showTip.toggle() }.padding(.vertical, 12)
+                Button(showTip ? "İpucunu gizle" : "Bir ipucu al") { showTip.toggle(); if showTip { usedHint = true } }.padding(.vertical, 12)
                 Spacer()
                 Button("Şimdilik geç") { skipped += 1; advance() }.padding(.vertical, 12)
             }.font(.subheadline)
@@ -174,7 +177,7 @@ struct LessonView: View {
         switch kind { case .reading: return "Bu ifade ne demek?"; case .listening: return "Dinle, anlamını seç."; case .writing: return "Bunu nasıl yazarsın?"; case .speaking: return "Şimdi sesli söyleyelim." }
     }
     private func advance() {
-        speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false
+        speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
         if step + 1 == total {
             // Reaching the end counts the lesson as completed. Skipped steps
             // remain unmastered because skills are only saved on a correct
@@ -276,6 +279,8 @@ struct A1ReviewSession: View {
     @State private var finished = false
     @State private var leaving = false
     @State private var targetedRetry = false
+    @EnvironmentObject private var store: LearningStore
+    @State private var practiceSession = UUID().uuidString
     @FocusState private var typing: Bool
     init(plan: ReviewPlan, save: @escaping (ReviewResult) -> Void) {
         self.plan = plan; self.save = save
@@ -361,6 +366,7 @@ struct A1ReviewSession: View {
         guard !checked else { return }
         typing = false; speech.stop()
         correct = question.kind == .writing ? AnswerChecker.accepts(answer, phrase: question.phrase) : answer == question.phrase.turkish
+        store.recordPhrase(lesson: question.lesson, phrase: question.phrase, skill: question.kind, correct: correct, independent: true, session: practiceSession)
         if correct { hits += 1 } else { missed.append(question) }
         checked = true
     }

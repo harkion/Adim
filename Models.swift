@@ -68,6 +68,61 @@ struct ProgressRecord: Codable {
     var practiceDays: Set<String> = []
     var skills: [String: Set<String>] = [:]
 }
+enum PracticeStrength { case learning, needsPractice, strong }
+
+struct PracticeEvidence: Codable, Identifiable {
+    struct Attempt: Codable {
+        let session: String
+        let correct: Bool
+        let independent: Bool
+        let date: Date
+    }
+    let id: String
+    let language: LearningLanguage
+    let label: String
+    let translation: String
+    let wordID: String?
+    let lessonID: String?
+    let skill: ExerciseKind?
+    var attempts: [Attempt] = []
+    var strength: PracticeStrength {
+        let recent = attempts.suffix(5)
+        if recent.count >= 3 && recent.suffix(3).allSatisfy({ $0.correct && $0.independent }) { return .strong }
+        if recent.filter({ !$0.correct }).count >= 3 { return .needsPractice }
+        return .learning
+    }
+    var advice: String {
+        guard let skill else { return "Önce kelimeyi dinle ve resmine bak. Sonra kartları kapatıp yeniden eşleştir." }
+        switch skill {
+        case .reading: return "İfadeyi Türkçe anlamıyla karşılaştır. Sonra anlamını kapatıp yeniden oku."
+        case .listening: return "Örneği iki kez dinle. İkinci dinleyişte kelimeleri tek tek ayırt etmeyi dene."
+        case .writing: return "Örneği oku, kapat ve hafızandan yaz. Sonra kelime sırasını ve yazımını karşılaştır."
+        case .speaking: return "Örneği dinle, kısa parçalara böl ve tekrar söyle. Ekrandaki duyulan metni de kontrol et; cihaz farklı duymuş olabilir."
+        }
+    }
+}
+
+struct PracticeHistory: Codable {
+    var items: [String: PracticeEvidence] = [:]
+    mutating func record(_ evidence: PracticeEvidence, correct: Bool, independent: Bool, session: String, date: Date = Date()) {
+        var entry = items[evidence.id] ?? evidence
+        // Only the first scored attempt per item/skill/session is evidence.
+        // Repeated taps and immediate correction must not inflate confidence.
+        guard !entry.attempts.contains(where: { $0.session == session }) else { return }
+        entry.attempts.append(.init(session: session, correct: correct, independent: independent, date: date))
+        entry.attempts = Array(entry.attempts.suffix(20))
+        items[evidence.id] = entry
+    }
+    func entries(language: LearningLanguage, strength: PracticeStrength) -> [PracticeEvidence] {
+        items.values.filter { $0.language == language && $0.strength == strength }
+            .sorted { left, right in
+                let a = left.attempts.last?.date ?? .distantPast
+                let b = right.attempts.last?.date ?? .distantPast
+                return a == b ? left.id < right.id : a > b
+            }
+    }
+}
+
 enum AnswerChecker {
     static func normalized(_ text: String) -> String {
         text.folding(options: [.caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))

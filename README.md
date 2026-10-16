@@ -119,3 +119,9 @@ Render's free instances sleep after idle periods, so the first response can be s
 ### A1 vocabulary practice (October 2026)
 
 All 250 A1 cards link to lessons in both languages. Expanded lesson matching covers each linked group in consecutive rounds of up to five pairs, each preceded by meanings and listening. Object phrases use bundled subject photos; number, maths and calendar phrases use readable text visuals. Photos cue the subject rather than depicting every sentence action or spatial relationship.
+
+## Practice feedback
+
+Gelişimim uses new on-device practice outcomes to suggest what to revisit. It keeps Dutch and English separate and distinguishes word recognition from phrase skills. At least three mistakes in the latest five separate sessions trigger practice advice; three consecutive independent first-attempt successes mark an item as stronger. Immediate retries do not inflate results, and showing a hint counts as assistance even if it is later hidden.
+
+History is stored separately from existing progress, with at most 20 outcomes per item. No raw answers or speech transcripts are stored by this feature. Feedback is deterministic and works offline; it does not call Groq.
