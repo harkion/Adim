@@ -58,14 +58,7 @@ struct GuidedLessonView: View {
                         if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
                         if stage > 0 && !matchingNow {
                             Button(passed ? "Devam edelim" : "Birlikte kontrol edelim") {
-                                if passed { advance() }
-                                else {
-                                    let answer = stage == 1 ? selected.map { words[$0] }.joined(separator: " ") : draft
-                                    passed = AnswerChecker.accepts(answer, phrase: phrase)
-                                    if stage == 2 { store.recordPhrase(lesson: lesson, phrase: phrase, skill: .writing, correct: passed, independent: !usedHint, session: practiceSession) }
-                                    feedback = passed ? "Çok güzel! Bu ifade artık biraz daha tanıdık." : "Bir daha bakalım. Acelemiz yok; istersen ipucunu aç."
-                                    if passed { speech.stop(); FeedbackSound.shared.play(.correct); if stage == 2 { store.markSkill(lesson: lesson, phrase: phrase, kind: .writing) } }
-                                }
+                                submitAnswer()
                             }.buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }
                     }
@@ -161,7 +154,7 @@ struct GuidedLessonView: View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Bu kez sen hatırla.").font(.title2.bold())
             Text("\(lesson.language.title) yaz: \(phrase.turkish)").font(.title3)
-            TextField("Hatırladığın kadarıyla…", text: $draft, axis: .vertical).lineLimit(2...6).padding(18).background(.white, in: RoundedRectangle(cornerRadius: 18)).autocorrectionDisabled().disabled(passed)
+            TextField("Hatırladığın kadarıyla…", text: $draft).lineLimit(2...6).padding(18).background(.white, in: RoundedRectangle(cornerRadius: 18)).autocorrectionDisabled().disabled(passed).submitLabel(.done).onSubmit(submitAnswer)
             Button(hint ? "İpucunu gizle" : "Resimli bir ipucu") { hint.toggle(); if hint { usedHint = true } }.padding(.vertical, 8)
             if hint { MemoryPicture(phrase: phrase); Text(phrase.target).font(.headline) }
         }
@@ -183,6 +176,17 @@ struct GuidedLessonView: View {
     private func removeWord(_ id: Int) {
         guard !passed else { return }
         selected.removeAll { $0 == id }; feedback = nil
+    }
+    private func submitAnswer() {
+        guard !(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) else { return }
+                                if passed { advance() }
+                                else {
+                                    let answer = stage == 1 ? selected.map { words[$0] }.joined(separator: " ") : draft
+                                    passed = AnswerChecker.accepts(answer, phrase: phrase)
+                                    if stage == 2 { store.recordPhrase(lesson: lesson, phrase: phrase, skill: .writing, correct: passed, independent: !usedHint, session: practiceSession) }
+                                    feedback = passed ? "Çok güzel! Bu ifade artık biraz daha tanıdık." : "Bir daha bakalım. Acelemiz yok; istersen ipucunu aç."
+                                    if passed { speech.stop(); FeedbackSound.shared.play(.correct); if stage == 2 { store.markSkill(lesson: lesson, phrase: phrase, kind: .writing) } }
+                                }
     }
     private func advance() {
         dragSession = UUID().uuidString

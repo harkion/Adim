@@ -192,11 +192,12 @@ struct TutorView: View {
                         .font(.subheadline)
                         .onChange(of: readReplies) { _, enabled in if !enabled { speech.stop() } }
                     HStack(alignment: .bottom, spacing: 10) {
-                        TextField("Türkçe sorabilirsin…", text: $draft, axis: .vertical)
+                        TextField("Türkçe sorabilirsin…", text: $draft)
                             .lineLimit(1...4).padding(.horizontal, 14).padding(.vertical, 10)
                             .frame(minHeight: scrollFocus ? 64 : 44)
                             .background(.white.opacity(reduceTransparency ? 1 : 0.45), in: RoundedRectangle(cornerRadius: 18))
                             .focused($focused).autocorrectionDisabled()
+                            .submitLabel(.send).onSubmit { if !busy && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { send(draft) } }
                             .onChange(of: draft) { _, value in if value.count > 2000 { draft = String(value.prefix(2000)) } }
                         Button { send(draft) } label: {
                             Image(systemName: "arrow.up").font(.title3.bold()).foregroundStyle(.white)

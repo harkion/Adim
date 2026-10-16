@@ -21,16 +21,18 @@ struct LessonView: View {
     @State private var introduced = false
     @State private var finished = false
     @State private var skipped = 0
+    @State private var replacements: [LessonPracticeStep] = []
     @State private var leave = false
     @State private var help = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
     @State private var showLessonCards = false
     @FocusState private var inputFocused: Bool
-    private var phrase: Phrase { lesson.phrases[lesson.practiceSteps[min(step, total - 1)].phraseIndex] }
-    private var kind: ExerciseKind { lesson.practiceSteps[min(step, total - 1)].skill ?? .reading }
+    private var phrase: Phrase { lesson.phrases[steps[min(step, total - 1)].phraseIndex] }
+    private var kind: ExerciseKind { steps[min(step, total - 1)].skill ?? .reading }
     private var introduction: Bool { teacherMode && !introduced }
-    private var total: Int { lesson.practiceSteps.count }
+    private var steps: [LessonPracticeStep] { lesson.practiceSteps + replacements }
+    private var total: Int { steps.count }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -39,13 +41,14 @@ struct LessonView: View {
                     else {
                         HStack { Text("\(lesson.level.rawValue) · \(lesson.title)").font(.subheadline); Spacer(); Text("\(step + 1) / \(total)").monospacedDigit() }.foregroundStyle(Palette.muted)
                         ProgressView(value: Double(step), total: Double(total)).tint(accent)
+                        if step >= lesson.practiceSteps.count { Text("Atladığın etkinliği tamamlayalım. Konuşma yerine yazmayı da çalışabilirsin.").font(.subheadline).foregroundStyle(Palette.muted) }
                         if LessonCards.topic(for: lesson) != nil {
                             Button { speech.stop(); showLessonCards = true } label: {
                                 Label("Kartlarla konuyu pekiştir", systemImage: "rectangle.on.rectangle")
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }.padding(16).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
                         }
-                        if lesson.practiceSteps[step].skill == nil {
+                        if steps[step].skill == nil {
                             LessonMatchingStep(words: LessonCards.words(for: lesson), language: lesson.language, onContinue: advance)
                         } else if introduction { introductionCard }
                         else { exercise.id(step).transition(.opacity.combined(with: .move(edge: .trailing))) }
@@ -120,9 +123,10 @@ struct LessonView: View {
                             }.disabled(checked && correct).accessibilityAddTraits(answer == choice ? [.isSelected] : [])
                         }
                     } else if kind == .writing {
-                        TextField("\(lesson.language.title) yaz…", text: $answer, axis: .vertical)
+                        TextField("\(lesson.language.title) yaz…", text: $answer)
                             .lineLimit(2...6).padding(16).background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
                             .autocorrectionDisabled().textInputAutocapitalization(.sentences).focused($inputFocused).disabled(checked && correct)
+                            .submitLabel(.done).onSubmit(submitAnswer)
                     } else {
                         Text("Mikrofon ve konuşma tanıma izni gerekir. Sesin, tanıma için Apple’a gönderilebilir.").font(.footnote).foregroundStyle(Palette.muted)
                         Button {
@@ -146,7 +150,20 @@ struct LessonView: View {
                     if !correct { Text(kind == .speaking ? "Telefon farklı duymuş olabilir. Örneği dinleyip tekrar dene." : "Örnek cevap: \(kind == .writing ? phrase.target : phrase.turkish)"); Text(phrase.tip) }
                 }.foregroundStyle(accent).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 20))
             }
-            Button(checked && correct ? "Devam et" : "Kontrol et") {
+            Button(checked && correct ? "Devam et" : "Kontrol et", action: submitAnswer)
+                .buttonStyle(PrimaryButton()).disabled(!canSubmit)
+            HStack {
+                Button(showTip ? "İpucunu gizle" : "Bir ipucu al") { showTip.toggle(); if showTip { usedHint = true } }.padding(.vertical, 12)
+                Spacer()
+                Button("Sonra tamamla") { if checked && correct { advance() } else { skipped += 1; replacements.append(steps[step].replacement); choiceOrders.append(lesson.phrases.map(\.turkish).shuffled()); advance() } }.padding(.vertical, 12)
+            }.font(.subheadline)
+        }
+    }
+    private var canSubmit: Bool {
+        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !requestingMicrophone
+    }
+    private func submitAnswer() {
+        guard canSubmit, !finished else { return }
                 if checked && correct { advance() }
                 else {
                     inputFocused = false
@@ -160,13 +177,6 @@ struct LessonView: View {
                     checked = true
                     if correct { store.markSkill(lesson: lesson, phrase: phrase, kind: kind); FeedbackSound.shared.play(.correct) }
                 }
-            }.buttonStyle(PrimaryButton()).disabled((kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || speech.isRecording || requestingMicrophone)
-            HStack {
-                Button(showTip ? "İpucunu gizle" : "Bir ipucu al") { showTip.toggle(); if showTip { usedHint = true } }.padding(.vertical, 12)
-                Spacer()
-                Button("Şimdilik geç") { skipped += 1; advance() }.padding(.vertical, 12)
-            }.font(.subheadline)
-        }
     }
     private var choices: [String] { choiceOrders.indices.contains(step) ? choiceOrders[step] : lesson.phrases.map(\.turkish) }
     private func reshuffleChoices() {
@@ -179,9 +189,6 @@ struct LessonView: View {
     private func advance() {
         speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
         if step + 1 == total {
-            // Reaching the end counts the lesson as completed. Skipped steps
-            // remain unmastered because skills are only saved on a correct
-            // answer, so the learner can practise them again later.
             store.finish(lesson)
             finished = true
         } else { step += 1; if kind == .reading { introduced = false } }
@@ -190,14 +197,14 @@ struct LessonView: View {
         VStack(alignment: .leading, spacing: 24) {
             CompletionCelebration()
             Text(skipped == 0 ? "Bugünkü adımın\ntamam!" : "Güzel bir çalışma oldu.").font(.system(.largeTitle, design: .rounded, weight: .bold))
-            Text(skipped == 0 ? "Kendine zaman ayırdın. Öğrendiğin her ifade yeni bir kapı açar." : "\(skipped) adımı geçtin. Ders tamamlandı; çalıştığın beceriler kaydedildi. Atladığın adımları daha sonra yeniden çalışabilirsin.").foregroundStyle(Palette.muted)
+            Text(skipped == 0 ? "Kendine zaman ayırdın. Öğrendiğin her ifade yeni bir kapı açar." : "\(skipped) adımı geçtin. Bu adımların yerine ek etkinlikleri tamamladın. Ders ve çalıştığın beceriler kaydedildi.").foregroundStyle(Palette.muted)
             Card { VStack(alignment: .leading, spacing: 14) {
                 Text("Harika gidiyorsun.").font(.headline)
                 Text("İpuçları olmadan bir ifade yazmayı denemek ister misin? Biraz daha zor olabilir.")
                 Button("Evet, deneyelim") { challenge = true }.buttonStyle(PrimaryButton())
                 Button("Bugünlük bu kadar") { dismiss() }.frame(maxWidth: .infinity).padding(12)
             } }
-            Button("Karışık tekrar yap") { lesson = lesson.reordered(); reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.frame(maxWidth: .infinity).padding(12)
+            Button("Karışık tekrar yap") { lesson = lesson.reordered(); replacements = []; reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.frame(maxWidth: .infinity).padding(12)
         }
     }
 }
@@ -213,7 +220,8 @@ struct BonusView: View {
             ScrollView { VStack(alignment: .leading, spacing: 24) {
                 Text("Küçük bir meydan okuma").font(.largeTitle.bold())
                 Text("\(language.title) yaz: \(phrase.turkish)").font(.title2)
-                TextField("Hatırladığın kadarıyla…", text: $answer, axis: .vertical).lineLimit(3...6).padding().background(.white, in: RoundedRectangle(cornerRadius: 20)).autocorrectionDisabled()
+                TextField("Hatırladığın kadarıyla…", text: $answer).lineLimit(3...6).padding().background(.white, in: RoundedRectangle(cornerRadius: 20)).autocorrectionDisabled()
+                    .submitLabel(.done).onSubmit { if !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { result = AnswerChecker.accepts(answer, phrase: phrase) } }
                 Button("Kontrol et") { result = AnswerChecker.accepts(answer, phrase: phrase) }.buttonStyle(PrimaryButton()).disabled(answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 if let result { Text(result ? "Harika! Yardımsız hatırladın." : "Bir daha deneyebilirsin. İstersen ara verip derse geri dön.").foregroundStyle(accent) }
                 Button("Bu kadar yeter") { dismiss() }.frame(maxWidth: .infinity).padding()
@@ -306,9 +314,10 @@ struct A1ReviewSession: View {
                                     Text(question.kind == .writing ? question.phrase.turkish : question.phrase.target).font(.title2.bold())
                                 }
                                 if question.kind == .writing {
-                                    TextField("\(question.lesson.language.title) yaz…", text: $answer, axis: .vertical)
+                                    TextField("\(question.lesson.language.title) yaz…", text: $answer)
                                         .lineLimit(2...5).autocorrectionDisabled().textInputAutocapitalization(.sentences)
                                         .focused($typing).disabled(checked)
+                                        .submitLabel(.done).onSubmit { if !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { check() } }
                                 } else {
                                     ForEach(choices, id: \.self) { choice in
                                         Button { answer = choice } label: {

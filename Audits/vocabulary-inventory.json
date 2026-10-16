@@ -1,0 +1,5694 @@
+{
+  "cards" : [
+    {
+      "en-GB" : "the apple",
+      "id" : "apple",
+      "level" : "A1",
+      "nl-NL" : "de appel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bread",
+      "id" : "bread",
+      "level" : "A1",
+      "nl-NL" : "het brood",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the water",
+      "id" : "water",
+      "level" : "A1",
+      "nl-NL" : "het water",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the coffee",
+      "id" : "coffee",
+      "level" : "A1",
+      "nl-NL" : "de koffie",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the house",
+      "id" : "house",
+      "level" : "A1",
+      "nl-NL" : "het huis",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the book",
+      "id" : "book",
+      "level" : "A1",
+      "nl-NL" : "het boek",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the flower",
+      "id" : "flower",
+      "level" : "A1",
+      "nl-NL" : "de bloem",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the chair",
+      "id" : "chair",
+      "level" : "A1",
+      "nl-NL" : "de stoel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cat",
+      "id" : "cat",
+      "level" : "A1",
+      "nl-NL" : "de kat",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bicycle",
+      "id" : "bicycle",
+      "level" : "A1",
+      "nl-NL" : "de fiets",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the banana",
+      "id" : "banana",
+      "level" : "A1",
+      "nl-NL" : "de banaan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the milk",
+      "id" : "milk",
+      "level" : "A1",
+      "nl-NL" : "de melk",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the egg",
+      "id" : "egg",
+      "level" : "A1",
+      "nl-NL" : "het ei",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cheese",
+      "id" : "cheese",
+      "level" : "A1",
+      "nl-NL" : "de kaas",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the tomato",
+      "id" : "tomato",
+      "level" : "A1",
+      "nl-NL" : "de tomaat",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the carrot",
+      "id" : "carrot",
+      "level" : "A1",
+      "nl-NL" : "de wortel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the dog",
+      "id" : "dog",
+      "level" : "A1",
+      "nl-NL" : "de hond",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the table",
+      "id" : "table",
+      "level" : "A1",
+      "nl-NL" : "de tafel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the door",
+      "id" : "door",
+      "level" : "A1",
+      "nl-NL" : "de deur",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the key",
+      "id" : "key",
+      "level" : "A1",
+      "nl-NL" : "de sleutel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bed",
+      "id" : "bed",
+      "level" : "A1",
+      "nl-NL" : "het bed",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bag",
+      "id" : "bag",
+      "level" : "A1",
+      "nl-NL" : "de tas",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the shoe",
+      "id" : "shoe",
+      "level" : "A1",
+      "nl-NL" : "de schoen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bus",
+      "id" : "bus",
+      "level" : "A1",
+      "nl-NL" : "de bus",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the clock",
+      "id" : "clock",
+      "level" : "A1",
+      "nl-NL" : "de klok",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the ticket",
+      "id" : "ticket",
+      "level" : "A2",
+      "nl-NL" : "het kaartje",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the station",
+      "id" : "station",
+      "level" : "A2",
+      "nl-NL" : "het station",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the umbrella",
+      "id" : "umbrella",
+      "level" : "A2",
+      "nl-NL" : "de paraplu",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the medicine",
+      "id" : "medicine",
+      "level" : "A2",
+      "nl-NL" : "het medicijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the market",
+      "id" : "market",
+      "level" : "A2",
+      "nl-NL" : "de markt",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the appointment",
+      "id" : "appointment",
+      "level" : "A2",
+      "nl-NL" : "de afspraak",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the suitcase",
+      "id" : "suitcase",
+      "level" : "A2",
+      "nl-NL" : "de koffer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to cook",
+      "id" : "cook",
+      "level" : "A2",
+      "nl-NL" : "koken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to walk",
+      "id" : "walk",
+      "level" : "A2",
+      "nl-NL" : "wandelen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the neighbor",
+      "id" : "neighbor",
+      "level" : "A2",
+      "nl-NL" : "de buur",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the journey",
+      "id" : "journey",
+      "level" : "B1",
+      "nl-NL" : "de reis",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the memory",
+      "id" : "memory",
+      "level" : "B1",
+      "nl-NL" : "de herinnering",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the goal",
+      "id" : "goal",
+      "level" : "B1",
+      "nl-NL" : "het doel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the choice",
+      "id" : "choice",
+      "level" : "B1",
+      "nl-NL" : "de keuze",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the help",
+      "id" : "help",
+      "level" : "B1",
+      "nl-NL" : "de hulp",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to repair",
+      "id" : "repair",
+      "level" : "B1",
+      "nl-NL" : "repareren",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to invite",
+      "id" : "invite",
+      "level" : "B1",
+      "nl-NL" : "uitnodigen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to compare",
+      "id" : "compare",
+      "level" : "B1",
+      "nl-NL" : "vergelijken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the worry",
+      "id" : "worry",
+      "level" : "B1",
+      "nl-NL" : "de zorg",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to celebrate",
+      "id" : "celebrate",
+      "level" : "B1",
+      "nl-NL" : "vieren",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the compromise",
+      "id" : "compromise",
+      "level" : "B2",
+      "nl-NL" : "het compromis",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the evidence",
+      "id" : "evidence",
+      "level" : "B2",
+      "nl-NL" : "het bewijs",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the consequence",
+      "id" : "consequence",
+      "level" : "B2",
+      "nl-NL" : "het gevolg",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the advantage",
+      "id" : "advantage",
+      "level" : "B2",
+      "nl-NL" : "het voordeel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the responsibility",
+      "id" : "responsibility",
+      "level" : "B2",
+      "nl-NL" : "de verantwoordelijkheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sustainability",
+      "id" : "sustainability",
+      "level" : "B2",
+      "nl-NL" : "de duurzaamheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cooperation",
+      "id" : "cooperation",
+      "level" : "B2",
+      "nl-NL" : "de samenwerking",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the perspective",
+      "id" : "perspective",
+      "level" : "B2",
+      "nl-NL" : "het perspectief",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to negotiate",
+      "id" : "negotiate",
+      "level" : "B2",
+      "nl-NL" : "onderhandelen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the obstacle",
+      "id" : "obstacle",
+      "level" : "B2",
+      "nl-NL" : "het obstakel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the nuance",
+      "id" : "nuance",
+      "level" : "C1",
+      "nl-NL" : "de nuance",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the assumption",
+      "id" : "assumption",
+      "level" : "C1",
+      "nl-NL" : "de aanname",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the contradiction",
+      "id" : "contradiction",
+      "level" : "C1",
+      "nl-NL" : "de tegenstrijdigheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the interpretation",
+      "id" : "interpretation",
+      "level" : "C1",
+      "nl-NL" : "de interpretatie",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "coherence",
+      "id" : "coherence",
+      "level" : "C1",
+      "nl-NL" : "de samenhang",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the incentive",
+      "id" : "incentive",
+      "level" : "C1",
+      "nl-NL" : "de stimulans",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "uncertainty",
+      "id" : "uncertainty",
+      "level" : "C1",
+      "nl-NL" : "de onzekerheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "credibility",
+      "id" : "credibility",
+      "level" : "C1",
+      "nl-NL" : "de geloofwaardigheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "adaptability",
+      "id" : "adaptability",
+      "level" : "C1",
+      "nl-NL" : "het aanpassingsvermogen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to weigh up",
+      "id" : "weigh",
+      "level" : "C1",
+      "nl-NL" : "afwegen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ambiguity",
+      "id" : "ambiguity",
+      "level" : "C2",
+      "nl-NL" : "de dubbelzinnigheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the paradox",
+      "id" : "paradox",
+      "level" : "C2",
+      "nl-NL" : "de paradox",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the inference",
+      "id" : "inference",
+      "level" : "C2",
+      "nl-NL" : "de gevolgtrekking",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "reconciliation",
+      "id" : "reconciliation",
+      "level" : "C2",
+      "nl-NL" : "de verzoening",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "impartiality",
+      "id" : "impartiality",
+      "level" : "C2",
+      "nl-NL" : "de onpartijdigheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "resilience",
+      "id" : "resilience",
+      "level" : "C2",
+      "nl-NL" : "de veerkracht",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "interdependence",
+      "id" : "interdependence",
+      "level" : "C2",
+      "nl-NL" : "de onderlinge afhankelijkheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "understatement",
+      "id" : "understatement",
+      "level" : "C2",
+      "nl-NL" : "het understatement",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eloquence",
+      "id" : "eloquence",
+      "level" : "C2",
+      "nl-NL" : "de welsprekendheid",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to qualify a statement",
+      "id" : "qualify",
+      "level" : "C2",
+      "nl-NL" : "nuanceren",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "one",
+      "id" : "number-1",
+      "level" : "A1",
+      "nl-NL" : "één",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "two",
+      "id" : "number-2",
+      "level" : "A1",
+      "nl-NL" : "twee",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "three",
+      "id" : "number-3",
+      "level" : "A1",
+      "nl-NL" : "drie",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "four",
+      "id" : "number-4",
+      "level" : "A1",
+      "nl-NL" : "vier",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "five",
+      "id" : "number-5",
+      "level" : "A1",
+      "nl-NL" : "vijf",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "six",
+      "id" : "number-6",
+      "level" : "A1",
+      "nl-NL" : "zes",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seven",
+      "id" : "number-7",
+      "level" : "A1",
+      "nl-NL" : "zeven",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eight",
+      "id" : "number-8",
+      "level" : "A1",
+      "nl-NL" : "acht",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "nine",
+      "id" : "number-9",
+      "level" : "A1",
+      "nl-NL" : "negen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ten",
+      "id" : "number-10",
+      "level" : "A1",
+      "nl-NL" : "tien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eleven",
+      "id" : "number-11",
+      "level" : "A1",
+      "nl-NL" : "elf",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twelve",
+      "id" : "number-12",
+      "level" : "A1",
+      "nl-NL" : "twaalf",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirteen",
+      "id" : "number-13",
+      "level" : "A1",
+      "nl-NL" : "dertien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fourteen",
+      "id" : "number-14",
+      "level" : "A1",
+      "nl-NL" : "veertien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifteen",
+      "id" : "number-15",
+      "level" : "A1",
+      "nl-NL" : "vijftien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixteen",
+      "id" : "number-16",
+      "level" : "A1",
+      "nl-NL" : "zestien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventeen",
+      "id" : "number-17",
+      "level" : "A1",
+      "nl-NL" : "zeventien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighteen",
+      "id" : "number-18",
+      "level" : "A1",
+      "nl-NL" : "achttien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "nineteen",
+      "id" : "number-19",
+      "level" : "A1",
+      "nl-NL" : "negentien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty",
+      "id" : "number-20",
+      "level" : "A1",
+      "nl-NL" : "twintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-one",
+      "id" : "number-21",
+      "level" : "A1",
+      "nl-NL" : "eenentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-two",
+      "id" : "number-22",
+      "level" : "A1",
+      "nl-NL" : "tweeëntwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-three",
+      "id" : "number-23",
+      "level" : "A1",
+      "nl-NL" : "drieëntwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-four",
+      "id" : "number-24",
+      "level" : "A1",
+      "nl-NL" : "vierentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-five",
+      "id" : "number-25",
+      "level" : "A1",
+      "nl-NL" : "vijfentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-six",
+      "id" : "number-26",
+      "level" : "A1",
+      "nl-NL" : "zesentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-seven",
+      "id" : "number-27",
+      "level" : "A1",
+      "nl-NL" : "zevenentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-eight",
+      "id" : "number-28",
+      "level" : "A1",
+      "nl-NL" : "achtentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "twenty-nine",
+      "id" : "number-29",
+      "level" : "A1",
+      "nl-NL" : "negenentwintig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty",
+      "id" : "number-30",
+      "level" : "A1",
+      "nl-NL" : "dertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-one",
+      "id" : "number-31",
+      "level" : "A1",
+      "nl-NL" : "eenendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-two",
+      "id" : "number-32",
+      "level" : "A1",
+      "nl-NL" : "tweeëndertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-three",
+      "id" : "number-33",
+      "level" : "A1",
+      "nl-NL" : "drieëndertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-four",
+      "id" : "number-34",
+      "level" : "A1",
+      "nl-NL" : "vierendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-five",
+      "id" : "number-35",
+      "level" : "A1",
+      "nl-NL" : "vijfendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-six",
+      "id" : "number-36",
+      "level" : "A1",
+      "nl-NL" : "zesendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-seven",
+      "id" : "number-37",
+      "level" : "A1",
+      "nl-NL" : "zevenendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-eight",
+      "id" : "number-38",
+      "level" : "A1",
+      "nl-NL" : "achtendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thirty-nine",
+      "id" : "number-39",
+      "level" : "A1",
+      "nl-NL" : "negenendertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty",
+      "id" : "number-40",
+      "level" : "A1",
+      "nl-NL" : "veertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-one",
+      "id" : "number-41",
+      "level" : "A1",
+      "nl-NL" : "eenenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-two",
+      "id" : "number-42",
+      "level" : "A1",
+      "nl-NL" : "tweeënveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-three",
+      "id" : "number-43",
+      "level" : "A1",
+      "nl-NL" : "drieënveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-four",
+      "id" : "number-44",
+      "level" : "A1",
+      "nl-NL" : "vierenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-five",
+      "id" : "number-45",
+      "level" : "A1",
+      "nl-NL" : "vijfenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-six",
+      "id" : "number-46",
+      "level" : "A1",
+      "nl-NL" : "zesenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-seven",
+      "id" : "number-47",
+      "level" : "A1",
+      "nl-NL" : "zevenenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-eight",
+      "id" : "number-48",
+      "level" : "A1",
+      "nl-NL" : "achtenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "forty-nine",
+      "id" : "number-49",
+      "level" : "A1",
+      "nl-NL" : "negenenveertig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty",
+      "id" : "number-50",
+      "level" : "A1",
+      "nl-NL" : "vijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-one",
+      "id" : "number-51",
+      "level" : "A1",
+      "nl-NL" : "eenenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-two",
+      "id" : "number-52",
+      "level" : "A1",
+      "nl-NL" : "tweeënvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-three",
+      "id" : "number-53",
+      "level" : "A1",
+      "nl-NL" : "drieënvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-four",
+      "id" : "number-54",
+      "level" : "A1",
+      "nl-NL" : "vierenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-five",
+      "id" : "number-55",
+      "level" : "A1",
+      "nl-NL" : "vijfenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-six",
+      "id" : "number-56",
+      "level" : "A1",
+      "nl-NL" : "zesenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-seven",
+      "id" : "number-57",
+      "level" : "A1",
+      "nl-NL" : "zevenenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-eight",
+      "id" : "number-58",
+      "level" : "A1",
+      "nl-NL" : "achtenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "fifty-nine",
+      "id" : "number-59",
+      "level" : "A1",
+      "nl-NL" : "negenenvijftig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty",
+      "id" : "number-60",
+      "level" : "A1",
+      "nl-NL" : "zestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-one",
+      "id" : "number-61",
+      "level" : "A1",
+      "nl-NL" : "eenenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-two",
+      "id" : "number-62",
+      "level" : "A1",
+      "nl-NL" : "tweeënzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-three",
+      "id" : "number-63",
+      "level" : "A1",
+      "nl-NL" : "drieënzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-four",
+      "id" : "number-64",
+      "level" : "A1",
+      "nl-NL" : "vierenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-five",
+      "id" : "number-65",
+      "level" : "A1",
+      "nl-NL" : "vijfenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-six",
+      "id" : "number-66",
+      "level" : "A1",
+      "nl-NL" : "zesenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-seven",
+      "id" : "number-67",
+      "level" : "A1",
+      "nl-NL" : "zevenenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-eight",
+      "id" : "number-68",
+      "level" : "A1",
+      "nl-NL" : "achtenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sixty-nine",
+      "id" : "number-69",
+      "level" : "A1",
+      "nl-NL" : "negenenzestig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy",
+      "id" : "number-70",
+      "level" : "A1",
+      "nl-NL" : "zeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-one",
+      "id" : "number-71",
+      "level" : "A1",
+      "nl-NL" : "eenenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-two",
+      "id" : "number-72",
+      "level" : "A1",
+      "nl-NL" : "tweeënzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-three",
+      "id" : "number-73",
+      "level" : "A1",
+      "nl-NL" : "drieënzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-four",
+      "id" : "number-74",
+      "level" : "A1",
+      "nl-NL" : "vierenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-five",
+      "id" : "number-75",
+      "level" : "A1",
+      "nl-NL" : "vijfenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-six",
+      "id" : "number-76",
+      "level" : "A1",
+      "nl-NL" : "zesenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-seven",
+      "id" : "number-77",
+      "level" : "A1",
+      "nl-NL" : "zevenenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-eight",
+      "id" : "number-78",
+      "level" : "A1",
+      "nl-NL" : "achtenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "seventy-nine",
+      "id" : "number-79",
+      "level" : "A1",
+      "nl-NL" : "negenenzeventig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty",
+      "id" : "number-80",
+      "level" : "A1",
+      "nl-NL" : "tachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-one",
+      "id" : "number-81",
+      "level" : "A1",
+      "nl-NL" : "eenentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-two",
+      "id" : "number-82",
+      "level" : "A1",
+      "nl-NL" : "tweeëntachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-three",
+      "id" : "number-83",
+      "level" : "A1",
+      "nl-NL" : "drieëntachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-four",
+      "id" : "number-84",
+      "level" : "A1",
+      "nl-NL" : "vierentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-five",
+      "id" : "number-85",
+      "level" : "A1",
+      "nl-NL" : "vijfentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-six",
+      "id" : "number-86",
+      "level" : "A1",
+      "nl-NL" : "zesentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-seven",
+      "id" : "number-87",
+      "level" : "A1",
+      "nl-NL" : "zevenentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-eight",
+      "id" : "number-88",
+      "level" : "A1",
+      "nl-NL" : "achtentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eighty-nine",
+      "id" : "number-89",
+      "level" : "A1",
+      "nl-NL" : "negenentachtig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety",
+      "id" : "number-90",
+      "level" : "A1",
+      "nl-NL" : "negentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-one",
+      "id" : "number-91",
+      "level" : "A1",
+      "nl-NL" : "eenennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-two",
+      "id" : "number-92",
+      "level" : "A1",
+      "nl-NL" : "tweeënnegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-three",
+      "id" : "number-93",
+      "level" : "A1",
+      "nl-NL" : "drieënnegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-four",
+      "id" : "number-94",
+      "level" : "A1",
+      "nl-NL" : "vierennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-five",
+      "id" : "number-95",
+      "level" : "A1",
+      "nl-NL" : "vijfennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-six",
+      "id" : "number-96",
+      "level" : "A1",
+      "nl-NL" : "zesennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-seven",
+      "id" : "number-97",
+      "level" : "A1",
+      "nl-NL" : "zevenennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-eight",
+      "id" : "number-98",
+      "level" : "A1",
+      "nl-NL" : "achtennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "ninety-nine",
+      "id" : "number-99",
+      "level" : "A1",
+      "nl-NL" : "negenennegentig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "one hundred",
+      "id" : "number-100",
+      "level" : "A1",
+      "nl-NL" : "honderd",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "not equal to",
+      "id" : "math-not-equal",
+      "level" : "A1",
+      "nl-NL" : "niet gelijk aan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "percent",
+      "id" : "math-percent",
+      "level" : "A1",
+      "nl-NL" : "procent",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "plus",
+      "id" : "math-plus",
+      "level" : "A1",
+      "nl-NL" : "plus",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "minus",
+      "id" : "math-minus",
+      "level" : "A1",
+      "nl-NL" : "min",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "times",
+      "id" : "math-times",
+      "level" : "A1",
+      "nl-NL" : "keer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "divided by",
+      "id" : "math-divide",
+      "level" : "A1",
+      "nl-NL" : "gedeeld door",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "equals",
+      "id" : "math-equals",
+      "level" : "A1",
+      "nl-NL" : "is gelijk aan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "greater than",
+      "id" : "math-greater",
+      "level" : "A1",
+      "nl-NL" : "groter dan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "less than",
+      "id" : "math-less",
+      "level" : "A1",
+      "nl-NL" : "kleiner dan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "January",
+      "id" : "month-1",
+      "level" : "A1",
+      "nl-NL" : "januari",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "February",
+      "id" : "month-2",
+      "level" : "A1",
+      "nl-NL" : "februari",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "March",
+      "id" : "month-3",
+      "level" : "A1",
+      "nl-NL" : "maart",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "April",
+      "id" : "month-4",
+      "level" : "A1",
+      "nl-NL" : "april",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "May",
+      "id" : "month-5",
+      "level" : "A1",
+      "nl-NL" : "mei",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "June",
+      "id" : "month-6",
+      "level" : "A1",
+      "nl-NL" : "juni",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "July",
+      "id" : "month-7",
+      "level" : "A1",
+      "nl-NL" : "juli",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "August",
+      "id" : "month-8",
+      "level" : "A1",
+      "nl-NL" : "augustus",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "September",
+      "id" : "month-9",
+      "level" : "A1",
+      "nl-NL" : "september",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "October",
+      "id" : "month-10",
+      "level" : "A1",
+      "nl-NL" : "oktober",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "November",
+      "id" : "month-11",
+      "level" : "A1",
+      "nl-NL" : "november",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "December",
+      "id" : "month-12",
+      "level" : "A1",
+      "nl-NL" : "december",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Monday",
+      "id" : "weekday-1",
+      "level" : "A1",
+      "nl-NL" : "maandag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Tuesday",
+      "id" : "weekday-2",
+      "level" : "A1",
+      "nl-NL" : "dinsdag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Wednesday",
+      "id" : "weekday-3",
+      "level" : "A1",
+      "nl-NL" : "woensdag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Thursday",
+      "id" : "weekday-4",
+      "level" : "A1",
+      "nl-NL" : "donderdag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Friday",
+      "id" : "weekday-5",
+      "level" : "A1",
+      "nl-NL" : "vrijdag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Saturday",
+      "id" : "weekday-6",
+      "level" : "A1",
+      "nl-NL" : "zaterdag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "Sunday",
+      "id" : "weekday-7",
+      "level" : "A1",
+      "nl-NL" : "zondag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the strawberry",
+      "id" : "strawberry",
+      "level" : "A1",
+      "nl-NL" : "de aardbei",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the orange",
+      "id" : "orange",
+      "level" : "A1",
+      "nl-NL" : "de sinaasappel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the lemon",
+      "id" : "lemon",
+      "level" : "A1",
+      "nl-NL" : "de citroen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pear",
+      "id" : "pear",
+      "level" : "A1",
+      "nl-NL" : "de peer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the peach",
+      "id" : "peach",
+      "level" : "A1",
+      "nl-NL" : "de perzik",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the apricot",
+      "id" : "apricot",
+      "level" : "A1",
+      "nl-NL" : "de abrikoos",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the plum",
+      "id" : "plum",
+      "level" : "A1",
+      "nl-NL" : "de pruim",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cherry",
+      "id" : "cherry",
+      "level" : "A1",
+      "nl-NL" : "de kers",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pineapple",
+      "id" : "pineapple",
+      "level" : "A1",
+      "nl-NL" : "de ananas",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the watermelon",
+      "id" : "watermelon",
+      "level" : "A1",
+      "nl-NL" : "de watermeloen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the melon",
+      "id" : "melon",
+      "level" : "A1",
+      "nl-NL" : "de meloen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the kiwi",
+      "id" : "kiwi",
+      "level" : "A1",
+      "nl-NL" : "de kiwi",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the mango",
+      "id" : "mango",
+      "level" : "A1",
+      "nl-NL" : "de mango",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the avocado",
+      "id" : "avocado",
+      "level" : "A1",
+      "nl-NL" : "de avocado",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pomegranate",
+      "id" : "pomegranate",
+      "level" : "A1",
+      "nl-NL" : "de granaatappel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the mandarin",
+      "id" : "mandarin",
+      "level" : "A1",
+      "nl-NL" : "de mandarijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the fig",
+      "id" : "fig",
+      "level" : "A1",
+      "nl-NL" : "de vijg",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the coconut",
+      "id" : "coconut",
+      "level" : "A1",
+      "nl-NL" : "de kokosnoot",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the raspberry",
+      "id" : "raspberry",
+      "level" : "A1",
+      "nl-NL" : "de framboos",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the blueberry",
+      "id" : "blueberry",
+      "level" : "A1",
+      "nl-NL" : "de blauwe bes",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the potato",
+      "id" : "potato",
+      "level" : "A1",
+      "nl-NL" : "de aardappel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the onion",
+      "id" : "onion",
+      "level" : "A1",
+      "nl-NL" : "de ui",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cucumber",
+      "id" : "cucumber",
+      "level" : "A1",
+      "nl-NL" : "de komkommer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bell pepper",
+      "id" : "pepper",
+      "level" : "A1",
+      "nl-NL" : "de paprika",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the aubergine",
+      "id" : "eggplant",
+      "level" : "A1",
+      "nl-NL" : "de aubergine",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the courgette",
+      "id" : "courgette",
+      "level" : "A1",
+      "nl-NL" : "de courgette",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the broccoli",
+      "id" : "broccoli",
+      "level" : "A1",
+      "nl-NL" : "de broccoli",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cauliflower",
+      "id" : "cauliflower",
+      "level" : "A1",
+      "nl-NL" : "de bloemkool",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cabbage",
+      "id" : "cabbage",
+      "level" : "A1",
+      "nl-NL" : "de kool",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the lettuce",
+      "id" : "lettuce",
+      "level" : "A1",
+      "nl-NL" : "de sla",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pumpkin",
+      "id" : "pumpkin",
+      "level" : "A1",
+      "nl-NL" : "de pompoen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the window",
+      "id" : "window",
+      "level" : "A1",
+      "nl-NL" : "het raam",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the sofa",
+      "id" : "sofa",
+      "level" : "A1",
+      "nl-NL" : "de bank",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the lamp",
+      "id" : "lamp",
+      "level" : "A1",
+      "nl-NL" : "de lamp",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the mirror",
+      "id" : "mirror",
+      "level" : "A1",
+      "nl-NL" : "de spiegel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pillow",
+      "id" : "pillow",
+      "level" : "A1",
+      "nl-NL" : "het kussen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the blanket",
+      "id" : "blanket",
+      "level" : "A1",
+      "nl-NL" : "de deken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the wardrobe",
+      "id" : "wardrobe",
+      "level" : "A1",
+      "nl-NL" : "de kledingkast",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the shelf",
+      "id" : "shelf",
+      "level" : "A1",
+      "nl-NL" : "de plank",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the carpet",
+      "id" : "carpet",
+      "level" : "A1",
+      "nl-NL" : "het tapijt",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the curtain",
+      "id" : "curtain",
+      "level" : "A1",
+      "nl-NL" : "het gordijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the plate",
+      "id" : "plate",
+      "level" : "A1",
+      "nl-NL" : "het bord",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bowl",
+      "id" : "bowl",
+      "level" : "A1",
+      "nl-NL" : "de kom",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cup",
+      "id" : "cup",
+      "level" : "A1",
+      "nl-NL" : "het kopje",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the glass",
+      "id" : "glass",
+      "level" : "A1",
+      "nl-NL" : "het glas",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the spoon",
+      "id" : "spoon",
+      "level" : "A1",
+      "nl-NL" : "de lepel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the fork",
+      "id" : "fork",
+      "level" : "A1",
+      "nl-NL" : "de vork",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the knife",
+      "id" : "knife",
+      "level" : "A1",
+      "nl-NL" : "het mes",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the frying pan",
+      "id" : "pan",
+      "level" : "A1",
+      "nl-NL" : "de koekenpan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the cooking pot",
+      "id" : "pot",
+      "level" : "A1",
+      "nl-NL" : "de pan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the fridge",
+      "id" : "fridge",
+      "level" : "A1",
+      "nl-NL" : "de koelkast",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the oven",
+      "id" : "oven",
+      "level" : "A1",
+      "nl-NL" : "de oven",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the kettle",
+      "id" : "kettle",
+      "level" : "A1",
+      "nl-NL" : "de waterkoker",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the washing machine",
+      "id" : "washing-machine",
+      "level" : "A1",
+      "nl-NL" : "de wasmachine",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the vacuum cleaner",
+      "id" : "vacuum",
+      "level" : "A1",
+      "nl-NL" : "de stofzuiger",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the broom",
+      "id" : "broom",
+      "level" : "A1",
+      "nl-NL" : "de bezem",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bucket",
+      "id" : "bucket",
+      "level" : "A1",
+      "nl-NL" : "de emmer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the soap",
+      "id" : "soap",
+      "level" : "A1",
+      "nl-NL" : "de zeep",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the towel",
+      "id" : "towel",
+      "level" : "A1",
+      "nl-NL" : "de handdoek",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the toothbrush",
+      "id" : "toothbrush",
+      "level" : "A1",
+      "nl-NL" : "de tandenborstel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the toothpaste",
+      "id" : "toothpaste",
+      "level" : "A1",
+      "nl-NL" : "de tandpasta",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the napkin",
+      "id" : "napkin",
+      "level" : "A1",
+      "nl-NL" : "het servet",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bin",
+      "id" : "bin",
+      "level" : "A1",
+      "nl-NL" : "de prullenbak",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the shirt",
+      "id" : "shirt",
+      "level" : "A1",
+      "nl-NL" : "het overhemd",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the trousers",
+      "id" : "trousers",
+      "level" : "A1",
+      "nl-NL" : "de broek",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the dress",
+      "id" : "dress",
+      "level" : "A1",
+      "nl-NL" : "de jurk",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the coat",
+      "id" : "coat",
+      "level" : "A1",
+      "nl-NL" : "de jas",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the hat",
+      "id" : "hat",
+      "level" : "A1",
+      "nl-NL" : "de hoed",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the sock",
+      "id" : "sock",
+      "level" : "A1",
+      "nl-NL" : "de sok",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the scarf",
+      "id" : "scarf",
+      "level" : "A1",
+      "nl-NL" : "de sjaal",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the phone",
+      "id" : "phone",
+      "level" : "A1",
+      "nl-NL" : "de telefoon",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the computer",
+      "id" : "computer",
+      "level" : "A1",
+      "nl-NL" : "de computer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pen",
+      "id" : "pen",
+      "level" : "A1",
+      "nl-NL" : "de pen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pencil",
+      "id" : "pencil",
+      "level" : "A1",
+      "nl-NL" : "het potlood",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the eraser",
+      "id" : "eraser",
+      "level" : "A1",
+      "nl-NL" : "de gum",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the notebook",
+      "id" : "notebook",
+      "level" : "A1",
+      "nl-NL" : "het schrift",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the scissors",
+      "id" : "scissors",
+      "level" : "A1",
+      "nl-NL" : "de schaar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the wallet",
+      "id" : "wallet",
+      "level" : "A1",
+      "nl-NL" : "de portemonnee",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the car",
+      "id" : "car",
+      "level" : "A1",
+      "nl-NL" : "de auto",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the train",
+      "id" : "train",
+      "level" : "A1",
+      "nl-NL" : "de trein",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the boat",
+      "id" : "boat",
+      "level" : "A1",
+      "nl-NL" : "de boot",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the plane",
+      "id" : "plane",
+      "level" : "A1",
+      "nl-NL" : "het vliegtuig",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the road",
+      "id" : "road",
+      "level" : "A1",
+      "nl-NL" : "de weg",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bridge",
+      "id" : "bridge",
+      "level" : "A1",
+      "nl-NL" : "de brug",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the tea",
+      "id" : "tea",
+      "level" : "A1",
+      "nl-NL" : "de thee",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the rice",
+      "id" : "rice",
+      "level" : "A1",
+      "nl-NL" : "de rijst",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pasta",
+      "id" : "pasta",
+      "level" : "A1",
+      "nl-NL" : "de pasta",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the soup",
+      "id" : "soup",
+      "level" : "A1",
+      "nl-NL" : "de soep",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the butter",
+      "id" : "butter",
+      "level" : "A1",
+      "nl-NL" : "de boter",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the honey",
+      "id" : "honey",
+      "level" : "A1",
+      "nl-NL" : "de honing",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the salt",
+      "id" : "salt",
+      "level" : "A1",
+      "nl-NL" : "het zout",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the sugar",
+      "id" : "sugar",
+      "level" : "A1",
+      "nl-NL" : "de suiker",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bread roll",
+      "id" : "bread-roll",
+      "level" : "A1",
+      "nl-NL" : "het broodje",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "spring",
+      "id" : "spring",
+      "level" : "A1",
+      "nl-NL" : "de lente",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "summer",
+      "id" : "summer",
+      "level" : "A1",
+      "nl-NL" : "de zomer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "autumn",
+      "id" : "autumn",
+      "level" : "A1",
+      "nl-NL" : "de herfst",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "winter",
+      "id" : "winter",
+      "level" : "A1",
+      "nl-NL" : "de winter",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the family",
+      "id" : "lesson-family",
+      "level" : "A1",
+      "nl-NL" : "de familie",
+      "standalone" : false
+    },
+    {
+      "en-GB" : "the mother",
+      "id" : "lesson-mother",
+      "level" : "A1",
+      "nl-NL" : "de moeder",
+      "standalone" : false
+    },
+    {
+      "en-GB" : "the brother",
+      "id" : "lesson-brother",
+      "level" : "A1",
+      "nl-NL" : "de broer",
+      "standalone" : false
+    }
+  ],
+  "lessons" : [
+    {
+      "id" : "nl-NL-0",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hallo",
+          "tip" : "Hollandacada “hallo”, günlük bir selamlaşmadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heet Ayşe",
+          "tip" : "“Ik heet …” adını söylemek için kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe gaat het?",
+          "tip" : "“Hoe gaat het?” karşındaki kişinin nasıl olduğunu sorar."
+        }
+      ],
+      "title" : "Merhaba, dünya"
+    },
+    {
+      "id" : "nl-NL-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "milk",
+        "tea"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een koffie, alstublieft",
+          "tip" : "“Alstublieft” nazik ve resmî bir “lütfen” ifadesidir."
+        },
+        {
+          "alternatives" : [
+            "Dankjewel"
+          ],
+          "target" : "Dank je wel",
+          "tip" : "“Dank je wel” günlük ve samimi bir teşekkürdür."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoeveel kost het?",
+          "tip" : "“Hoeveel” miktar sorar; “kost” fiyatla ilgilidir."
+        }
+      ],
+      "title" : "Bir kahve, lütfen"
+    },
+    {
+      "id" : "nl-NL-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is het station?",
+          "tip" : "“Waar” nerede demektir. “Het station” istasyondur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik begrijp het niet",
+          "tip" : "“Niet” cümleye olumsuz anlam katar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kunt u dat herhalen?",
+          "tip" : "“Kunt u …?” kibar bir ricaya başlamak için kullanılır."
+        }
+      ],
+      "title" : "Yolumu buluyorum"
+    },
+    {
+      "id" : "nl-NL-3",
+      "language" : "nl-NL",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik wil graag een afspraak maken",
+          "tip" : "“Ik wil graag …” isteğini nazikçe belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De supermarkt is naast de apotheek",
+          "tip" : "“Naast” yanında demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Morgen ga ik met de bus naar de markt",
+          "tip" : "Zaman ifadesi başa gelince fiil ikinci konumda kalır: “Morgen ga ik”."
+        }
+      ],
+      "title" : "Günümü planlıyorum"
+    },
+    {
+      "id" : "nl-NL-4",
+      "language" : "nl-NL",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Toen ik hier kwam, sprak ik nog geen Nederlands",
+          "tip" : "“Toen” geçmişteki belirli bir zamanı anlatır; yan cümlede fiil sona gider."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik leer Nederlands omdat ik met mijn buren wil praten",
+          "tip" : "“Omdat” neden bildirir. Bu yan cümlede “wil praten” sonda yer alır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Als het morgen mooi weer is, gaan we wandelen",
+          "tip" : "“Als” burada bir koşul kurar: eğer."
+        }
+      ],
+      "title" : "Bir anımı anlatıyorum"
+    },
+    {
+      "id" : "nl-NL-5",
+      "language" : "nl-NL",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact",
+          "tip" : "“Hoewel” karşıtlık bildirir; yan cümlede fiil sona gider."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het openbaar vervoer zou betaalbaarder moeten worden",
+          "tip" : "“Zou … moeten” bir öneri veya gereklilik ifade edebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Aan de ene kant bespaart het tijd, aan de andere kant kost het meer",
+          "tip" : "“Aan de ene kant … aan de andere kant …” iki yönü karşılaştırır."
+        }
+      ],
+      "title" : "Bence…"
+    },
+    {
+      "id" : "nl-NL-6",
+      "language" : "nl-NL",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat neemt niet weg dat er nog aanzienlijke verschillen bestaan",
+          "tip" : "“Dat neemt niet weg dat …” önceki görüşü kabul ederken bir sınırlama ekler."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De maatregel lijkt op het eerste gezicht doeltreffend",
+          "tip" : "“Op het eerste gezicht” ilk izlenimi anlatır; kesin bir yargı değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Gezien de omstandigheden lijkt enige terughoudendheid gerechtvaardigd",
+          "tip" : "“Gezien” burada “göz önüne alındığında” anlamındadır; resmî bir kullanımdır."
+        }
+      ],
+      "title" : "Satır aralarında"
+    },
+    {
+      "id" : "nl-NL-7",
+      "language" : "nl-NL",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Die redenering snijdt hout, al valt er het nodige op af te dingen",
+          "tip" : "“Hout snijden” mantıklı olmak demektir; kelimesi kelimesine çevrilmez."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven",
+          "tip" : "“Nuanceren” bir görüşe ayrıntı ve anlam farkları eklemektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal",
+          "tip" : "“Hoe … ook …” güçlü bir kabule rağmen bir sınırlama getirir."
+        }
+      ],
+      "title" : "Anlamın incelikleri"
+    },
+    {
+      "id" : "en-GB-0",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hello",
+          "tip" : "“Hello” hem günlük hem de daha resmî ortamlarda kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My name is Ayşe",
+          "tip" : "“My name is …” adını söylemek için kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How are you?",
+          "tip" : "“How are you?” karşındaki kişinin nasıl olduğunu sorar."
+        }
+      ],
+      "title" : "Merhaba, dünya"
+    },
+    {
+      "id" : "en-GB-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "milk",
+        "tea"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A coffee, please",
+          "tip" : "“Please” ricayı nazikleştirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Thank you",
+          "tip" : "“Thank you” her ortamda kullanabileceğin bir teşekkürdür."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How much is it?",
+          "tip" : "“How much” burada fiyat sorar."
+        }
+      ],
+      "title" : "Bir kahve, lütfen"
+    },
+    {
+      "id" : "en-GB-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the station?",
+          "tip" : "“Where” nerede demektir; “station” istasyondur."
+        },
+        {
+          "alternatives" : [
+            "I don't understand",
+            "I don’t understand"
+          ],
+          "target" : "I do not understand",
+          "tip" : "“Do not” fiili olumsuz yapar. Kısaltması “don’t” şeklindedir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Could you repeat that?",
+          "tip" : "“Could you …?” kibar bir ricadır."
+        }
+      ],
+      "title" : "Yolumu buluyorum"
+    },
+    {
+      "id" : "en-GB-3",
+      "language" : "en-GB",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+            "I'd like to make an appointment"
+          ],
+          "target" : "I would like to make an appointment",
+          "tip" : "“I would like …” nazik bir istek bildirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The supermarket is next to the pharmacy",
+          "tip" : "“Next to” yanında anlamına gelir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Tomorrow I am going to the market by bus",
+          "tip" : "Şimdiki zaman, burada planlanmış bir gelecek eylemini ifade eder."
+        }
+      ],
+      "title" : "Günümü planlıyorum"
+    },
+    {
+      "id" : "en-GB-4",
+      "language" : "en-GB",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "When I arrived here, I could not speak English yet",
+          "tip" : "“Could not” geçmişte bir şeyi yapamamayı belirtir."
+        },
+        {
+          "alternatives" : [
+            "I am learning English because I want to talk to my neighbors"
+          ],
+          "target" : "I am learning English because I want to talk to my neighbours",
+          "tip" : "“Because” iki düşünceyi neden-sonuç ilişkisiyle bağlar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "If the weather is nice tomorrow, we will go for a walk",
+          "tip" : "Geleceğe ilişkin bu koşulda “if” bölümünde geniş zaman kullanılır."
+        }
+      ],
+      "title" : "Bir anımı anlatıyorum"
+    },
+    {
+      "id" : "en-GB-5",
+      "language" : "en-GB",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Although online lessons are convenient, I prefer face-to-face contact",
+          "tip" : "“Although” bir karşıtlık kurar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Public transport should be more affordable",
+          "tip" : "“Should” burada bir öneri veya beklenti belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "On the one hand it saves time, on the other hand it costs more",
+          "tip" : "“On the one hand … on the other hand …” iki farklı yönü karşılaştırır."
+        }
+      ],
+      "title" : "Bence…"
+    },
+    {
+      "id" : "en-GB-6",
+      "language" : "en-GB",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That does not alter the fact that significant differences remain",
+          "tip" : "Bu yapı, önceki görüşü kabul etse de ana itirazın sürdüğünü vurgular."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The measure appears effective at first glance",
+          "tip" : "“At first glance” ilk izlenimi anlatır; ayrıntılı inceleme iddiası taşımaz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Given the circumstances, a degree of caution seems justified",
+          "tip" : "“Given” burada “göz önüne alındığında” anlamındadır."
+        }
+      ],
+      "title" : "Satır aralarında"
+    },
+    {
+      "id" : "en-GB-7",
+      "language" : "en-GB",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The argument holds water, though it is not beyond criticism",
+          "tip" : "“Hold water” bir iddianın mantıken tutarlı olması anlamındaki deyimdir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The author qualifies her argument without relinquishing its central premise",
+          "tip" : "“Qualify” burada bir iddiaya koşul veya sınırlama eklemek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Compelling though the figures may be, they do not tell the whole story",
+          "tip" : "Sıfat + “though” yapısı resmî bir karşıtlık ve vurgu oluşturur."
+        }
+      ],
+      "title" : "Anlamın incelikleri"
+    },
+    {
+      "id" : "nl-NL-unit-introductions",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "computer",
+        "bag"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kom uit Turkije.",
+          "tip" : "“Uit” bir yerden gelmeyi belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik woon hier.",
+          "tip" : "“Woon” yaşamak, “hier” burada demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "En jij?",
+          "tip" : "“Jij” samimi konuşmada “sen” demektir."
+        }
+      ],
+      "title" : "Tanışmaya devam"
+    },
+    {
+      "id" : "nl-NL-unit-cafe-order",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "milk",
+        "tea"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een thee, graag.",
+          "tip" : "“Graag” sipariş verirken nazik bir isteği belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zonder suiker, alstublieft.",
+          "tip" : "“Zonder” bir şeyin olmamasını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mag ik de rekening?",
+          "tip" : "“Mag ik” nazik bir istek başlatır."
+        }
+      ],
+      "title" : "Kafede seçim yap"
+    },
+    {
+      "id" : "nl-NL-unit-travel-ticket",
+      "language" : "nl-NL",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik wil een kaartje naar Amsterdam.",
+          "tip" : "“Een kaartje naar” gidilecek yere bilet istemeyi anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe laat vertrekt de trein?",
+          "tip" : "“Hoe laat” saati, “vertrekt” hareket etmeyi belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Moet ik overstappen?",
+          "tip" : "“Overstappen” başka bir araca geçmektir."
+        }
+      ],
+      "title" : "Trene hazırlan"
+    },
+    {
+      "id" : "nl-NL-unit-appointments",
+      "language" : "nl-NL",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kan ik mijn afspraak verzetten?",
+          "tip" : "“Verzetten” burada randevuyu başka zamana almaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Heeft u morgen tijd?",
+          "tip" : "“U” saygılı hitap, “morgen” yarın demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vrijdag past mij beter.",
+          "tip" : "“Past mij beter” bana daha uygun demektir."
+        }
+      ],
+      "title" : "Randevunu değiştir"
+    },
+    {
+      "id" : "nl-NL-unit-past-weekend",
+      "language" : "nl-NL",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Afgelopen weekend heb ik mijn buurvrouw bezocht.",
+          "tip" : "“Heb bezocht” tamamlanmış bir ziyareti anlatır; “buurvrouw” kadın komşudur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Daarna hebben we samen gewandeld.",
+          "tip" : "“Daarna” olayları sıraya koyar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoewel het regende, was het gezellig.",
+          "tip" : "“Hoewel” ile başlayan yan cümlede fiil sona gelir."
+        }
+      ],
+      "title" : "Hafta sonunu anlat"
+    },
+    {
+      "id" : "nl-NL-unit-social-plans",
+      "language" : "nl-NL",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zullen we zaterdag samen wandelen?",
+          "tip" : "“Zullen we” birlikte bir şey yapmayı önerir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kan niet, omdat ik bezoek krijg.",
+          "tip" : "“Omdat” gerekçe verir; yan cümlenin fiili sonda olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Misschien kunnen we een andere dag afspreken.",
+          "tip" : "“Misschien” öneriyi yumuşatır."
+        }
+      ],
+      "title" : "Birlikte plan yap"
+    },
+    {
+      "id" : "nl-NL-unit-transport-opinions",
+      "language" : "nl-NL",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik geef de voorkeur aan het openbaar vervoer, omdat het minder ruimte inneemt.",
+          "tip" : "“De voorkeur geven aan” bir seçeneği tercih etmektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Daar staat tegenover dat de reistijd soms langer is.",
+          "tip" : "“Daar staat tegenover dat” karşıt bir noktayı ekler."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een combinatie van fietsen en openbaar vervoer lijkt mij een goede oplossing.",
+          "tip" : "“Lijkt mij” kesinlik yerine kişisel değerlendirme sunar."
+        }
+      ],
+      "title" : "Görüşünü gerekçelendir"
+    },
+    {
+      "id" : "nl-NL-unit-respectful-disagreement",
+      "language" : "nl-NL",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik begrijp je standpunt, maar ik trek een andere conclusie.",
+          "tip" : "“Een conclusie trekken” sonuca varmak anlamında bir kalıptır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kun je toelichten waarom je dat belangrijk vindt?",
+          "tip" : "“Toelichten” bir düşünceyi ayrıntısıyla açıklamaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Misschien kunnen we een oplossing vinden die voor ons allebei werkt.",
+          "tip" : "“Allebei” iki kişinin ikisini de kapsar."
+        }
+      ],
+      "title" : "Nazikçe karşı çık"
+    },
+    {
+      "id" : "nl-NL-unit-careful-claims",
+      "language" : "nl-NL",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Voor zover ik kan beoordelen, ondersteunt het onderzoek deze conclusie slechts gedeeltelijk.",
+          "tip" : "“Voor zover” değerlendirmenin sınırını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat neemt niet weg dat de bevindingen relevant zijn.",
+          "tip" : "“Dat neemt niet weg dat” önceki çekinceye rağmen geçerli olanı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "We moeten voorkomen dat we een voorlopig resultaat als vaststaand feit presenteren.",
+          "tip" : "“Voorlopig” geçici, “vaststaand” kesinleşmiş demektir."
+        }
+      ],
+      "title" : "Kesinliği tart"
+    },
+    {
+      "id" : "nl-NL-unit-implicit-meaning",
+      "language" : "nl-NL",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zijn terughoudende reactie suggereert dat hij nog niet overtuigd is.",
+          "tip" : "“Suggereert” doğrudan söylenmeyen bir çıkarımı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.",
+          "tip" : "“Overkomen” burada karşı tarafta bir izlenim bırakmaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zou eerst navragen wat hij precies bedoelde, voordat ik er conclusies aan verbind.",
+          "tip" : "“Zou” varsayımsal yaklaşımı, “voordat” önce ilişkisini kurar."
+        }
+      ],
+      "title" : "Söylenmeyeni fark et"
+    },
+    {
+      "id" : "nl-NL-unit-source-synthesis",
+      "language" : "nl-NL",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar de ene bron de nadruk legt op efficiëntie, problematiseert de andere juist de onderliggende aannames.",
+          "tip" : "“Problematiseert” bir kabulü sorgulamaya açan akademik bir fiildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De schijnbare tegenstrijdigheid verdwijnt zodra we onderscheid maken tussen korte- en langetermijneffecten.",
+          "tip" : "“Schijnbaar” görünürde demektir; “onderscheid maken” ayrım yapmaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een overtuigende synthese doet recht aan beide perspectieven zonder hun verschillen glad te strijken.",
+          "tip" : "“Recht doen aan” hakkını vermek; “gladstrijken” burada farklılıkları örtmektir."
+        }
+      ],
+      "title" : "Kaynakları birlikte oku"
+    },
+    {
+      "id" : "nl-NL-unit-precise-reformulation",
+      "language" : "nl-NL",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd.",
+          "tip" : "“Niet zozeer … als wel …” eleştirinin asıl hedefini hassas biçimde ayırır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Anders geformuleerd: de kritiek betreft de rechtvaardiging, niet noodzakelijkerwijs het beoogde resultaat.",
+          "tip" : "“Niet noodzakelijkerwijs” zorunlu olarak öyle olmadığını vurgular."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.",
+          "tip" : "“Reduceren tot” karmaşık bir şeyi daha dar bir çerçeveye indirgemektir."
+        }
+      ],
+      "title" : "Anlamı koruyarak yeniden söyle"
+    },
+    {
+      "id" : "en-GB-unit-introductions",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "computer",
+        "bag"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I come from Turkey.",
+          "tip" : "“Come from” nereli olduğunu anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I live here.",
+          "tip" : "“Live” yaşamak, “here” burada demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "And you?",
+          "tip" : "“And you?” aynı soruyu karşındakine yöneltir."
+        }
+      ],
+      "title" : "Tanışmaya devam"
+    },
+    {
+      "id" : "en-GB-unit-cafe-order",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "milk",
+        "tea"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A tea, please.",
+          "tip" : "Siparişinin sonuna “please” ekleyebilirsin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Without sugar, please.",
+          "tip" : "“Without” bir şeyin olmamasını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Can I have the bill?",
+          "tip" : "“Can I have” bir şey isterken kullanılır."
+        }
+      ],
+      "title" : "Kafede seçim yap"
+    },
+    {
+      "id" : "en-GB-unit-travel-ticket",
+      "language" : "en-GB",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I would like a ticket to Amsterdam.",
+          "tip" : "“Would like” istekleri nazikçe ifade eder."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What time does the train leave?",
+          "tip" : "Saat sorusunda “What time” kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Do I need to change trains?",
+          "tip" : "“Change trains” bir trenden diğerine geçmektir."
+        }
+      ],
+      "title" : "Trene hazırlan"
+    },
+    {
+      "id" : "en-GB-unit-appointments",
+      "language" : "en-GB",
+      "level" : "A2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Can I reschedule my appointment?",
+          "tip" : "“Reschedule” planlanmış zamanı değiştirmektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Do you have time tomorrow?",
+          "tip" : "“Tomorrow” yarın demektir; “do” soruyu başlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Friday works better for me.",
+          "tip" : "“Works better for me” zamanın daha uygun olduğunu anlatır."
+        }
+      ],
+      "title" : "Randevunu değiştir"
+    },
+    {
+      "id" : "en-GB-unit-past-weekend",
+      "language" : "en-GB",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Last weekend I visited my neighbour.",
+          "tip" : "“Visited” geçmiş zamandır; “neighbour” cinsiyet belirtmez."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Afterwards, we went for a walk together.",
+          "tip" : "“Afterwards” sonraki olaya geçiş yapar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Although it was raining, we had a lovely time.",
+          "tip" : "“Although” beklentiye ters düşen iki durumu bağlar."
+        }
+      ],
+      "title" : "Hafta sonunu anlat"
+    },
+    {
+      "id" : "en-GB-unit-social-plans",
+      "language" : "en-GB",
+      "level" : "B1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Shall we go for a walk together on Saturday?",
+          "tip" : "“Shall we” birlikte yapılacak bir etkinliği önerir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I cannot, because I have visitors coming.",
+          "tip" : "“Because” bir kararın gerekçesini açıklar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Perhaps we could arrange another day.",
+          "tip" : "“Perhaps” ve “could” öneriyi yumuşatır."
+        }
+      ],
+      "title" : "Birlikte plan yap"
+    },
+    {
+      "id" : "en-GB-unit-transport-opinions",
+      "language" : "en-GB",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I prefer public transport because it takes up less space.",
+          "tip" : "“Take up space” yer kaplamak anlamında bir kalıptır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "On the other hand, the journey sometimes takes longer.",
+          "tip" : "“On the other hand” karşıt bir noktayı ekler."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A combination of cycling and public transport seems like a good solution to me.",
+          "tip" : "“Seems like” düşünceni kesin bir gerçek olarak sunmaz."
+        }
+      ],
+      "title" : "Görüşünü gerekçelendir"
+    },
+    {
+      "id" : "en-GB-unit-respectful-disagreement",
+      "language" : "en-GB",
+      "level" : "B2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I understand your point of view, but I draw a different conclusion.",
+          "tip" : "“Draw a conclusion” sonuca varmak anlamında bir kalıptır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Could you explain why you consider that important?",
+          "tip" : "“Consider” burada bir şeyi belirli biçimde değerlendirmektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Perhaps we can find a solution that works for both of us.",
+          "tip" : "“Both of us” ikimizi de kapsar."
+        }
+      ],
+      "title" : "Nazikçe karşı çık"
+    },
+    {
+      "id" : "en-GB-unit-careful-claims",
+      "language" : "en-GB",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "As far as I can judge, the research supports this conclusion only partially.",
+          "tip" : "“As far as I can judge” değerlendirmenin sınırını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That does not alter the fact that the findings are relevant.",
+          "tip" : "“Does not alter the fact” bir çekinceye rağmen geçerli olanı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "We must avoid presenting a preliminary result as an established fact.",
+          "tip" : "“Preliminary” ön, “established” yerleşmiş veya kesinleşmiş demektir."
+        }
+      ],
+      "title" : "Kesinliği tart"
+    },
+    {
+      "id" : "en-GB-unit-implicit-meaning",
+      "language" : "en-GB",
+      "level" : "C1",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "His reserved response suggests that he is not yet convinced.",
+          "tip" : "“Suggests” burada kesin olmayan bir çıkarımı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Depending on the context, that remark can come across as either friendly or ironic.",
+          "tip" : "“Come across as” bir izlenim bırakmak anlamındadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I would first ask what exactly he meant before drawing any conclusions.",
+          "tip" : "“Would” burada varsayımsal bir yaklaşım belirtir."
+        }
+      ],
+      "title" : "Söylenmeyeni fark et"
+    },
+    {
+      "id" : "en-GB-unit-source-synthesis",
+      "language" : "en-GB",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where one source emphasises efficiency, the other calls the underlying assumptions into question.",
+          "tip" : "“Call into question” bir kabulün geçerliliğini sorgulamaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The apparent contradiction disappears once we distinguish between short-term and long-term effects.",
+          "tip" : "“Apparent” görünürde demektir; “distinguish” ayrım yapmaktır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A convincing synthesis does justice to both perspectives without glossing over their differences.",
+          "tip" : "“Do justice to” hakkını vermek; “gloss over” üzerinde yeterince durmamaktır."
+        }
+      ],
+      "title" : "Kaynakları birlikte oku"
+    },
+    {
+      "id" : "en-GB-unit-precise-reformulation",
+      "language" : "en-GB",
+      "level" : "C2",
+      "linked" : [
+
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The author objects not so much to the proposal itself as to the unquestioning way in which it is defended.",
+          "tip" : "“Not so much … as …” eleştirinin asıl hedefini ayırır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Put differently, the criticism concerns the justification, not necessarily the intended outcome.",
+          "tip" : "“Not necessarily” kesin bir dışlama yapmadan ayrım kurar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That nuance is lost when we reduce the argument to a simple position for or against.",
+          "tip" : "“Reduce to” burada anlamı aşırı basitleştirmektir."
+        }
+      ],
+      "title" : "Anlamı koruyarak yeniden söyle"
+    },
+    {
+      "id" : "nl-NL-a1-family",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "lesson-family",
+        "lesson-mother",
+        "lesson-brother"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn familie.",
+          "tip" : "Aileden birini gösterirken bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn moeder.",
+          "tip" : "“Moeder” anne demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb een broer.",
+          "tip" : "Bir kardeşin olduğunu söylerken “Ik heb een broer” kullan."
+        }
+      ],
+      "title" : "Ailemiz"
+    },
+    {
+      "id" : "nl-NL-a1-home",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "washing-machine",
+        "bucket"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn huis.",
+          "tip" : "Evin veya bir binanın tamamını anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De keuken is klein.",
+          "tip" : "Odayı küçük ya da büyük diye tarif edebilirsin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is de badkamer?",
+          "tip" : "Banyoyu sormak için “Where is” veya “Waar is” kullan."
+        }
+      ],
+      "title" : "Evimiz"
+    },
+    {
+      "id" : "nl-NL-a1-time",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "clock",
+        "month-1",
+        "spring"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe laat is het?",
+          "tip" : "Saati sormak için bu kalıbı hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vandaag is maandag.",
+          "tip" : "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk om negen uur.",
+          "tip" : "Saat söylerken “at” veya “om” kullan."
+        }
+      ],
+      "title" : "Saat ve günler"
+    },
+    {
+      "id" : "nl-NL-a1-shopping",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "apple",
+        "tomato",
+        "carrot"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik wil appels kopen.",
+          "tip" : "Bir şeyi almak istediğini böyle söylersin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoeveel kost dit?",
+          "tip" : "Fiyat sormak için “How much” veya “Hoeveel” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat is te duur.",
+          "tip" : "Pahalı olduğunu nazikçe söyle."
+        }
+      ],
+      "title" : "Alışveriş"
+    },
+    {
+      "id" : "nl-NL-a1-directions",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "train",
+        "bus"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is de supermarkt?",
+          "tip" : "Yakındaki yeri sormak için bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ga rechtdoor.",
+          "tip" : "Düz gitmek için bu kısa komutu kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Sla linksaf.",
+          "tip" : "Sola dönmek için bu ifadeyi kullan."
+        }
+      ],
+      "title" : "Yol tarifi"
+    },
+    {
+      "id" : "nl-NL-a1-routine",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "bed",
+        "pillow",
+        "clock"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik sta om zeven uur op.",
+          "tip" : "Günlük alışkanlığını anlatırken “I” veya “Ik” ile başla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik drink koffie.",
+          "tip" : "Kahve içmek günlük rutin için güzel bir örnektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga naar huis.",
+          "tip" : "Eve gitmek için “go home” veya “naar huis” de."
+        }
+      ],
+      "title" : "Günlük rutin"
+    },
+    {
+      "id" : "nl-NL-a1-weather",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is mooi weer.",
+          "tip" : "Havanın güzel olduğunu söylemenin basit yolu."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het regent vandaag.",
+          "tip" : "Yağmuru anlatırken “It is raining” veya “Het regent” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is koud buiten.",
+          "tip" : "Dışarıdaki sıcaklığı böyle tarif edebilirsin."
+        }
+      ],
+      "title" : "Hava durumu"
+    },
+    {
+      "id" : "en-GB-a1-family",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "lesson-family",
+        "lesson-mother",
+        "lesson-brother"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my family.",
+          "tip" : "Aileden birini gösterirken bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my mother.",
+          "tip" : "“Mother” anne demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have a brother.",
+          "tip" : "Bir kardeşin olduğunu söylerken “I have a brother” kullan."
+        }
+      ],
+      "title" : "Ailemiz"
+    },
+    {
+      "id" : "en-GB-a1-home",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "glass",
+        "washing-machine",
+        "bucket"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my house.",
+          "tip" : "Evin veya bir binanın tamamını anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The kitchen is small.",
+          "tip" : "Odayı küçük ya da büyük diye tarif edebilirsin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the bathroom?",
+          "tip" : "Banyoyu sormak için “Where is” veya “Waar is” kullan."
+        }
+      ],
+      "title" : "Evimiz"
+    },
+    {
+      "id" : "en-GB-a1-time",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "clock",
+        "month-1",
+        "spring"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What time is it?",
+          "tip" : "Saati sormak için bu kalıbı hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Today is Monday.",
+          "tip" : "Bugünün gününü söylemek için “Today is” veya “Vandaag is” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work at nine o’clock.",
+          "tip" : "Saat söylerken “at” veya “om” kullan."
+        }
+      ],
+      "title" : "Saat ve günler"
+    },
+    {
+      "id" : "en-GB-a1-shopping",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "apple",
+        "tomato",
+        "carrot"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I want to buy apples.",
+          "tip" : "Bir şeyi almak istediğini böyle söylersin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How much is this?",
+          "tip" : "Fiyat sormak için “How much” veya “Hoeveel” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That is too expensive.",
+          "tip" : "Pahalı olduğunu nazikçe söyle."
+        }
+      ],
+      "title" : "Alışveriş"
+    },
+    {
+      "id" : "en-GB-a1-directions",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "train",
+        "bus"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the supermarket?",
+          "tip" : "Yakındaki yeri sormak için bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Go straight ahead.",
+          "tip" : "Düz gitmek için bu kısa komutu kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Turn left.",
+          "tip" : "Sola dönmek için bu ifadeyi kullan."
+        }
+      ],
+      "title" : "Yol tarifi"
+    },
+    {
+      "id" : "en-GB-a1-routine",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "bed",
+        "pillow",
+        "clock"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I get up at seven.",
+          "tip" : "Günlük alışkanlığını anlatırken “I” veya “Ik” ile başla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I drink coffee.",
+          "tip" : "Kahve içmek günlük rutin için güzel bir örnektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go home.",
+          "tip" : "Eve gitmek için “go home” veya “naar huis” de."
+        }
+      ],
+      "title" : "Günlük rutin"
+    },
+    {
+      "id" : "en-GB-a1-weather",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "spring",
+        "summer",
+        "winter"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The weather is nice.",
+          "tip" : "Havanın güzel olduğunu söylemenin basit yolu."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is raining today.",
+          "tip" : "Yağmuru anlatırken “It is raining” veya “Het regent” kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is cold outside.",
+          "tip" : "Dışarıdaki sıcaklığı böyle tarif edebilirsin."
+        }
+      ],
+      "title" : "Hava durumu"
+    },
+    {
+      "id" : "nl-NL-a1-numbers-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "number-1",
+        "number-2",
+        "number-3",
+        "number-4",
+        "number-5",
+        "number-6",
+        "number-7",
+        "number-8",
+        "number-9",
+        "number-10",
+        "number-11",
+        "number-12",
+        "number-13",
+        "number-14",
+        "number-15",
+        "number-16",
+        "number-17",
+        "number-18",
+        "number-19",
+        "number-20"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel van één tot twintig.",
+          "tip" : "1–20 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb twaalf appels.",
+          "tip" : "12 sayısını bir nesneyle kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twintig euro, alstublieft.",
+          "tip" : "20'yi fiyat söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 1"
+    },
+    {
+      "id" : "nl-NL-a1-numbers-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "number-21",
+        "number-22",
+        "number-23",
+        "number-24",
+        "number-25",
+        "number-26",
+        "number-27",
+        "number-28",
+        "number-29",
+        "number-30",
+        "number-31",
+        "number-32",
+        "number-33",
+        "number-34",
+        "number-35",
+        "number-36",
+        "number-37",
+        "number-38",
+        "number-39",
+        "number-40"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel van eenentwintig tot veertig.",
+          "tip" : "21–40 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vijfentwintig euro, alstublieft.",
+          "tip" : "25'i alışverişte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Veertig minuten.",
+          "tip" : "40'ı zaman söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 2"
+    },
+    {
+      "id" : "nl-NL-a1-numbers-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "number-41",
+        "number-42",
+        "number-43",
+        "number-44",
+        "number-45",
+        "number-46",
+        "number-47",
+        "number-48",
+        "number-49",
+        "number-50",
+        "number-51",
+        "number-52",
+        "number-53",
+        "number-54",
+        "number-55",
+        "number-56",
+        "number-57",
+        "number-58",
+        "number-59",
+        "number-60"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel van eenenveertig tot zestig.",
+          "tip" : "41–60 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vijftig pagina's.",
+          "tip" : "50'yi miktar söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zestig seconden.",
+          "tip" : "60'ı süre söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 3"
+    },
+    {
+      "id" : "nl-NL-a1-numbers-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "number-61",
+        "number-62",
+        "number-63",
+        "number-64",
+        "number-65",
+        "number-66",
+        "number-67",
+        "number-68",
+        "number-69",
+        "number-70",
+        "number-71",
+        "number-72",
+        "number-73",
+        "number-74",
+        "number-75",
+        "number-76",
+        "number-77",
+        "number-78",
+        "number-79",
+        "number-80"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel van eenenzestig tot tachtig.",
+          "tip" : "61–80 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zeventig punten.",
+          "tip" : "70'i puan söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Tachtig kaartjes.",
+          "tip" : "80'i sayı olarak tekrar et."
+        }
+      ],
+      "title" : "Sayılar 4"
+    },
+    {
+      "id" : "nl-NL-a1-numbers-5",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "number-81",
+        "number-82",
+        "number-83",
+        "number-84",
+        "number-85",
+        "number-86",
+        "number-87",
+        "number-88",
+        "number-89",
+        "number-90",
+        "number-91",
+        "number-92",
+        "number-93",
+        "number-94",
+        "number-95",
+        "number-96",
+        "number-97",
+        "number-98",
+        "number-99",
+        "number-100"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel van eenentachtig tot honderd.",
+          "tip" : "81–100 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Negentig jaar.",
+          "tip" : "90'ı yaş veya süre söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Honderd procent.",
+          "tip" : "100'ü tamamlanmış bir miktar olarak kullan."
+        }
+      ],
+      "title" : "Sayılar 5"
+    },
+    {
+      "id" : "nl-NL-a1-maths-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "math-plus",
+        "math-minus",
+        "math-times"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twee plus drie is vijf.",
+          "tip" : "Artı işaretini toplama için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zeven min twee is vijf.",
+          "tip" : "Eksi işaretini çıkarma için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vier keer drie is twaalf.",
+          "tip" : "Çarpı işaretini tekrar eden gruplar için kullan."
+        }
+      ],
+      "title" : "Matematik 1"
+    },
+    {
+      "id" : "nl-NL-a1-maths-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "math-divide",
+        "math-equals",
+        "math-greater",
+        "math-less",
+        "math-not-equal",
+        "math-percent"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twaalf gedeeld door drie is vier.",
+          "tip" : "Bölme işaretini eşit gruplar için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Acht is groter dan vijf.",
+          "tip" : "Büyüktür işaretini daha büyük sayıda kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Drie is kleiner dan negen.",
+          "tip" : "Küçüktür işaretini daha küçük sayıda kullan."
+        }
+      ],
+      "title" : "Matematik 2"
+    },
+    {
+      "id" : "nl-NL-a1-calendar-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "month-1",
+        "month-2",
+        "month-3",
+        "month-4",
+        "month-5",
+        "month-6"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Januari is de eerste maand.",
+          "tip" : "Ocak, yılın ilk ayıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn verjaardag is in mei.",
+          "tip" : "Bir ay içinde zamanı söylerken in kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Juni komt na mei.",
+          "tip" : "Ayları sırayla söylemeyi dene."
+        }
+      ],
+      "title" : "Aylar 1"
+    },
+    {
+      "id" : "nl-NL-a1-calendar-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "month-7",
+        "month-8",
+        "month-9",
+        "month-10",
+        "month-11",
+        "month-12"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Juli is een zomermaand.",
+          "tip" : "Temmuz yaz mevsimindedir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn vakantie is in augustus.",
+          "tip" : "Ağustosu takvimde bul."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "December is de laatste maand.",
+          "tip" : "Aralık, yılın on ikinci ayıdır."
+        }
+      ],
+      "title" : "Aylar 2"
+    },
+    {
+      "id" : "nl-NL-a1-calendar-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "weekday-1",
+        "weekday-2",
+        "weekday-3",
+        "weekday-4",
+        "weekday-5",
+        "weekday-6",
+        "weekday-7",
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vandaag is maandag.",
+          "tip" : "Bugünün gününü söylemek için Today is veya Vandaag is kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Na zaterdag komt zondag.",
+          "tip" : "Hafta günlerini sırayla tekrar et."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "In de winter is het koud.",
+          "tip" : "Mevsimleri hava durumuyla eşleştir."
+        }
+      ],
+      "title" : "Günler ve mevsimler"
+    },
+    {
+      "id" : "nl-NL-a1-household-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "house",
+        "chair",
+        "table",
+        "sofa",
+        "lamp",
+        "mirror",
+        "door",
+        "key",
+        "window",
+        "carpet",
+        "curtain"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De stoel staat aan de tafel.",
+          "tip" : "Sandalye ve masayı birlikte düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De lamp staat naast de sofa.",
+          "tip" : "Yanında anlamı için naast veya next to kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De spiegel hangt aan de muur.",
+          "tip" : "Aynayı duvarda hayal et."
+        }
+      ],
+      "title" : "Ev eşyaları 1"
+    },
+    {
+      "id" : "nl-NL-a1-household-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "plate",
+        "bowl",
+        "cup",
+        "glass",
+        "spoon",
+        "fork",
+        "knife",
+        "pan",
+        "pot",
+        "napkin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het bord ligt op de tafel.",
+          "tip" : "Tabak ve masayı mutfakta eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De lepel ligt naast de vork.",
+          "tip" : "Kaşık ve çatalı birlikte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het glas staat naast de kom.",
+          "tip" : "Bardak ve kaseyi masada hayal et."
+        }
+      ],
+      "title" : "Ev eşyaları 2"
+    },
+    {
+      "id" : "nl-NL-a1-household-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "bed",
+        "pillow",
+        "blanket",
+        "washing-machine",
+        "bucket",
+        "soap",
+        "towel",
+        "vacuum",
+        "broom",
+        "toothbrush",
+        "toothpaste",
+        "bin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn bed is zacht.",
+          "tip" : "Bed veya bed kelimesini yatağınla eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik slaap onder een deken.",
+          "tip" : "Battaniyeyi yatağın üzerinde düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn kussen ligt op het bed.",
+          "tip" : "Yastık ve yatağı birlikte tekrar et."
+        }
+      ],
+      "title" : "Ev eşyaları 3"
+    },
+    {
+      "id" : "nl-NL-a1-household-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "fridge",
+        "oven",
+        "kettle",
+        "wardrobe",
+        "shelf",
+        "book"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De melk staat in de koelkast.",
+          "tip" : "Sütü buzdolabında sakladığını düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De oven is warm.",
+          "tip" : "Fırını yemek pişirmekle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De waterkoker maakt heet water.",
+          "tip" : "Su ısıtıcısını çay hazırlamakla eşleştir."
+        }
+      ],
+      "title" : "Ev eşyaları 4"
+    },
+    {
+      "id" : "nl-NL-a1-produce-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "apple",
+        "banana",
+        "strawberry",
+        "orange",
+        "lemon",
+        "pear",
+        "peach",
+        "apricot",
+        "plum",
+        "cherry",
+        "pineapple",
+        "watermelon",
+        "melon",
+        "kiwi",
+        "mango",
+        "avocado",
+        "pomegranate",
+        "mandarin",
+        "fig",
+        "coconut",
+        "raspberry",
+        "blueberry"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik eet een appel.",
+          "tip" : "Elmayı yediğin bir anı düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De banaan is geel.",
+          "tip" : "Muzun rengini ve kelimesini birlikte hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De aardbei is zoet.",
+          "tip" : "Çileği tatlı tadıyla eşleştir."
+        }
+      ],
+      "title" : "Meyveler"
+    },
+    {
+      "id" : "nl-NL-a1-produce-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "tomato",
+        "carrot",
+        "potato",
+        "onion",
+        "cucumber",
+        "pepper",
+        "eggplant",
+        "courgette",
+        "broccoli",
+        "cauliflower",
+        "cabbage",
+        "lettuce",
+        "pumpkin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De tomaat is rood.",
+          "tip" : "Domatesi kırmızı rengiyle hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik snijd een wortel.",
+          "tip" : "Havucu yemek hazırlarken düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De komkommer is groen.",
+          "tip" : "Salatalığı yeşil rengiyle eşleştir."
+        }
+      ],
+      "title" : "Sebzeler"
+    },
+    {
+      "id" : "nl-NL-a1-everyday-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "shirt",
+        "trousers",
+        "dress",
+        "coat",
+        "hat",
+        "sock",
+        "scarf",
+        "shoe",
+        "wallet"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik draag een shirt.",
+          "tip" : "Üzerindeki gömleği düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn broek is blauw.",
+          "tip" : "Pantolonu mavi rengiyle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zoek mijn jas.",
+          "tip" : "Paltoyu dışarı çıkarken hatırla."
+        }
+      ],
+      "title" : "Günlük yaşam 1"
+    },
+    {
+      "id" : "nl-NL-a1-everyday-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "bread",
+        "tea",
+        "rice",
+        "pasta",
+        "soup",
+        "butter",
+        "honey",
+        "salt",
+        "sugar",
+        "milk",
+        "egg",
+        "water",
+        "coffee",
+        "cheese",
+        "bread-roll"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik eet brood.",
+          "tip" : "Ekmeği kahvaltıyla eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik drink thee.",
+          "tip" : "Çayı bir fincanla düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kook rijst.",
+          "tip" : "Pirinci mutfakta pişirirken düşün."
+        }
+      ],
+      "title" : "Günlük yaşam 2"
+    },
+    {
+      "id" : "nl-NL-a1-everyday-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "car",
+        "bicycle",
+        "train",
+        "boat",
+        "plane",
+        "bus",
+        "road",
+        "bridge"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga met de fiets.",
+          "tip" : "Bisikletle kısa bir yolculuk düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De trein vertrekt om acht uur.",
+          "tip" : "Treni bir saatle birlikte hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik neem de bus.",
+          "tip" : "Otobüse binerken bu cümleyi kullan."
+        }
+      ],
+      "title" : "Günlük yaşam 3"
+    },
+    {
+      "id" : "nl-NL-a1-everyday-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "computer",
+        "pen",
+        "pencil",
+        "notebook",
+        "eraser",
+        "scissors"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik bel met mijn telefoon.",
+          "tip" : "Telefonu arama eylemiyle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk op de computer.",
+          "tip" : "Bilgisayarı günlük çalışma ile eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik schrijf met een pen.",
+          "tip" : "Kalemi yazma eylemiyle eşleştir."
+        }
+      ],
+      "title" : "Günlük yaşam 4"
+    },
+    {
+      "id" : "nl-NL-a1-everyday-5",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "cat",
+        "dog",
+        "flower"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb een kat.",
+          "tip" : "Evcil hayvanını tanıtırken bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De hond speelt.",
+          "tip" : "Oynayan bir köpeği düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik geef de bloem water.",
+          "tip" : "Çiçeğe su verirken bu cümleyi söyle."
+        }
+      ],
+      "title" : "Günlük yaşam 5"
+    },
+    {
+      "id" : "en-GB-a1-numbers-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "number-1",
+        "number-2",
+        "number-3",
+        "number-4",
+        "number-5",
+        "number-6",
+        "number-7",
+        "number-8",
+        "number-9",
+        "number-10",
+        "number-11",
+        "number-12",
+        "number-13",
+        "number-14",
+        "number-15",
+        "number-16",
+        "number-17",
+        "number-18",
+        "number-19",
+        "number-20"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count from one to twenty.",
+          "tip" : "1–20 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have twelve apples.",
+          "tip" : "12 sayısını bir nesneyle kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twenty euros, please.",
+          "tip" : "20'yi fiyat söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 1"
+    },
+    {
+      "id" : "en-GB-a1-numbers-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "number-21",
+        "number-22",
+        "number-23",
+        "number-24",
+        "number-25",
+        "number-26",
+        "number-27",
+        "number-28",
+        "number-29",
+        "number-30",
+        "number-31",
+        "number-32",
+        "number-33",
+        "number-34",
+        "number-35",
+        "number-36",
+        "number-37",
+        "number-38",
+        "number-39",
+        "number-40"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count from twenty-one to forty.",
+          "tip" : "21–40 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twenty-five euros, please.",
+          "tip" : "25'i alışverişte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Forty minutes.",
+          "tip" : "40'ı zaman söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 2"
+    },
+    {
+      "id" : "en-GB-a1-numbers-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "number-41",
+        "number-42",
+        "number-43",
+        "number-44",
+        "number-45",
+        "number-46",
+        "number-47",
+        "number-48",
+        "number-49",
+        "number-50",
+        "number-51",
+        "number-52",
+        "number-53",
+        "number-54",
+        "number-55",
+        "number-56",
+        "number-57",
+        "number-58",
+        "number-59",
+        "number-60"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count from forty-one to sixty.",
+          "tip" : "41–60 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Fifty pages.",
+          "tip" : "50'yi miktar söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Sixty seconds.",
+          "tip" : "60'ı süre söylerken kullan."
+        }
+      ],
+      "title" : "Sayılar 3"
+    },
+    {
+      "id" : "en-GB-a1-numbers-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "number-61",
+        "number-62",
+        "number-63",
+        "number-64",
+        "number-65",
+        "number-66",
+        "number-67",
+        "number-68",
+        "number-69",
+        "number-70",
+        "number-71",
+        "number-72",
+        "number-73",
+        "number-74",
+        "number-75",
+        "number-76",
+        "number-77",
+        "number-78",
+        "number-79",
+        "number-80"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count from sixty-one to eighty.",
+          "tip" : "61–80 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Seventy points.",
+          "tip" : "70'i puan söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eighty tickets.",
+          "tip" : "80'i sayı olarak tekrar et."
+        }
+      ],
+      "title" : "Sayılar 4"
+    },
+    {
+      "id" : "en-GB-a1-numbers-5",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "number-81",
+        "number-82",
+        "number-83",
+        "number-84",
+        "number-85",
+        "number-86",
+        "number-87",
+        "number-88",
+        "number-89",
+        "number-90",
+        "number-91",
+        "number-92",
+        "number-93",
+        "number-94",
+        "number-95",
+        "number-96",
+        "number-97",
+        "number-98",
+        "number-99",
+        "number-100"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count from eighty-one to one hundred.",
+          "tip" : "81–100 aralığını yüksek sesle say."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ninety years.",
+          "tip" : "90'ı yaş veya süre söylerken kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "One hundred percent.",
+          "tip" : "100'ü tamamlanmış bir miktar olarak kullan."
+        }
+      ],
+      "title" : "Sayılar 5"
+    },
+    {
+      "id" : "en-GB-a1-maths-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "math-plus",
+        "math-minus",
+        "math-times"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Two plus three is five.",
+          "tip" : "Artı işaretini toplama için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Seven minus two is five.",
+          "tip" : "Eksi işaretini çıkarma için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Four times three is twelve.",
+          "tip" : "Çarpı işaretini tekrar eden gruplar için kullan."
+        }
+      ],
+      "title" : "Matematik 1"
+    },
+    {
+      "id" : "en-GB-a1-maths-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "math-divide",
+        "math-equals",
+        "math-greater",
+        "math-less",
+        "math-not-equal",
+        "math-percent"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twelve divided by three is four.",
+          "tip" : "Bölme işaretini eşit gruplar için kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eight is greater than five.",
+          "tip" : "Büyüktür işaretini daha büyük sayıda kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Three is less than nine.",
+          "tip" : "Küçüktür işaretini daha küçük sayıda kullan."
+        }
+      ],
+      "title" : "Matematik 2"
+    },
+    {
+      "id" : "en-GB-a1-calendar-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "month-1",
+        "month-2",
+        "month-3",
+        "month-4",
+        "month-5",
+        "month-6"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "January is the first month.",
+          "tip" : "Ocak, yılın ilk ayıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My birthday is in May.",
+          "tip" : "Bir ay içinde zamanı söylerken in kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "June comes after May.",
+          "tip" : "Ayları sırayla söylemeyi dene."
+        }
+      ],
+      "title" : "Aylar 1"
+    },
+    {
+      "id" : "en-GB-a1-calendar-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "month-7",
+        "month-8",
+        "month-9",
+        "month-10",
+        "month-11",
+        "month-12"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "July is a summer month.",
+          "tip" : "Temmuz yaz mevsimindedir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My holiday is in August.",
+          "tip" : "Ağustosu takvimde bul."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "December is the last month.",
+          "tip" : "Aralık, yılın on ikinci ayıdır."
+        }
+      ],
+      "title" : "Aylar 2"
+    },
+    {
+      "id" : "en-GB-a1-calendar-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "weekday-1",
+        "weekday-2",
+        "weekday-3",
+        "weekday-4",
+        "weekday-5",
+        "weekday-6",
+        "weekday-7",
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Today is Monday.",
+          "tip" : "Bugünün gününü söylemek için Today is veya Vandaag is kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Sunday comes after Saturday.",
+          "tip" : "Hafta günlerini sırayla tekrar et."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is cold in winter.",
+          "tip" : "Mevsimleri hava durumuyla eşleştir."
+        }
+      ],
+      "title" : "Günler ve mevsimler"
+    },
+    {
+      "id" : "en-GB-a1-household-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "house",
+        "chair",
+        "table",
+        "sofa",
+        "lamp",
+        "mirror",
+        "door",
+        "key",
+        "window",
+        "carpet",
+        "curtain"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The chair is by the table.",
+          "tip" : "Sandalye ve masayı birlikte düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The lamp is next to the sofa.",
+          "tip" : "Yanında anlamı için naast veya next to kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The mirror hangs on the wall.",
+          "tip" : "Aynayı duvarda hayal et."
+        }
+      ],
+      "title" : "Ev eşyaları 1"
+    },
+    {
+      "id" : "en-GB-a1-household-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "plate",
+        "bowl",
+        "cup",
+        "glass",
+        "spoon",
+        "fork",
+        "knife",
+        "pan",
+        "pot",
+        "napkin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The plate is on the table.",
+          "tip" : "Tabak ve masayı mutfakta eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The spoon is next to the fork.",
+          "tip" : "Kaşık ve çatalı birlikte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The glass is next to the bowl.",
+          "tip" : "Bardak ve kaseyi masada hayal et."
+        }
+      ],
+      "title" : "Ev eşyaları 2"
+    },
+    {
+      "id" : "en-GB-a1-household-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "bed",
+        "pillow",
+        "blanket",
+        "washing-machine",
+        "bucket",
+        "soap",
+        "towel",
+        "vacuum",
+        "broom",
+        "toothbrush",
+        "toothpaste",
+        "bin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My bed is soft.",
+          "tip" : "Bed veya bed kelimesini yatağınla eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I sleep under a blanket.",
+          "tip" : "Battaniyeyi yatağın üzerinde düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My pillow is on the bed.",
+          "tip" : "Yastık ve yatağı birlikte tekrar et."
+        }
+      ],
+      "title" : "Ev eşyaları 3"
+    },
+    {
+      "id" : "en-GB-a1-household-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "fridge",
+        "oven",
+        "kettle",
+        "wardrobe",
+        "shelf",
+        "book"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The milk is in the fridge.",
+          "tip" : "Sütü buzdolabında sakladığını düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The oven is warm.",
+          "tip" : "Fırını yemek pişirmekle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The kettle makes hot water.",
+          "tip" : "Su ısıtıcısını çay hazırlamakla eşleştir."
+        }
+      ],
+      "title" : "Ev eşyaları 4"
+    },
+    {
+      "id" : "en-GB-a1-produce-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "apple",
+        "banana",
+        "strawberry",
+        "orange",
+        "lemon",
+        "pear",
+        "peach",
+        "apricot",
+        "plum",
+        "cherry",
+        "pineapple",
+        "watermelon",
+        "melon",
+        "kiwi",
+        "mango",
+        "avocado",
+        "pomegranate",
+        "mandarin",
+        "fig",
+        "coconut",
+        "raspberry",
+        "blueberry"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I eat an apple.",
+          "tip" : "Elmayı yediğin bir anı düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The banana is yellow.",
+          "tip" : "Muzun rengini ve kelimesini birlikte hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The strawberry is sweet.",
+          "tip" : "Çileği tatlı tadıyla eşleştir."
+        }
+      ],
+      "title" : "Meyveler"
+    },
+    {
+      "id" : "en-GB-a1-produce-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "tomato",
+        "carrot",
+        "potato",
+        "onion",
+        "cucumber",
+        "pepper",
+        "eggplant",
+        "courgette",
+        "broccoli",
+        "cauliflower",
+        "cabbage",
+        "lettuce",
+        "pumpkin"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The tomato is red.",
+          "tip" : "Domatesi kırmızı rengiyle hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I cut a carrot.",
+          "tip" : "Havucu yemek hazırlarken düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The cucumber is green.",
+          "tip" : "Salatalığı yeşil rengiyle eşleştir."
+        }
+      ],
+      "title" : "Sebzeler"
+    },
+    {
+      "id" : "en-GB-a1-everyday-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "shirt",
+        "trousers",
+        "dress",
+        "coat",
+        "hat",
+        "sock",
+        "scarf",
+        "shoe",
+        "wallet"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I wear a shirt.",
+          "tip" : "Üzerindeki gömleği düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My trousers are blue.",
+          "tip" : "Pantolonu mavi rengiyle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I look for my coat.",
+          "tip" : "Paltoyu dışarı çıkarken hatırla."
+        }
+      ],
+      "title" : "Günlük yaşam 1"
+    },
+    {
+      "id" : "en-GB-a1-everyday-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "bread",
+        "tea",
+        "rice",
+        "pasta",
+        "soup",
+        "butter",
+        "honey",
+        "salt",
+        "sugar",
+        "milk",
+        "egg",
+        "water",
+        "coffee",
+        "cheese",
+        "bread-roll"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I eat bread.",
+          "tip" : "Ekmeği kahvaltıyla eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I drink tea.",
+          "tip" : "Çayı bir fincanla düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I cook rice.",
+          "tip" : "Pirinci mutfakta pişirirken düşün."
+        }
+      ],
+      "title" : "Günlük yaşam 2"
+    },
+    {
+      "id" : "en-GB-a1-everyday-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "car",
+        "bicycle",
+        "train",
+        "boat",
+        "plane",
+        "bus",
+        "road",
+        "bridge"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go by bicycle.",
+          "tip" : "Bisikletle kısa bir yolculuk düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The train leaves at eight.",
+          "tip" : "Treni bir saatle birlikte hatırla."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I take the bus.",
+          "tip" : "Otobüse binerken bu cümleyi kullan."
+        }
+      ],
+      "title" : "Günlük yaşam 3"
+    },
+    {
+      "id" : "en-GB-a1-everyday-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "phone",
+        "computer",
+        "pen",
+        "pencil",
+        "notebook",
+        "eraser",
+        "scissors"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I call with my phone.",
+          "tip" : "Telefonu arama eylemiyle eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work on the computer.",
+          "tip" : "Bilgisayarı günlük çalışma ile eşleştir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I write with a pen.",
+          "tip" : "Kalemi yazma eylemiyle eşleştir."
+        }
+      ],
+      "title" : "Günlük yaşam 4"
+    },
+    {
+      "id" : "en-GB-a1-everyday-5",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "cat",
+        "dog",
+        "flower"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have a cat.",
+          "tip" : "Evcil hayvanını tanıtırken bu cümleyi kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The dog is playing.",
+          "tip" : "Oynayan bir köpeği düşün."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I water the flower.",
+          "tip" : "Çiçeğe su verirken bu cümleyi söyle."
+        }
+      ],
+      "title" : "Günlük yaşam 5"
+    }
+  ]
+}

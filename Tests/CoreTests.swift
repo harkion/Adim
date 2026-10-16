@@ -274,6 +274,11 @@ import Foundation
         precondition(progress.completed.count == 1)
         let restored = try JSONDecoder().decode(ProgressRecord.self, from: JSONEncoder().encode(progress))
         precondition(restored.completed == progress.completed)
+        let skippedSpeaking = LessonPracticeStep(phraseIndex: 2, skill: .speaking).replacement
+        precondition(skippedSpeaking.phraseIndex == 2 && skippedSpeaking.skill == .writing)
+        for skill in [ExerciseKind.reading, .listening, .writing] {
+            precondition(LessonPracticeStep(phraseIndex: 1, skill: skill).replacement.skill == skill)
+        }
         var history = PracticeHistory()
         let evidence = PracticeEvidence(id: "nl:apple", language: .dutch, label: "de appel", translation: "elma", wordID: "apple", lessonID: nil, skill: nil)
         precondition(evidence.strength == .learning)

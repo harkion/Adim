@@ -1,3 +1,9 @@
+# 2026-10-16 — Keyboard submission and deferred lesson activities
+
+- Enter checks typed answers in lessons, guided recall, bonus activities and reviews, and sends teacher-chat messages. Empty answers remain blocked.
+- Skipped lesson activities return at the end before completion. Speaking can be replaced with writing, without awarding speaking mastery.
+- Repeatedly deferring an activity keeps the lesson open; learners can still take a break without marking it complete.
+
 # 2026-10-16 — Practice feedback in Gelişimim
 
 - Record new phrase exercises and word matching locally, separately for Dutch and English.

@@ -651,7 +651,10 @@ enum A1Expansion {
 }
 struct LessonPracticeStep {
     let phraseIndex: Int
-    let skill: ExerciseKind? // nil is one three-pair matching step
+    let skill: ExerciseKind? // nil is a matching step
+    var replacement: LessonPracticeStep {
+        LessonPracticeStep(phraseIndex: phraseIndex, skill: skill == .speaking ? .writing : skill)
+    }
 }
 extension Lesson {
     var practiceSteps: [LessonPracticeStep] {
