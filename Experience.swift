@@ -151,3 +151,70 @@ private struct LearningWidth: ViewModifier {
 extension View {
     func learningWidth() -> some View { modifier(LearningWidth()) }
 }
+
+
+struct CharacterAvatar: View {
+    let character: StoryCharacter
+    var size: CGFloat = 76
+    var body: some View {
+        Group {
+            if character == .filiz { Mascot(size: size) }
+            else {
+                Image("character-" + character.rawValue).resizable().scaledToFit()
+                    .padding(4).frame(width: size, height: size)
+                    .background(Palette.green.opacity(0.08), in: Circle()).clipShape(Circle())
+            }
+        }.accessibilityLabel(character.name)
+    }
+}
+struct StoryCastView: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Text("Filiz ve arkadaşları").font(.largeTitle.bold())
+                Text("Filiz’le öğrenirken aynı mahallede küçük hikâyelere katılacağız. Her derste yeni bir kelime, tanıdık bir yüz.").foregroundStyle(Palette.muted)
+                ForEach(StoryCharacter.allCases) { character in
+                    Card {
+                        VStack(alignment: .leading, spacing: 14) {
+                            HStack {
+                                CharacterAvatar(character: character)
+                                VStack(alignment: .leading) {
+                                    Text(character.name).font(.title2.bold())
+                                    Text(character.role).foregroundStyle(Palette.green)
+                                }
+                            }
+                            Text(character.story)
+                        }
+                    }
+                }
+                Text("Filiz her zaman öğretmenin. Arkadaşlarımız örneklerde yer alır; yeni bir konuyu öğrenmek için hikâyeyi ezberlemen gerekmez.").font(.footnote).foregroundStyle(Palette.muted)
+            }.padding(24).learningWidth()
+        }.background(Palette.cream).navigationTitle("Arkadaşlarımız").navigationBarTitleDisplayMode(.inline)
+    }
+}
+struct LessonCastIntro: View {
+    let lesson: Lesson
+    @State private var showingCast = false
+    var body: some View {
+        if !StoryCharacter.guests(for: lesson).isEmpty {
+            Button { showingCast = true } label: {
+                HStack(spacing: 12) {
+                    ForEach(StoryCharacter.guests(for: lesson)) { character in
+                        CharacterAvatar(character: character, size: 44)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Bu derste Filiz’le birlikte").font(.caption).foregroundStyle(Palette.muted)
+                        Text(StoryCharacter.guests(for: lesson).map(\.name).joined(separator: ", ")).font(.headline)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                }.padding(12).background(Palette.green.opacity(0.06), in: RoundedRectangle(cornerRadius: 18))
+            }.buttonStyle(.plain)
+            .sheet(isPresented: $showingCast) {
+                NavigationStack {
+                    StoryCastView().toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { showingCast = false } } }
+                }
+            }
+        }
+    }
+}

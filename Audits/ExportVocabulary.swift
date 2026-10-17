@@ -2,7 +2,7 @@ import Foundation
 @main struct Export {
  static func main() throws {
  let base = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: URL(fileURLWithPath: "curriculum.json")))
- let lessons = base + A1Expansion.lessons
+ let lessons = A1Foundations.lessons + base + A1Expansion.lessons
  var cards = PictureWords.all
  for lesson in lessons { for word in LessonCards.words(for: lesson) where !cards.contains(where: {$0.id == word.id}) { cards.append(word) } }
  let payload: [String: Any] = [

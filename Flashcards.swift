@@ -34,7 +34,7 @@ struct FlashcardsView: View {
         let base = level == .a1 ? A1Vocabulary.deck(topic: topic, numberGroup: numberGroup) : PictureWords.deck(level)
         guard let lessonCardIDs, topic == lessonTopic else { return base }
         let selected = Set(lessonCardIDs)
-        return base.filter { selected.contains($0.id) }
+        return PictureWords.deck(level).filter { selected.contains($0.id) }
     }
 
     private var ready: [PictureWord] { deck.filter { $0.face != nil || CardArtwork.image($0) != nil } }
@@ -519,7 +519,7 @@ struct LessonMatchingStep: View {
             if rounds.count > 1 {
                 Text("Kelime grubu \(roundIndex + 1) / \(rounds.count)").font(.subheadline).foregroundStyle(Palette.muted)
             }
-            Text(studying ? "Önce bu konunun kelimelerini tanıyalım." : "Resmi ve kelimeyi eşleştir.").font(.title2.bold())
+            Text(studying ? "Önce bu konunun kelimelerini tanıyalım." : "Görseli veya anlamı kelimeyle eşleştir.").font(.title2.bold())
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 16)], spacing: 16) {
                 if studying {
                     ForEach(currentWords) { word in
@@ -527,6 +527,7 @@ struct LessonMatchingStep: View {
                             picture(word)
                             Text(word.word(language)).font(.headline)
                             Text(word.turkish).foregroundStyle(Palette.muted)
+                            if word.id.hasPrefix("foundation-") { Text(word.cue).font(.footnote).foregroundStyle(Palette.muted) }
                             Button("Dinle") { speech.speak(word.word(language), language: language) }
                         }.padding(16).frame(maxWidth: .infinity).background(.white, in: RoundedRectangle(cornerRadius: 20))
                     }

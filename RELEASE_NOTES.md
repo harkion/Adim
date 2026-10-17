@@ -1,3 +1,38 @@
+# 2026-10-17 — A1 everyday language and grammar coverage
+
+- Add 111 meaning/context cards and 37 introductory lessons per language for everyday verbs, descriptions, time, questions, articles, negatives, requests, pronouns and family.
+- Introduce meanings and usage before exercises in both standard and guided lessons.
+- Add the Aile flashcard filter with nine cards, including three existing family cards promoted with stable IDs.
+- Correct older lesson-card connections and preserve mixed-topic vocabulary when opening a lesson's card set.
+- A1 now has 396 cards and 80 lessons per language. Every A1 card is linked to a lesson in each language.
+- The lexical audit has no unresolved A1 vocabulary, grammar or later-level-card gaps in the current lesson text. Explicit contextual grammar and phrase components remain separately traceable; this is not a claim of full CEFR curriculum certification.
+- Validation: Foundation core checks and Swift syntax parsing; live Simulator/UI validation remains outstanding due to the local toolchain issue.
+
+# 2026-10-17 — Clear teacher identity and cast entry
+
+- Replace the small cast link with a full-width portrait card below the teacher shortcut.
+- Keep Filiz visibly leading the teacher example card, including when the page header scrolls away.
+- Display guest portraits as small labelled examples instead of large teacher-like portraits.
+- Restore the greeting lesson as the default A1 teacher topic; foundation ordering no longer silently changes that default.
+
+# 2026-10-17 — Filiz and friends
+
+- Preserve Filiz as the main teacher; add reference-matched Ayşe and Eren avatars and a new Misket avatar.
+- Add an accessible cast page from Learn and guest introductions in relevant standard/guided lessons.
+- Use the correct portraits in the he/she introduction examples; keep grammar meanings explicit.
+- Continue vocabulary remediation with nine action cards and three lessons per language, introduced before production exercises.
+- Add a dedicated foundation-card filter. Document visual identity, relationships, teaching constraints and generation prompts in CHARACTER_GUIDE.md.
+- Current total: 282 A1 cards and 43 A1 lessons per language. Remaining vocabulary audit gaps are still tracked.
+
+# 2026-10-17 — First A1 foundation sequence
+
+- Add 21 meaning/context cards and seven introductory lessons per language: people, groups/object pronouns, be, have, requests, location and home/café vocabulary.
+- Introduce recurring learners Ayşe and Eren and their cat Misket in text examples.
+- Teach foundation card meanings before reading/listening/writing/speaking exercises.
+- Move station and ticket to A1 without changing IDs, and link them to the station lesson.
+- Add bill, sugar, without and please to café matching.
+- This is the first audit-remediation batch, not completion of the A1–C2 vocabulary audit. New cards use explicit context text, not newly commissioned character artwork.
+
 # 2026-10-16 — Keyboard submission and deferred lesson activities
 
 - Enter checks typed answers in lessons, guided recall, bonus activities and reviews, and sends teacher-chat messages. Empty answers remain blocked.

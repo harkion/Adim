@@ -108,7 +108,11 @@ struct TutorView: View {
     private var language: LearningLanguage { contextLanguage ?? store.language }
     private var level: CEFR { contextLevel ?? store.level }
     private var availableLessons: [Lesson] { Curriculum.lessons.filter { $0.language == language && $0.level == level } }
-    private var activeLesson: Lesson { availableLessons.first { $0.id == lessonID } ?? availableLessons[0] }
+    private var activeLesson: Lesson {
+        availableLessons.first { $0.id == lessonID }
+            ?? availableLessons.first { $0.id == language.rawValue + "-0" }
+            ?? availableLessons[0]
+    }
     private var phrase: Phrase { context ?? activeLesson.phrases[teacherPhraseIndex % activeLesson.phrases.count] }
     private var accent: Color { level.color }
     var body: some View {
@@ -134,10 +138,28 @@ struct TutorView: View {
                                 }.buttonStyle(PrimaryButton()).disabled(busy)
                             }
                             Card { VStack(alignment: .leading, spacing: 10) {
-                                Text("Birlikte bakalım").font(.headline)
+                                HStack(spacing: 14) {
+                                    Mascot(size: 84)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("Filiz’le birlikte bakalım").font(.headline)
+                                        Text("Öğretmenin ve rehberin").font(.subheadline).foregroundStyle(Palette.muted)
+                                    }
+                                }
                                 Text(phrase.target).font(.title3.bold())
                                 Text(phrase.turkish).foregroundStyle(Palette.muted)
-                                MemoryPicture(phrase: phrase)
+                                if let guest = StoryCharacter.allCases.first(where: { phrase.visual?.illustration == "character-" + $0.rawValue }) {
+                                    HStack(spacing: 12) {
+                                        CharacterAvatar(character: guest, size: 48)
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text("Bu örnekte: " + guest.name).font(.subheadline.bold())
+                                            Text("Filiz bu cümlede " + guest.name + "’i tanıtıyor.").font(.caption).foregroundStyle(Palette.muted)
+                                        }
+                                    }.frame(maxWidth: .infinity, alignment: .leading).padding(12)
+                                        .background(Palette.green.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
+                                    Text(phrase.memoryCue).font(.subheadline).foregroundStyle(Palette.muted)
+                                } else {
+                                    MemoryPicture(phrase: phrase)
+                                }
                                 Button { speech.speak(phrase.target, language: language) } label: { Label("İfadeyi dinle", systemImage: "speaker.wave.2.fill") }
                                 Button { speech.speakGuidance(phrase.tip, phrase: phrase, language: language) } label: { Label("Filiz’in açıklamasını dinle", systemImage: "person.wave.2.fill") }
                                 if let message = speech.message { Text(message).font(.footnote) }

@@ -10,8 +10,13 @@ grammar={
 'nl-NL':set("de het een ik jij je u hij zij ze wij we jullie mij me jou hem haar ons hen hun mijn jouw uw zijn onze dit dat deze die wie wat waar wanneer waarom hoe welke welk ben bent is zijn was waren wees worden wordt heb hebt heeft hebben had hadden kan kun kunt kunnen kon mag mogen moet moeten zou zullen zal wil willen en of maar want omdat hoewel als dan dus zowel zowel niet geen wel ook nog al er daar hier te om tot van naar uit in op aan bij met zonder onder boven over tussen naast tegen tegenover voor na voordat zodra door sinds terwijl beide allebei andere meer minder veel zo zover ervan waarmee".split())}
 # Explicit equivalences only; avoid naive Dutch suffix stripping.
 aliases={
-'en-GB':dict(apples='apple',tickets='ticket',trains='train',minutes='minute',seconds='second',euros='euro',years='year',pages='page',neighbours='neighbour',visitors='visitor',lessons='lesson',points='point',conclusions='conclusion',differences='difference',findings='finding',assumptions='assumption',perspectives='perspective',effects='effect',figures='figure',objects='object',costs='cost',goes='go',went='go',going='go',arrived='arrive',visited='visit',raining='rain',works='work',takes='take',comes='come',calls='call',makes='make',leaves='leave',holds='hold',appears='appear',seems='seem',suggests='suggest',supports='support',saves='save',hangs='hang',playing='play',cycling='cycle',drawing='draw'),
-'nl-NL':dict(appels='appel',kaartjes='kaartje',minuten='minuut',seconden='seconde',buren='buur',lessen='les',punten='punt',conclusies='conclusie',verschillen='verschil',perspectieven='perspectief',cijfers='cijfer',aannames='aanname',bevindingen='bevinding',dingen='ding',treinen='trein',blauw='blauw',rode='rood',gele='geel',groene='groen',werkt='werk',shirt='shirt',sofa='sofa')}
+'en-GB':dict(apples='apple',tickets='ticket',trains='train',minutes='minute',seconds='second',euros='euro',years='year',pages='page',neighbours='neighbour',visitors='visitor',lessons='lesson',points='point',conclusions='conclusion',differences='difference',findings='finding',assumptions='assumption',perspectives='perspective',effects='effect',figures='figure',objects='object',costs='cost',goes='go',went='go',going='go',arrived='arrive',visited='visit',raining='rain',works='work',takes='take',comes='come',calls='call',makes='make',leaves='leave',holds='hold',appears='appear',seems='seem',suggests='suggest',supports='support',saves='save',hangs='hang',playing='play',cycling='cycle',drawing='draw',sleeps='sleep'),
+'nl-NL':dict(appels='appel',kaartjes='kaartje',minuten='minuut',seconden='seconde',buren='buur',lessen='les',punten='punt',conclusies='conclusie',verschillen='verschil',perspectieven='perspectief',cijfers='cijfer',aannames='aanname',bevindingen='bevinding',dingen='ding',treinen='trein',blauw='blauw',rode='rood',gele='geel',groene='groen',werkt='werken',werk='werken',lees='lezen',zie='zien',eet='eten',drink='drinken',kook='koken',koop='kopen',slaapt='slapen',slaap='slapen',shirt='shirt',sofa='sofa')}
+aliases['en-GB'].update(plays='play', sees='see', working='work', books='book', lies='lie', stands='stand', give='give')
+aliases['nl-NL'].update(begrijp='begrijpen',bel='bellen',draag='dragen',ga='gaan',gaat='gaan',geef='geven',hangt='hangen',komt='komen',kost='kosten',ligt='liggen',maak='maken',maakt='maken',neem='nemen',regent='regenen',schrijf='schrijven',snijd='snijden',speelt='spelen',tel='tellen',vertrekt='vertrekken',woon='wonen',ziet='zien',zoek='zoeken',staat='staan',boeken='boek',sofa='bank')
+aliases['nl-NL']["pagina's"]='pagina'
+aliases['en-GB']['o’clock']="o'clock"
+aliases['en-GB']['don’t']="don't"
 def lemma(w,lang): return aliases[lang].get(w,w)
 articles={'en-GB':{'the','a','an'},'nl-NL':{'de','het','een'}}
 cards={}
@@ -22,6 +27,9 @@ for lang in grammar:
   if len(ts)>1 and ts[0] in articles[lang]:ts=ts[1:]
   # A phrase card is not evidence that every component is explicitly introduced.
   if len(ts)==1: cards[lang].setdefault(lemma(ts[0],lang),[]).append(c)
+# Reviewed teaching evidence: these forms are explicitly explained in the linked
+# foundation lesson. They are not relabelled as standalone flashcards.
+context_coverage=json.loads((ROOT.parent/'Content/a1-context-coverage.json').read_text())
 rows=[]
 for l in data['lessons']:
  lang=l['language'];seen={}
@@ -29,7 +37,7 @@ for l in data['lessons']:
   for sentence in [p['target']]+p['alternatives']:
    for w in tokens(sentence):
     key=lemma(w,lang)
-    if key in {'ayşe','amsterdam','turkey','turkije','english','nederlands'}:category='name/language label'
+    if key in {'ayşe','eren','misket','filiz','amsterdam','turkey','turkije','english','nederlands'}:category='name/language label'
     elif key.isdigit():category='number'
     elif w in grammar[lang] or w in {"don't", "don’t", "o’clock", "o'clock", "'s"}:category='grammar/function word'
     else:category='vocabulary'
@@ -43,16 +51,22 @@ for l in data['lessons']:
    if len(ts)>1 and ts[0] in articles[lang]: ts=ts[1:]
    if len(ts)>1 and word in [lemma(t,lang) for t in ts]:
     phrase_hits.append(c)
+  taught_group=context_coverage.get(lang,{}).get(word)
+  taught_lesson=lang+'-foundation-'+taught_group if taught_group else ''
+  if taught_lesson:
+   assert any(x['id']==taught_lesson for x in data['lessons']), taught_lesson
   if hits:
    earliest=min(levels.index(c['level']) for c in hits)
    status='covered at same/earlier level' if earliest<=levels.index(l['level']) else 'card introduced later'
+  elif taught_lesson and l['level']=='A1':
+   status='introduced in context; no standalone card required'
   elif phrase_hits and e['category']!='grammar/function word':
    status='component of existing phrase card: review in context'
    hits=phrase_hits
   elif e['category']=='number':status='numeric form: manual check'
   elif e['category']=='name/language label':status='label: no object card required'
   else:status='no standalone card'
-  rows.append(dict(language=lang,level=l['level'],lesson_id=l['id'],lesson_title=l['title'],word=word,forms=', '.join(sorted(e['forms'])),category=e['category'],status=status,card_ids=', '.join(c['id'] for c in hits),card_levels=', '.join(sorted(set(c['level'] for c in hits))),examples=' | '.join(sorted(e['examples']))))
+  rows.append(dict(language=lang,level=l['level'],lesson_id=l['id'],lesson_title=l['title'],word=word,forms=', '.join(sorted(e['forms'])),category=e['category'],status=status,introduced_in=taught_lesson,card_ids=', '.join(c['id'] for c in hits),card_levels=', '.join(sorted(set(c['level'] for c in hits))),examples=' | '.join(sorted(e['examples']))))
 with (ROOT/'lesson-word-coverage.csv').open('w') as f:
  writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
 out=['# Lesson-to-flashcard vocabulary audit — 17 October 2026','',
@@ -67,9 +81,9 @@ f"Audited all {len(data['lessons'])} runtime lessons (base curriculum plus gener
 '',
 '## Main findings','',
 '- All existing A1 card concepts being linked to lessons does **not** imply that all words in those lessons have cards.',
-'- Sugar/suiker has a card. Bill/rekening and without/zonder occur in the café lesson without standalone cards.',
+'- Sugar/suiker, bill/rekening and without/zonder now have A1 cards. The first foundation lessons introduce selected pronouns, be/have, requests and locations.',
 '- Pronouns, auxiliaries, articles, prepositions and connecting words need a separate introduction sequence. Do not equate an object picture with grammar instruction.',
-'- Prioritize A1 foundations first, then audit higher-level explanations using this inventory. No curriculum or app behavior was changed by this audit.',
+'- The A1 gap batch is implemented with introductory lessons. Context-only grammatical forms have explicit teaching links in the CSV and below; these are not claimed as standalone cards. A2–C2 remain separate follow-up work.',
 '',
 '## Coverage summary','',
 '| Language | Level | Lessons | Missing vocabulary candidates | Missing grammar forms | Later-level card words |',
@@ -93,6 +107,10 @@ for lang in grammar:
     ex=rs[0]['examples'].split(' | ')[0]
     out.append(f"| {forms} | {titles} | {ex.replace('|','/')} |")
    if not group:out.append('| None | — | — |')
+  contextual={r['word']:r['introduced_in'] for r in rows if r['language']==lang and r['level']==level and r['status']=='introduced in context; no standalone card required'}
+  if contextual:
+   out+=['','### Explicitly introduced in context (not standalone cards)','']
+   for word,lesson_id in sorted(contextual.items()):out.append(f"- **{word}** — {lesson_id}")
   components=[r for r in rows if r['language']==lang and r['level']==level and r['status']=='component of existing phrase card: review in context']
   if components:
    out+=['','### Components of existing phrase cards — verify meaning in context','']

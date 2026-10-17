@@ -26,11 +26,11 @@ struct GuidedLessonView: View {
     @State private var matchingDone = false
     @State private var showLessonCards = false
     private var lessonWords: [PictureWord] { LessonCards.words(for: lesson) }
-    private var matchingNow: Bool { index == 0 && stage == 1 && !matchingDone && !lessonWords.isEmpty }
+    private var matchingNow: Bool { index == 0 && stage == (lesson.id.contains("-foundation-") ? 0 : 1) && !matchingDone && !lessonWords.isEmpty }
     private var phrase: Phrase { lesson.phrases[index] }
     private var words: [String] { phrase.target.split(separator: " ").map(String.init) }
     private var color: Color { lesson.level.color }
-    private var phase: String { matchingNow ? "Resimlerle eşleştirelim" : ["Önce öğrenelim", "Birlikte kuralım", "Şimdi hatırlayalım"][stage] }
+    private var phase: String { matchingNow ? "Anlamları eşleştirelim" : ["Önce öğrenelim", "Birlikte kuralım", "Şimdi hatırlayalım"][stage] }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -42,6 +42,7 @@ struct GuidedLessonView: View {
                         Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
                     } else {
                         HStack(spacing: 16) { Mascot(); VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
+                        LessonCastIntro(lesson: lesson)
                         ProgressView(value: Double(index * 3 + stage + (matchingDone ? 1 : 0)), total: Double(lesson.phrases.count * 3 + (lessonWords.isEmpty ? 0 : 1)))
                         if LessonCards.topic(for: lesson) != nil {
                             Button { speech.stop(); showLessonCards = true } label: {

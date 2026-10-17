@@ -178,14 +178,14 @@
     {
       "en-GB" : "the ticket",
       "id" : "ticket",
-      "level" : "A2",
+      "level" : "A1",
       "nl-NL" : "het kaartje",
       "standalone" : true
     },
     {
       "en-GB" : "the station",
       "id" : "station",
-      "level" : "A2",
+      "level" : "A1",
       "nl-NL" : "het station",
       "standalone" : true
     },
@@ -2101,28 +2101,4211 @@
       "standalone" : true
     },
     {
+      "en-GB" : "he",
+      "id" : "foundation-he",
+      "level" : "A1",
+      "nl-NL" : "hij",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "she is",
+      "id" : "foundation-she",
+      "level" : "A1",
+      "nl-NL" : "zij is",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "it",
+      "id" : "foundation-it",
+      "level" : "A1",
+      "nl-NL" : "het",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "we",
+      "id" : "foundation-we",
+      "level" : "A1",
+      "nl-NL" : "wij",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "they are",
+      "id" : "foundation-they",
+      "level" : "A1",
+      "nl-NL" : "zij zijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "them",
+      "id" : "foundation-them",
+      "level" : "A1",
+      "nl-NL" : "hen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "I am",
+      "id" : "foundation-i-am",
+      "level" : "A1",
+      "nl-NL" : "ik ben",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "you are",
+      "id" : "foundation-you-are",
+      "level" : "A1",
+      "nl-NL" : "jij bent",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "we are",
+      "id" : "foundation-we-are",
+      "level" : "A1",
+      "nl-NL" : "wij zijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "I have",
+      "id" : "foundation-i-have",
+      "level" : "A1",
+      "nl-NL" : "ik heb",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "she has",
+      "id" : "foundation-she-has",
+      "level" : "A1",
+      "nl-NL" : "zij heeft",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "we have",
+      "id" : "foundation-we-have",
+      "level" : "A1",
+      "nl-NL" : "wij hebben",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "can",
+      "id" : "foundation-can",
+      "level" : "A1",
+      "nl-NL" : "kunnen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "please",
+      "id" : "foundation-please",
+      "level" : "A1",
+      "nl-NL" : "alstublieft",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "without",
+      "id" : "foundation-without",
+      "level" : "A1",
+      "nl-NL" : "zonder",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "in",
+      "id" : "foundation-in",
+      "level" : "A1",
+      "nl-NL" : "in",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "on",
+      "id" : "foundation-on",
+      "level" : "A1",
+      "nl-NL" : "op",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "under",
+      "id" : "foundation-under",
+      "level" : "A1",
+      "nl-NL" : "onder",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bill",
+      "id" : "foundation-bill",
+      "level" : "A1",
+      "nl-NL" : "de rekening",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the kitchen",
+      "id" : "foundation-kitchen",
+      "level" : "A1",
+      "nl-NL" : "de keuken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the bathroom",
+      "id" : "foundation-bathroom",
+      "level" : "A1",
+      "nl-NL" : "de badkamer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "see",
+      "id" : "foundation-see",
+      "level" : "A1",
+      "nl-NL" : "zien",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "read",
+      "id" : "foundation-read",
+      "level" : "A1",
+      "nl-NL" : "lezen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "swim",
+      "id" : "foundation-swim",
+      "level" : "A1",
+      "nl-NL" : "zwemmen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "eat",
+      "id" : "foundation-eat",
+      "level" : "A1",
+      "nl-NL" : "eten",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "drink",
+      "id" : "foundation-drink",
+      "level" : "A1",
+      "nl-NL" : "drinken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cook",
+      "id" : "foundation-cook",
+      "level" : "A1",
+      "nl-NL" : "koken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "buy",
+      "id" : "foundation-buy",
+      "level" : "A1",
+      "nl-NL" : "kopen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "work",
+      "id" : "foundation-work",
+      "level" : "A1",
+      "nl-NL" : "werken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sleep",
+      "id" : "foundation-sleep",
+      "level" : "A1",
+      "nl-NL" : "slapen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "come",
+      "id" : "foundation-come",
+      "level" : "A1",
+      "nl-NL" : "komen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "go",
+      "id" : "foundation-go",
+      "level" : "A1",
+      "nl-NL" : "gaan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "live",
+      "id" : "foundation-live",
+      "level" : "A1",
+      "nl-NL" : "wonen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "call",
+      "id" : "foundation-call",
+      "level" : "A1",
+      "nl-NL" : "bellen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "write",
+      "id" : "foundation-write",
+      "level" : "A1",
+      "nl-NL" : "schrijven",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "repeat",
+      "id" : "foundation-repeat",
+      "level" : "A1",
+      "nl-NL" : "herhalen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "want",
+      "id" : "foundation-want",
+      "level" : "A1",
+      "nl-NL" : "willen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "understand",
+      "id" : "foundation-understand",
+      "level" : "A1",
+      "nl-NL" : "begrijpen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "look for",
+      "id" : "foundation-look-for",
+      "level" : "A1",
+      "nl-NL" : "zoeken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "wear",
+      "id" : "foundation-wear",
+      "level" : "A1",
+      "nl-NL" : "dragen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "get up",
+      "id" : "foundation-get-up",
+      "level" : "A1",
+      "nl-NL" : "opstaan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "play",
+      "id" : "foundation-play",
+      "level" : "A1",
+      "nl-NL" : "spelen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "count",
+      "id" : "foundation-count",
+      "level" : "A1",
+      "nl-NL" : "tellen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cut",
+      "id" : "foundation-cut",
+      "level" : "A1",
+      "nl-NL" : "snijden",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "make",
+      "id" : "foundation-make",
+      "level" : "A1",
+      "nl-NL" : "maken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "take",
+      "id" : "foundation-take",
+      "level" : "A1",
+      "nl-NL" : "nemen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "leave",
+      "id" : "foundation-leave",
+      "level" : "A1",
+      "nl-NL" : "vertrekken",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "turn left",
+      "id" : "foundation-turn-left",
+      "level" : "A1",
+      "nl-NL" : "linksaf slaan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "hang",
+      "id" : "foundation-hang",
+      "level" : "A1",
+      "nl-NL" : "hangen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "rain",
+      "id" : "foundation-rain",
+      "level" : "A1",
+      "nl-NL" : "regenen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "go straight ahead",
+      "id" : "foundation-go-straight",
+      "level" : "A1",
+      "nl-NL" : "rechtdoor gaan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "red",
+      "id" : "foundation-red",
+      "level" : "A1",
+      "nl-NL" : "rood",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "yellow",
+      "id" : "foundation-yellow",
+      "level" : "A1",
+      "nl-NL" : "geel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "green",
+      "id" : "foundation-green",
+      "level" : "A1",
+      "nl-NL" : "groen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "blue",
+      "id" : "foundation-blue",
+      "level" : "A1",
+      "nl-NL" : "blauw",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "small",
+      "id" : "foundation-small",
+      "level" : "A1",
+      "nl-NL" : "klein",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "soft",
+      "id" : "foundation-soft",
+      "level" : "A1",
+      "nl-NL" : "zacht",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cold",
+      "id" : "foundation-cold",
+      "level" : "A1",
+      "nl-NL" : "koud",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "warm",
+      "id" : "foundation-warm",
+      "level" : "A1",
+      "nl-NL" : "warm",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "hot",
+      "id" : "foundation-hot",
+      "level" : "A1",
+      "nl-NL" : "heet",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "sweet",
+      "id" : "foundation-sweet",
+      "level" : "A1",
+      "nl-NL" : "zoet",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "expensive",
+      "id" : "foundation-expensive",
+      "level" : "A1",
+      "nl-NL" : "duur",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "nice",
+      "id" : "foundation-nice",
+      "level" : "A1",
+      "nl-NL" : "mooi",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the minute",
+      "id" : "foundation-minute",
+      "level" : "A1",
+      "nl-NL" : "de minuut",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the second",
+      "id" : "foundation-second",
+      "level" : "A1",
+      "nl-NL" : "de seconde",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the hour",
+      "id" : "foundation-hour",
+      "level" : "A1",
+      "nl-NL" : "het uur",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the month",
+      "id" : "foundation-month",
+      "level" : "A1",
+      "nl-NL" : "de maand",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the year",
+      "id" : "foundation-year",
+      "level" : "A1",
+      "nl-NL" : "het jaar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "today",
+      "id" : "foundation-today",
+      "level" : "A1",
+      "nl-NL" : "vandaag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the birthday",
+      "id" : "foundation-birthday",
+      "level" : "A1",
+      "nl-NL" : "de verjaardag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the holiday",
+      "id" : "foundation-holiday",
+      "level" : "A1",
+      "nl-NL" : "de vakantie",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the time",
+      "id" : "foundation-time",
+      "level" : "A1",
+      "nl-NL" : "de tijd",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "first",
+      "id" : "foundation-first",
+      "level" : "A1",
+      "nl-NL" : "eerste",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "last",
+      "id" : "foundation-last",
+      "level" : "A1",
+      "nl-NL" : "laatste",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "after",
+      "id" : "foundation-after",
+      "level" : "A1",
+      "nl-NL" : "na",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the wall",
+      "id" : "foundation-wall",
+      "level" : "A1",
+      "nl-NL" : "de muur",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the supermarket",
+      "id" : "foundation-supermarket",
+      "level" : "A1",
+      "nl-NL" : "de supermarkt",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the weather",
+      "id" : "foundation-weather",
+      "level" : "A1",
+      "nl-NL" : "het weer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the euro",
+      "id" : "foundation-euro",
+      "level" : "A1",
+      "nl-NL" : "de euro",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the page",
+      "id" : "foundation-page",
+      "level" : "A1",
+      "nl-NL" : "de pagina",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the point",
+      "id" : "foundation-point",
+      "level" : "A1",
+      "nl-NL" : "het punt",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "hello",
+      "id" : "foundation-hello",
+      "level" : "A1",
+      "nl-NL" : "hallo",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "thank you",
+      "id" : "foundation-thank-you",
+      "level" : "A1",
+      "nl-NL" : "dank je wel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the name",
+      "id" : "foundation-name",
+      "level" : "A1",
+      "nl-NL" : "de naam",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "next to",
+      "id" : "foundation-next-to",
+      "level" : "A1",
+      "nl-NL" : "naast",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "here",
+      "id" : "foundation-here",
+      "level" : "A1",
+      "nl-NL" : "hier",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "outside",
+      "id" : "foundation-outside",
+      "level" : "A1",
+      "nl-NL" : "buiten",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "from",
+      "id" : "foundation-from",
+      "level" : "A1",
+      "nl-NL" : "uit",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "to",
+      "id" : "foundation-to",
+      "level" : "A1",
+      "nl-NL" : "naar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "home",
+      "id" : "foundation-home",
+      "level" : "A1",
+      "nl-NL" : "thuis \/ naar huis",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "a \/ an",
+      "id" : "foundation-a-an",
+      "level" : "A1",
+      "nl-NL" : "een",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the (de)",
+      "id" : "foundation-the-de",
+      "level" : "A1",
+      "nl-NL" : "de",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the (het)",
+      "id" : "foundation-the-het",
+      "level" : "A1",
+      "nl-NL" : "het (lidwoord)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "what",
+      "id" : "foundation-what",
+      "level" : "A1",
+      "nl-NL" : "wat",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "where",
+      "id" : "foundation-where",
+      "level" : "A1",
+      "nl-NL" : "waar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "how",
+      "id" : "foundation-how",
+      "level" : "A1",
+      "nl-NL" : "hoe",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "this",
+      "id" : "foundation-this",
+      "level" : "A1",
+      "nl-NL" : "dit",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "that",
+      "id" : "foundation-that",
+      "level" : "A1",
+      "nl-NL" : "dat",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "my",
+      "id" : "foundation-my",
+      "level" : "A1",
+      "nl-NL" : "mijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "not",
+      "id" : "foundation-not",
+      "level" : "A1",
+      "nl-NL" : "niet",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "I do not",
+      "id" : "foundation-do-not",
+      "level" : "A1",
+      "nl-NL" : "ik ... niet",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "don't",
+      "id" : "foundation-dont",
+      "level" : "A1",
+      "nl-NL" : "niet (ontkenning)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "I",
+      "id" : "foundation-i",
+      "level" : "A1",
+      "nl-NL" : "ik",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "you",
+      "id" : "foundation-you",
+      "level" : "A1",
+      "nl-NL" : "jij \/ je",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "you (polite)",
+      "id" : "foundation-polite-you",
+      "level" : "A1",
+      "nl-NL" : "u",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "and",
+      "id" : "foundation-and",
+      "level" : "A1",
+      "nl-NL" : "en",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "with",
+      "id" : "foundation-with",
+      "level" : "A1",
+      "nl-NL" : "met",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "for",
+      "id" : "foundation-for",
+      "level" : "A1",
+      "nl-NL" : "voor",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "at",
+      "id" : "foundation-at",
+      "level" : "A1",
+      "nl-NL" : "om",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "by",
+      "id" : "foundation-by",
+      "level" : "A1",
+      "nl-NL" : "met (vervoer)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "until \/ to",
+      "id" : "foundation-until",
+      "level" : "A1",
+      "nl-NL" : "tot",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "how much",
+      "id" : "foundation-how-much",
+      "level" : "A1",
+      "nl-NL" : "hoeveel",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "too",
+      "id" : "foundation-too",
+      "level" : "A1",
+      "nl-NL" : "te",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "than",
+      "id" : "foundation-than",
+      "level" : "A1",
+      "nl-NL" : "dan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "could you",
+      "id" : "foundation-could-you",
+      "level" : "A1",
+      "nl-NL" : "kunt u",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "may I",
+      "id" : "foundation-may-i",
+      "level" : "A1",
+      "nl-NL" : "mag ik",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "gladly \/ please",
+      "id" : "foundation-graag",
+      "level" : "A1",
+      "nl-NL" : "graag",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "will",
+      "id" : "foundation-will",
+      "level" : "A1",
+      "nl-NL" : "zal",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "tomorrow",
+      "id" : "foundation-tomorrow",
+      "level" : "A1",
+      "nl-NL" : "morgen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "now",
+      "id" : "foundation-now",
+      "level" : "A1",
+      "nl-NL" : "nu",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "him",
+      "id" : "foundation-him",
+      "level" : "A1",
+      "nl-NL" : "hem",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "her",
+      "id" : "foundation-her",
+      "level" : "A1",
+      "nl-NL" : "haar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "us",
+      "id" : "foundation-us",
+      "level" : "A1",
+      "nl-NL" : "ons",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "over",
+      "id" : "foundation-over",
+      "level" : "A1",
+      "nl-NL" : "boven \/ over",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "between",
+      "id" : "foundation-between",
+      "level" : "A1",
+      "nl-NL" : "tussen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "beside",
+      "id" : "foundation-beside",
+      "level" : "A1",
+      "nl-NL" : "naast (positie)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the father",
+      "id" : "foundation-father",
+      "level" : "A1",
+      "nl-NL" : "de vader",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the sister",
+      "id" : "foundation-sister",
+      "level" : "A1",
+      "nl-NL" : "de zus",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the parents",
+      "id" : "foundation-parents",
+      "level" : "A1",
+      "nl-NL" : "de ouders",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the grandmother",
+      "id" : "foundation-grandmother",
+      "level" : "A1",
+      "nl-NL" : "de oma",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the grandfather",
+      "id" : "foundation-grandfather",
+      "level" : "A1",
+      "nl-NL" : "de opa",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the child",
+      "id" : "foundation-child",
+      "level" : "A1",
+      "nl-NL" : "het kind",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "give",
+      "id" : "foundation-give",
+      "level" : "A1",
+      "nl-NL" : "geven",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cost",
+      "id" : "foundation-cost",
+      "level" : "A1",
+      "nl-NL" : "kosten",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "stand",
+      "id" : "foundation-stand",
+      "level" : "A1",
+      "nl-NL" : "staan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "lie",
+      "id" : "foundation-lie",
+      "level" : "A1",
+      "nl-NL" : "liggen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the summer month",
+      "id" : "foundation-summer-month",
+      "level" : "A1",
+      "nl-NL" : "de zomermaand",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "o'clock",
+      "id" : "foundation-oclock",
+      "level" : "A1",
+      "nl-NL" : "uur (kloktijd)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "me",
+      "id" : "foundation-me",
+      "level" : "A1",
+      "nl-NL" : "mij",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "these",
+      "id" : "foundation-these",
+      "level" : "A1",
+      "nl-NL" : "dit (meervoud)",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "be",
+      "id" : "foundation-be",
+      "level" : "A1",
+      "nl-NL" : "zijn (werkwoord)",
+      "standalone" : true
+    },
+    {
       "en-GB" : "the family",
       "id" : "lesson-family",
       "level" : "A1",
       "nl-NL" : "de familie",
-      "standalone" : false
+      "standalone" : true
     },
     {
       "en-GB" : "the mother",
       "id" : "lesson-mother",
       "level" : "A1",
       "nl-NL" : "de moeder",
-      "standalone" : false
+      "standalone" : true
     },
     {
       "en-GB" : "the brother",
       "id" : "lesson-brother",
       "level" : "A1",
       "nl-NL" : "de broer",
-      "standalone" : false
+      "standalone" : true
     }
   ],
   "lessons" : [
+    {
+      "id" : "nl-NL-foundation-people",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-he",
+        "foundation-she",
+        "foundation-it"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hij is Eren.",
+          "tip" : "Eren yeni arkadaşımız. İngilizcede he, Hollandacada hij erkek bir kişi için kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zij is Ayşe.",
+          "tip" : "Ayşe yeni arkadaşımız. Zij burada tek bir kadın kişiyi anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is een boek.",
+          "tip" : "İngilizcede it bir nesneyi anlatabilir. Hollandacada het\/de ayrımı nedeniyle her it sözcüğü het diye çevrilmez."
+        }
+      ],
+      "title" : "Arkadaşlarımız"
+    },
+    {
+      "id" : "nl-NL-foundation-together",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-we",
+        "foundation-they",
+        "foundation-them"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wij zijn hier.",
+          "tip" : "Ayşe ve Eren birlikte konuşuyor: wij\/we biz demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zij zijn hier.",
+          "tip" : "Zij hem o (kadın) hem onlar olabilir. Zijn çoğul olduğunu gösterir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zie hen.",
+          "tip" : "Them\/hen burada eylemden etkilenen kişileri anlatır. They\/zij ise eylemi yapan özne olabilir."
+        }
+      ],
+      "title" : "Birlikte ve onlar"
+    },
+    {
+      "id" : "nl-NL-foundation-being",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i-am",
+        "foundation-you-are",
+        "foundation-we-are"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ben Ayşe.",
+          "tip" : "Ben\/Am olmak fiilinin ben ile kullanılan biçimidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Jij bent Eren.",
+          "tip" : "Jij bent tek kişiye samimi hitaptır. You are İngilizcede sen veya siz olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wij zijn hier.",
+          "tip" : "Özne değişince fiilin biçimi de değişebilir: ben\/bent\/zijn; am\/is\/are."
+        }
+      ],
+      "title" : "Olmak: ben, sen, biz"
+    },
+    {
+      "id" : "nl-NL-foundation-having",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i-have",
+        "foundation-she-has",
+        "foundation-we-have"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb een kat.",
+          "tip" : "Ayşe’nin kedisinin adı Misket. Have\/heb burada sahip olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zij heeft een boek.",
+          "tip" : "İngilizcede he\/she\/it ile has kullanılır; Hollandacada hij\/zij ile heeft."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wij hebben een huis.",
+          "tip" : "Wij ile hebben kullanılır. İngilizcede we ile have kullanılır."
+        }
+      ],
+      "title" : "Sahip olmak"
+    },
+    {
+      "id" : "nl-NL-foundation-requests",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-can",
+        "foundation-please",
+        "foundation-without"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kan zwemmen.",
+          "tip" : "Can\/kan bir beceriyi anlatabilir. İngilizcede can ardından yalın fiil gelir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een thee, alstublieft.",
+          "tip" : "Alstublieft ve please isteği nazikleştirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zonder suiker, alstublieft.",
+          "tip" : "Without\/zonder bir şeyin bulunmamasını anlatır."
+        }
+      ],
+      "title" : "Yapabilirim ve rica"
+    },
+    {
+      "id" : "nl-NL-foundation-location",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-in",
+        "foundation-on",
+        "foundation-under"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De sleutel is in de tas.",
+          "tip" : "In bu örnekte bir şeyin içinde olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het boek ligt op de tafel.",
+          "tip" : "On\/op burada yüzeyle temas vardır. Hollandacada nesneler için ligt kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De kat is onder de tafel.",
+          "tip" : "Misket masanın altında. Under\/onder konum bildirir."
+        }
+      ],
+      "title" : "Nerede?"
+    },
+    {
+      "id" : "nl-NL-foundation-places",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-bill",
+        "foundation-kitchen",
+        "foundation-bathroom"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mag ik de rekening?",
+          "tip" : "Can I have \/ Mag ik burada nazik bir isteme kalıbıdır; kelimesi kelimesine çevirmeyelim."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is de keuken.",
+          "tip" : "Kitchen\/keuken yemek hazırlanan odadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is de badkamer?",
+          "tip" : "Where\/waar nerede diye sorar."
+        }
+      ],
+      "title" : "Ev ve kafe sözcükleri"
+    },
+    {
+      "id" : "nl-NL-foundation-actions-learning",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-see",
+        "foundation-read",
+        "foundation-swim"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zie Eren.",
+          "tip" : "Filiz Eren’i gösteriyor. See\/zien görmek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik lees een boek.",
+          "tip" : "Ayşe kitap okuyor. Lezen fiili ik ile lees olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kan zwemmen.",
+          "tip" : "Ayşe yüzebiliyor. Can\/kan beceri bildirir; swim\/zwemmen yüzmek demektir."
+        }
+      ],
+      "title" : "Ayşe ile gör, oku, yüz"
+    },
+    {
+      "id" : "nl-NL-foundation-actions-food",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-eat",
+        "foundation-drink",
+        "foundation-cook"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik eet een appel.",
+          "tip" : "Eren elma yiyor. Eten fiili ik ile eet olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik drink water.",
+          "tip" : "Drink\/drinken içmek demektir. Ik ile drink kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kook rijst.",
+          "tip" : "Eren pişirmeyi seviyor. Koken fiili ik ile kook olur."
+        }
+      ],
+      "title" : "Eren ile mutfakta"
+    },
+    {
+      "id" : "nl-NL-foundation-actions-day",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-buy",
+        "foundation-work",
+        "foundation-sleep"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik koop een appel.",
+          "tip" : "Ayşe alışverişte. Kopen fiili ik ile koop olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk hier.",
+          "tip" : "Eren kafede çalışıyor. Here\/hier burada demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De kat slaapt.",
+          "tip" : "Misket uyuyor. İngilizcede he\/she\/it ile sleeps; Hollandacada de kat ile slaapt kullanılır."
+        }
+      ],
+      "title" : "Birlikte günlük işler"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-come",
+        "foundation-go",
+        "foundation-live"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kom uit Turkije.",
+          "tip" : "Come\/kom gelmek demektir; from\/uit burada geldiğin yeri belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga naar huis.",
+          "tip" : "Go\/gaan gitmek demektir. Hollandacada naar huis, İngilizcede home kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik woon hier.",
+          "tip" : "Wonen bir yerde oturmak demektir; ik ile woon olur."
+        }
+      ],
+      "title" : "Günlük fiiller 1"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-call",
+        "foundation-write",
+        "foundation-repeat"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik bel Eren.",
+          "tip" : "Bellen telefon etmek demektir; ik ile bel kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik schrijf met een pen.",
+          "tip" : "Schrijven fiili ik ile schrijf olur. With\/met bir araçla yapmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kunt u dat herhalen?",
+          "tip" : "Could you \/ kunt u nazik rica kalıbıdır. U kibar hitaptır."
+        }
+      ],
+      "title" : "Günlük fiiller 2"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-want",
+        "foundation-understand",
+        "foundation-look-for"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik wil een appel.",
+          "tip" : "Hollandacada wil istemek demektir; İngilizce will ile aynı anlamda değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik begrijp het niet.",
+          "tip" : "Understand\/begrijpen anlamak; not\/niet olumsuzluk bildirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zoek mijn jas.",
+          "tip" : "Look for birlikte aramak demektir. For sözcüğünü bu kalıpta birlikte öğren."
+        }
+      ],
+      "title" : "Günlük fiiller 3"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-wear",
+        "foundation-get-up",
+        "foundation-play"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik draag een jas.",
+          "tip" : "Dragen ik ile draag olur; wear üzerindeki kıyafeti anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik sta om zeven uur op.",
+          "tip" : "Get up bir kalıptır. Opstaan ayrılır: ik sta ... op."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De kat speelt.",
+          "tip" : "He\/she\/it ile İngilizcede plays kullanılır. Hollandacada de kat ile speelt."
+        }
+      ],
+      "title" : "Günlük fiiller 4"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-5",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-count",
+        "foundation-cut",
+        "foundation-make"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel tot twintig.",
+          "tip" : "Tellen ik ile tel olur; tot\/to burada saymanın bittiği noktayı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik snijd een tomaat.",
+          "tip" : "Snijden ik ile snijd olur. Cut kesmek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik maak soep.",
+          "tip" : "Maken ik ile maak olur. Make burada hazırlamak anlamındadır."
+        }
+      ],
+      "title" : "Günlük fiiller 5"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-6",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-take",
+        "foundation-leave",
+        "foundation-turn-left"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik neem de bus.",
+          "tip" : "Take the bus \/ de bus nemen ulaşım aracını kullanma kalıbıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De trein vertrekt.",
+          "tip" : "Leave\/vertrekken burada bir taşıtın hareket etmesini anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Sla linksaf.",
+          "tip" : "Sla linksaf yön bildiren bir komuttur. Left burada sol demektir."
+        }
+      ],
+      "title" : "Yolculuk fiilleri"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-7",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-hang",
+        "foundation-rain",
+        "foundation-go-straight"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De spiegel hangt aan de muur.",
+          "tip" : "Hangen asılı durmak demektir. Aan burada duvara bağlı olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het regent.",
+          "tip" : "Hava olayında it\/het kullanılır; burada bir kişiyi anlatmaz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ga rechtdoor.",
+          "tip" : "Straight ahead\/rechtdoor düz ileri yönünü belirtir."
+        }
+      ],
+      "title" : "Evde ve dışarıda"
+    },
+    {
+      "id" : "nl-NL-foundation-description-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-red",
+        "foundation-yellow",
+        "foundation-green"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De tomaat is rood.",
+          "tip" : "Rood\/red kırmızı demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De banaan is geel.",
+          "tip" : "Geel\/yellow sarı demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De komkommer is groen.",
+          "tip" : "Groen\/green yeşil demektir."
+        }
+      ],
+      "title" : "Renkler 1"
+    },
+    {
+      "id" : "nl-NL-foundation-description-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-blue",
+        "foundation-small",
+        "foundation-soft"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn broek is blauw.",
+          "tip" : "İngilizcede trousers çoğul biçimlidir; are kullanılır. Hollandacada broek ile is kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het huis is klein.",
+          "tip" : "Klein\/small küçük demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het kussen is zacht.",
+          "tip" : "Zacht\/soft burada dokununca hissedilen yumuşaklığı anlatır."
+        }
+      ],
+      "title" : "Nesneleri anlat"
+    },
+    {
+      "id" : "nl-NL-foundation-description-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-cold",
+        "foundation-warm",
+        "foundation-hot"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het water is koud.",
+          "tip" : "Koud\/cold soğuk demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het water is warm.",
+          "tip" : "Warm, hot kadar yüksek bir sıcaklık anlatmak zorunda değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De thee is heet.",
+          "tip" : "Heet burada sıcak demektir. Ik heet Ayşe kalıbındaki heet ise ad belirtir."
+        }
+      ],
+      "title" : "Sıcak mı soğuk mu?"
+    },
+    {
+      "id" : "nl-NL-foundation-description-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-sweet",
+        "foundation-expensive",
+        "foundation-nice"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De aardbei is zoet.",
+          "tip" : "Zoet\/sweet burada tat anlamıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat is duur.",
+          "tip" : "Duur\/expensive fiyatı yüksek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het weer is mooi.",
+          "tip" : "Nice\/mooi burada havanın güzel olduğunu anlatır."
+        }
+      ],
+      "title" : "Nasıl bir şey?"
+    },
+    {
+      "id" : "nl-NL-foundation-time-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-minute",
+        "foundation-second",
+        "foundation-hour"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Veertig minuten.",
+          "tip" : "Çoğul biçimler: minuten\/minutes."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zestig seconden.",
+          "tip" : "Second burada zaman birimidir; sıra sayısı ikinci ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een uur.",
+          "tip" : "Uur\/hour süre birimidir; duvar saati clock\/klok başka bir kelimedir."
+        }
+      ],
+      "title" : "Zaman sözcükleri 1"
+    },
+    {
+      "id" : "nl-NL-foundation-time-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-month",
+        "foundation-year",
+        "foundation-today"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Januari is een maand.",
+          "tip" : "Maand\/month takvim ayıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een jaar.",
+          "tip" : "Sayılardan sonra Hollandacada jaar çoğunlukla tekil kalır; İngilizcede years kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vandaag is maandag.",
+          "tip" : "Vandaag\/today içinde bulunduğumuz günü anlatır."
+        }
+      ],
+      "title" : "Zaman sözcükleri 2"
+    },
+    {
+      "id" : "nl-NL-foundation-time-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-birthday",
+        "foundation-holiday",
+        "foundation-time"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn verjaardag is in mei.",
+          "tip" : "Ay isimleriyle bu örnekte in kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn vakantie is in augustus.",
+          "tip" : "Vakantie\/holiday tatil demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe laat is het?",
+          "tip" : "Saat sormak için tüm kalıbı birlikte öğren."
+        }
+      ],
+      "title" : "Özel günler"
+    },
+    {
+      "id" : "nl-NL-foundation-time-4",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-first",
+        "foundation-last",
+        "foundation-after"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Januari is de eerste maand.",
+          "tip" : "Eerste\/first sıranın başını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "December is de laatste maand.",
+          "tip" : "Laatste\/last sıranın sonunu belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Juni komt na mei.",
+          "tip" : "Na\/after burada zaman sırasını belirtir."
+        }
+      ],
+      "title" : "Sıra ve zaman"
+    },
+    {
+      "id" : "nl-NL-foundation-nouns-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-wall",
+        "foundation-supermarket",
+        "foundation-weather"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De spiegel hangt aan de muur.",
+          "tip" : "Muur\/wall duvar demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is de supermarkt?",
+          "tip" : "Supermarkt\/supermarket alışveriş yapılan yerdir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het weer is mooi.",
+          "tip" : "Weer\/weather burada hava durumunu anlatır."
+        }
+      ],
+      "title" : "Çevremizdeki yerler"
+    },
+    {
+      "id" : "nl-NL-foundation-nouns-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-euro",
+        "foundation-page",
+        "foundation-point"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twintig euro.",
+          "tip" : "Hollandacada sayıdan sonra euro kullanılır; İngilizcede euros çoğuldur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Vijftig pagina's.",
+          "tip" : "Çoğullar: pagina’s\/pages."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Zeventig punten.",
+          "tip" : "Punt\/point burada puan anlamındadır; başka bağlamlarda nokta olabilir."
+        }
+      ],
+      "title" : "Miktar ve adlar"
+    },
+    {
+      "id" : "nl-NL-foundation-greetings",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-hello",
+        "foundation-thank-you",
+        "foundation-name"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hallo, Ayşe.",
+          "tip" : "Selamlaşmak için hallo\/hello kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dank je wel, Eren.",
+          "tip" : "Dankjewel biçimi de kullanılır. Thank you \/ dank je wel bütün bir kalıptır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heet Ayşe.",
+          "tip" : "Ik heet ve my name is aynı işi yapan farklı kalıplardır."
+        }
+      ],
+      "title" : "Selamlaşma kalıpları"
+    },
+    {
+      "id" : "nl-NL-foundation-location-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-next-to",
+        "foundation-here",
+        "foundation-outside"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De lamp is naast de bank.",
+          "tip" : "Next to\/naast bir şeyin yanında demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik woon hier.",
+          "tip" : "Hier\/here konuşanın bulunduğu yere işaret edebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is koud buiten.",
+          "tip" : "Buiten\/outside dışarıda demektir."
+        }
+      ],
+      "title" : "Konumlar ve yönler"
+    },
+    {
+      "id" : "nl-NL-foundation-location-3",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-from",
+        "foundation-to",
+        "foundation-home"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kom uit Turkije.",
+          "tip" : "From bu örnekte uit olur; her bağlamda aynı çeviri kullanılmaz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga naar het station.",
+          "tip" : "To\/naar burada yönelme belirtir. To fiilden önce farklı görev alabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga naar huis.",
+          "tip" : "At home evde; go home eve gitmek. Hollandacada thuis ile naar huis farklı kullanılır."
+        }
+      ],
+      "title" : "Nereden, nereye?"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-articles",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-a-an",
+        "foundation-the-de",
+        "foundation-the-het"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een appel.",
+          "tip" : "İngilizcede sesli sesle başlayan kelimeden önce an, diğerlerinde a kullanılır. Hollandacada een."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De appel is rood.",
+          "tip" : "The belirli şeyi gösterir. Hollandacada isimleri de\/het ile öğren; de appel."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het boek is hier.",
+          "tip" : "Het burada artikel görevindedir; het zamiriyle aynı yazılır ama görevi farklıdır."
+        }
+      ],
+      "title" : "Bir ve belirli olan"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-questions",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-what",
+        "foundation-where",
+        "foundation-how"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wat is dat?",
+          "tip" : "What\/wat bir şeyin ne olduğunu sorar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is Eren?",
+          "tip" : "Where\/waar yer sorar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoe gaat het?",
+          "tip" : "How\/hoe nasıl demektir; selamlaşmada tüm kalıbı birlikte öğren."
+        }
+      ],
+      "title" : "Soru sözcükleri"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-demonstratives",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-this",
+        "foundation-that",
+        "foundation-my"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn boek.",
+          "tip" : "Dit\/this yakındaki bir şeyi gösterir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat is mijn huis.",
+          "tip" : "Dat\/that uzaktaki veya sözü edilen şeyi gösterebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mijn naam is Ayşe.",
+          "tip" : "My\/mijn sahiplik bildirir; isimden önce gelir."
+        }
+      ],
+      "title" : "Bu, o ve benim"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-negative",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-not",
+        "foundation-do-not",
+        "foundation-dont"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is niet koud.",
+          "tip" : "Not\/niet olumsuzluk yapar; cümledeki yeri dillere göre değişebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik begrijp het niet.",
+          "tip" : "İngilizcede sıradan fiillerle do not kullanılır. Hollandacada ayrı do yardımcı fiili yoktur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk vandaag niet.",
+          "tip" : "Don’t = do not. Yazılı ve konuşma dilinde iki biçim de kullanılabilir."
+        }
+      ],
+      "title" : "Olumsuz cümleler"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-pronouns",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i",
+        "foundation-you",
+        "foundation-polite-you"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ben Ayşe.",
+          "tip" : "I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Jij bent Eren.",
+          "tip" : "Je ve jij samimi tekil hitaptır; İngilizce you hem sen hem siz olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kunt u dat herhalen?",
+          "tip" : "Hollandacada u kibar hitaptır. İngilizcede ayrı siz zamiri yoktur; rica kalıbı nazikleşir."
+        }
+      ],
+      "title" : "Ben, sen ve kibar hitap"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-links",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-and",
+        "foundation-with",
+        "foundation-for"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ayşe en Eren zijn hier.",
+          "tip" : "And\/en iki öğeyi birleştirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik schrijf met een pen.",
+          "tip" : "With\/met burada araç belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is voor Eren.",
+          "tip" : "For\/voor bu örnekte kimin için olduğunu belirtir. Look for ayrı bir kalıptır."
+        }
+      ],
+      "title" : "Kelimeleri bağla"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-time",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-at",
+        "foundation-by",
+        "foundation-until"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk om negen uur.",
+          "tip" : "At\/om bu örnekte saat bildirir; o’clock tam saat ifadesidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ga met de trein.",
+          "tip" : "By train \/ met de trein ulaşım kalıbıdır. Matematikte divided by \/ gedeeld door bölme kalıbıdır; by her zaman met değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik tel tot twintig.",
+          "tip" : "Van ... tot başlangıç ve bitişi belirtir: van één tot twintig. İngilizcede from ... to; zaman sınırında until kullanılabilir."
+        }
+      ],
+      "title" : "Saat, araç ve aralık"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-comparison",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-how-much",
+        "foundation-too",
+        "foundation-than"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoeveel kost dit?",
+          "tip" : "Fiyat sormak için bu kalıbı birlikte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dat is te duur.",
+          "tip" : "Too\/te burada gereğinden fazla anlamı verir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Acht is groter dan vijf.",
+          "tip" : "Than\/dan karşılaştırılan ikinci öğeden önce gelir. Less than küçüktür kalıbıdır."
+        }
+      ],
+      "title" : "Miktar ve karşılaştırma"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-requests",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-could-you",
+        "foundation-may-i",
+        "foundation-graag"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Kunt u dat herhalen?",
+          "tip" : "Could you burada geçmiş zaman değil, nazik ricadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Mag ik de rekening?",
+          "tip" : "Mag ik \/ may I izin veya nazik istek başlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Een thee, graag.",
+          "tip" : "Graag siparişte please gibi kullanılır; başka bağlamda severek\/memnuniyetle anlamı taşır."
+        }
+      ],
+      "title" : "Nazik istekler"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-future",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-will",
+        "foundation-tomorrow",
+        "foundation-now"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zal morgen werken.",
+          "tip" : "İngilizce will gelecek anlatabilir. Hollandaca wil ise istemek demektir; zal ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk morgen.",
+          "tip" : "Morgen\/tomorrow bir sonraki gündür."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk nu.",
+          "tip" : "İngilizcede am working şu an süren eylemdir; Hollandacada werk kullanılabilir."
+        }
+      ],
+      "title" : "Şimdi ve gelecek"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-extra-pronouns",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-him",
+        "foundation-her",
+        "foundation-us"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zie hem.",
+          "tip" : "He\/hij özne; him\/hem burada nesnedir. Eren’den söz ediyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik bel haar.",
+          "tip" : "She\/zij özne; her\/haar burada nesnedir. Ayşe’den söz ediyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eren ziet ons.",
+          "tip" : "We\/wij özne; us\/ons burada nesnedir."
+        }
+      ],
+      "title" : "Ona ve bize"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-position",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-over",
+        "foundation-between",
+        "foundation-beside"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De lamp hangt boven de tafel.",
+          "tip" : "Over burada temas etmeden üstte olmayı anlatır. Hollandacada bu konum için boven kullanılır; hareket bağlamında over olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De stoel is tussen de tafel en het bed.",
+          "tip" : "Between\/tussen iki şeyin arasında demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De stoel is naast het bed.",
+          "tip" : "Beside ve next to yakın anlamlıdır; Hollandacada naast kullanılır."
+        }
+      ],
+      "title" : "Konumları karşılaştır"
+    },
+    {
+      "id" : "nl-NL-foundation-family-1",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-father",
+        "foundation-sister",
+        "foundation-parents"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn vader.",
+          "tip" : "Vader\/father baba demektir. Bir karakterin gerçek ilişkisini tahmin etmek yerine örnek bir aileyi tanıyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb een zus.",
+          "tip" : "Zus\/sister kız kardeş demektir; abla için de kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit zijn mijn ouders.",
+          "tip" : "Parents\/ouders çoğuldur; these are \/ dit zijn kullanılır."
+        }
+      ],
+      "title" : "Ailemiz: yakınlarımız"
+    },
+    {
+      "id" : "nl-NL-foundation-family-2",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-grandmother",
+        "foundation-grandfather",
+        "foundation-child"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn oma.",
+          "tip" : "Oma büyükanne demektir; İngilizcede grandmother."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn opa.",
+          "tip" : "Opa büyükbaba demektir; İngilizcede grandfather."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het kind speelt.",
+          "tip" : "Kind\/child çocuk demektir; çoğulları kinderen\/children."
+        }
+      ],
+      "title" : "Ailemiz: kuşaklar"
+    },
+    {
+      "id" : "nl-NL-foundation-verbs-8",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-give",
+        "foundation-cost",
+        "foundation-stand"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik geef Eren een boek.",
+          "tip" : "Geven ik ile geef olur. Give vermek demektir; geef water bitkiye su vermek kalıbında da kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hoeveel kost het?",
+          "tip" : "Kosten tekil bir şeyle kost olur. İngilizcede soruda does yardımcı fiili kullanılır; cost yalın kalır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het glas staat op de tafel.",
+          "tip" : "Hollandacada duran nesneler için staat kullanılabilir. İngilizcede gündelik anlatımda is on the table da denir."
+        }
+      ],
+      "title" : "Ver ve fiyatını sor"
+    },
+    {
+      "id" : "nl-NL-foundation-time-5",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-lie",
+        "foundation-summer-month",
+        "foundation-oclock"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het boek ligt op de tafel.",
+          "tip" : "Liggen\/lie yatay durmayı anlatır. Buradaki lie yalan söylemek anlamında değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Juli is een zomermaand.",
+          "tip" : "Zomermaand = zomer + maand. İngilizcede summer month iki kelimedir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Het is negen uur.",
+          "tip" : "O’clock tam saat belirtir. Hollandacada uur kullanılır."
+        }
+      ],
+      "title" : "Konum ve takvim kalıpları"
+    },
+    {
+      "id" : "nl-NL-foundation-grammar-final",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-me",
+        "foundation-these",
+        "foundation-be"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eren ziet mij.",
+          "tip" : "I\/ik özne; me\/mij burada nesnedir. Zien Eren ile ziet olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit zijn mijn boeken.",
+          "tip" : "This tekil; these çoğul. Hollandacada dit zijn çoğul tanıtma kalıbıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik wil hier zijn.",
+          "tip" : "Be yalın biçimdir; I am, you are, he\/she\/it is, we\/they are. Hollandacada ik ben, jij bent, hij\/zij is, wij\/zij zijn."
+        }
+      ],
+      "title" : "Ben, bunlar ve olmak"
+    },
+    {
+      "id" : "en-GB-foundation-people",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-he",
+        "foundation-she",
+        "foundation-it"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "He is Eren.",
+          "tip" : "Eren yeni arkadaşımız. İngilizcede he, Hollandacada hij erkek bir kişi için kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "She is Ayşe.",
+          "tip" : "Ayşe yeni arkadaşımız. Zij burada tek bir kadın kişiyi anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is a book.",
+          "tip" : "İngilizcede it bir nesneyi anlatabilir. Hollandacada het\/de ayrımı nedeniyle her it sözcüğü het diye çevrilmez."
+        }
+      ],
+      "title" : "Arkadaşlarımız"
+    },
+    {
+      "id" : "en-GB-foundation-together",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-we",
+        "foundation-they",
+        "foundation-them"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "We are here.",
+          "tip" : "Ayşe ve Eren birlikte konuşuyor: wij\/we biz demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "They are here.",
+          "tip" : "Zij hem o (kadın) hem onlar olabilir. Zijn çoğul olduğunu gösterir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I see them.",
+          "tip" : "Them\/hen burada eylemden etkilenen kişileri anlatır. They\/zij ise eylemi yapan özne olabilir."
+        }
+      ],
+      "title" : "Birlikte ve onlar"
+    },
+    {
+      "id" : "en-GB-foundation-being",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i-am",
+        "foundation-you-are",
+        "foundation-we-are"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I am Ayşe.",
+          "tip" : "Ben\/Am olmak fiilinin ben ile kullanılan biçimidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "You are Eren.",
+          "tip" : "Jij bent tek kişiye samimi hitaptır. You are İngilizcede sen veya siz olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "We are here.",
+          "tip" : "Özne değişince fiilin biçimi de değişebilir: ben\/bent\/zijn; am\/is\/are."
+        }
+      ],
+      "title" : "Olmak: ben, sen, biz"
+    },
+    {
+      "id" : "en-GB-foundation-having",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i-have",
+        "foundation-she-has",
+        "foundation-we-have"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have a cat.",
+          "tip" : "Ayşe’nin kedisinin adı Misket. Have\/heb burada sahip olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "She has a book.",
+          "tip" : "İngilizcede he\/she\/it ile has kullanılır; Hollandacada hij\/zij ile heeft."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "We have a house.",
+          "tip" : "Wij ile hebben kullanılır. İngilizcede we ile have kullanılır."
+        }
+      ],
+      "title" : "Sahip olmak"
+    },
+    {
+      "id" : "en-GB-foundation-requests",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-can",
+        "foundation-please",
+        "foundation-without"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I can swim.",
+          "tip" : "Can\/kan bir beceriyi anlatabilir. İngilizcede can ardından yalın fiil gelir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A tea, please.",
+          "tip" : "Alstublieft ve please isteği nazikleştirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Without sugar, please.",
+          "tip" : "Without\/zonder bir şeyin bulunmamasını anlatır."
+        }
+      ],
+      "title" : "Yapabilirim ve rica"
+    },
+    {
+      "id" : "en-GB-foundation-location",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-in",
+        "foundation-on",
+        "foundation-under"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The key is in the bag.",
+          "tip" : "In bu örnekte bir şeyin içinde olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The book is on the table.",
+          "tip" : "On\/op burada yüzeyle temas vardır. Hollandacada nesneler için ligt kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The cat is under the table.",
+          "tip" : "Misket masanın altında. Under\/onder konum bildirir."
+        }
+      ],
+      "title" : "Nerede?"
+    },
+    {
+      "id" : "en-GB-foundation-places",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-bill",
+        "foundation-kitchen",
+        "foundation-bathroom"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Can I have the bill?",
+          "tip" : "Can I have \/ Mag ik burada nazik bir isteme kalıbıdır; kelimesi kelimesine çevirmeyelim."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is the kitchen.",
+          "tip" : "Kitchen\/keuken yemek hazırlanan odadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the bathroom?",
+          "tip" : "Where\/waar nerede diye sorar."
+        }
+      ],
+      "title" : "Ev ve kafe sözcükleri"
+    },
+    {
+      "id" : "en-GB-foundation-actions-learning",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-see",
+        "foundation-read",
+        "foundation-swim"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I see Eren.",
+          "tip" : "Filiz Eren’i gösteriyor. See\/zien görmek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I read a book.",
+          "tip" : "Ayşe kitap okuyor. Lezen fiili ik ile lees olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I can swim.",
+          "tip" : "Ayşe yüzebiliyor. Can\/kan beceri bildirir; swim\/zwemmen yüzmek demektir."
+        }
+      ],
+      "title" : "Ayşe ile gör, oku, yüz"
+    },
+    {
+      "id" : "en-GB-foundation-actions-food",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-eat",
+        "foundation-drink",
+        "foundation-cook"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I eat an apple.",
+          "tip" : "Eren elma yiyor. Eten fiili ik ile eet olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I drink water.",
+          "tip" : "Drink\/drinken içmek demektir. Ik ile drink kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I cook rice.",
+          "tip" : "Eren pişirmeyi seviyor. Koken fiili ik ile kook olur."
+        }
+      ],
+      "title" : "Eren ile mutfakta"
+    },
+    {
+      "id" : "en-GB-foundation-actions-day",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-buy",
+        "foundation-work",
+        "foundation-sleep"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I buy an apple.",
+          "tip" : "Ayşe alışverişte. Kopen fiili ik ile koop olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work here.",
+          "tip" : "Eren kafede çalışıyor. Here\/hier burada demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The cat sleeps.",
+          "tip" : "Misket uyuyor. İngilizcede he\/she\/it ile sleeps; Hollandacada de kat ile slaapt kullanılır."
+        }
+      ],
+      "title" : "Birlikte günlük işler"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-come",
+        "foundation-go",
+        "foundation-live"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I come from Turkey.",
+          "tip" : "Come\/kom gelmek demektir; from\/uit burada geldiğin yeri belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go home.",
+          "tip" : "Go\/gaan gitmek demektir. Hollandacada naar huis, İngilizcede home kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I live here.",
+          "tip" : "Wonen bir yerde oturmak demektir; ik ile woon olur."
+        }
+      ],
+      "title" : "Günlük fiiller 1"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-call",
+        "foundation-write",
+        "foundation-repeat"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I call Eren.",
+          "tip" : "Bellen telefon etmek demektir; ik ile bel kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I write with a pen.",
+          "tip" : "Schrijven fiili ik ile schrijf olur. With\/met bir araçla yapmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Could you repeat that?",
+          "tip" : "Could you \/ kunt u nazik rica kalıbıdır. U kibar hitaptır."
+        }
+      ],
+      "title" : "Günlük fiiller 2"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-want",
+        "foundation-understand",
+        "foundation-look-for"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I want an apple.",
+          "tip" : "Hollandacada wil istemek demektir; İngilizce will ile aynı anlamda değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I do not understand.",
+          "tip" : "Understand\/begrijpen anlamak; not\/niet olumsuzluk bildirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I look for my coat.",
+          "tip" : "Look for birlikte aramak demektir. For sözcüğünü bu kalıpta birlikte öğren."
+        }
+      ],
+      "title" : "Günlük fiiller 3"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-wear",
+        "foundation-get-up",
+        "foundation-play"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I wear a coat.",
+          "tip" : "Dragen ik ile draag olur; wear üzerindeki kıyafeti anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I get up at seven.",
+          "tip" : "Get up bir kalıptır. Opstaan ayrılır: ik sta ... op."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The cat plays.",
+          "tip" : "He\/she\/it ile İngilizcede plays kullanılır. Hollandacada de kat ile speelt."
+        }
+      ],
+      "title" : "Günlük fiiller 4"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-5",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-count",
+        "foundation-cut",
+        "foundation-make"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count to twenty.",
+          "tip" : "Tellen ik ile tel olur; tot\/to burada saymanın bittiği noktayı belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I cut a tomato.",
+          "tip" : "Snijden ik ile snijd olur. Cut kesmek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I make soup.",
+          "tip" : "Maken ik ile maak olur. Make burada hazırlamak anlamındadır."
+        }
+      ],
+      "title" : "Günlük fiiller 5"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-6",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-take",
+        "foundation-leave",
+        "foundation-turn-left"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I take the bus.",
+          "tip" : "Take the bus \/ de bus nemen ulaşım aracını kullanma kalıbıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The train leaves.",
+          "tip" : "Leave\/vertrekken burada bir taşıtın hareket etmesini anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Turn left.",
+          "tip" : "Sla linksaf yön bildiren bir komuttur. Left burada sol demektir."
+        }
+      ],
+      "title" : "Yolculuk fiilleri"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-7",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-hang",
+        "foundation-rain",
+        "foundation-go-straight"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The mirror hangs on the wall.",
+          "tip" : "Hangen asılı durmak demektir. Aan burada duvara bağlı olmayı anlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is raining.",
+          "tip" : "Hava olayında it\/het kullanılır; burada bir kişiyi anlatmaz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Go straight ahead.",
+          "tip" : "Straight ahead\/rechtdoor düz ileri yönünü belirtir."
+        }
+      ],
+      "title" : "Evde ve dışarıda"
+    },
+    {
+      "id" : "en-GB-foundation-description-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-red",
+        "foundation-yellow",
+        "foundation-green"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The tomato is red.",
+          "tip" : "Rood\/red kırmızı demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The banana is yellow.",
+          "tip" : "Geel\/yellow sarı demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The cucumber is green.",
+          "tip" : "Groen\/green yeşil demektir."
+        }
+      ],
+      "title" : "Renkler 1"
+    },
+    {
+      "id" : "en-GB-foundation-description-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-blue",
+        "foundation-small",
+        "foundation-soft"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My trousers are blue.",
+          "tip" : "İngilizcede trousers çoğul biçimlidir; are kullanılır. Hollandacada broek ile is kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The house is small.",
+          "tip" : "Klein\/small küçük demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The pillow is soft.",
+          "tip" : "Zacht\/soft burada dokununca hissedilen yumuşaklığı anlatır."
+        }
+      ],
+      "title" : "Nesneleri anlat"
+    },
+    {
+      "id" : "en-GB-foundation-description-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-cold",
+        "foundation-warm",
+        "foundation-hot"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The water is cold.",
+          "tip" : "Koud\/cold soğuk demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The water is warm.",
+          "tip" : "Warm, hot kadar yüksek bir sıcaklık anlatmak zorunda değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The tea is hot.",
+          "tip" : "Heet burada sıcak demektir. Ik heet Ayşe kalıbındaki heet ise ad belirtir."
+        }
+      ],
+      "title" : "Sıcak mı soğuk mu?"
+    },
+    {
+      "id" : "en-GB-foundation-description-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-sweet",
+        "foundation-expensive",
+        "foundation-nice"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The strawberry is sweet.",
+          "tip" : "Zoet\/sweet burada tat anlamıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That is expensive.",
+          "tip" : "Duur\/expensive fiyatı yüksek demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The weather is nice.",
+          "tip" : "Nice\/mooi burada havanın güzel olduğunu anlatır."
+        }
+      ],
+      "title" : "Nasıl bir şey?"
+    },
+    {
+      "id" : "en-GB-foundation-time-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-minute",
+        "foundation-second",
+        "foundation-hour"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Forty minutes.",
+          "tip" : "Çoğul biçimler: minuten\/minutes."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Sixty seconds.",
+          "tip" : "Second burada zaman birimidir; sıra sayısı ikinci ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "One hour.",
+          "tip" : "Uur\/hour süre birimidir; duvar saati clock\/klok başka bir kelimedir."
+        }
+      ],
+      "title" : "Zaman sözcükleri 1"
+    },
+    {
+      "id" : "en-GB-foundation-time-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-month",
+        "foundation-year",
+        "foundation-today"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "January is a month.",
+          "tip" : "Maand\/month takvim ayıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "One year.",
+          "tip" : "Sayılardan sonra Hollandacada jaar çoğunlukla tekil kalır; İngilizcede years kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Today is Monday.",
+          "tip" : "Vandaag\/today içinde bulunduğumuz günü anlatır."
+        }
+      ],
+      "title" : "Zaman sözcükleri 2"
+    },
+    {
+      "id" : "en-GB-foundation-time-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-birthday",
+        "foundation-holiday",
+        "foundation-time"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My birthday is in May.",
+          "tip" : "Ay isimleriyle bu örnekte in kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My holiday is in August.",
+          "tip" : "Vakantie\/holiday tatil demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What time is it?",
+          "tip" : "Saat sormak için tüm kalıbı birlikte öğren."
+        }
+      ],
+      "title" : "Özel günler"
+    },
+    {
+      "id" : "en-GB-foundation-time-4",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-first",
+        "foundation-last",
+        "foundation-after"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "January is the first month.",
+          "tip" : "Eerste\/first sıranın başını belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "December is the last month.",
+          "tip" : "Laatste\/last sıranın sonunu belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "June comes after May.",
+          "tip" : "Na\/after burada zaman sırasını belirtir."
+        }
+      ],
+      "title" : "Sıra ve zaman"
+    },
+    {
+      "id" : "en-GB-foundation-nouns-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-wall",
+        "foundation-supermarket",
+        "foundation-weather"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The mirror hangs on the wall.",
+          "tip" : "Muur\/wall duvar demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the supermarket?",
+          "tip" : "Supermarkt\/supermarket alışveriş yapılan yerdir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The weather is nice.",
+          "tip" : "Weer\/weather burada hava durumunu anlatır."
+        }
+      ],
+      "title" : "Çevremizdeki yerler"
+    },
+    {
+      "id" : "en-GB-foundation-nouns-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-euro",
+        "foundation-page",
+        "foundation-point"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Twenty euros.",
+          "tip" : "Hollandacada sayıdan sonra euro kullanılır; İngilizcede euros çoğuldur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Fifty pages.",
+          "tip" : "Çoğullar: pagina’s\/pages."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Seventy points.",
+          "tip" : "Punt\/point burada puan anlamındadır; başka bağlamlarda nokta olabilir."
+        }
+      ],
+      "title" : "Miktar ve adlar"
+    },
+    {
+      "id" : "en-GB-foundation-greetings",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-hello",
+        "foundation-thank-you",
+        "foundation-name"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Hello, Ayşe.",
+          "tip" : "Selamlaşmak için hallo\/hello kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Thank you, Eren.",
+          "tip" : "Dankjewel biçimi de kullanılır. Thank you \/ dank je wel bütün bir kalıptır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My name is Ayşe.",
+          "tip" : "Ik heet ve my name is aynı işi yapan farklı kalıplardır."
+        }
+      ],
+      "title" : "Selamlaşma kalıpları"
+    },
+    {
+      "id" : "en-GB-foundation-location-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-next-to",
+        "foundation-here",
+        "foundation-outside"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The lamp is next to the sofa.",
+          "tip" : "Next to\/naast bir şeyin yanında demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I live here.",
+          "tip" : "Hier\/here konuşanın bulunduğu yere işaret edebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is cold outside.",
+          "tip" : "Buiten\/outside dışarıda demektir."
+        }
+      ],
+      "title" : "Konumlar ve yönler"
+    },
+    {
+      "id" : "en-GB-foundation-location-3",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-from",
+        "foundation-to",
+        "foundation-home"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I come from Turkey.",
+          "tip" : "From bu örnekte uit olur; her bağlamda aynı çeviri kullanılmaz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go to the station.",
+          "tip" : "To\/naar burada yönelme belirtir. To fiilden önce farklı görev alabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go home.",
+          "tip" : "At home evde; go home eve gitmek. Hollandacada thuis ile naar huis farklı kullanılır."
+        }
+      ],
+      "title" : "Nereden, nereye?"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-articles",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-a-an",
+        "foundation-the-de",
+        "foundation-the-het"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "An apple.",
+          "tip" : "İngilizcede sesli sesle başlayan kelimeden önce an, diğerlerinde a kullanılır. Hollandacada een."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The apple is red.",
+          "tip" : "The belirli şeyi gösterir. Hollandacada isimleri de\/het ile öğren; de appel."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The book is here.",
+          "tip" : "Het burada artikel görevindedir; het zamiriyle aynı yazılır ama görevi farklıdır."
+        }
+      ],
+      "title" : "Bir ve belirli olan"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-questions",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-what",
+        "foundation-where",
+        "foundation-how"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What is that?",
+          "tip" : "What\/wat bir şeyin ne olduğunu sorar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is Eren?",
+          "tip" : "Where\/waar yer sorar."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How are you?",
+          "tip" : "How\/hoe nasıl demektir; selamlaşmada tüm kalıbı birlikte öğren."
+        }
+      ],
+      "title" : "Soru sözcükleri"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-demonstratives",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-this",
+        "foundation-that",
+        "foundation-my"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my book.",
+          "tip" : "Dit\/this yakındaki bir şeyi gösterir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That is my house.",
+          "tip" : "Dat\/that uzaktaki veya sözü edilen şeyi gösterebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "My name is Ayşe.",
+          "tip" : "My\/mijn sahiplik bildirir; isimden önce gelir."
+        }
+      ],
+      "title" : "Bu, o ve benim"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-negative",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-not",
+        "foundation-do-not",
+        "foundation-dont"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is not cold.",
+          "tip" : "Not\/niet olumsuzluk yapar; cümledeki yeri dillere göre değişebilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I do not understand.",
+          "tip" : "İngilizcede sıradan fiillerle do not kullanılır. Hollandacada ayrı do yardımcı fiili yoktur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I don't work today.",
+          "tip" : "Don’t = do not. Yazılı ve konuşma dilinde iki biçim de kullanılabilir."
+        }
+      ],
+      "title" : "Olumsuz cümleler"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-pronouns",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-i",
+        "foundation-you",
+        "foundation-polite-you"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I am Ayşe.",
+          "tip" : "I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "You are Eren.",
+          "tip" : "Je ve jij samimi tekil hitaptır; İngilizce you hem sen hem siz olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Could you repeat that?",
+          "tip" : "Hollandacada u kibar hitaptır. İngilizcede ayrı siz zamiri yoktur; rica kalıbı nazikleşir."
+        }
+      ],
+      "title" : "Ben, sen ve kibar hitap"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-links",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-and",
+        "foundation-with",
+        "foundation-for"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ayşe and Eren are here.",
+          "tip" : "And\/en iki öğeyi birleştirir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I write with a pen.",
+          "tip" : "With\/met burada araç belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is for Eren.",
+          "tip" : "For\/voor bu örnekte kimin için olduğunu belirtir. Look for ayrı bir kalıptır."
+        }
+      ],
+      "title" : "Kelimeleri bağla"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-time",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-at",
+        "foundation-by",
+        "foundation-until"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work at nine o'clock.",
+          "tip" : "At\/om bu örnekte saat bildirir; o’clock tam saat ifadesidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I go by train.",
+          "tip" : "By train \/ met de trein ulaşım kalıbıdır. Matematikte divided by \/ gedeeld door bölme kalıbıdır; by her zaman met değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I count to twenty.",
+          "tip" : "Van ... tot başlangıç ve bitişi belirtir: van één tot twintig. İngilizcede from ... to; zaman sınırında until kullanılabilir."
+        }
+      ],
+      "title" : "Saat, araç ve aralık"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-comparison",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-how-much",
+        "foundation-too",
+        "foundation-than"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How much does this cost?",
+          "tip" : "Fiyat sormak için bu kalıbı birlikte kullan."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "That is too expensive.",
+          "tip" : "Too\/te burada gereğinden fazla anlamı verir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eight is greater than five.",
+          "tip" : "Than\/dan karşılaştırılan ikinci öğeden önce gelir. Less than küçüktür kalıbıdır."
+        }
+      ],
+      "title" : "Miktar ve karşılaştırma"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-requests",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-could-you",
+        "foundation-may-i",
+        "foundation-graag"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Could you repeat that?",
+          "tip" : "Could you burada geçmiş zaman değil, nazik ricadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "May I have the bill?",
+          "tip" : "Mag ik \/ may I izin veya nazik istek başlatır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "A tea, please.",
+          "tip" : "Graag siparişte please gibi kullanılır; başka bağlamda severek\/memnuniyetle anlamı taşır."
+        }
+      ],
+      "title" : "Nazik istekler"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-future",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-will",
+        "foundation-tomorrow",
+        "foundation-now"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I will work tomorrow.",
+          "tip" : "İngilizce will gelecek anlatabilir. Hollandaca wil ise istemek demektir; zal ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work tomorrow.",
+          "tip" : "Morgen\/tomorrow bir sonraki gündür."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I am working now.",
+          "tip" : "İngilizcede am working şu an süren eylemdir; Hollandacada werk kullanılabilir."
+        }
+      ],
+      "title" : "Şimdi ve gelecek"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-extra-pronouns",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-him",
+        "foundation-her",
+        "foundation-us"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I see him.",
+          "tip" : "He\/hij özne; him\/hem burada nesnedir. Eren’den söz ediyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I call her.",
+          "tip" : "She\/zij özne; her\/haar burada nesnedir. Ayşe’den söz ediyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eren sees us.",
+          "tip" : "We\/wij özne; us\/ons burada nesnedir."
+        }
+      ],
+      "title" : "Ona ve bize"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-position",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-over",
+        "foundation-between",
+        "foundation-beside"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The lamp hangs over the table.",
+          "tip" : "Over burada temas etmeden üstte olmayı anlatır. Hollandacada bu konum için boven kullanılır; hareket bağlamında over olabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The chair is between the table and the bed.",
+          "tip" : "Between\/tussen iki şeyin arasında demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The chair is beside the bed.",
+          "tip" : "Beside ve next to yakın anlamlıdır; Hollandacada naast kullanılır."
+        }
+      ],
+      "title" : "Konumları karşılaştır"
+    },
+    {
+      "id" : "en-GB-foundation-family-1",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-father",
+        "foundation-sister",
+        "foundation-parents"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my father.",
+          "tip" : "Vader\/father baba demektir. Bir karakterin gerçek ilişkisini tahmin etmek yerine örnek bir aileyi tanıyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have a sister.",
+          "tip" : "Zus\/sister kız kardeş demektir; abla için de kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "These are my parents.",
+          "tip" : "Parents\/ouders çoğuldur; these are \/ dit zijn kullanılır."
+        }
+      ],
+      "title" : "Ailemiz: yakınlarımız"
+    },
+    {
+      "id" : "en-GB-foundation-family-2",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-grandmother",
+        "foundation-grandfather",
+        "foundation-child"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my grandmother.",
+          "tip" : "Oma büyükanne demektir; İngilizcede grandmother."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my grandfather.",
+          "tip" : "Opa büyükbaba demektir; İngilizcede grandfather."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The child plays.",
+          "tip" : "Kind\/child çocuk demektir; çoğulları kinderen\/children."
+        }
+      ],
+      "title" : "Ailemiz: kuşaklar"
+    },
+    {
+      "id" : "en-GB-foundation-verbs-8",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-give",
+        "foundation-cost",
+        "foundation-stand"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I give Eren a book.",
+          "tip" : "Geven ik ile geef olur. Give vermek demektir; geef water bitkiye su vermek kalıbında da kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "How much does it cost?",
+          "tip" : "Kosten tekil bir şeyle kost olur. İngilizcede soruda does yardımcı fiili kullanılır; cost yalın kalır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The glass stands on the table.",
+          "tip" : "Hollandacada duran nesneler için staat kullanılabilir. İngilizcede gündelik anlatımda is on the table da denir."
+        }
+      ],
+      "title" : "Ver ve fiyatını sor"
+    },
+    {
+      "id" : "en-GB-foundation-time-5",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-lie",
+        "foundation-summer-month",
+        "foundation-oclock"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The book lies on the table.",
+          "tip" : "Liggen\/lie yatay durmayı anlatır. Buradaki lie yalan söylemek anlamında değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "July is a summer month.",
+          "tip" : "Zomermaand = zomer + maand. İngilizcede summer month iki kelimedir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "It is nine o'clock.",
+          "tip" : "O’clock tam saat belirtir. Hollandacada uur kullanılır."
+        }
+      ],
+      "title" : "Konum ve takvim kalıpları"
+    },
+    {
+      "id" : "en-GB-foundation-grammar-final",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-me",
+        "foundation-these",
+        "foundation-be"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Eren sees me.",
+          "tip" : "I\/ik özne; me\/mij burada nesnedir. Zien Eren ile ziet olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "These are my books.",
+          "tip" : "This tekil; these çoğul. Hollandacada dit zijn çoğul tanıtma kalıbıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I want to be here.",
+          "tip" : "Be yalın biçimdir; I am, you are, he\/she\/it is, we\/they are. Hollandacada ik ben, jij bent, hij\/zij is, wij\/zij zijn."
+        }
+      ],
+      "title" : "Ben, bunlar ve olmak"
+    },
     {
       "id" : "nl-NL-0",
       "language" : "nl-NL",
@@ -2160,9 +6343,11 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "milk",
-        "tea"
+        "foundation-bill",
+        "sugar",
+        "foundation-without",
+        "tea",
+        "foundation-please"
       ],
       "phrases" : [
         {
@@ -2194,7 +6379,9 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-
+        "station",
+        "ticket",
+        "train"
       ],
       "phrases" : [
         {
@@ -2418,9 +6605,11 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "milk",
-        "tea"
+        "foundation-bill",
+        "sugar",
+        "foundation-without",
+        "tea",
+        "foundation-please"
       ],
       "phrases" : [
         {
@@ -2452,7 +6641,9 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-
+        "station",
+        "ticket",
+        "train"
       ],
       "phrases" : [
         {
@@ -2645,9 +6836,12 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "phone",
-        "computer",
-        "bag"
+        "foundation-i",
+        "foundation-you",
+        "foundation-come",
+        "foundation-from",
+        "foundation-live",
+        "foundation-here"
       ],
       "phrases" : [
         {
@@ -2679,9 +6873,11 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "milk",
-        "tea"
+        "foundation-bill",
+        "sugar",
+        "foundation-without",
+        "tea",
+        "foundation-please"
       ],
       "phrases" : [
         {
@@ -3033,9 +7229,12 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "phone",
-        "computer",
-        "bag"
+        "foundation-i",
+        "foundation-you",
+        "foundation-come",
+        "foundation-from",
+        "foundation-live",
+        "foundation-here"
       ],
       "phrases" : [
         {
@@ -3067,9 +7266,11 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "milk",
-        "tea"
+        "foundation-bill",
+        "sugar",
+        "foundation-without",
+        "tea",
+        "foundation-please"
       ],
       "phrases" : [
         {
@@ -3455,9 +7656,9 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "washing-machine",
-        "bucket"
+        "house",
+        "foundation-kitchen",
+        "foundation-bathroom"
       ],
       "phrases" : [
         {
@@ -3490,8 +7691,11 @@
       "level" : "A1",
       "linked" : [
         "clock",
-        "month-1",
-        "spring"
+        "foundation-time",
+        "foundation-today",
+        "weekday-1",
+        "foundation-work",
+        "foundation-at"
       ],
       "phrases" : [
         {
@@ -3524,8 +7728,11 @@
       "level" : "A1",
       "linked" : [
         "apple",
-        "tomato",
-        "carrot"
+        "foundation-want",
+        "foundation-buy",
+        "foundation-cost",
+        "foundation-expensive",
+        "foundation-how-much"
       ],
       "phrases" : [
         {
@@ -3557,9 +7764,10 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "phone",
-        "train",
-        "bus"
+        "foundation-where",
+        "foundation-supermarket",
+        "foundation-go-straight",
+        "foundation-turn-left"
       ],
       "phrases" : [
         {
@@ -3591,8 +7799,11 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "bed",
-        "pillow",
+        "foundation-get-up",
+        "foundation-drink",
+        "coffee",
+        "foundation-go",
+        "foundation-home",
         "clock"
       ],
       "phrases" : [
@@ -3625,9 +7836,11 @@
       "language" : "nl-NL",
       "level" : "A1",
       "linked" : [
-        "spring",
-        "summer",
-        "winter"
+        "foundation-weather",
+        "foundation-nice",
+        "foundation-cold",
+        "foundation-rain",
+        "foundation-outside"
       ],
       "phrases" : [
         {
@@ -3693,9 +7906,9 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "glass",
-        "washing-machine",
-        "bucket"
+        "house",
+        "foundation-kitchen",
+        "foundation-bathroom"
       ],
       "phrases" : [
         {
@@ -3728,8 +7941,11 @@
       "level" : "A1",
       "linked" : [
         "clock",
-        "month-1",
-        "spring"
+        "foundation-time",
+        "foundation-today",
+        "weekday-1",
+        "foundation-work",
+        "foundation-at"
       ],
       "phrases" : [
         {
@@ -3762,8 +7978,11 @@
       "level" : "A1",
       "linked" : [
         "apple",
-        "tomato",
-        "carrot"
+        "foundation-want",
+        "foundation-buy",
+        "foundation-cost",
+        "foundation-expensive",
+        "foundation-how-much"
       ],
       "phrases" : [
         {
@@ -3795,9 +8014,10 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "phone",
-        "train",
-        "bus"
+        "foundation-where",
+        "foundation-supermarket",
+        "foundation-go-straight",
+        "foundation-turn-left"
       ],
       "phrases" : [
         {
@@ -3829,8 +8049,11 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "bed",
-        "pillow",
+        "foundation-get-up",
+        "foundation-drink",
+        "coffee",
+        "foundation-go",
+        "foundation-home",
         "clock"
       ],
       "phrases" : [
@@ -3863,9 +8086,11 @@
       "language" : "en-GB",
       "level" : "A1",
       "linked" : [
-        "spring",
-        "summer",
-        "winter"
+        "foundation-weather",
+        "foundation-nice",
+        "foundation-cold",
+        "foundation-rain",
+        "foundation-outside"
       ],
       "phrases" : [
         {
@@ -4607,14 +8832,15 @@
         "sock",
         "scarf",
         "shoe",
-        "wallet"
+        "wallet",
+        "bag"
       ],
       "phrases" : [
         {
           "alternatives" : [
 
           ],
-          "target" : "Ik draag een shirt.",
+          "target" : "Ik draag een overhemd.",
           "tip" : "Üzerindeki gömleği düşün."
         },
         {
@@ -5506,7 +9732,8 @@
         "sock",
         "scarf",
         "shoe",
-        "wallet"
+        "wallet",
+        "bag"
       ],
       "phrases" : [
         {

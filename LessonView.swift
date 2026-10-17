@@ -39,6 +39,7 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     if finished { completion }
                     else {
+                        LessonCastIntro(lesson: lesson)
                         HStack { Text("\(lesson.level.rawValue) · \(lesson.title)").font(.subheadline); Spacer(); Text("\(step + 1) / \(total)").monospacedDigit() }.foregroundStyle(Palette.muted)
                         ProgressView(value: Double(step), total: Double(total)).tint(accent)
                         if step >= lesson.practiceSteps.count { Text("Atladığın etkinliği tamamlayalım. Konuşma yerine yazmayı da çalışabilirsin.").font(.subheadline).foregroundStyle(Palette.muted) }

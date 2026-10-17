@@ -258,6 +258,21 @@ struct HomeView: View {
                                 .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
                                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
                     }
+                    NavigationLink { StoryCastView() } label: {
+                        HStack(spacing: 16) {
+                            CharacterAvatar(character: .filiz, size: 76)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Filiz ve arkadaşları").font(.title3.bold()).foregroundStyle(Palette.ink)
+                                Text("Öğretmenin Filiz’i ve hikâyelerdeki arkadaşlarını tanı.").font(.subheadline).foregroundStyle(Palette.muted)
+                                Text("Karakterlerle tanış").font(.subheadline.bold()).foregroundStyle(Palette.green)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").foregroundStyle(Palette.green)
+                        }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(.white, in: RoundedRectangle(cornerRadius: 24))
+                            .overlay(RoundedRectangle(cornerRadius: 24).stroke(Palette.green.opacity(0.16), lineWidth: 1))
+                            .contentShape(RoundedRectangle(cornerRadius: 24))
+                    }.buttonStyle(.plain)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
                             ForEach(CEFR.allCases) { level in
