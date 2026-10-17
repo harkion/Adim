@@ -2,7 +2,7 @@
 
 ## Scope and interpretation
 
-Audited all 190 runtime lessons (base curriculum plus generated A1 lessons), target sentences and accepted alternative answers, against 444 standalone card concepts plus lesson-only cards. Both languages are checked independently.
+Audited all 244 runtime lessons (base curriculum plus generated A1 lessons), target sentences and accepted alternative answers, against 529 standalone card concepts plus lesson-only cards. Both languages are checked independently.
 
 This is a coverage audit, not a claim that every missing token needs a photo card. Grammar needs explicit examples, contrast cards or diagrams. Existing tips sometimes explain a word; a missing card does not mean it has never been mentioned.
 
@@ -21,18 +21,18 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 
 | Language | Level | Lessons | Missing vocabulary candidates | Missing grammar forms | Later-level card words |
 |---|---|---:|---:|---:|---:|
-| en-GB | A1 | 80 | 0 | 0 | 0 |
-| en-GB | A2 | 3 | 7 | 8 | 0 |
-| en-GB | B1 | 3 | 17 | 15 | 0 |
-| en-GB | B2 | 3 | 29 | 16 | 0 |
-| en-GB | C1 | 3 | 42 | 16 | 0 |
-| en-GB | C2 | 3 | 48 | 20 | 0 |
-| nl-NL | A1 | 80 | 0 | 0 | 0 |
+| en-GB | A1 | 107 | 0 | 0 | 0 |
+| en-GB | A2 | 3 | 6 | 8 | 0 |
+| en-GB | B1 | 3 | 16 | 13 | 0 |
+| en-GB | B2 | 3 | 25 | 13 | 0 |
+| en-GB | C1 | 3 | 41 | 15 | 0 |
+| en-GB | C2 | 3 | 46 | 17 | 0 |
+| nl-NL | A1 | 107 | 0 | 0 | 0 |
 | nl-NL | A2 | 3 | 6 | 5 | 0 |
-| nl-NL | B1 | 3 | 19 | 14 | 0 |
-| nl-NL | B2 | 3 | 29 | 21 | 0 |
+| nl-NL | B1 | 3 | 18 | 13 | 0 |
+| nl-NL | B2 | 3 | 27 | 17 | 0 |
 | nl-NL | C1 | 3 | 42 | 16 | 0 |
-| nl-NL | C2 | 3 | 54 | 20 | 0 |
+| nl-NL | C2 | 3 | 53 | 17 | 0 |
 
 ## en-GB · A1
 
@@ -50,9 +50,12 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 ### Explicitly introduced in context (not standalone cards)
 
 - **a** — en-GB-foundation-grammar-articles
+- **about** — en-GB-foundation-communication-3
 - **am** — en-GB-foundation-grammar-final
 - **are** — en-GB-foundation-grammar-final
+- **before** — en-GB-foundation-links-time
 - **could** — en-GB-foundation-grammar-requests
+- **day** — en-GB-foundation-time-basics
 - **do** — en-GB-foundation-grammar-negative
 - **does** — en-GB-foundation-verbs-8
 - **has** — en-GB-foundation-having
@@ -64,6 +67,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **the** — en-GB-foundation-grammar-articles
 - **they** — en-GB-foundation-together
 - **up** — en-GB-foundation-verbs-4
+- **was** — en-GB-foundation-time-basics
 
 ### Components of existing phrase cards — verify meaning in context
 
@@ -99,7 +103,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | change | Trene hazırlan | Do I need to change trains? |
 | i'd | Günümü planlıyorum | I'd like to make an appointment |
 | like | Günümü planlıyorum; Trene hazırlan | I would like to make an appointment |
-| need | Trene hazırlan | Do I need to change trains? |
 | pharmacy | Günümü planlıyorum | The supermarket is next to the pharmacy |
 | reschedule | Randevunu değiştir | Can I reschedule my appointment? |
 ### Missing grammar/function word
@@ -135,7 +138,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | neighbors | Bir anımı anlatıyorum | I am learning English because I want to talk to my neighbors |
 | neighbour, neighbours | Bir anımı anlatıyorum; Hafta sonunu anlat | I am learning English because I want to talk to my neighbours |
 | perhaps | Birlikte plan yap | Perhaps we could arrange another day. |
-| speak | Bir anımı anlatıyorum | When I arrived here, I could not speak English yet |
 | talk | Bir anımı anlatıyorum | I am learning English because I want to talk to my neighbors |
 | together | Birlikte plan yap; Hafta sonunu anlat | Afterwards, we went for a walk together. |
 | visited | Hafta sonunu anlat | Last weekend I visited my neighbour. |
@@ -150,7 +152,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | although | Hafta sonunu anlat | Although it was raining, we had a lovely time. |
 | am | Bir anımı anlatıyorum | I am learning English because I want to talk to my neighbors |
 | another | Birlikte plan yap | Perhaps we could arrange another day. |
-| because | Bir anımı anlatıyorum; Birlikte plan yap | I am learning English because I want to talk to my neighbors |
 | cannot | Birlikte plan yap | I cannot, because I have visitors coming. |
 | could | Bir anımı anlatıyorum; Birlikte plan yap | When I arrived here, I could not speak English yet |
 | had | Hafta sonunu anlat | Although it was raining, we had a lovely time. |
@@ -160,7 +161,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | shall | Birlikte plan yap | Shall we go for a walk together on Saturday? |
 | the | Bir anımı anlatıyorum | If the weather is nice tomorrow, we will go for a walk |
 | was | Hafta sonunu anlat | Although it was raining, we had a lovely time. |
-| when | Bir anımı anlatıyorum | When I arrived here, I could not speak English yet |
 
 ### Components of existing phrase cards — verify meaning in context
 
@@ -185,9 +185,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | draw | Nazikçe karşı çık | I understand your point of view, but I draw a different conclusion. |
 | explain | Nazikçe karşı çık | Could you explain why you consider that important? |
 | face | Bence… | Although online lessons are convenient, I prefer face-to-face contact |
-| find | Nazikçe karşı çık | Perhaps we can find a solution that works for both of us. |
-| good | Görüşünü gerekçelendir | A combination of cycling and public transport seems like a good solution to me. |
-| hand | Bence…; Görüşünü gerekçelendir | On the one hand it saves time, on the other hand it costs more |
 | important | Nazikçe karşı çık | Could you explain why you consider that important? |
 | lessons | Bence… | Although online lessons are convenient, I prefer face-to-face contact |
 | like | Görüşünü gerekçelendir | A combination of cycling and public transport seems like a good solution to me. |
@@ -199,7 +196,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | saves | Bence… | On the one hand it saves time, on the other hand it costs more |
 | seems | Görüşünü gerekçelendir | A combination of cycling and public transport seems like a good solution to me. |
 | solution | Görüşünü gerekçelendir; Nazikçe karşı çık | A combination of cycling and public transport seems like a good solution to me. |
-| sometimes | Görüşünü gerekçelendir | On the other hand, the journey sometimes takes longer. |
 | space | Görüşünü gerekçelendir | I prefer public transport because it takes up less space. |
 | transport | Bence…; Görüşünü gerekçelendir | Public transport should be more affordable |
 | view | Nazikçe karşı çık | I understand your point of view, but I draw a different conclusion. |
@@ -210,9 +206,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | a | Görüşünü gerekçelendir; Nazikçe karşı çık | A combination of cycling and public transport seems like a good solution to me. |
 | although | Bence… | Although online lessons are convenient, I prefer face-to-face contact |
 | are | Bence… | Although online lessons are convenient, I prefer face-to-face contact |
-| because | Görüşünü gerekçelendir | I prefer public transport because it takes up less space. |
 | both | Nazikçe karşı çık | Perhaps we can find a solution that works for both of us. |
-| but | Nazikçe karşı çık | I understand your point of view, but I draw a different conclusion. |
 | could | Nazikçe karşı çık | Could you explain why you consider that important? |
 | less | Görüşünü gerekçelendir | I prefer public transport because it takes up less space. |
 | more | Bence… | On the one hand it saves time, on the other hand it costs more |
@@ -221,7 +215,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | should | Bence… | Public transport should be more affordable |
 | the | Bence…; Görüşünü gerekçelendir | On the one hand it saves time, on the other hand it costs more |
 | up | Görüşünü gerekçelendir | I prefer public transport because it takes up less space. |
-| why | Nazikçe karşı çık | Could you explain why you consider that important? |
 | your | Nazikçe karşı çık | I understand your point of view, but I draw a different conclusion. |
 
 ## en-GB · C1
@@ -232,7 +225,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 |---|---|---|
 | alter | Kesinliği tart; Satır aralarında | That does not alter the fact that significant differences remain |
 | appears | Satır aralarında | The measure appears effective at first glance |
-| ask | Söylenmeyeni fark et | I would first ask what exactly he meant before drawing any conclusions. |
 | avoid | Kesinliği tart | We must avoid presenting a preliminary result as an established fact. |
 | caution | Satır aralarında | Given the circumstances, a degree of caution seems justified |
 | circumstances | Satır aralarında | Given the circumstances, a degree of caution seems justified |
@@ -289,7 +281,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | must | Kesinliği tart | We must avoid presenting a preliminary result as an established fact. |
 | of | Satır aralarında | Given the circumstances, a degree of caution seems justified |
 | only | Kesinliği tart | As far as I can judge, the research supports this conclusion only partially. |
-| or | Söylenmeyeni fark et | Depending on the context, that remark can come across as either friendly or ironic. |
 | the | Kesinliği tart; Satır aralarında; Söylenmeyeni fark et | Given the circumstances, a degree of caution seems justified |
 | would | Söylenmeyeni fark et | I would first ask what exactly he meant before drawing any conclusions. |
 
@@ -333,7 +324,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | proposal | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
 | put | Anlamı koruyarak yeniden söyle | Put differently, the criticism concerns the justification, not necessarily the intended outcome. |
 | qualifies | Anlamın incelikleri | The author qualifies her argument without relinquishing its central premise |
-| question | Kaynakları birlikte oku | Where one source emphasises efficiency, the other calls the underlying assumptions into question. |
 | reduce | Anlamı koruyarak yeniden söyle | That nuance is lost when we reduce the argument to a simple position for or against. |
 | relinquishing | Anlamın incelikleri | The author qualifies her argument without relinquishing its central premise |
 | short | Kaynakları birlikte oku | The apparent contradiction disappears once we distinguish between short-term and long-term effects. |
@@ -341,7 +331,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | source | Kaynakları birlikte oku | Where one source emphasises efficiency, the other calls the underlying assumptions into question. |
 | story | Anlamın incelikleri | Compelling though the figures may be, they do not tell the whole story |
 | synthesis | Kaynakları birlikte oku | A convincing synthesis does justice to both perspectives without glossing over their differences. |
-| tell | Anlamın incelikleri | Compelling though the figures may be, they do not tell the whole story |
 | term | Kaynakları birlikte oku | The apparent contradiction disappears once we distinguish between short-term and long-term effects. |
 | underlying | Kaynakları birlikte oku | Where one source emphasises efficiency, the other calls the underlying assumptions into question. |
 | unquestioning | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
@@ -362,15 +351,12 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | its | Anlamın incelikleri | The author qualifies her argument without relinquishing its central premise |
 | itself | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
 | much | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
-| or | Anlamı koruyarak yeniden söyle | That nuance is lost when we reduce the argument to a simple position for or against. |
 | other | Kaynakları birlikte oku | Where one source emphasises efficiency, the other calls the underlying assumptions into question. |
 | so | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
 | the | Anlamı koruyarak yeniden söyle; Anlamın incelikleri; Kaynakları birlikte oku | Compelling though the figures may be, they do not tell the whole story |
 | their | Kaynakları birlikte oku | A convincing synthesis does justice to both perspectives without glossing over their differences. |
 | they | Anlamın incelikleri | Compelling though the figures may be, they do not tell the whole story |
 | though | Anlamın incelikleri | Compelling though the figures may be, they do not tell the whole story |
-| when | Anlamı koruyarak yeniden söyle | That nuance is lost when we reduce the argument to a simple position for or against. |
-| which | Anlamı koruyarak yeniden söyle | The author objects not so much to the proposal itself as to the unquestioning way in which it is defended. |
 
 ## nl-NL · A1
 
@@ -388,14 +374,18 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 ### Explicitly introduced in context (not standalone cards)
 
 - **aan** — nl-NL-foundation-verbs-7
+- **af** — nl-NL-foundation-daily-actions-4
 - **ben** — nl-NL-foundation-grammar-final
 - **bent** — nl-NL-foundation-grammar-final
 - **boven** — nl-NL-foundation-grammar-position
+- **dag** — nl-NL-foundation-time-basics
 - **dankjewel** — nl-NL-foundation-greetings
 - **door** — nl-NL-foundation-grammar-time
+- **dorst** — nl-NL-foundation-feelings-2
 - **heb** — nl-NL-foundation-having
 - **hebben** — nl-NL-foundation-having
 - **heeft** — nl-NL-foundation-having
+- **honger** — nl-NL-foundation-feelings-2
 - **is** — nl-NL-foundation-grammar-final
 - **je** — nl-NL-foundation-grammar-pronouns
 - **jij** — nl-NL-foundation-grammar-pronouns
@@ -405,6 +395,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **mag** — nl-NL-foundation-grammar-requests
 - **sta** — nl-NL-foundation-verbs-4
 - **van** — nl-NL-foundation-grammar-time
+- **was** — nl-NL-foundation-time-basics
 - **wel** — nl-NL-foundation-greetings
 - **wil** — nl-NL-foundation-verbs-3
 - **zij** — nl-NL-foundation-together
@@ -416,6 +407,8 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **rechtdoor** — Evde ve dışarıda; existing cards: foundation-go-straight. Not counted as a confirmed missing vocabulary item.
 - **dank** — Selamlaşma kalıpları; existing cards: foundation-thank-you. Not counted as a confirmed missing vocabulary item.
 - **groter** — Miktar ve karşılaştırma; existing cards: math-greater. Not counted as a confirmed missing vocabulary item.
+- **nodig** — Düşün ve yardım iste; existing cards: foundation-need. Not counted as a confirmed missing vocabulary item.
+- **neef** — Ailede çocuklar; existing cards: foundation-cousin. Not counted as a confirmed missing vocabulary item.
 - **dank** — Bir kahve, lütfen; existing cards: foundation-thank-you. Not counted as a confirmed missing vocabulary item.
 - **rechtdoor** — Yol tarifi; existing cards: foundation-go-straight. Not counted as a confirmed missing vocabulary item.
 - **linksaf** — Yol tarifi; existing cards: foundation-turn-left. Not counted as a confirmed missing vocabulary item.
@@ -462,7 +455,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | gezellig | Hafta sonunu anlat | Hoewel het regende, was het gezellig. |
 | krijg | Birlikte plan yap | Ik kan niet, omdat ik bezoek krijg. |
 | kwam | Bir anımı anlatıyorum | Toen ik hier kwam, sprak ik nog geen Nederlands |
-| leer | Bir anımı anlatıyorum | Ik leer Nederlands omdat ik met mijn buren wil praten |
 | misschien | Birlikte plan yap | Misschien kunnen we een andere dag afspreken. |
 | praten | Bir anımı anlatıyorum | Ik leer Nederlands omdat ik met mijn buren wil praten |
 | regende | Hafta sonunu anlat | Hoewel het regende, was het gezellig. |
@@ -483,7 +475,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | is | Bir anımı anlatıyorum | Als het morgen mooi weer is, gaan we wandelen |
 | kan | Birlikte plan yap | Ik kan niet, omdat ik bezoek krijg. |
 | nog | Bir anımı anlatıyorum | Toen ik hier kwam, sprak ik nog geen Nederlands |
-| omdat | Bir anımı anlatıyorum; Birlikte plan yap | Ik leer Nederlands omdat ik met mijn buren wil praten |
 | was | Hafta sonunu anlat | Hoewel het regende, was het gezellig. |
 | we | Bir anımı anlatıyorum; Birlikte plan yap; Hafta sonunu anlat | Als het morgen mooi weer is, gaan we wandelen |
 | wil | Bir anımı anlatıyorum | Ik leer Nederlands omdat ik met mijn buren wil praten |
@@ -517,11 +508,9 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | persoonlijk | Bence… | Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact |
 | reistijd | Görüşünü gerekçelendir | Daar staat tegenover dat de reistijd soms langer is. |
 | ruimte | Görüşünü gerekçelendir | Ik geef de voorkeur aan het openbaar vervoer, omdat het minder ruimte inneemt. |
-| soms | Görüşünü gerekçelendir | Daar staat tegenover dat de reistijd soms langer is. |
 | standpunt | Nazikçe karşı çık | Ik begrijp je standpunt, maar ik trek een andere conclusie. |
 | toelichten | Nazikçe karşı çık | Kun je toelichten waarom je dat belangrijk vindt? |
 | trek | Nazikçe karşı çık | Ik begrijp je standpunt, maar ik trek een andere conclusie. |
-| vinden | Nazikçe karşı çık | Misschien kunnen we een oplossing vinden die voor ons allebei werkt. |
 | vindt | Nazikçe karşı çık | Kun je toelichten waarom je dat belangrijk vindt? |
 | voorkeur | Bence…; Görüşünü gerekçelendir | Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact |
 ### Missing grammar/function word
@@ -531,20 +520,16 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | aan | Bence…; Görüşünü gerekçelendir | Aan de ene kant bespaart het tijd, aan de andere kant kost het meer |
 | allebei | Nazikçe karşı çık | Misschien kunnen we een oplossing vinden die voor ons allebei werkt. |
 | andere | Bence…; Nazikçe karşı çık | Aan de ene kant bespaart het tijd, aan de andere kant kost het meer |
-| daar | Görüşünü gerekçelendir | Daar staat tegenover dat de reistijd soms langer is. |
 | die | Nazikçe karşı çık | Misschien kunnen we een oplossing vinden die voor ons allebei werkt. |
 | hoewel | Bence… | Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact |
 | is | Görüşünü gerekçelendir | Daar staat tegenover dat de reistijd soms langer is. |
 | je | Nazikçe karşı çık | Ik begrijp je standpunt, maar ik trek een andere conclusie. |
 | kun | Nazikçe karşı çık | Kun je toelichten waarom je dat belangrijk vindt? |
-| maar | Nazikçe karşı çık | Ik begrijp je standpunt, maar ik trek een andere conclusie. |
 | meer | Bence… | Aan de ene kant bespaart het tijd, aan de andere kant kost het meer |
 | minder | Görüşünü gerekçelendir | Ik geef de voorkeur aan het openbaar vervoer, omdat het minder ruimte inneemt. |
 | moeten | Bence… | Het openbaar vervoer zou betaalbaarder moeten worden |
-| omdat | Görüşünü gerekçelendir | Ik geef de voorkeur aan het openbaar vervoer, omdat het minder ruimte inneemt. |
 | tegenover | Görüşünü gerekçelendir | Daar staat tegenover dat de reistijd soms langer is. |
 | van | Görüşünü gerekçelendir | Een combinatie van fietsen en openbaar vervoer lijkt mij een goede oplossing. |
-| waarom | Nazikçe karşı çık | Kun je toelichten waarom je dat belangrijk vindt? |
 | we | Nazikçe karşı çık | Misschien kunnen we een oplossing vinden die voor ons allebei werkt. |
 | worden | Bence… | Het openbaar vervoer zou betaalbaarder moeten worden |
 | zijn | Bence… | Hoewel online lessen handig zijn, geef ik de voorkeur aan persoonlijk contact |
@@ -680,7 +665,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | verhaal | Anlamın incelikleri | Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal |
 | verloren | Anlamı koruyarak yeniden söyle | Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen. |
 | verschillen | Kaynakları birlikte oku | Een overtuigende synthese doet recht aan beide perspectieven zonder hun verschillen glad te strijken. |
-| vertellen | Anlamın incelikleri | Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal |
 | verwerpt | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |
 | voorstel | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |
 | zozeer | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |
@@ -697,11 +681,8 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | er | Anlamın incelikleri | Die redenering snijdt hout, al valt er het nodige op af te dingen |
 | ervan | Anlamın incelikleri | De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven |
 | hun | Kaynakları birlikte oku | Een overtuigende synthese doet recht aan beide perspectieven zonder hun verschillen glad te strijken. |
-| of | Anlamı koruyarak yeniden söyle | Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen. |
-| ook | Anlamın incelikleri | Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal |
 | tegen | Anlamı koruyarak yeniden söyle | Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen. |
 | waarmee | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |
-| wanneer | Anlamı koruyarak yeniden söyle | Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen. |
 | we | Anlamı koruyarak yeniden söyle; Kaynakları birlikte oku | De schijnbare tegenstrijdigheid verdwijnt zodra we onderscheid maken tussen korte- en langetermijneffecten. |
 | wel | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |
 | wordt | Anlamı koruyarak yeniden söyle | De auteur verwerpt het voorstel niet zozeer als wel de vanzelfsprekendheid waarmee het wordt verdedigd. |

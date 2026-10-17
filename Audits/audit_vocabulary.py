@@ -17,6 +17,8 @@ aliases['nl-NL'].update(begrijp='begrijpen',bel='bellen',draag='dragen',ga='gaan
 aliases['nl-NL']["pagina's"]='pagina'
 aliases['en-GB']['o’clock']="o'clock"
 aliases['en-GB']['don’t']="don't"
+aliases['en-GB'].update(reading='read',days='day',reads='read',writes='write',sick='ill')
+aliases['nl-NL'].update(belt='bellen',leest='lezen',schrijft='schrijven',kom='komen',dagen='dag',antwoord='antwoorden',begin='beginnen',betaal='betalen',denk='denken',gebruik='gebruiken',help='helpen',leer='leren',luister='luisteren',sluit='sluiten',spreek='spreken',vertel='vertellen',vind='vinden',wacht='wachten',weet='weten',zeg='zeggen')
 def lemma(w,lang): return aliases[lang].get(w,w)
 articles={'en-GB':{'the','a','an'},'nl-NL':{'de','het','een'}}
 cards={}
@@ -37,6 +39,9 @@ for l in data['lessons']:
   for sentence in [p['target']]+p['alternatives']:
    for w in tokens(sentence):
     key=lemma(w,lang)
+    # Homographs are resolved only in the reviewed lesson, never globally.
+    if lang=='nl-NL' and l['id'].endswith('-foundation-daily-actions-3'):
+     key={'was':'wassen','open':'openen'}.get(w,key)
     if key in {'ayşe','eren','misket','filiz','amsterdam','turkey','turkije','english','nederlands'}:category='name/language label'
     elif key.isdigit():category='number'
     elif w in grammar[lang] or w in {"don't", "don’t", "o’clock", "o'clock", "'s"}:category='grammar/function word'

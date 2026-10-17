@@ -1,3 +1,28 @@
+# 2026-10-17 — People, health, places and connections, batch 3
+
+- Add 43 meaning/context cards and 13 introductory lessons per language: people, family, body, health, places, meals, home spaces, questions and sentence connections.
+- Complete implementation of the initial 80-concept shortlist, with five supporting concepts across the three batches. The broader 29-area A1 review remains open.
+- Expand the family filter to 16 cards and support three or four concepts per foundation lesson.
+- Distinguish before lunch/voor de lunch from for/voor; accept I am sick alongside I am ill.
+- A1 totals: 481 cards and 107 lessons per language. Core and syntax validation performed; device testing remains pending.
+
+# 2026-10-17 — Time, frequency, descriptions and feelings, batch 2
+
+- Add the next 20 shortlisted concepts plus usually/meestal: 21 cards and seven introductory lessons per language.
+- Teach day parts, yesterday/week, frequency, quality/size/age and feelings through Turkish meaning cards and short contextual examples before practice.
+- Explain day/days and dag/dagen in the week example, and the past use of was in the yesterday example.
+- Accept common Dutch hunger/thirst expressions alongside the taught adjective forms.
+- A1 totals: 438 cards and 94 lessons per language. Device testing remains outstanding; this does not complete the external A1 backlog.
+
+# 2026-10-17 — Communication and daily actions, batch 1
+
+- Introduce the first 20 external-review proposals plus question/vraag in seven short lessons per language.
+- Add 21 meaning/context cards with Turkish guidance and bilingual examples; preserve the existing help/hulp noun separately from helpen.
+- Reuse the introduction-first foundation flow in standard and guided lessons, including linked matching rounds.
+- Cover asking/answering, saying/telling/knowing, thinking/needs/help, using/finding/learning, listening/speaking/waiting, opening/closing/washing, and starting/finishing/paying.
+- A1 totals: 417 cards and 87 lessons per language. The wider external A1 backlog remains open.
+- Core checks verify complete batch links, unique choices and introductions before practice. Swift syntax checks pass; device interaction and pronunciation still need user testing.
+
 # 2026-10-17 — A1 everyday language and grammar coverage
 
 - Add 111 meaning/context cards and 37 introductory lessons per language for everyday verbs, descriptions, time, questions, articles, negatives, requests, pronouns and family.

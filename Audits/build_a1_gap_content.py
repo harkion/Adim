@@ -7,7 +7,7 @@ assert all(len(r)==10 for r in rows)
 groups={}
 for gid,title,ident,tr,nl,en,dutch,english,translation,tip in rows:
  groups.setdefault((gid,title),[]).append((ident,tr,nl,en,tr,dutch,english,translation,tip))
-assert all(len(es)==3 for es in groups.values())
+assert all(3 <= len(es) <= 4 for es in groups.values())
 q=lambda value:json.dumps(value,ensure_ascii=False)
 code=['// BEGIN GENERATED A1 GAP GROUPS','extension A1Foundations {','    static let gapGroups: [Group] = [']
 for (gid,title),entries in groups.items():

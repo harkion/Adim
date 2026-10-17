@@ -16,7 +16,11 @@
     "don’t": "grammar-negative",
     "less": "grammar-comparison",
     "much": "grammar-comparison",
-    "up": "verbs-4"
+    "up": "verbs-4",
+    "about": "communication-3",
+    "day": "time-basics",
+    "was": "time-basics",
+    "before": "links-time"
   },
   "nl-NL": {
     "ben": "grammar-final",
@@ -40,6 +44,11 @@
     "boven": "grammar-position",
     "door": "grammar-time",
     "van": "grammar-time",
-    "sta": "verbs-4"
+    "sta": "verbs-4",
+    "af": "daily-actions-4",
+    "dag": "time-basics",
+    "was": "time-basics",
+    "honger": "feelings-2",
+    "dorst": "feelings-2"
   }
 }
