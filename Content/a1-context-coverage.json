@@ -20,7 +20,8 @@
     "about": "communication-3",
     "day": "time-basics",
     "was": "time-basics",
-    "before": "links-time"
+    "before": "links-time",
+    "your": "personal-details"
   },
   "nl-NL": {
     "ben": "grammar-final",
@@ -49,6 +50,9 @@
     "dag": "time-basics",
     "was": "time-basics",
     "honger": "feelings-2",
-    "dorst": "feelings-2"
+    "dorst": "feelings-2",
+    "bij": "shopping-basics",
+    "ken": "contact-details",
+    "die": "contact-details"
   }
 }

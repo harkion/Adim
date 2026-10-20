@@ -19,4 +19,4 @@ p=root/'Models.swift';s=p.read_text()
 start=s.find('// BEGIN GENERATED A1 GAP GROUPS')
 if start>=0:s=s[:start]+s[s.index('// END GENERATED A1 GAP GROUPS',start)+len('// END GENERATED A1 GAP GROUPS'):]
 p.write_text(s.rstrip()+'\n\n'+'\n'.join(code)+'\n')
-print(len(rows),'new cards;',len(groups),'groups per language')
+print(len(rows),'teaching entries;',len(groups),'groups per language')

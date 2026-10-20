@@ -2,7 +2,7 @@
 
 ## Scope and interpretation
 
-Audited all 244 runtime lessons (base curriculum plus generated A1 lessons), target sentences and accepted alternative answers, against 529 standalone card concepts plus lesson-only cards. Both languages are checked independently.
+Audited all 268 runtime lessons (base curriculum plus generated A1 lessons), target sentences and accepted alternative answers, against 563 standalone card concepts plus lesson-only cards. Both languages are checked independently.
 
 This is a coverage audit, not a claim that every missing token needs a photo card. Grammar needs explicit examples, contrast cards or diagrams. Existing tips sometimes explain a word; a missing card does not mean it has never been mentioned.
 
@@ -21,18 +21,18 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 
 | Language | Level | Lessons | Missing vocabulary candidates | Missing grammar forms | Later-level card words |
 |---|---|---:|---:|---:|---:|
-| en-GB | A1 | 107 | 0 | 0 | 0 |
-| en-GB | A2 | 3 | 6 | 8 | 0 |
-| en-GB | B1 | 3 | 16 | 13 | 0 |
+| en-GB | A1 | 119 | 0 | 0 | 0 |
+| en-GB | A2 | 3 | 5 | 8 | 0 |
+| en-GB | B1 | 3 | 15 | 13 | 0 |
 | en-GB | B2 | 3 | 25 | 13 | 0 |
 | en-GB | C1 | 3 | 41 | 15 | 0 |
 | en-GB | C2 | 3 | 46 | 17 | 0 |
-| nl-NL | A1 | 107 | 0 | 0 | 0 |
-| nl-NL | A2 | 3 | 6 | 5 | 0 |
+| nl-NL | A1 | 119 | 0 | 0 | 0 |
+| nl-NL | A2 | 3 | 5 | 5 | 0 |
 | nl-NL | B1 | 3 | 18 | 13 | 0 |
 | nl-NL | B2 | 3 | 27 | 17 | 0 |
 | nl-NL | C1 | 3 | 42 | 16 | 0 |
-| nl-NL | C2 | 3 | 53 | 17 | 0 |
+| nl-NL | C2 | 3 | 52 | 17 | 0 |
 
 ## en-GB · A1
 
@@ -68,6 +68,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **they** — en-GB-foundation-together
 - **up** — en-GB-foundation-verbs-4
 - **was** — en-GB-foundation-time-basics
+- **your** — en-GB-foundation-personal-details
 
 ### Components of existing phrase cards — verify meaning in context
 
@@ -80,6 +81,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **thank** — Selamlaşma kalıpları; existing cards: foundation-thank-you. Not counted as a confirmed missing vocabulary item.
 - **next** — Konumlar ve yönler; existing cards: foundation-next-to. Not counted as a confirmed missing vocabulary item.
 - **greater** — Miktar ve karşılaştırma; existing cards: math-greater. Not counted as a confirmed missing vocabulary item.
+- **number** — İletişim bilgilerimiz; existing cards: foundation-phone-number. Not counted as a confirmed missing vocabulary item.
 - **thank** — Bir kahve, lütfen; existing cards: foundation-thank-you. Not counted as a confirmed missing vocabulary item.
 - **straight** — Yol tarifi; existing cards: foundation-go-straight. Not counted as a confirmed missing vocabulary item.
 - **ahead** — Yol tarifi; existing cards: foundation-go-straight. Not counted as a confirmed missing vocabulary item.
@@ -103,7 +105,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | change | Trene hazırlan | Do I need to change trains? |
 | i'd | Günümü planlıyorum | I'd like to make an appointment |
 | like | Günümü planlıyorum; Trene hazırlan | I would like to make an appointment |
-| pharmacy | Günümü planlıyorum | The supermarket is next to the pharmacy |
 | reschedule | Randevunu değiştir | Can I reschedule my appointment? |
 ### Missing grammar/function word
 
@@ -130,7 +131,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 |---|---|---|
 | afterwards | Hafta sonunu anlat | Afterwards, we went for a walk together. |
 | arrange | Birlikte plan yap | Perhaps we could arrange another day. |
-| arrived | Bir anımı anlatıyorum | When I arrived here, I could not speak English yet |
 | coming | Birlikte plan yap | I cannot, because I have visitors coming. |
 | day | Birlikte plan yap | Perhaps we could arrange another day. |
 | learning | Bir anımı anlatıyorum | I am learning English because I want to talk to my neighbors |
@@ -377,9 +377,11 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **af** — nl-NL-foundation-daily-actions-4
 - **ben** — nl-NL-foundation-grammar-final
 - **bent** — nl-NL-foundation-grammar-final
+- **bij** — nl-NL-foundation-shopping-basics
 - **boven** — nl-NL-foundation-grammar-position
 - **dag** — nl-NL-foundation-time-basics
 - **dankjewel** — nl-NL-foundation-greetings
+- **die** — nl-NL-foundation-contact-details
 - **door** — nl-NL-foundation-grammar-time
 - **dorst** — nl-NL-foundation-feelings-2
 - **heb** — nl-NL-foundation-having
@@ -390,6 +392,7 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **je** — nl-NL-foundation-grammar-pronouns
 - **jij** — nl-NL-foundation-grammar-pronouns
 - **kan** — nl-NL-foundation-requests
+- **ken** — nl-NL-foundation-contact-details
 - **kunt** — nl-NL-foundation-grammar-requests
 - **laat** — nl-NL-foundation-time-3
 - **mag** — nl-NL-foundation-grammar-requests
@@ -409,6 +412,9 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 - **groter** — Miktar ve karşılaştırma; existing cards: math-greater. Not counted as a confirmed missing vocabulary item.
 - **nodig** — Düşün ve yardım iste; existing cards: foundation-need. Not counted as a confirmed missing vocabulary item.
 - **neef** — Ailede çocuklar; existing cards: foundation-cousin. Not counted as a confirmed missing vocabulary item.
+- **ziens** — Günün selamları; existing cards: foundation-goodbye. Not counted as a confirmed missing vocabulary item.
+- **e** — İletişim bilgilerimiz; existing cards: foundation-email. Not counted as a confirmed missing vocabulary item.
+- **mail** — İletişim bilgilerimiz; existing cards: foundation-email. Not counted as a confirmed missing vocabulary item.
 - **dank** — Bir kahve, lütfen; existing cards: foundation-thank-you. Not counted as a confirmed missing vocabulary item.
 - **rechtdoor** — Yol tarifi; existing cards: foundation-go-straight. Not counted as a confirmed missing vocabulary item.
 - **linksaf** — Yol tarifi; existing cards: foundation-turn-left. Not counted as a confirmed missing vocabulary item.
@@ -422,7 +428,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 
 | Word / observed forms | Lessons | Example |
 |---|---|---|
-| apotheek | Günümü planlıyorum | De supermarkt is naast de apotheek |
 | beter | Randevunu değiştir | Vrijdag past mij beter. |
 | laat | Trene hazırlan | Hoe laat vertrekt de trein? |
 | overstappen | Trene hazırlan | Moet ik overstappen? |
@@ -647,7 +652,6 @@ The CSV is the complete per-lesson trace, including covered words, later-level c
 | onderscheid | Kaynakları birlikte oku | De schijnbare tegenstrijdigheid verdwijnt zodra we onderscheid maken tussen korte- en langetermijneffecten. |
 | overtuigend | Anlamın incelikleri | Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal |
 | overtuigende | Kaynakları birlikte oku | Een overtuigende synthese doet recht aan beide perspectieven zonder hun verschillen glad te strijken. |
-| prijs | Anlamın incelikleri | De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven |
 | problematiseert | Kaynakları birlikte oku | Waar de ene bron de nadruk legt op efficiëntie, problematiseert de andere juist de onderliggende aannames. |
 | recht | Kaynakları birlikte oku | Een overtuigende synthese doet recht aan beide perspectieven zonder hun verschillen glad te strijken. |
 | rechtvaardiging | Anlamı koruyarak yeniden söyle | Anders geformuleerd: de kritiek betreft de rechtvaardiging, niet noodzakelijkerwijs het beoogde resultaat. |

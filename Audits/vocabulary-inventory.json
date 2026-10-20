@@ -199,7 +199,7 @@
     {
       "en-GB" : "the medicine",
       "id" : "medicine",
-      "level" : "A2",
+      "level" : "A1",
       "nl-NL" : "het medicijn",
       "standalone" : true
     },
@@ -213,7 +213,7 @@
     {
       "en-GB" : "the appointment",
       "id" : "appointment",
-      "level" : "A2",
+      "level" : "A1",
       "nl-NL" : "de afspraak",
       "standalone" : true
     },
@@ -3683,6 +3683,244 @@
       "standalone" : true
     },
     {
+      "en-GB" : "good morning",
+      "id" : "foundation-good-morning",
+      "level" : "A1",
+      "nl-NL" : "goedemorgen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "good evening",
+      "id" : "foundation-good-evening",
+      "level" : "A1",
+      "nl-NL" : "goedenavond",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "goodbye",
+      "id" : "foundation-goodbye",
+      "level" : "A1",
+      "nl-NL" : "tot ziens",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "black",
+      "id" : "foundation-black",
+      "level" : "A1",
+      "nl-NL" : "zwart",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "white",
+      "id" : "foundation-white",
+      "level" : "A1",
+      "nl-NL" : "wit",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "grey",
+      "id" : "foundation-grey",
+      "level" : "A1",
+      "nl-NL" : "grijs",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "zero",
+      "id" : "foundation-zero",
+      "level" : "A1",
+      "nl-NL" : "nul",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "second",
+      "id" : "foundation-second-ordinal",
+      "level" : "A1",
+      "nl-NL" : "tweede",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "third",
+      "id" : "foundation-third-ordinal",
+      "level" : "A1",
+      "nl-NL" : "derde",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the price",
+      "id" : "foundation-price",
+      "level" : "A1",
+      "nl-NL" : "de prijs",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "cheap",
+      "id" : "foundation-cheap",
+      "level" : "A1",
+      "nl-NL" : "goedkoop",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the checkout",
+      "id" : "foundation-checkout",
+      "level" : "A1",
+      "nl-NL" : "de kassa",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the teacher",
+      "id" : "foundation-teacher",
+      "level" : "A1",
+      "nl-NL" : "de leraar",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the student",
+      "id" : "foundation-student",
+      "level" : "A1",
+      "nl-NL" : "de leerling",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the homework",
+      "id" : "foundation-homework",
+      "level" : "A1",
+      "nl-NL" : "het huiswerk",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the job",
+      "id" : "foundation-job",
+      "level" : "A1",
+      "nl-NL" : "de baan",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the colleague",
+      "id" : "foundation-colleague",
+      "level" : "A1",
+      "nl-NL" : "de collega",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the office",
+      "id" : "foundation-office",
+      "level" : "A1",
+      "nl-NL" : "het kantoor",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pain",
+      "id" : "foundation-pain",
+      "level" : "A1",
+      "nl-NL" : "de pijn",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the nurse",
+      "id" : "foundation-nurse",
+      "level" : "A1",
+      "nl-NL" : "de verpleegkundige",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the pharmacy",
+      "id" : "foundation-pharmacy",
+      "level" : "A1",
+      "nl-NL" : "de apotheek",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the dentist",
+      "id" : "foundation-dentist",
+      "level" : "A1",
+      "nl-NL" : "de tandarts",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "drive",
+      "id" : "foundation-drive",
+      "level" : "A1",
+      "nl-NL" : "rijden",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "travel",
+      "id" : "foundation-travel",
+      "level" : "A1",
+      "nl-NL" : "reizen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "arrive",
+      "id" : "foundation-arrive",
+      "level" : "A1",
+      "nl-NL" : "aankomen",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the age",
+      "id" : "foundation-age",
+      "level" : "A1",
+      "nl-NL" : "de leeftijd",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the country",
+      "id" : "foundation-country",
+      "level" : "A1",
+      "nl-NL" : "het land",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the language",
+      "id" : "foundation-language",
+      "level" : "A1",
+      "nl-NL" : "de taal",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the email",
+      "id" : "foundation-email",
+      "level" : "A1",
+      "nl-NL" : "de e-mail",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the phone number",
+      "id" : "foundation-phone-number",
+      "level" : "A1",
+      "nl-NL" : "het telefoonnummer",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the person",
+      "id" : "foundation-person",
+      "level" : "A1",
+      "nl-NL" : "de persoon",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the tree",
+      "id" : "foundation-tree",
+      "level" : "A1",
+      "nl-NL" : "de boom",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the sun",
+      "id" : "foundation-sun",
+      "level" : "A1",
+      "nl-NL" : "de zon",
+      "standalone" : true
+    },
+    {
+      "en-GB" : "the wind",
+      "id" : "foundation-wind",
+      "level" : "A1",
+      "nl-NL" : "de wind",
+      "standalone" : true
+    },
+    {
       "en-GB" : "the family",
       "id" : "lesson-family",
       "level" : "A1",
@@ -6254,6 +6492,414 @@
       "title" : "Ek bilgi ve zaman"
     },
     {
+      "id" : "nl-NL-foundation-greetings-more",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-good-morning",
+        "foundation-good-evening",
+        "foundation-goodbye"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Goedemorgen, Filiz.",
+          "tip" : "Sabah selamlaşırken good morning\/goedemorgen kullan. Morning\/ochtend günün bölümüdür; goedemorgen bir selamdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Goedenavond, Ayşe.",
+          "tip" : "Akşam karşılaştığında good evening\/goedenavond de. Bu bir karşılama selamıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Tot ziens, Eren.",
+          "tip" : "Ayrılırken goodbye\/tot ziens kullan. Tot ziens birlikte bir vedalaşma ifadesidir."
+        }
+      ],
+      "title" : "Günün selamları"
+    },
+    {
+      "id" : "nl-NL-foundation-colours-neutral",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-black",
+        "foundation-white",
+        "foundation-grey"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De tas is zwart.",
+          "tip" : "Black\/zwart siyah demektir. Renk bu örnekte is fiilinden sonra gelir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De tafel is wit.",
+          "tip" : "White\/wit beyaz demektir. Hollandacada is sonrasında wit kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De jas is grijs.",
+          "tip" : "Grey\/grijs gri demektir. Amerikan İngilizcesinde gray yazımı da kullanılır."
+        }
+      ],
+      "title" : "Siyah, beyaz ve gri"
+    },
+    {
+      "id" : "nl-NL-foundation-numbers-order",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-zero",
+        "foundation-second-ordinal",
+        "foundation-third-ordinal"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb nul appels.",
+          "tip" : "Zero\/nul sıfırdır. İngilizcede zero sonrasında apples çoğul olur; Hollandacada appels kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is het tweede boek.",
+          "tip" : "Second\/tweede bir sıradaki ikinciyi belirtir. Zaman birimi second\/seconde ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is het derde boek.",
+          "tip" : "Third\/derde bir sıradaki üçüncüyü belirtir. Three\/drie üç adettir; third\/derde sıra bildirir."
+        }
+      ],
+      "title" : "Sıfır ve sıra sayıları"
+    },
+    {
+      "id" : "nl-NL-foundation-shopping-basics",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-price",
+        "foundation-cheap",
+        "foundation-checkout"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wat is de prijs?",
+          "tip" : "Price\/prijs fiyat demektir. Bir ürünün fiyatını bu soruyla sorabilirsin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De tas is goedkoop.",
+          "tip" : "Cheap\/goedkoop ucuz demektir. Expensive\/duur pahalıdır; bu iki anlamı karşılaştır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik betaal bij de kassa.",
+          "tip" : "Checkout\/kassa mağazada ödeme yaptığın yerdir. At\/bij burada konumu belirtir."
+        }
+      ],
+      "title" : "Alışverişte fiyat ve kasa"
+    },
+    {
+      "id" : "nl-NL-foundation-school-basics",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-teacher",
+        "foundation-student",
+        "foundation-homework"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Filiz is mijn leraar.",
+          "tip" : "Teacher\/leraar öğretmen demektir. Kadın öğretmen için Hollandacada lerares de kullanılır; Filiz ana öğretmenimizdir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De leerling leest.",
+          "tip" : "Student burada okul öğrencisidir; Hollandacada leerling kullanılır. Üniversite öğrencisi için student kelimesi de vardır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik maak mijn huiswerk.",
+          "tip" : "Homework\/huiswerk ev ödevidir. İngilizcede do homework, Hollandacada huiswerk maken kullanılır."
+        }
+      ],
+      "title" : "Filiz ile okul kelimeleri"
+    },
+    {
+      "id" : "nl-NL-foundation-work-basics",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-job",
+        "foundation-colleague",
+        "foundation-office"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb een baan.",
+          "tip" : "Job\/baan sahip olduğun işi anlatır. Work\/werken ise çalışmak fiilidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn collega.",
+          "tip" : "Colleague\/collega birlikte çalıştığın kişidir. Friend\/vriend arkadaş demektir; her arkadaş iş arkadaşı değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik werk op kantoor.",
+          "tip" : "Office\/kantoor ofistir. Hollandacada op kantoor, İngilizcede in an office kullanılır."
+        }
+      ],
+      "title" : "İş ve çalışma arkadaşları"
+    },
+    {
+      "id" : "nl-NL-foundation-health-places",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-pain",
+        "foundation-nurse",
+        "foundation-pharmacy"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb pijn.",
+          "tip" : "Pain\/pijn ağrı demektir. Hollandacada ik heb pijn, İngilizcede I am in pain kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De verpleegkundige is hier.",
+          "tip" : "Nurse\/verpleegkundige hemşiredir. Bu kelime farklı cinsiyetlerden kişiler için kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is de apotheek?",
+          "tip" : "Pharmacy\/apotheek eczane demektir. Where\/waar ile yerini sorabilirsin."
+        }
+      ],
+      "title" : "Sağlıkta yardım istemek"
+    },
+    {
+      "id" : "nl-NL-foundation-health-appointments",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "appointment",
+        "medicine",
+        "foundation-dentist"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik heb morgen een afspraak.",
+          "tip" : "Appointment\/afspraak önceden belirlenen görüşmedir. Have an appointment\/een afspraak hebben randevusu olmak demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Waar is het medicijn?",
+          "tip" : "Medicine\/medicijn ilaç demektir. Bu örnek yalnızca ilacın yerini sormayı öğretir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik bel de tandarts.",
+          "tip" : "Dentist\/tandarts diş hekimidir. Call\/bellen telefon etmek anlamındadır."
+        }
+      ],
+      "title" : "Randevu ve sağlık kelimeleri"
+    },
+    {
+      "id" : "nl-NL-foundation-transport-actions",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-drive",
+        "foundation-travel",
+        "foundation-arrive"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik rijd naar school.",
+          "tip" : "Drive araç sürmektir. Rijden araçla gitmek veya sürmek olabilir; ik ile rijd kullanılır. Bu örnekte arabayla gidiyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik reis met de trein.",
+          "tip" : "Travel\/reizen seyahat etmektir. İngilizcede by train, Hollandacada met de trein kullanılır; ik ile reis olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik kom om negen uur aan.",
+          "tip" : "Arrive\/aankomen varmak demektir. Aankomen ayrılabilen bir fiildir: ik kom ... aan. Saat için at nine\/om negen uur kullanılır."
+        }
+      ],
+      "title" : "Yola çıkalım"
+    },
+    {
+      "id" : "nl-NL-foundation-personal-details",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-age",
+        "foundation-country",
+        "foundation-language"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Wat is je leeftijd?",
+          "tip" : "Age\/leeftijd yaş demektir. Your\/je burada senin anlamındadır; soru yaşını sorar. İngilizcede How old are you? ve Hollandacada Hoe oud ben je? de sık kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn land.",
+          "tip" : "Country\/land ülke demektir. My\/mijn kişinin kendi ülkesini belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik leer een taal.",
+          "tip" : "Language\/taal dil demektir. Learn\/leren öğrenmektir; ik ile leer kullanılır."
+        }
+      ],
+      "title" : "Kendimizden söz edelim"
+    },
+    {
+      "id" : "nl-NL-foundation-contact-details",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-email",
+        "foundation-phone-number",
+        "foundation-person"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik schrijf een e-mail.",
+          "tip" : "Email\/e-mail bir e-posta iletisidir. İngilizcede sesli sesle başladığı için an email, Hollandacada een e-mail kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Dit is mijn telefoonnummer.",
+          "tip" : "Phone number\/telefoonnummer telefon numarasıdır. İngilizcede iki kelime, Hollandacada tek kelime olarak yazılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik ken die persoon.",
+          "tip" : "Person\/persoon kişi demektir. İngilizce know hem bilmek hem tanımaktır; Hollandacada bir kişiyi tanımak kennen, bilgi bilmek weten olur. Ik ile ken kullanılır. That\/die burada o anlamındadır; de persoon ile die kullanılır."
+        }
+      ],
+      "title" : "İletişim bilgilerimiz"
+    },
+    {
+      "id" : "nl-NL-foundation-nature-basics",
+      "language" : "nl-NL",
+      "level" : "A1",
+      "linked" : [
+        "foundation-tree",
+        "foundation-sun",
+        "foundation-wind"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De boom is groot.",
+          "tip" : "Tree\/boom ağaç demektir. Big\/groot büyük anlamındadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Ik zie de zon.",
+          "tip" : "Sun\/zon güneştir. See\/zien görmek demektir; ik ile zie kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "De wind is koud.",
+          "tip" : "Wind iki dilde de rüzgâr demektir; telaffuzları farklıdır. Cold\/koud soğuk anlamındadır."
+        }
+      ],
+      "title" : "Dışarıya bakalım"
+    },
+    {
       "id" : "en-GB-foundation-people",
       "language" : "en-GB",
       "level" : "A1",
@@ -8800,6 +9446,414 @@
         }
       ],
       "title" : "Ek bilgi ve zaman"
+    },
+    {
+      "id" : "en-GB-foundation-greetings-more",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-good-morning",
+        "foundation-good-evening",
+        "foundation-goodbye"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Good morning, Filiz.",
+          "tip" : "Sabah selamlaşırken good morning\/goedemorgen kullan. Morning\/ochtend günün bölümüdür; goedemorgen bir selamdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Good evening, Ayşe.",
+          "tip" : "Akşam karşılaştığında good evening\/goedenavond de. Bu bir karşılama selamıdır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Goodbye, Eren.",
+          "tip" : "Ayrılırken goodbye\/tot ziens kullan. Tot ziens birlikte bir vedalaşma ifadesidir."
+        }
+      ],
+      "title" : "Günün selamları"
+    },
+    {
+      "id" : "en-GB-foundation-colours-neutral",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-black",
+        "foundation-white",
+        "foundation-grey"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The bag is black.",
+          "tip" : "Black\/zwart siyah demektir. Renk bu örnekte is fiilinden sonra gelir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The table is white.",
+          "tip" : "White\/wit beyaz demektir. Hollandacada is sonrasında wit kullanılır."
+        },
+        {
+          "alternatives" : [
+            "The coat is gray."
+          ],
+          "target" : "The coat is grey.",
+          "tip" : "Grey\/grijs gri demektir. Amerikan İngilizcesinde gray yazımı da kullanılır."
+        }
+      ],
+      "title" : "Siyah, beyaz ve gri"
+    },
+    {
+      "id" : "en-GB-foundation-numbers-order",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-zero",
+        "foundation-second-ordinal",
+        "foundation-third-ordinal"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have zero apples.",
+          "tip" : "Zero\/nul sıfırdır. İngilizcede zero sonrasında apples çoğul olur; Hollandacada appels kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is the second book.",
+          "tip" : "Second\/tweede bir sıradaki ikinciyi belirtir. Zaman birimi second\/seconde ile karıştırma."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is the third book.",
+          "tip" : "Third\/derde bir sıradaki üçüncüyü belirtir. Three\/drie üç adettir; third\/derde sıra bildirir."
+        }
+      ],
+      "title" : "Sıfır ve sıra sayıları"
+    },
+    {
+      "id" : "en-GB-foundation-shopping-basics",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-price",
+        "foundation-cheap",
+        "foundation-checkout"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What is the price?",
+          "tip" : "Price\/prijs fiyat demektir. Bir ürünün fiyatını bu soruyla sorabilirsin."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The bag is cheap.",
+          "tip" : "Cheap\/goedkoop ucuz demektir. Expensive\/duur pahalıdır; bu iki anlamı karşılaştır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I pay at the checkout.",
+          "tip" : "Checkout\/kassa mağazada ödeme yaptığın yerdir. At\/bij burada konumu belirtir."
+        }
+      ],
+      "title" : "Alışverişte fiyat ve kasa"
+    },
+    {
+      "id" : "en-GB-foundation-school-basics",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-teacher",
+        "foundation-student",
+        "foundation-homework"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Filiz is my teacher.",
+          "tip" : "Teacher\/leraar öğretmen demektir. Kadın öğretmen için Hollandacada lerares de kullanılır; Filiz ana öğretmenimizdir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The student reads.",
+          "tip" : "Student burada okul öğrencisidir; Hollandacada leerling kullanılır. Üniversite öğrencisi için student kelimesi de vardır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I do my homework.",
+          "tip" : "Homework\/huiswerk ev ödevidir. İngilizcede do homework, Hollandacada huiswerk maken kullanılır."
+        }
+      ],
+      "title" : "Filiz ile okul kelimeleri"
+    },
+    {
+      "id" : "en-GB-foundation-work-basics",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-job",
+        "foundation-colleague",
+        "foundation-office"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have a job.",
+          "tip" : "Job\/baan sahip olduğun işi anlatır. Work\/werken ise çalışmak fiilidir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my colleague.",
+          "tip" : "Colleague\/collega birlikte çalıştığın kişidir. Friend\/vriend arkadaş demektir; her arkadaş iş arkadaşı değildir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I work in an office.",
+          "tip" : "Office\/kantoor ofistir. Hollandacada op kantoor, İngilizcede in an office kullanılır."
+        }
+      ],
+      "title" : "İş ve çalışma arkadaşları"
+    },
+    {
+      "id" : "en-GB-foundation-health-places",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-pain",
+        "foundation-nurse",
+        "foundation-pharmacy"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I am in pain.",
+          "tip" : "Pain\/pijn ağrı demektir. Hollandacada ik heb pijn, İngilizcede I am in pain kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The nurse is here.",
+          "tip" : "Nurse\/verpleegkundige hemşiredir. Bu kelime farklı cinsiyetlerden kişiler için kullanılabilir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the pharmacy?",
+          "tip" : "Pharmacy\/apotheek eczane demektir. Where\/waar ile yerini sorabilirsin."
+        }
+      ],
+      "title" : "Sağlıkta yardım istemek"
+    },
+    {
+      "id" : "en-GB-foundation-health-appointments",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "appointment",
+        "medicine",
+        "foundation-dentist"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I have an appointment tomorrow.",
+          "tip" : "Appointment\/afspraak önceden belirlenen görüşmedir. Have an appointment\/een afspraak hebben randevusu olmak demektir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "Where is the medicine?",
+          "tip" : "Medicine\/medicijn ilaç demektir. Bu örnek yalnızca ilacın yerini sormayı öğretir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I call the dentist.",
+          "tip" : "Dentist\/tandarts diş hekimidir. Call\/bellen telefon etmek anlamındadır."
+        }
+      ],
+      "title" : "Randevu ve sağlık kelimeleri"
+    },
+    {
+      "id" : "en-GB-foundation-transport-actions",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-drive",
+        "foundation-travel",
+        "foundation-arrive"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I drive to school.",
+          "tip" : "Drive araç sürmektir. Rijden araçla gitmek veya sürmek olabilir; ik ile rijd kullanılır. Bu örnekte arabayla gidiyoruz."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I travel by train.",
+          "tip" : "Travel\/reizen seyahat etmektir. İngilizcede by train, Hollandacada met de trein kullanılır; ik ile reis olur."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I arrive at nine.",
+          "tip" : "Arrive\/aankomen varmak demektir. Aankomen ayrılabilen bir fiildir: ik kom ... aan. Saat için at nine\/om negen uur kullanılır."
+        }
+      ],
+      "title" : "Yola çıkalım"
+    },
+    {
+      "id" : "en-GB-foundation-personal-details",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-age",
+        "foundation-country",
+        "foundation-language"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "What is your age?",
+          "tip" : "Age\/leeftijd yaş demektir. Your\/je burada senin anlamındadır; soru yaşını sorar. İngilizcede How old are you? ve Hollandacada Hoe oud ben je? de sık kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my country.",
+          "tip" : "Country\/land ülke demektir. My\/mijn kişinin kendi ülkesini belirtir."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I learn a language.",
+          "tip" : "Language\/taal dil demektir. Learn\/leren öğrenmektir; ik ile leer kullanılır."
+        }
+      ],
+      "title" : "Kendimizden söz edelim"
+    },
+    {
+      "id" : "en-GB-foundation-contact-details",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-email",
+        "foundation-phone-number",
+        "foundation-person"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I write an email.",
+          "tip" : "Email\/e-mail bir e-posta iletisidir. İngilizcede sesli sesle başladığı için an email, Hollandacada een e-mail kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "This is my phone number.",
+          "tip" : "Phone number\/telefoonnummer telefon numarasıdır. İngilizcede iki kelime, Hollandacada tek kelime olarak yazılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I know that person.",
+          "tip" : "Person\/persoon kişi demektir. İngilizce know hem bilmek hem tanımaktır; Hollandacada bir kişiyi tanımak kennen, bilgi bilmek weten olur. Ik ile ken kullanılır. That\/die burada o anlamındadır; de persoon ile die kullanılır."
+        }
+      ],
+      "title" : "İletişim bilgilerimiz"
+    },
+    {
+      "id" : "en-GB-foundation-nature-basics",
+      "language" : "en-GB",
+      "level" : "A1",
+      "linked" : [
+        "foundation-tree",
+        "foundation-sun",
+        "foundation-wind"
+      ],
+      "phrases" : [
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The tree is big.",
+          "tip" : "Tree\/boom ağaç demektir. Big\/groot büyük anlamındadır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "I see the sun.",
+          "tip" : "Sun\/zon güneştir. See\/zien görmek demektir; ik ile zie kullanılır."
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "target" : "The wind is cold.",
+          "tip" : "Wind iki dilde de rüzgâr demektir; telaffuzları farklıdır. Cold\/koud soğuk anlamındadır."
+        }
+      ],
+      "title" : "Dışarıya bakalım"
     },
     {
       "id" : "nl-NL-0",

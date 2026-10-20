@@ -1,3 +1,26 @@
+# 2026-10-17 — Transport, personal details and nature
+
+- Add 12 A1 meaning/context cards and four introductory lessons per language: drive/travel/arrive; age/country/language; email/phone number/person; tree/sun/wind.
+- Explain Dutch separable aankomen, kennen versus weten, and the possessive/demonstrative forms used in the examples.
+- Audit ik reis as the verb reizen in the transport lesson without conflating it with the later journey noun de reis.
+- Preserve all existing card IDs; A1 now has 517 cards and 119 lessons per language.
+- New cards use Turkish meaning/context faces. Device layout, listening and speaking checks remain pending.
+
+# 2026-10-17 — Shopping, school, work and health
+
+- Add 13 meaning/context cards and five introductory lessons per language covering prices/checkout, school, working life and health vocabulary.
+- Introduce the existing medicine and appointment cards at A1 instead of A2, preserving their IDs and saved progress. Link them to the new appointment lesson without creating duplicate cards.
+- Teach bij in the checkout example explicitly. Each new lesson begins with meaning introduction before exercises.
+- A1 totals: 505 cards and 115 lessons per language. Device testing remains pending.
+
+# 2026-10-17 — Greetings, colours and ordinal numbers
+
+- Add nine A1 meaning/context cards and three introductory lessons per language: morning/evening greetings and goodbye; black/white/grey; zero and ordinal second/third.
+- Keep ordinal second separate from the existing unit-of-time card; preserve existing IDs and progress.
+- Accept American gray alongside British grey in the new example.
+- A1 now has 490 cards and 110 lessons per language. New cards use Turkish meaning faces, not photographs.
+- Core tests and syntax checks cover the additions; device testing remains pending.
+
 # 2026-10-17 — People, health, places and connections, batch 3
 
 - Add 43 meaning/context cards and 13 introductory lessons per language: people, family, body, health, places, meals, home spaces, questions and sentence connections.

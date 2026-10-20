@@ -690,6 +690,128 @@ nl-NL,A1,nl-NL-foundation-links-time,Ek bilgi ve zaman,lunch,lunch,vocabulary,co
 nl-NL,A1,nl-NL-foundation-links-time,Ek bilgi ve zaman,winkel,winkel,vocabulary,covered at same/earlier level,,foundation-shop,A1,De winkel is daar.
 nl-NL,A1,nl-NL-foundation-links-time,Ek bilgi ve zaman,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,De winkel is daar.
 nl-NL,A1,nl-NL-foundation-links-time,Ek bilgi ve zaman,daar,daar,grammar/function word,covered at same/earlier level,,foundation-there,A1,De winkel is daar.
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,goedemorgen,goedemorgen,vocabulary,covered at same/earlier level,,foundation-good-morning,A1,"Goedemorgen, Filiz."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,filiz,filiz,name/language label,label: no object card required,,,,"Goedemorgen, Filiz."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,goedenavond,goedenavond,vocabulary,covered at same/earlier level,,foundation-good-evening,A1,"Goedenavond, Ayşe."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,ayşe,ayşe,name/language label,label: no object card required,,,,"Goedenavond, Ayşe."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,tot,tot,grammar/function word,covered at same/earlier level,,foundation-until,A1,"Tot ziens, Eren."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,ziens,ziens,vocabulary,component of existing phrase card: review in context,,foundation-goodbye,A1,"Tot ziens, Eren."
+nl-NL,A1,nl-NL-foundation-greetings-more,Günün selamları,eren,eren,name/language label,label: no object card required,,,,"Tot ziens, Eren."
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De jas is grijs. | De tafel is wit. | De tas is zwart.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",tas,tas,vocabulary,covered at same/earlier level,,bag,A1,De tas is zwart.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,De jas is grijs. | De tafel is wit. | De tas is zwart.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",zwart,zwart,vocabulary,covered at same/earlier level,,foundation-black,A1,De tas is zwart.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",tafel,tafel,vocabulary,covered at same/earlier level,,table,A1,De tafel is wit.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",wit,wit,vocabulary,covered at same/earlier level,,foundation-white,A1,De tafel is wit.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",jas,jas,vocabulary,covered at same/earlier level,,coat,A1,De jas is grijs.
+nl-NL,A1,nl-NL-foundation-colours-neutral,"Siyah, beyaz ve gri",grijs,grijs,vocabulary,covered at same/earlier level,,foundation-grey,A1,De jas is grijs.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik heb nul appels.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,heb,heb,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-having,,,Ik heb nul appels.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,nul,nul,vocabulary,covered at same/earlier level,,foundation-zero,A1,Ik heb nul appels.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,appel,appels,vocabulary,covered at same/earlier level,,apple,A1,Ik heb nul appels.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,dit,dit,grammar/function word,covered at same/earlier level,,foundation-this,A1,Dit is het derde boek. | Dit is het tweede boek.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Dit is het derde boek. | Dit is het tweede boek.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,het,het,grammar/function word,covered at same/earlier level,,foundation-it,A1,Dit is het derde boek. | Dit is het tweede boek.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,tweede,tweede,vocabulary,covered at same/earlier level,,foundation-second-ordinal,A1,Dit is het tweede boek.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,boek,boek,vocabulary,covered at same/earlier level,,book,A1,Dit is het derde boek. | Dit is het tweede boek.
+nl-NL,A1,nl-NL-foundation-numbers-order,Sıfır ve sıra sayıları,derde,derde,vocabulary,covered at same/earlier level,,foundation-third-ordinal,A1,Dit is het derde boek.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,wat,wat,grammar/function word,covered at same/earlier level,,foundation-what,A1,Wat is de prijs?
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,De tas is goedkoop. | Wat is de prijs?
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De tas is goedkoop. | Ik betaal bij de kassa. | Wat is de prijs?
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,prijs,prijs,vocabulary,covered at same/earlier level,,foundation-price,A1,Wat is de prijs?
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,tas,tas,vocabulary,covered at same/earlier level,,bag,A1,De tas is goedkoop.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,goedkoop,goedkoop,vocabulary,covered at same/earlier level,,foundation-cheap,A1,De tas is goedkoop.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik betaal bij de kassa.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,betalen,betaal,vocabulary,covered at same/earlier level,,foundation-pay,A1,Ik betaal bij de kassa.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,bij,bij,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-shopping-basics,,,Ik betaal bij de kassa.
+nl-NL,A1,nl-NL-foundation-shopping-basics,Alışverişte fiyat ve kasa,kassa,kassa,vocabulary,covered at same/earlier level,,foundation-checkout,A1,Ik betaal bij de kassa.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,filiz,filiz,name/language label,label: no object card required,,,,Filiz is mijn leraar.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Filiz is mijn leraar.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,mijn,mijn,grammar/function word,covered at same/earlier level,,foundation-my,A1,Filiz is mijn leraar. | Ik maak mijn huiswerk.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,leraar,leraar,vocabulary,covered at same/earlier level,,foundation-teacher,A1,Filiz is mijn leraar.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De leerling leest.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,leerling,leerling,vocabulary,covered at same/earlier level,,foundation-student,A1,De leerling leest.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,lezen,leest,vocabulary,covered at same/earlier level,,foundation-read,A1,De leerling leest.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik maak mijn huiswerk.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,maken,maak,vocabulary,covered at same/earlier level,,foundation-make,A1,Ik maak mijn huiswerk.
+nl-NL,A1,nl-NL-foundation-school-basics,Filiz ile okul kelimeleri,huiswerk,huiswerk,vocabulary,covered at same/earlier level,,foundation-homework,A1,Ik maak mijn huiswerk.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik heb een baan. | Ik werk op kantoor.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,heb,heb,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-having,,,Ik heb een baan.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,een,een,grammar/function word,covered at same/earlier level,,foundation-a-an,A1,Ik heb een baan.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,baan,baan,vocabulary,covered at same/earlier level,,foundation-job,A1,Ik heb een baan.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,dit,dit,grammar/function word,covered at same/earlier level,,foundation-this,A1,Dit is mijn collega.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Dit is mijn collega.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,mijn,mijn,grammar/function word,covered at same/earlier level,,foundation-my,A1,Dit is mijn collega.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,collega,collega,vocabulary,covered at same/earlier level,,foundation-colleague,A1,Dit is mijn collega.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,werken,werk,vocabulary,covered at same/earlier level,,foundation-work,A1,Ik werk op kantoor.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,op,op,grammar/function word,covered at same/earlier level,,foundation-on,A1,Ik werk op kantoor.
+nl-NL,A1,nl-NL-foundation-work-basics,İş ve çalışma arkadaşları,kantoor,kantoor,vocabulary,covered at same/earlier level,,foundation-office,A1,Ik werk op kantoor.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik heb pijn.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,heb,heb,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-having,,,Ik heb pijn.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,pijn,pijn,vocabulary,covered at same/earlier level,,foundation-pain,A1,Ik heb pijn.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De verpleegkundige is hier. | Waar is de apotheek?
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,verpleegkundige,verpleegkundige,vocabulary,covered at same/earlier level,,foundation-nurse,A1,De verpleegkundige is hier.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,De verpleegkundige is hier. | Waar is de apotheek?
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,hier,hier,grammar/function word,covered at same/earlier level,,foundation-here,A1,De verpleegkundige is hier.
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,waar,waar,grammar/function word,covered at same/earlier level,,foundation-where,A1,Waar is de apotheek?
+nl-NL,A1,nl-NL-foundation-health-places,Sağlıkta yardım istemek,apotheek,apotheek,vocabulary,covered at same/earlier level,,foundation-pharmacy,A1,Waar is de apotheek?
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik bel de tandarts. | Ik heb morgen een afspraak.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,heb,heb,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-having,,,Ik heb morgen een afspraak.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,morgen,morgen,vocabulary,covered at same/earlier level,,foundation-tomorrow,A1,Ik heb morgen een afspraak.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,een,een,grammar/function word,covered at same/earlier level,,foundation-a-an,A1,Ik heb morgen een afspraak.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,afspraak,afspraak,vocabulary,covered at same/earlier level,,appointment,A1,Ik heb morgen een afspraak.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,waar,waar,grammar/function word,covered at same/earlier level,,foundation-where,A1,Waar is het medicijn?
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Waar is het medicijn?
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,het,het,grammar/function word,covered at same/earlier level,,foundation-it,A1,Waar is het medicijn?
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,medicijn,medicijn,vocabulary,covered at same/earlier level,,medicine,A1,Waar is het medicijn?
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,bellen,bel,vocabulary,covered at same/earlier level,,foundation-call,A1,Ik bel de tandarts.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,Ik bel de tandarts.
+nl-NL,A1,nl-NL-foundation-health-appointments,Randevu ve sağlık kelimeleri,tandarts,tandarts,vocabulary,covered at same/earlier level,,foundation-dentist,A1,Ik bel de tandarts.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik kom om negen uur aan. | Ik reis met de trein. | Ik rijd naar school.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,rijden,rijd,vocabulary,covered at same/earlier level,,foundation-drive,A1,Ik rijd naar school.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,naar,naar,grammar/function word,covered at same/earlier level,,foundation-to,A1,Ik rijd naar school.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,school,school,vocabulary,covered at same/earlier level,,foundation-school,A1,Ik rijd naar school.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,reizen,reis,vocabulary,covered at same/earlier level,,foundation-travel,A1,Ik reis met de trein.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,met,met,grammar/function word,covered at same/earlier level,,foundation-with,A1,Ik reis met de trein.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,Ik reis met de trein.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,trein,trein,vocabulary,covered at same/earlier level,,train,A1,Ik reis met de trein.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,komen,kom,vocabulary,covered at same/earlier level,,"bowl, foundation-come",A1,Ik kom om negen uur aan.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,om,om,grammar/function word,covered at same/earlier level,,foundation-at,A1,Ik kom om negen uur aan.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,negen,negen,vocabulary,covered at same/earlier level,,number-9,A1,Ik kom om negen uur aan.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,uur,uur,vocabulary,covered at same/earlier level,,foundation-hour,A1,Ik kom om negen uur aan.
+nl-NL,A1,nl-NL-foundation-transport-actions,Yola çıkalım,aan,aan,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-verbs-7,,,Ik kom om negen uur aan.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,wat,wat,grammar/function word,covered at same/earlier level,,foundation-what,A1,Wat is je leeftijd?
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Dit is mijn land. | Wat is je leeftijd?
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,je,je,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-pronouns,,,Wat is je leeftijd?
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,leeftijd,leeftijd,vocabulary,covered at same/earlier level,,foundation-age,A1,Wat is je leeftijd?
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,dit,dit,grammar/function word,covered at same/earlier level,,foundation-this,A1,Dit is mijn land.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,mijn,mijn,grammar/function word,covered at same/earlier level,,foundation-my,A1,Dit is mijn land.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,land,land,vocabulary,covered at same/earlier level,,foundation-country,A1,Dit is mijn land.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik leer een taal.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,leren,leer,vocabulary,covered at same/earlier level,,foundation-learn,A1,Ik leer een taal.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,een,een,grammar/function word,covered at same/earlier level,,foundation-a-an,A1,Ik leer een taal.
+nl-NL,A1,nl-NL-foundation-personal-details,Kendimizden söz edelim,taal,taal,vocabulary,covered at same/earlier level,,foundation-language,A1,Ik leer een taal.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik ken die persoon. | Ik schrijf een e-mail.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,schrijven,schrijf,vocabulary,covered at same/earlier level,,foundation-write,A1,Ik schrijf een e-mail.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,een,een,grammar/function word,covered at same/earlier level,,foundation-a-an,A1,Ik schrijf een e-mail.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,e,e,vocabulary,component of existing phrase card: review in context,,foundation-email,A1,Ik schrijf een e-mail.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,mail,mail,vocabulary,component of existing phrase card: review in context,,foundation-email,A1,Ik schrijf een e-mail.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,dit,dit,grammar/function word,covered at same/earlier level,,foundation-this,A1,Dit is mijn telefoonnummer.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,Dit is mijn telefoonnummer.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,mijn,mijn,grammar/function word,covered at same/earlier level,,foundation-my,A1,Dit is mijn telefoonnummer.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,telefoonnummer,telefoonnummer,vocabulary,covered at same/earlier level,,foundation-phone-number,A1,Dit is mijn telefoonnummer.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,ken,ken,vocabulary,introduced in context; no standalone card required,nl-NL-foundation-contact-details,,,Ik ken die persoon.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,die,die,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-contact-details,,,Ik ken die persoon.
+nl-NL,A1,nl-NL-foundation-contact-details,İletişim bilgilerimiz,persoon,persoon,vocabulary,covered at same/earlier level,,foundation-person,A1,Ik ken die persoon.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De boom is groot. | De wind is koud. | Ik zie de zon.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,boom,boom,vocabulary,covered at same/earlier level,,foundation-tree,A1,De boom is groot.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,is,is,grammar/function word,introduced in context; no standalone card required,nl-NL-foundation-grammar-final,,,De boom is groot. | De wind is koud.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,groot,groot,vocabulary,covered at same/earlier level,,foundation-big,A1,De boom is groot.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik zie de zon.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,zien,zie,vocabulary,covered at same/earlier level,,foundation-see,A1,Ik zie de zon.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,zon,zon,vocabulary,covered at same/earlier level,,foundation-sun,A1,Ik zie de zon.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,wind,wind,vocabulary,covered at same/earlier level,,foundation-wind,A1,De wind is koud.
+nl-NL,A1,nl-NL-foundation-nature-basics,Dışarıya bakalım,koud,koud,vocabulary,covered at same/earlier level,,foundation-cold,A1,De wind is koud.
 en-GB,A1,en-GB-foundation-people,Arkadaşlarımız,he,he,grammar/function word,covered at same/earlier level,,foundation-he,A1,He is Eren.
 en-GB,A1,en-GB-foundation-people,Arkadaşlarımız,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,He is Eren. | It is a book. | She is Ayşe.
 en-GB,A1,en-GB-foundation-people,Arkadaşlarımız,eren,eren,name/language label,label: no object card required,,,,He is Eren.
@@ -1372,6 +1494,126 @@ en-GB,A1,en-GB-foundation-links-time,Ek bilgi ve zaman,the,the,grammar/function 
 en-GB,A1,en-GB-foundation-links-time,Ek bilgi ve zaman,shop,shop,vocabulary,covered at same/earlier level,,foundation-shop,A1,The shop is there.
 en-GB,A1,en-GB-foundation-links-time,Ek bilgi ve zaman,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,The shop is there.
 en-GB,A1,en-GB-foundation-links-time,Ek bilgi ve zaman,there,there,grammar/function word,covered at same/earlier level,,foundation-there,A1,The shop is there.
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,good,good,vocabulary,covered at same/earlier level,,foundation-good,A1,"Good evening, Ayşe. | Good morning, Filiz."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,morning,morning,vocabulary,covered at same/earlier level,,foundation-morning,A1,"Good morning, Filiz."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,filiz,filiz,name/language label,label: no object card required,,,,"Good morning, Filiz."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,evening,evening,vocabulary,covered at same/earlier level,,foundation-evening,A1,"Good evening, Ayşe."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,ayşe,ayşe,name/language label,label: no object card required,,,,"Good evening, Ayşe."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,goodbye,goodbye,vocabulary,covered at same/earlier level,,foundation-goodbye,A1,"Goodbye, Eren."
+en-GB,A1,en-GB-foundation-greetings-more,Günün selamları,eren,eren,name/language label,label: no object card required,,,,"Goodbye, Eren."
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,The bag is black. | The coat is gray. | The coat is grey. | The table is white.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",bag,bag,vocabulary,covered at same/earlier level,,bag,A1,The bag is black.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,The bag is black. | The coat is gray. | The coat is grey. | The table is white.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",black,black,vocabulary,covered at same/earlier level,,foundation-black,A1,The bag is black.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",table,table,vocabulary,covered at same/earlier level,,table,A1,The table is white.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",white,white,vocabulary,covered at same/earlier level,,foundation-white,A1,The table is white.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",coat,coat,vocabulary,covered at same/earlier level,,coat,A1,The coat is gray. | The coat is grey.
+en-GB,A1,en-GB-foundation-colours-neutral,"Siyah, beyaz ve gri",grey,"gray, grey",vocabulary,covered at same/earlier level,,foundation-grey,A1,The coat is gray. | The coat is grey.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I have zero apples.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,have,have,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-having,,,I have zero apples.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,zero,zero,vocabulary,covered at same/earlier level,,foundation-zero,A1,I have zero apples.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,apple,apples,vocabulary,covered at same/earlier level,,apple,A1,I have zero apples.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,this,this,grammar/function word,covered at same/earlier level,,foundation-this,A1,This is the second book. | This is the third book.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,This is the second book. | This is the third book.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,This is the second book. | This is the third book.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,second,second,vocabulary,covered at same/earlier level,,foundation-second-ordinal,A1,This is the second book.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,book,book,vocabulary,covered at same/earlier level,,book,A1,This is the second book. | This is the third book.
+en-GB,A1,en-GB-foundation-numbers-order,Sıfır ve sıra sayıları,third,third,vocabulary,covered at same/earlier level,,foundation-third-ordinal,A1,This is the third book.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,what,what,grammar/function word,covered at same/earlier level,,foundation-what,A1,What is the price?
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,The bag is cheap. | What is the price?
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,I pay at the checkout. | The bag is cheap. | What is the price?
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,price,price,vocabulary,covered at same/earlier level,,foundation-price,A1,What is the price?
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,bag,bag,vocabulary,covered at same/earlier level,,bag,A1,The bag is cheap.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,cheap,cheap,vocabulary,covered at same/earlier level,,foundation-cheap,A1,The bag is cheap.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I pay at the checkout.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,pay,pay,vocabulary,covered at same/earlier level,,foundation-pay,A1,I pay at the checkout.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,at,at,grammar/function word,covered at same/earlier level,,foundation-at,A1,I pay at the checkout.
+en-GB,A1,en-GB-foundation-shopping-basics,Alışverişte fiyat ve kasa,checkout,checkout,vocabulary,covered at same/earlier level,,foundation-checkout,A1,I pay at the checkout.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,filiz,filiz,name/language label,label: no object card required,,,,Filiz is my teacher.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,Filiz is my teacher.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,my,my,grammar/function word,covered at same/earlier level,,foundation-my,A1,Filiz is my teacher. | I do my homework.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,teacher,teacher,vocabulary,covered at same/earlier level,,foundation-teacher,A1,Filiz is my teacher.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,The student reads.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,student,student,vocabulary,covered at same/earlier level,,foundation-student,A1,The student reads.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,read,reads,vocabulary,covered at same/earlier level,,foundation-read,A1,The student reads.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I do my homework.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,do,do,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-negative,,,I do my homework.
+en-GB,A1,en-GB-foundation-school-basics,Filiz ile okul kelimeleri,homework,homework,vocabulary,covered at same/earlier level,,foundation-homework,A1,I do my homework.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I have a job. | I work in an office.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,have,have,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-having,,,I have a job.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,a,a,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,I have a job.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,job,job,vocabulary,covered at same/earlier level,,foundation-job,A1,I have a job.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,this,this,grammar/function word,covered at same/earlier level,,foundation-this,A1,This is my colleague.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,This is my colleague.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,my,my,grammar/function word,covered at same/earlier level,,foundation-my,A1,This is my colleague.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,colleague,colleague,vocabulary,covered at same/earlier level,,foundation-colleague,A1,This is my colleague.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,work,work,vocabulary,covered at same/earlier level,,foundation-work,A1,I work in an office.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,in,in,grammar/function word,covered at same/earlier level,,foundation-in,A1,I work in an office.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,an,an,grammar/function word,covered at same/earlier level,en-GB-foundation-grammar-articles,foundation-a-an,A1,I work in an office.
+en-GB,A1,en-GB-foundation-work-basics,İş ve çalışma arkadaşları,office,office,vocabulary,covered at same/earlier level,,foundation-office,A1,I work in an office.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I am in pain.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,am,am,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,I am in pain.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,in,in,grammar/function word,covered at same/earlier level,,foundation-in,A1,I am in pain.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,pain,pain,vocabulary,covered at same/earlier level,,foundation-pain,A1,I am in pain.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,The nurse is here. | Where is the pharmacy?
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,nurse,nurse,vocabulary,covered at same/earlier level,,foundation-nurse,A1,The nurse is here.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,The nurse is here. | Where is the pharmacy?
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,here,here,grammar/function word,covered at same/earlier level,,foundation-here,A1,The nurse is here.
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,where,where,grammar/function word,covered at same/earlier level,,foundation-where,A1,Where is the pharmacy?
+en-GB,A1,en-GB-foundation-health-places,Sağlıkta yardım istemek,pharmacy,pharmacy,vocabulary,covered at same/earlier level,,foundation-pharmacy,A1,Where is the pharmacy?
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I call the dentist. | I have an appointment tomorrow.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,have,have,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-having,,,I have an appointment tomorrow.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,an,an,grammar/function word,covered at same/earlier level,en-GB-foundation-grammar-articles,foundation-a-an,A1,I have an appointment tomorrow.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,appointment,appointment,vocabulary,covered at same/earlier level,,appointment,A1,I have an appointment tomorrow.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,tomorrow,tomorrow,vocabulary,covered at same/earlier level,,foundation-tomorrow,A1,I have an appointment tomorrow.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,where,where,grammar/function word,covered at same/earlier level,,foundation-where,A1,Where is the medicine?
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,Where is the medicine?
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,I call the dentist. | Where is the medicine?
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,medicine,medicine,vocabulary,covered at same/earlier level,,medicine,A1,Where is the medicine?
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,call,call,vocabulary,covered at same/earlier level,,foundation-call,A1,I call the dentist.
+en-GB,A1,en-GB-foundation-health-appointments,Randevu ve sağlık kelimeleri,dentist,dentist,vocabulary,covered at same/earlier level,,foundation-dentist,A1,I call the dentist.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I arrive at nine. | I drive to school. | I travel by train.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,drive,drive,vocabulary,covered at same/earlier level,,foundation-drive,A1,I drive to school.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,to,to,grammar/function word,covered at same/earlier level,,foundation-to,A1,I drive to school.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,school,school,vocabulary,covered at same/earlier level,,foundation-school,A1,I drive to school.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,travel,travel,vocabulary,covered at same/earlier level,,foundation-travel,A1,I travel by train.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,by,by,grammar/function word,covered at same/earlier level,,foundation-by,A1,I travel by train.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,train,train,vocabulary,covered at same/earlier level,,train,A1,I travel by train.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,arrive,arrive,vocabulary,covered at same/earlier level,,foundation-arrive,A1,I arrive at nine.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,at,at,grammar/function word,covered at same/earlier level,,foundation-at,A1,I arrive at nine.
+en-GB,A1,en-GB-foundation-transport-actions,Yola çıkalım,nine,nine,vocabulary,covered at same/earlier level,,number-9,A1,I arrive at nine.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,what,what,grammar/function word,covered at same/earlier level,,foundation-what,A1,What is your age?
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,This is my country. | What is your age?
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,your,your,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-personal-details,,,What is your age?
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,age,age,vocabulary,covered at same/earlier level,,foundation-age,A1,What is your age?
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,this,this,grammar/function word,covered at same/earlier level,,foundation-this,A1,This is my country.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,my,my,grammar/function word,covered at same/earlier level,,foundation-my,A1,This is my country.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,country,country,vocabulary,covered at same/earlier level,,foundation-country,A1,This is my country.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I learn a language.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,learn,learn,vocabulary,covered at same/earlier level,,foundation-learn,A1,I learn a language.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,a,a,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,I learn a language.
+en-GB,A1,en-GB-foundation-personal-details,Kendimizden söz edelim,language,language,vocabulary,covered at same/earlier level,,foundation-language,A1,I learn a language.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I know that person. | I write an email.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,write,write,vocabulary,covered at same/earlier level,,foundation-write,A1,I write an email.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,an,an,grammar/function word,covered at same/earlier level,en-GB-foundation-grammar-articles,foundation-a-an,A1,I write an email.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,email,email,vocabulary,covered at same/earlier level,,foundation-email,A1,I write an email.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,this,this,grammar/function word,covered at same/earlier level,,foundation-this,A1,This is my phone number.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,This is my phone number.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,my,my,grammar/function word,covered at same/earlier level,,foundation-my,A1,This is my phone number.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,phone,phone,vocabulary,covered at same/earlier level,,phone,A1,This is my phone number.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,number,number,vocabulary,component of existing phrase card: review in context,,foundation-phone-number,A1,This is my phone number.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,know,know,vocabulary,covered at same/earlier level,,foundation-know,A1,I know that person.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,that,that,grammar/function word,covered at same/earlier level,,foundation-that,A1,I know that person.
+en-GB,A1,en-GB-foundation-contact-details,İletişim bilgilerimiz,person,person,vocabulary,covered at same/earlier level,,foundation-person,A1,I know that person.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,the,the,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-articles,,,I see the sun. | The tree is big. | The wind is cold.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,tree,tree,vocabulary,covered at same/earlier level,,foundation-tree,A1,The tree is big.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,is,is,grammar/function word,introduced in context; no standalone card required,en-GB-foundation-grammar-final,,,The tree is big. | The wind is cold.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,big,big,vocabulary,covered at same/earlier level,,foundation-big,A1,The tree is big.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,I see the sun.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,see,see,vocabulary,covered at same/earlier level,,foundation-see,A1,I see the sun.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,sun,sun,vocabulary,covered at same/earlier level,,foundation-sun,A1,I see the sun.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,wind,wind,vocabulary,covered at same/earlier level,,foundation-wind,A1,The wind is cold.
+en-GB,A1,en-GB-foundation-nature-basics,Dışarıya bakalım,cold,cold,vocabulary,covered at same/earlier level,,foundation-cold,A1,The wind is cold.
 nl-NL,A1,nl-NL-0,"Merhaba, dünya",hallo,hallo,vocabulary,covered at same/earlier level,,foundation-hello,A1,Hallo
 nl-NL,A1,nl-NL-0,"Merhaba, dünya",ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Ik heet Ayşe
 nl-NL,A1,nl-NL-0,"Merhaba, dünya",heet,heet,vocabulary,covered at same/earlier level,,foundation-hot,A1,Ik heet Ayşe
@@ -1404,13 +1646,13 @@ nl-NL,A2,nl-NL-3,Günümü planlıyorum,ik,ik,grammar/function word,covered at s
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,wil,wil,grammar/function word,no standalone card,nl-NL-foundation-verbs-3,,,Ik wil graag een afspraak maken
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,graag,graag,vocabulary,covered at same/earlier level,,foundation-graag,A1,Ik wil graag een afspraak maken
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,een,een,grammar/function word,covered at same/earlier level,,foundation-a-an,A1,Ik wil graag een afspraak maken
-nl-NL,A2,nl-NL-3,Günümü planlıyorum,afspraak,afspraak,vocabulary,covered at same/earlier level,,appointment,A2,Ik wil graag een afspraak maken
+nl-NL,A2,nl-NL-3,Günümü planlıyorum,afspraak,afspraak,vocabulary,covered at same/earlier level,,appointment,A1,Ik wil graag een afspraak maken
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,maken,maken,vocabulary,covered at same/earlier level,,foundation-make,A1,Ik wil graag een afspraak maken
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,De supermarkt is naast de apotheek | Morgen ga ik met de bus naar de markt
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,supermarkt,supermarkt,vocabulary,covered at same/earlier level,,foundation-supermarket,A1,De supermarkt is naast de apotheek
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,is,is,grammar/function word,no standalone card,nl-NL-foundation-grammar-final,,,De supermarkt is naast de apotheek
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,naast,naast,grammar/function word,covered at same/earlier level,,foundation-next-to,A1,De supermarkt is naast de apotheek
-nl-NL,A2,nl-NL-3,Günümü planlıyorum,apotheek,apotheek,vocabulary,no standalone card,,,,De supermarkt is naast de apotheek
+nl-NL,A2,nl-NL-3,Günümü planlıyorum,apotheek,apotheek,vocabulary,covered at same/earlier level,,foundation-pharmacy,A1,De supermarkt is naast de apotheek
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,morgen,morgen,vocabulary,covered at same/earlier level,,foundation-tomorrow,A1,Morgen ga ik met de bus naar de markt
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,gaan,ga,vocabulary,covered at same/earlier level,,foundation-go,A1,Morgen ga ik met de bus naar de markt
 nl-NL,A2,nl-NL-3,Günümü planlıyorum,met,met,grammar/function word,covered at same/earlier level,,foundation-with,A1,Morgen ga ik met de bus naar de markt
@@ -1489,7 +1731,7 @@ nl-NL,C1,nl-NL-6,Satır aralarında,omstandigheden,omstandigheden,vocabulary,no 
 nl-NL,C1,nl-NL-6,Satır aralarında,enige,enige,vocabulary,no standalone card,,,,Gezien de omstandigheden lijkt enige terughoudendheid gerechtvaardigd
 nl-NL,C1,nl-NL-6,Satır aralarında,terughoudendheid,terughoudendheid,vocabulary,no standalone card,,,,Gezien de omstandigheden lijkt enige terughoudendheid gerechtvaardigd
 nl-NL,C1,nl-NL-6,Satır aralarında,gerechtvaardigd,gerechtvaardigd,vocabulary,no standalone card,,,,Gezien de omstandigheden lijkt enige terughoudendheid gerechtvaardigd
-nl-NL,C2,nl-NL-7,Anlamın incelikleri,die,die,grammar/function word,no standalone card,,,,"Die redenering snijdt hout, al valt er het nodige op af te dingen"
+nl-NL,C2,nl-NL-7,Anlamın incelikleri,die,die,grammar/function word,no standalone card,nl-NL-foundation-contact-details,,,"Die redenering snijdt hout, al valt er het nodige op af te dingen"
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,redenering,redenering,vocabulary,no standalone card,,,,"Die redenering snijdt hout, al valt er het nodige op af te dingen"
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,snijdt,snijdt,vocabulary,no standalone card,,,,"Die redenering snijdt hout, al valt er het nodige op af te dingen"
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,hout,hout,vocabulary,no standalone card,,,,"Die redenering snijdt hout, al valt er het nodige op af te dingen"
@@ -1510,7 +1752,7 @@ nl-NL,C2,nl-NL-7,Anlamın incelikleri,betoog,betoog,vocabulary,no standalone car
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,zonder,zonder,grammar/function word,covered at same/earlier level,,foundation-without,A1,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,kern,kern,vocabulary,no standalone card,,,,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,ervan,ervan,grammar/function word,no standalone card,,,,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
-nl-NL,C2,nl-NL-7,Anlamın incelikleri,prijs,prijs,vocabulary,no standalone card,,,,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
+nl-NL,C2,nl-NL-7,Anlamın incelikleri,prijs,prijs,vocabulary,covered at same/earlier level,,foundation-price,A1,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,geven,geven,vocabulary,covered at same/earlier level,,foundation-give,A1,De auteur nuanceert zijn betoog zonder de kern ervan prijs te geven
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,hoe,hoe,grammar/function word,covered at same/earlier level,,foundation-how,A1,"Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal"
 nl-NL,C2,nl-NL-7,Anlamın incelikleri,overtuigend,overtuigend,vocabulary,no standalone card,,,,"Hoe overtuigend de cijfers ook lijken, ze vertellen niet het hele verhaal"
@@ -1558,13 +1800,13 @@ en-GB,A2,en-GB-3,Günümü planlıyorum,like,like,vocabulary,no standalone card,
 en-GB,A2,en-GB-3,Günümü planlıyorum,to,to,grammar/function word,covered at same/earlier level,,foundation-to,A1,I would like to make an appointment | I'd like to make an appointment | The supermarket is next to the pharmacy | Tomorrow I am going to the market by bus
 en-GB,A2,en-GB-3,Günümü planlıyorum,make,make,vocabulary,covered at same/earlier level,,foundation-make,A1,I would like to make an appointment | I'd like to make an appointment
 en-GB,A2,en-GB-3,Günümü planlıyorum,an,an,grammar/function word,covered at same/earlier level,en-GB-foundation-grammar-articles,foundation-a-an,A1,I would like to make an appointment | I'd like to make an appointment
-en-GB,A2,en-GB-3,Günümü planlıyorum,appointment,appointment,vocabulary,covered at same/earlier level,,appointment,A2,I would like to make an appointment | I'd like to make an appointment
+en-GB,A2,en-GB-3,Günümü planlıyorum,appointment,appointment,vocabulary,covered at same/earlier level,,appointment,A1,I would like to make an appointment | I'd like to make an appointment
 en-GB,A2,en-GB-3,Günümü planlıyorum,i'd,i'd,vocabulary,no standalone card,,,,I'd like to make an appointment
 en-GB,A2,en-GB-3,Günümü planlıyorum,the,the,grammar/function word,no standalone card,en-GB-foundation-grammar-articles,,,The supermarket is next to the pharmacy | Tomorrow I am going to the market by bus
 en-GB,A2,en-GB-3,Günümü planlıyorum,supermarket,supermarket,vocabulary,covered at same/earlier level,,foundation-supermarket,A1,The supermarket is next to the pharmacy
 en-GB,A2,en-GB-3,Günümü planlıyorum,is,is,grammar/function word,no standalone card,en-GB-foundation-grammar-final,,,The supermarket is next to the pharmacy
 en-GB,A2,en-GB-3,Günümü planlıyorum,next,next,vocabulary,component of existing phrase card: review in context,,foundation-next-to,A1,The supermarket is next to the pharmacy
-en-GB,A2,en-GB-3,Günümü planlıyorum,pharmacy,pharmacy,vocabulary,no standalone card,,,,The supermarket is next to the pharmacy
+en-GB,A2,en-GB-3,Günümü planlıyorum,pharmacy,pharmacy,vocabulary,covered at same/earlier level,,foundation-pharmacy,A1,The supermarket is next to the pharmacy
 en-GB,A2,en-GB-3,Günümü planlıyorum,tomorrow,tomorrow,vocabulary,covered at same/earlier level,,foundation-tomorrow,A1,Tomorrow I am going to the market by bus
 en-GB,A2,en-GB-3,Günümü planlıyorum,am,am,grammar/function word,no standalone card,en-GB-foundation-grammar-final,,,Tomorrow I am going to the market by bus
 en-GB,A2,en-GB-3,Günümü planlıyorum,go,going,vocabulary,covered at same/earlier level,,foundation-go,A1,Tomorrow I am going to the market by bus
@@ -1573,7 +1815,7 @@ en-GB,A2,en-GB-3,Günümü planlıyorum,by,by,grammar/function word,covered at s
 en-GB,A2,en-GB-3,Günümü planlıyorum,bus,bus,vocabulary,covered at same/earlier level,,bus,A1,Tomorrow I am going to the market by bus
 en-GB,B1,en-GB-4,Bir anımı anlatıyorum,when,when,grammar/function word,covered at same/earlier level,,foundation-when,A1,"When I arrived here, I could not speak English yet"
 en-GB,B1,en-GB-4,Bir anımı anlatıyorum,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,"I am learning English because I want to talk to my neighbors | I am learning English because I want to talk to my neighbours | When I arrived here, I could not speak English yet"
-en-GB,B1,en-GB-4,Bir anımı anlatıyorum,arrive,arrived,vocabulary,no standalone card,,,,"When I arrived here, I could not speak English yet"
+en-GB,B1,en-GB-4,Bir anımı anlatıyorum,arrive,arrived,vocabulary,covered at same/earlier level,,foundation-arrive,A1,"When I arrived here, I could not speak English yet"
 en-GB,B1,en-GB-4,Bir anımı anlatıyorum,here,here,grammar/function word,covered at same/earlier level,,foundation-here,A1,"When I arrived here, I could not speak English yet"
 en-GB,B1,en-GB-4,Bir anımı anlatıyorum,could,could,grammar/function word,no standalone card,en-GB-foundation-grammar-requests,,,"When I arrived here, I could not speak English yet"
 en-GB,B1,en-GB-4,Bir anımı anlatıyorum,not,not,grammar/function word,covered at same/earlier level,,foundation-not,A1,"When I arrived here, I could not speak English yet"
@@ -1710,7 +1952,7 @@ nl-NL,A2,nl-NL-unit-travel-ticket,Trene hazırlan,overstappen,overstappen,vocabu
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,kan,kan,grammar/function word,no standalone card,nl-NL-foundation-requests,,,Kan ik mijn afspraak verzetten?
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,ik,ik,grammar/function word,covered at same/earlier level,,foundation-i,A1,Kan ik mijn afspraak verzetten?
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,mijn,mijn,grammar/function word,covered at same/earlier level,,foundation-my,A1,Kan ik mijn afspraak verzetten?
-nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,afspraak,afspraak,vocabulary,covered at same/earlier level,,appointment,A2,Kan ik mijn afspraak verzetten?
+nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,afspraak,afspraak,vocabulary,covered at same/earlier level,,appointment,A1,Kan ik mijn afspraak verzetten?
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,verzetten,verzetten,vocabulary,no standalone card,,,,Kan ik mijn afspraak verzetten?
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,heeft,heeft,grammar/function word,no standalone card,nl-NL-foundation-having,,,Heeft u morgen tijd?
 nl-NL,A2,nl-NL-unit-appointments,Randevunu değiştir,u,u,grammar/function word,covered at same/earlier level,,foundation-polite-you,A1,Heeft u morgen tijd?
@@ -1803,7 +2045,7 @@ nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,kunnen,kunnen
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,we,we,grammar/function word,no standalone card,,,,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,oplossing,oplossing,vocabulary,no standalone card,,,,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,vinden,vinden,vocabulary,covered at same/earlier level,,foundation-find,A1,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
-nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,die,die,grammar/function word,no standalone card,,,,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
+nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,die,die,grammar/function word,no standalone card,nl-NL-foundation-contact-details,,,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,voor,voor,grammar/function word,covered at same/earlier level,,foundation-for,A1,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,ons,ons,grammar/function word,covered at same/earlier level,,foundation-us,A1,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
 nl-NL,B2,nl-NL-unit-respectful-disagreement,Nazikçe karşı çık,allebei,allebei,grammar/function word,no standalone card,,,,Misschien kunnen we een oplossing vinden die voor ons allebei werkt.
@@ -1853,7 +2095,7 @@ nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,van,van,grammar/funct
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,de,de,grammar/function word,covered at same/earlier level,,foundation-the-de,A1,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,context,context,vocabulary,no standalone card,,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,kan,kan,grammar/function word,no standalone card,nl-NL-foundation-requests,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
-nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,die,die,grammar/function word,no standalone card,,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
+nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,die,die,grammar/function word,no standalone card,nl-NL-foundation-contact-details,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,opmerking,opmerking,vocabulary,no standalone card,,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,zowel,zowel,grammar/function word,no standalone card,,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
 nl-NL,C1,nl-NL-unit-implicit-meaning,Söylenmeyeni fark et,vriendelijk,vriendelijk,vocabulary,no standalone card,,,,Afhankelijk van de context kan die opmerking zowel vriendelijk als ironisch overkomen.
@@ -1931,7 +2173,7 @@ nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,recht
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,noodzakelijkerwijs,noodzakelijkerwijs,vocabulary,no standalone card,,,,"Anders geformuleerd: de kritiek betreft de rechtvaardiging, niet noodzakelijkerwijs het beoogde resultaat."
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,beoogde,beoogde,vocabulary,no standalone card,,,,"Anders geformuleerd: de kritiek betreft de rechtvaardiging, niet noodzakelijkerwijs het beoogde resultaat."
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,resultaat,resultaat,vocabulary,no standalone card,,,,"Anders geformuleerd: de kritiek betreft de rechtvaardiging, niet noodzakelijkerwijs het beoogde resultaat."
-nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,die,die,grammar/function word,no standalone card,,,,Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.
+nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,die,die,grammar/function word,no standalone card,nl-NL-foundation-contact-details,,,Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,nuance,nuance,vocabulary,covered at same/earlier level,,nuance,C1,Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,gaan,gaat,vocabulary,covered at same/earlier level,,foundation-go,A1,Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.
 nl-NL,C2,nl-NL-unit-precise-reformulation,Anlamı koruyarak yeniden söyle,verloren,verloren,vocabulary,no standalone card,,,,Die nuance gaat verloren wanneer we het betoog reduceren tot een eenvoudig voor of tegen.
@@ -1983,7 +2225,7 @@ en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,can,can,grammar/function w
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,Can I reschedule my appointment?
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,reschedule,reschedule,vocabulary,no standalone card,,,,Can I reschedule my appointment?
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,my,my,grammar/function word,covered at same/earlier level,,foundation-my,A1,Can I reschedule my appointment?
-en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,appointment,appointment,vocabulary,covered at same/earlier level,,appointment,A2,Can I reschedule my appointment?
+en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,appointment,appointment,vocabulary,covered at same/earlier level,,appointment,A1,Can I reschedule my appointment?
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,do,do,grammar/function word,no standalone card,en-GB-foundation-grammar-negative,,,Do you have time tomorrow?
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,you,you,grammar/function word,covered at same/earlier level,,foundation-you,A1,Do you have time tomorrow?
 en-GB,A2,en-GB-unit-appointments,Randevunu değiştir,have,have,grammar/function word,no standalone card,en-GB-foundation-having,,,Do you have time tomorrow?
@@ -2064,7 +2306,7 @@ en-GB,B2,en-GB-unit-transport-opinions,Görüşünü gerekçelendir,to,to,gramma
 en-GB,B2,en-GB-unit-transport-opinions,Görüşünü gerekçelendir,me,me,grammar/function word,covered at same/earlier level,,foundation-me,A1,A combination of cycling and public transport seems like a good solution to me.
 en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,i,i,grammar/function word,covered at same/earlier level,,foundation-i,A1,"I understand your point of view, but I draw a different conclusion."
 en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,understand,understand,vocabulary,covered at same/earlier level,,foundation-understand,A1,"I understand your point of view, but I draw a different conclusion."
-en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,your,your,grammar/function word,no standalone card,,,,"I understand your point of view, but I draw a different conclusion."
+en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,your,your,grammar/function word,no standalone card,en-GB-foundation-personal-details,,,"I understand your point of view, but I draw a different conclusion."
 en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,point,point,vocabulary,covered at same/earlier level,,foundation-point,A1,"I understand your point of view, but I draw a different conclusion."
 en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,of,of,grammar/function word,no standalone card,,,,"I understand your point of view, but I draw a different conclusion. | Perhaps we can find a solution that works for both of us."
 en-GB,B2,en-GB-unit-respectful-disagreement,Nazikçe karşı çık,view,view,vocabulary,no standalone card,,,,"I understand your point of view, but I draw a different conclusion."

@@ -303,9 +303,9 @@ enum PictureWords {
         PictureWord(id: "ticket", level: .a1, turkish: "bilet", dutch: "het kaartje", english: "the ticket", cue: "Trene binmeden biletini hazırla."),
         PictureWord(id: "station", level: .a1, turkish: "istasyon", dutch: "het station", english: "the station", cue: "İstasyonda tren bekliyorsun."),
         PictureWord(id: "umbrella", level: .a2, turkish: "şemsiye", dutch: "de paraplu", english: "the umbrella", cue: "Yağmurda şemsiyeni aç."),
-        PictureWord(id: "medicine", level: .a2, turkish: "ilaç", dutch: "het medicijn", english: "the medicine", cue: "İlaçların paketlerini tanı."),
+        PictureWord(id: "medicine", level: .a1, turkish: "ilaç", dutch: "het medicijn", english: "the medicine", cue: "İlaçların paketlerini tanı."),
         PictureWord(id: "market", level: .a2, turkish: "pazar", dutch: "de markt", english: "the market", cue: "Pazardan meyve alıyorsun."),
-        PictureWord(id: "appointment", level: .a2, turkish: "randevu", dutch: "de afspraak", english: "the appointment", cue: "Randevunun gününü hatırla."),
+        PictureWord(id: "appointment", level: .a1, turkish: "randevu", dutch: "de afspraak", english: "the appointment", cue: "Randevunun gününü hatırla."),
         PictureWord(id: "suitcase", level: .a2, turkish: "bavul", dutch: "de koffer", english: "the suitcase", cue: "Yolculuk için bavulunu hazırla."),
         PictureWord(id: "cook", level: .a2, turkish: "yemek pişirmek", dutch: "koken", english: "to cook", cue: "Akşam yemeğini pişiriyorsun."),
         PictureWord(id: "walk", level: .a2, turkish: "yürümek", dutch: "wandelen", english: "to walk", cue: "Parkta kısa bir yürüyüş yap."),
@@ -966,17 +966,17 @@ enum A1Foundations {
         ]),
     ] + gapGroups
     static let cards: [PictureWord] = groups.flatMap { group in
-        group.entries.map { e in PictureWord(id: "foundation-" + e.id, level: .a1, turkish: e.tr, dutch: e.nl, english: e.en, cue: e.tip, topicID: group.id.hasPrefix("family-") ? "family" : "foundations", face: e.face) }
+        group.entries.filter { !["medicine", "appointment"].contains($0.id) }.map { e in PictureWord(id: "foundation-" + e.id, level: .a1, turkish: e.tr, dutch: e.nl, english: e.en, cue: e.tip, topicID: group.id.hasPrefix("family-") ? "family" : "foundations", face: e.face) }
     }
     static let lessons: [Lesson] = LearningLanguage.allCases.flatMap { language in
         groups.map { group in
             Lesson(id: language.rawValue + "-foundation-" + group.id, language: language, level: .a1, title: group.title, subtitle: "Önce anlamını öğren, sonra cümlede kullan", icon: "person.2", phrases: group.entries.map { e in
-                Phrase(target: language == .dutch ? e.dutch : e.english, turkish: e.translation, tip: e.tip, alternatives: language == .dutch ? (e.id == "hungry" ? ["Ik heb honger."] : (e.id == "thirsty" ? ["Ik heb dorst."] : [])) : (e.id == "ill" ? ["I am sick."] : []), visual: MemoryVisual(symbol: "text.bubble", cue: e.tip, illustration: e.id == "he" ? "character-eren" : (e.id == "she" ? "character-ayse" : nil), face: e.face))
+                Phrase(target: language == .dutch ? e.dutch : e.english, turkish: e.translation, tip: e.tip, alternatives: language == .dutch ? (e.id == "hungry" ? ["Ik heb honger."] : (e.id == "thirsty" ? ["Ik heb dorst."] : [])) : (e.id == "ill" ? ["I am sick."] : (e.id == "grey" ? ["The coat is gray."] : [])), visual: MemoryVisual(symbol: "text.bubble", cue: e.tip, illustration: e.id == "he" ? "character-eren" : (e.id == "she" ? "character-ayse" : nil), face: e.face))
             })
         }
     }
     static func cardIDs(for lesson: Lesson) -> [String]? {
-        groups.first(where: { lesson.id.hasSuffix("-foundation-" + $0.id) })?.entries.map { "foundation-" + $0.id }
+        groups.first(where: { lesson.id.hasSuffix("-foundation-" + $0.id) })?.entries.map { ["medicine", "appointment"].contains($0.id) ? $0.id : "foundation-" + $0.id }
     }
 }
 
@@ -1345,6 +1345,66 @@ extension A1Foundations {
             Entry(id: "also", tr: "de, da; ayrıca", nl: "ook", en: "also", face: "de, da; ayrıca", dutch: "Ik lees ook.", english: "I also read.", translation: "Ben de okuyorum.", tip: "Also/ook ek bilgi verir. İngilizcede I also read, Hollandacada ik lees ook sırasını karşılaştır."),
             Entry(id: "before", tr: "önce (öğle yemeğinden önce)", nl: "voor de lunch", en: "before lunch", face: "önce (öğle yemeğinden önce)", dutch: "Ik lees voor de lunch.", english: "I read before lunch.", translation: "Öğle yemeğinden önce okuyorum.", tip: "Before/voor burada zamanca önce demektir. Daha önce öğrendiğin for/voor birisi için anlamından farklıdır."),
             Entry(id: "there", tr: "orada", nl: "daar", en: "there", face: "orada", dutch: "De winkel is daar.", english: "The shop is there.", translation: "Mağaza orada.", tip: "There/daar orada demektir. Here/hier burada anlamındadır; iki konumu karşılaştır."),
+        ]),
+        Group(id: "greetings-more", title: "Günün selamları", entries: [
+            Entry(id: "good-morning", tr: "günaydın", nl: "goedemorgen", en: "good morning", face: "günaydın", dutch: "Goedemorgen, Filiz.", english: "Good morning, Filiz.", translation: "Günaydın, Filiz.", tip: "Sabah selamlaşırken good morning/goedemorgen kullan. Morning/ochtend günün bölümüdür; goedemorgen bir selamdır."),
+            Entry(id: "good-evening", tr: "iyi akşamlar", nl: "goedenavond", en: "good evening", face: "iyi akşamlar", dutch: "Goedenavond, Ayşe.", english: "Good evening, Ayşe.", translation: "İyi akşamlar, Ayşe.", tip: "Akşam karşılaştığında good evening/goedenavond de. Bu bir karşılama selamıdır."),
+            Entry(id: "goodbye", tr: "hoşça kal, görüşürüz", nl: "tot ziens", en: "goodbye", face: "hoşça kal, görüşürüz", dutch: "Tot ziens, Eren.", english: "Goodbye, Eren.", translation: "Görüşürüz, Eren.", tip: "Ayrılırken goodbye/tot ziens kullan. Tot ziens birlikte bir vedalaşma ifadesidir."),
+        ]),
+        Group(id: "colours-neutral", title: "Siyah, beyaz ve gri", entries: [
+            Entry(id: "black", tr: "siyah", nl: "zwart", en: "black", face: "siyah", dutch: "De tas is zwart.", english: "The bag is black.", translation: "Çanta siyah.", tip: "Black/zwart siyah demektir. Renk bu örnekte is fiilinden sonra gelir."),
+            Entry(id: "white", tr: "beyaz", nl: "wit", en: "white", face: "beyaz", dutch: "De tafel is wit.", english: "The table is white.", translation: "Masa beyaz.", tip: "White/wit beyaz demektir. Hollandacada is sonrasında wit kullanılır."),
+            Entry(id: "grey", tr: "gri", nl: "grijs", en: "grey", face: "gri", dutch: "De jas is grijs.", english: "The coat is grey.", translation: "Palto gri.", tip: "Grey/grijs gri demektir. Amerikan İngilizcesinde gray yazımı da kullanılır."),
+        ]),
+        Group(id: "numbers-order", title: "Sıfır ve sıra sayıları", entries: [
+            Entry(id: "zero", tr: "sıfır", nl: "nul", en: "zero", face: "sıfır", dutch: "Ik heb nul appels.", english: "I have zero apples.", translation: "Sıfır elmam var.", tip: "Zero/nul sıfırdır. İngilizcede zero sonrasında apples çoğul olur; Hollandacada appels kullanılır."),
+            Entry(id: "second-ordinal", tr: "ikinci", nl: "tweede", en: "second", face: "ikinci", dutch: "Dit is het tweede boek.", english: "This is the second book.", translation: "Bu ikinci kitap.", tip: "Second/tweede bir sıradaki ikinciyi belirtir. Zaman birimi second/seconde ile karıştırma."),
+            Entry(id: "third-ordinal", tr: "üçüncü", nl: "derde", en: "third", face: "üçüncü", dutch: "Dit is het derde boek.", english: "This is the third book.", translation: "Bu üçüncü kitap.", tip: "Third/derde bir sıradaki üçüncüyü belirtir. Three/drie üç adettir; third/derde sıra bildirir."),
+        ]),
+        Group(id: "shopping-basics", title: "Alışverişte fiyat ve kasa", entries: [
+            Entry(id: "price", tr: "fiyat", nl: "de prijs", en: "the price", face: "fiyat", dutch: "Wat is de prijs?", english: "What is the price?", translation: "Fiyat nedir?", tip: "Price/prijs fiyat demektir. Bir ürünün fiyatını bu soruyla sorabilirsin."),
+            Entry(id: "cheap", tr: "ucuz", nl: "goedkoop", en: "cheap", face: "ucuz", dutch: "De tas is goedkoop.", english: "The bag is cheap.", translation: "Çanta ucuz.", tip: "Cheap/goedkoop ucuz demektir. Expensive/duur pahalıdır; bu iki anlamı karşılaştır."),
+            Entry(id: "checkout", tr: "kasa (ödeme yeri)", nl: "de kassa", en: "the checkout", face: "kasa (ödeme yeri)", dutch: "Ik betaal bij de kassa.", english: "I pay at the checkout.", translation: "Kasada ödeme yapıyorum.", tip: "Checkout/kassa mağazada ödeme yaptığın yerdir. At/bij burada konumu belirtir."),
+        ]),
+        Group(id: "school-basics", title: "Filiz ile okul kelimeleri", entries: [
+            Entry(id: "teacher", tr: "öğretmen", nl: "de leraar", en: "the teacher", face: "öğretmen", dutch: "Filiz is mijn leraar.", english: "Filiz is my teacher.", translation: "Filiz benim öğretmenim.", tip: "Teacher/leraar öğretmen demektir. Kadın öğretmen için Hollandacada lerares de kullanılır; Filiz ana öğretmenimizdir."),
+            Entry(id: "student", tr: "öğrenci", nl: "de leerling", en: "the student", face: "öğrenci", dutch: "De leerling leest.", english: "The student reads.", translation: "Öğrenci okuyor.", tip: "Student burada okul öğrencisidir; Hollandacada leerling kullanılır. Üniversite öğrencisi için student kelimesi de vardır."),
+            Entry(id: "homework", tr: "ev ödevi", nl: "het huiswerk", en: "the homework", face: "ev ödevi", dutch: "Ik maak mijn huiswerk.", english: "I do my homework.", translation: "Ev ödevimi yapıyorum.", tip: "Homework/huiswerk ev ödevidir. İngilizcede do homework, Hollandacada huiswerk maken kullanılır."),
+        ]),
+        Group(id: "work-basics", title: "İş ve çalışma arkadaşları", entries: [
+            Entry(id: "job", tr: "iş (meslek, çalışma yeri)", nl: "de baan", en: "the job", face: "iş (meslek, çalışma yeri)", dutch: "Ik heb een baan.", english: "I have a job.", translation: "Bir işim var.", tip: "Job/baan sahip olduğun işi anlatır. Work/werken ise çalışmak fiilidir."),
+            Entry(id: "colleague", tr: "iş arkadaşı", nl: "de collega", en: "the colleague", face: "iş arkadaşı", dutch: "Dit is mijn collega.", english: "This is my colleague.", translation: "Bu benim iş arkadaşım.", tip: "Colleague/collega birlikte çalıştığın kişidir. Friend/vriend arkadaş demektir; her arkadaş iş arkadaşı değildir."),
+            Entry(id: "office", tr: "ofis", nl: "het kantoor", en: "the office", face: "ofis", dutch: "Ik werk op kantoor.", english: "I work in an office.", translation: "Bir ofiste çalışıyorum.", tip: "Office/kantoor ofistir. Hollandacada op kantoor, İngilizcede in an office kullanılır."),
+        ]),
+        Group(id: "health-places", title: "Sağlıkta yardım istemek", entries: [
+            Entry(id: "pain", tr: "ağrı", nl: "de pijn", en: "the pain", face: "ağrı", dutch: "Ik heb pijn.", english: "I am in pain.", translation: "Ağrım var.", tip: "Pain/pijn ağrı demektir. Hollandacada ik heb pijn, İngilizcede I am in pain kullanılır."),
+            Entry(id: "nurse", tr: "hemşire", nl: "de verpleegkundige", en: "the nurse", face: "hemşire", dutch: "De verpleegkundige is hier.", english: "The nurse is here.", translation: "Hemşire burada.", tip: "Nurse/verpleegkundige hemşiredir. Bu kelime farklı cinsiyetlerden kişiler için kullanılabilir."),
+            Entry(id: "pharmacy", tr: "eczane", nl: "de apotheek", en: "the pharmacy", face: "eczane", dutch: "Waar is de apotheek?", english: "Where is the pharmacy?", translation: "Eczane nerede?", tip: "Pharmacy/apotheek eczane demektir. Where/waar ile yerini sorabilirsin."),
+        ]),
+        Group(id: "health-appointments", title: "Randevu ve sağlık kelimeleri", entries: [
+            Entry(id: "appointment", tr: "randevu", nl: "de afspraak", en: "the appointment", face: "randevu", dutch: "Ik heb morgen een afspraak.", english: "I have an appointment tomorrow.", translation: "Yarın bir randevum var.", tip: "Appointment/afspraak önceden belirlenen görüşmedir. Have an appointment/een afspraak hebben randevusu olmak demektir."),
+            Entry(id: "medicine", tr: "ilaç", nl: "het medicijn", en: "the medicine", face: "ilaç", dutch: "Waar is het medicijn?", english: "Where is the medicine?", translation: "İlaç nerede?", tip: "Medicine/medicijn ilaç demektir. Bu örnek yalnızca ilacın yerini sormayı öğretir."),
+            Entry(id: "dentist", tr: "diş hekimi", nl: "de tandarts", en: "the dentist", face: "diş hekimi", dutch: "Ik bel de tandarts.", english: "I call the dentist.", translation: "Diş hekimini arıyorum.", tip: "Dentist/tandarts diş hekimidir. Call/bellen telefon etmek anlamındadır."),
+        ]),
+        Group(id: "transport-actions", title: "Yola çıkalım", entries: [
+            Entry(id: "drive", tr: "araç sürmek", nl: "rijden", en: "drive", face: "araç sürmek", dutch: "Ik rijd naar school.", english: "I drive to school.", translation: "Okula arabayla gidiyorum.", tip: "Drive araç sürmektir. Rijden araçla gitmek veya sürmek olabilir; ik ile rijd kullanılır. Bu örnekte arabayla gidiyoruz."),
+            Entry(id: "travel", tr: "seyahat etmek", nl: "reizen", en: "travel", face: "seyahat etmek", dutch: "Ik reis met de trein.", english: "I travel by train.", translation: "Trenle seyahat ediyorum.", tip: "Travel/reizen seyahat etmektir. İngilizcede by train, Hollandacada met de trein kullanılır; ik ile reis olur."),
+            Entry(id: "arrive", tr: "varmak", nl: "aankomen", en: "arrive", face: "varmak", dutch: "Ik kom om negen uur aan.", english: "I arrive at nine.", translation: "Saat dokuzda varıyorum.", tip: "Arrive/aankomen varmak demektir. Aankomen ayrılabilen bir fiildir: ik kom ... aan. Saat için at nine/om negen uur kullanılır."),
+        ]),
+        Group(id: "personal-details", title: "Kendimizden söz edelim", entries: [
+            Entry(id: "age", tr: "yaş", nl: "de leeftijd", en: "the age", face: "yaş", dutch: "Wat is je leeftijd?", english: "What is your age?", translation: "Yaşın kaç?", tip: "Age/leeftijd yaş demektir. Your/je burada senin anlamındadır; soru yaşını sorar. İngilizcede How old are you? ve Hollandacada Hoe oud ben je? de sık kullanılır."),
+            Entry(id: "country", tr: "ülke", nl: "het land", en: "the country", face: "ülke", dutch: "Dit is mijn land.", english: "This is my country.", translation: "Bu benim ülkem.", tip: "Country/land ülke demektir. My/mijn kişinin kendi ülkesini belirtir."),
+            Entry(id: "language", tr: "dil", nl: "de taal", en: "the language", face: "dil", dutch: "Ik leer een taal.", english: "I learn a language.", translation: "Bir dil öğreniyorum.", tip: "Language/taal dil demektir. Learn/leren öğrenmektir; ik ile leer kullanılır."),
+        ]),
+        Group(id: "contact-details", title: "İletişim bilgilerimiz", entries: [
+            Entry(id: "email", tr: "e-posta", nl: "de e-mail", en: "the email", face: "e-posta", dutch: "Ik schrijf een e-mail.", english: "I write an email.", translation: "Bir e-posta yazıyorum.", tip: "Email/e-mail bir e-posta iletisidir. İngilizcede sesli sesle başladığı için an email, Hollandacada een e-mail kullanılır."),
+            Entry(id: "phone-number", tr: "telefon numarası", nl: "het telefoonnummer", en: "the phone number", face: "telefon numarası", dutch: "Dit is mijn telefoonnummer.", english: "This is my phone number.", translation: "Bu benim telefon numaram.", tip: "Phone number/telefoonnummer telefon numarasıdır. İngilizcede iki kelime, Hollandacada tek kelime olarak yazılır."),
+            Entry(id: "person", tr: "kişi", nl: "de persoon", en: "the person", face: "kişi", dutch: "Ik ken die persoon.", english: "I know that person.", translation: "O kişiyi tanıyorum.", tip: "Person/persoon kişi demektir. İngilizce know hem bilmek hem tanımaktır; Hollandacada bir kişiyi tanımak kennen, bilgi bilmek weten olur. Ik ile ken kullanılır. That/die burada o anlamındadır; de persoon ile die kullanılır."),
+        ]),
+        Group(id: "nature-basics", title: "Dışarıya bakalım", entries: [
+            Entry(id: "tree", tr: "ağaç", nl: "de boom", en: "the tree", face: "ağaç", dutch: "De boom is groot.", english: "The tree is big.", translation: "Ağaç büyük.", tip: "Tree/boom ağaç demektir. Big/groot büyük anlamındadır."),
+            Entry(id: "sun", tr: "güneş", nl: "de zon", en: "the sun", face: "güneş", dutch: "Ik zie de zon.", english: "I see the sun.", translation: "Güneşi görüyorum.", tip: "Sun/zon güneştir. See/zien görmek demektir; ik ile zie kullanılır."),
+            Entry(id: "wind", tr: "rüzgâr", nl: "de wind", en: "the wind", face: "rüzgâr", dutch: "De wind is koud.", english: "The wind is cold.", translation: "Rüzgâr soğuk.", tip: "Wind iki dilde de rüzgâr demektir; telaffuzları farklıdır. Cold/koud soğuk anlamındadır."),
         ]),
     ]
 }
