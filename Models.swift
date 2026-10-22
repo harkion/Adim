@@ -138,8 +138,106 @@ enum AnswerChecker {
         guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         let actual = spokenForm(answer, language: language)
         return ([phrase.target] + phrase.alternatives).contains {
-            spokenForm($0, language: language) == actual
+            spokenNames(actual, expected: spokenForm($0, language: language)) == spokenForm($0, language: language)
         }
+    }
+
+    /// Ordered matching keeps repeated words from lighting up more than once.
+    /// Recompute from each partial transcript because recognizers revise earlier words.
+    static func spokenWordHighlights(_ transcript: String, target: String, language: LearningLanguage) -> Set<Int> {
+        let display = target.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        // Keep display-word ownership as whole-phrase normalization merges tokens
+        // ("twenty one" → "21", "divided by" → "opdivide").
+        var expected: [String] = []
+        var owners: [Set<Int>] = []
+        for index in display.indices {
+            let next = spokenForm(display[...index].joined(separator: " "), language: language)
+                .split(separator: " ").map(String.init)
+            var common = 0
+            while common < min(expected.count, next.count), expected[common] == next[common] { common += 1 }
+            let changedOwners = owners.dropFirst(common).reduce(into: Set([index])) { $0.formUnion($1) }
+            owners = Array(owners.prefix(common)) + next.dropFirst(common).map { _ in changedOwners }
+            expected = next
+        }
+        let context = spokenForm(target, language: language)
+        let actual = spokenNames(spokenForm(transcript, language: language), expected: context)
+            .split(separator: " ").map(String.init)
+        guard !expected.isEmpty, !actual.isEmpty else { return [] }
+        var lengths = Array(repeating: Array(repeating: 0, count: actual.count + 1), count: expected.count + 1)
+        for i in expected.indices.reversed() {
+            for j in actual.indices.reversed() {
+                lengths[i][j] = !expected[i].isEmpty && expected[i] == actual[j]
+                    ? 1 + lengths[i + 1][j + 1] : max(lengths[i + 1][j], lengths[i][j + 1])
+            }
+        }
+        var result = Set<Int>()
+        var i = 0, j = 0
+        while i < expected.count && j < actual.count {
+            if !expected[i].isEmpty && expected[i] == actual[j] { result.insert(i); i += 1; j += 1 }
+            else if lengths[i + 1][j] > lengths[i][j + 1] { i += 1 }
+            else { j += 1 }
+        }
+        // A display word containing several tokens lights only when all were heard.
+        return Set(display.indices.filter { word in
+            let tokens = owners.indices.filter { owners[$0].contains(word) }
+            return !tokens.isEmpty && tokens.allSatisfy { result.contains($0) }
+        })
+    }
+
+    enum SpokenAssessment: Equatable { case accepted, uncertainName, mismatch }
+    static func assessSpoken(_ candidates: [String], phrase: Phrase, language: LearningLanguage) -> SpokenAssessment {
+        let candidates = Array(candidates.prefix(5)).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        if candidates.contains(where: { acceptsSpoken($0, phrase: phrase, language: language) }) { return .accepted }
+        for expected in [phrase.target] + phrase.alternatives {
+            let names = Set(recognitionNames(for: expected).map { spokenForm($0, language: language) })
+            guard !names.isEmpty else { continue }
+            let words = spokenForm(expected, language: language).split(separator: " ").map(String.init)
+            let nonNames = words.filter { !names.contains($0) }
+            guard !nonNames.isEmpty else { continue }
+            for candidate in candidates {
+                let actual = spokenForm(candidate, language: language).split(separator: " ").map(String.init)
+                // Same sentence with only name slots changed, or names omitted entirely.
+                if actual == nonNames || (actual.count == words.count && zip(words, actual).allSatisfy { names.contains($0.0) || $0.0 == $0.1 }) {
+                    return .uncertainName
+                }
+            }
+        }
+        return .mismatch
+    }
+
+    static func spokenFeedback(_ transcript: String, phrase: Phrase, language: LearningLanguage) -> String {
+        let actual = spokenForm(transcript, language: language).split(separator: " ").map(String.init)
+        guard !actual.isEmpty else { return "Konuşma duyulmadı. Mikrofona yakınlaşıp tekrar dene." }
+        let expected = spokenForm(phrase.target, language: language).split(separator: " ").map(String.init)
+        var position = 0
+        var missing: [String] = []
+        for word in expected {
+            if position < actual.count && actual[position] == word { position += 1 }
+            else { missing.append(word) }
+        }
+        if position == actual.count && !missing.isEmpty {
+            return "Duyulan metinde eksik görünüyor: " + missing.joined(separator: ", ") + ". Telefon atlamış olabilir; örneği dinleyip tekrar dene."
+        }
+        return "Duyulan metin örnekten farklı. Örnek: " + phrase.target + " Telefon farklı duymuş olabilir; kelimeleri ve fiilin biçimini kontrol edip tekrar dene."
+    }
+
+    // Only normalize known recognizer spellings when that exact character is expected.
+    // Never remove names or permit an arbitrary replacement/missing word.
+    private static func spokenNames(_ actual: String, expected: String) -> String {
+        let variants = ["filiz": ["phyllis", "phylliz", "filis"],
+                        "eren": ["erin", "aaron"], "ayse": ["ayshe", "aysha", "aisha"]]
+        let expectedWords = Set(expected.split(separator: " ").map(String.init))
+        return actual.split(separator: " ").map { token in
+            let word = String(token)
+            for (name, spellings) in variants where expectedWords.contains(name) {
+                if spellings.contains(word) { return name }
+            }
+            return word
+        }.joined(separator: " ")
+    }
+    static func recognitionNames(for text: String) -> [String] {
+        let words = Set(keyboardFriendly(text).split(separator: " ").map(String.init))
+        return ["Filiz", "Eren", "Ayşe", "Misket"].filter { words.contains(keyboardFriendly($0)) }
     }
 
     private static let spokenNumbers: [LearningLanguage: [(String, String)]] =

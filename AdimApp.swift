@@ -220,6 +220,14 @@ struct HomeView: View {
     @State private var aiTeacher = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
+    @State private var lessonQuery = ""
+    @State private var showCompleted = false
+    private var visibleLessons: [Lesson] {
+        store.lessons.filter { lesson in
+            (showCompleted || !store.progress.completed.contains(lesson.id)) &&
+            (lessonQuery.isEmpty || (lesson.title + " " + lesson.subtitle).localizedCaseInsensitiveContains(lessonQuery))
+        }
+    }
     private var accent: Color { store.level.color }
     var body: some View {
         NavigationStack {
@@ -301,7 +309,14 @@ struct HomeView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
                         }
                     }
-                    ForEach(Array(store.lessons.enumerated()), id: \.element.id) { index, lesson in
+                    VStack(alignment: .leading, spacing: 12) {
+                        TextField("Ders ara…", text: $lessonQuery)
+                            .textFieldStyle(.roundedBorder).accessibilityLabel("Ders ara")
+                        Toggle("Tamamladığım dersleri de göster", isOn: $showCompleted)
+                        Text("\(visibleLessons.count) ders").font(.caption).foregroundStyle(Palette.muted)
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 16)], spacing: 16) {
+                    ForEach(Array(visibleLessons.enumerated()), id: \.element.id) { index, lesson in
                         let completed = store.progress.completed.contains(lesson.id)
                         Button { selectedLesson = store.sessionLesson(lesson) } label: {
                             HStack(spacing: 16) {
@@ -321,6 +336,8 @@ struct HomeView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 24).stroke(completed ? Palette.green.opacity(0.45) : .clear, lineWidth: 1.5))
                         }.buttonStyle(.plain)
                     }
+                    }
+                    if visibleLessons.isEmpty { Text("Bu seçimde ders yok. Aramayı değiştir veya tamamlanan dersleri göster.").foregroundStyle(Palette.muted) }
                     HStack(alignment: .top, spacing: 14) {
                         Image(systemName: "heart.fill").foregroundStyle(accent)
                         Text("Dün çalışmadıysan sorun değil. Bugün kaldığın yerden devam edebilirsin.").font(.subheadline).foregroundStyle(Palette.muted)

@@ -238,6 +238,50 @@ import Foundation
         let name = Phrase(target: "Ik heet Ayşe", turkish: "Benim adım Ayşe", tip: "", alternatives: [])
         precondition(AnswerChecker.accepts("ik heet ayse", phrase: name))
         precondition(!AnswerChecker.accepts("ik heet fatma", phrase: name))
+        precondition(AnswerChecker.spokenWordHighlights("", target: "I see Filiz.", language: .english).isEmpty)
+        precondition(AnswerChecker.spokenWordHighlights("I see", target: "I see Filiz.", language: .english) == [0, 1])
+        precondition(AnswerChecker.spokenWordHighlights("I see Phyllis", target: "I see Filiz.", language: .english) == [0, 1, 2])
+        precondition(AnswerChecker.spokenWordHighlights("I hear Filiz", target: "I see Filiz.", language: .english) == [0, 2])
+        precondition(AnswerChecker.spokenWordHighlights("I", target: "I think I can.", language: .english).count == 1)
+        precondition(AnswerChecker.spokenWordHighlights("Ik zie Erin", target: "Ik zie Eren.", language: .dutch) == [0, 1, 2])
+        precondition(AnswerChecker.spokenWordHighlights("21", target: "twenty one", language: .english) == [0, 1], "A numeric transcript must highlight both number words")
+        precondition(AnswerChecker.spokenWordHighlights("6 ÷ 2", target: "six divided by two", language: .english) == [0, 1, 2, 3])
+        precondition(AnswerChecker.spokenWordHighlights("6 ÷ 2", target: "zes gedeeld door twee", language: .dutch) == [0, 1, 2, 3])
+        precondition(AnswerChecker.spokenWordHighlights("22", target: "twenty one", language: .english).isEmpty)
+        let namedSpeech = Phrase(target: "Eren cooked dinner.", turkish: "", tip: "", alternatives: [])
+        precondition(AnswerChecker.acceptsSpoken("Erin cooked dinner", phrase: namedSpeech, language: .english))
+        precondition(!AnswerChecker.acceptsSpoken("cooked dinner", phrase: namedSpeech, language: .english))
+        precondition(!AnswerChecker.acceptsSpoken("Filiz cooked dinner", phrase: namedSpeech, language: .english))
+        precondition(!AnswerChecker.acceptsSpoken("Erin cooks dinner", phrase: namedSpeech, language: .english))
+        precondition(!AnswerChecker.accepts("Erin cooked dinner", phrase: namedSpeech))
+        precondition(AnswerChecker.assessSpoken(["cooked dinner"], phrase: namedSpeech, language: .english) == .uncertainName)
+        precondition(AnswerChecker.assessSpoken(["Alan cooked dinner"], phrase: namedSpeech, language: .english) == .uncertainName)
+        precondition(AnswerChecker.assessSpoken(["Alan cooked dinner", "Eren cooked dinner"], phrase: namedSpeech, language: .english) == .accepted)
+        precondition(AnswerChecker.assessSpoken(["Eren cooks dinner"], phrase: namedSpeech, language: .english) == .mismatch)
+        precondition(AnswerChecker.assessSpoken([], phrase: namedSpeech, language: .english) == .mismatch)
+        let twoNames = Phrase(target: "Filiz asks Eren.", turkish: "", tip: "", alternatives: [])
+        precondition(AnswerChecker.assessSpoken(["Phyllis asks Alan"], phrase: twoNames, language: .english) == .uncertainName)
+        precondition(AnswerChecker.assessSpoken(["Filiz helps Eren"], phrase: twoNames, language: .english) == .mismatch)
+        for language in LearningLanguage.allCases {
+            for name in ["Filiz", "Eren", "Ayşe", "Misket"] {
+                let targets = language == .english
+                    ? ["\(name) is here.", "I see \(name) today.", "I see \(name)."]
+                    : ["\(name) is hier.", "Ik zie \(name) vandaag.", "Ik zie \(name)."]
+                for target in targets {
+                    let phrase = Phrase(target: target, turkish: "", tip: "", alternatives: [])
+                    precondition(AnswerChecker.assessSpoken([target], phrase: phrase, language: language) == .accepted)
+                    let omitted = target.replacingOccurrences(of: name, with: "")
+                    precondition(AnswerChecker.assessSpoken([omitted], phrase: phrase, language: language) == .uncertainName)
+                    precondition(AnswerChecker.assessSpoken(["unrelated words"], phrase: phrase, language: language) == .mismatch)
+                }
+            }
+        }
+        precondition(AnswerChecker.spokenFeedback("", phrase: namedSpeech, language: .english).contains("duyulmadı"))
+        precondition(AnswerChecker.spokenFeedback("Eren dinner", phrase: namedSpeech, language: .english).contains("cooked"))
+        precondition(AnswerChecker.spokenFeedback("Eren cooks dinner", phrase: namedSpeech, language: .english).contains("fiilin"))
+        let dutchName = Phrase(target: "Ik vraag het aan Filiz.", turkish: "", tip: "", alternatives: [])
+        precondition(AnswerChecker.acceptsSpoken("Ik vraag het aan Phyllis", phrase: dutchName, language: .dutch))
+        precondition(AnswerChecker.recognitionNames(for: "Ik zie Ayşe en Eren.") == ["Eren", "Ayşe"])
         let mixed = SpeechText.parts("Hello, my name is Ayşe.", locale: "en-GB")
         precondition(mixed.map(\.text).joined() == "Hello, my name is Ayşe.")
         precondition(mixed.first(where: { $0.text == "Ayşe" })?.locale == "tr-TR")

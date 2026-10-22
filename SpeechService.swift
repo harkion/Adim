@@ -6,6 +6,9 @@ import SwiftUI
 @MainActor final class SpeechService: ObservableObject {
     @Published var transcript = ""
     @Published var isRecording = false
+    @Published var isProcessing = false
+    @Published var finalResultReady = false
+    @Published var alternatives: [String] = []
     @Published var message: String?
     private let synthesizer = AVSpeechSynthesizer()
     private let engine = AVAudioEngine()
@@ -108,8 +111,9 @@ import SwiftUI
         message = "İzin gerekiyor: " + [microphoneAllowed ? nil : "Mikrofon", speechAllowed ? nil : "Konuşma Tanıma"].compactMap { $0 }.joined(separator: ", ") + ". Daha önce reddettiysen Cihaz izinlerini aç düğmesini kullan. Kısıtlama varsa Ekran Süresi ayarlarını kontrol et."
         return false
     }
-    func start(language: LearningLanguage) async {
+    func start(language: LearningLanguage, expectedText: String = "") async {
         stop()
+        transcript = ""; alternatives = []; finalResultReady = false
         FeedbackSound.shared.stop()
         message = nil
         let currentID = sessionID
@@ -130,6 +134,7 @@ import SwiftUI
             guard !Task.isCancelled else { stop(); return }
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
+            request.contextualStrings = AnswerChecker.recognitionNames(for: expectedText)
             // Supported does not guarantee the local model is downloaded. Let Apple
             // choose the available recognition service instead of forcing local-only.
             request.requiresOnDeviceRecognition = false
@@ -143,14 +148,20 @@ import SwiftUI
             hasTap = true
             task = recognizer.recognitionTask(with: request) { [weak self] result, error in
                 let text = result?.bestTranscription.formattedString
+                let candidates = result?.transcriptions.prefix(5).map(\.formattedString) ?? []
                 let final = result?.isFinal ?? false
                 let failed = error != nil
                 let diagnostic = error.map { " (\(($0 as NSError).domain):\(($0 as NSError).code))" } ?? ""
                 Task { @MainActor [weak self] in
                     guard let self, self.sessionID == currentID else { return }
-                    if let text { self.transcript = text }
+                    if let text { self.transcript = text; self.alternatives = candidates }
+                    if final {
+                        self.finalResultReady = true
+                        if self.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { self.message = "Konuşma duyulmadı. Mikrofona yakınlaşıp tekrar dene; bu deneme hata olarak kaydedilmedi." }
+                    }
                     if final || failed {
                         self.stopRecording()
+                        if failed && !final { self.message = "Ses tanıma tamamlanamadı. Bu deneme hata olarak kaydedilmedi; tekrar deneyebilirsin." }
                         if failed && self.transcript.isEmpty { self.message = "Ses çözümlenemedi. Ayarlar → Gizlilik ve Güvenlik bölümünde Mikrofon ve Konuşma Tanıma izinlerini kontrol et. İnternet bağlantısı gerekebilir." + diagnostic }
                     }
                 }
@@ -161,9 +172,25 @@ import SwiftUI
             timer = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(25))
                 guard !Task.isCancelled else { return }
-                self?.stopRecording()
+                self?.finishRecording()
             }
         } catch { guard currentID == sessionID else { return }; stop(); message = "Mikrofon başlatılamadı. Cihaz ayarlarında Adım için mikrofon iznini kontrol et. (\((error as NSError).domain):\((error as NSError).code))" }
+    }
+    func finishRecording() {
+        guard isRecording else { return }
+        timer?.cancel()
+        engine.stop()
+        if hasTap { engine.inputNode.removeTap(onBus: 0); hasTap = false }
+        request?.endAudio()
+        isRecording = false
+        isProcessing = true
+        let finishingID = sessionID
+        timer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(6))
+            guard !Task.isCancelled, let self, self.sessionID == finishingID else { return }
+            self.message = "Ses tanıma zamanında tamamlanmadı. Bu deneme hata olarak kaydedilmedi; tekrar deneyebilirsin."
+            self.stopRecording()
+        }
     }
     func stopRecording() {
         sessionID = UUID()
@@ -174,6 +201,7 @@ import SwiftUI
         task?.cancel(); task = nil
         recognizer = nil
         isRecording = false
+        isProcessing = false
         AudioSessionControl.deactivate(owner: audioOwner)
     }
     func stop() { synthesizer.stopSpeaking(at: .immediate); stopRecording() }

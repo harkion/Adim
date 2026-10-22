@@ -26,10 +26,12 @@ struct LessonView: View {
     @State private var help = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
+    @State private var speakingAttempts = 0
+    @State private var writingFallback = false
     @State private var showLessonCards = false
     @FocusState private var inputFocused: Bool
     private var phrase: Phrase { lesson.phrases[steps[min(step, total - 1)].phraseIndex] }
-    private var kind: ExerciseKind { steps[min(step, total - 1)].skill ?? .reading }
+    private var kind: ExerciseKind { writingFallback ? .writing : (steps[min(step, total - 1)].skill ?? .reading) }
     private var introduction: Bool { teacherMode && !introduced }
     private var steps: [LessonPracticeStep] { lesson.practiceSteps + replacements }
     private var total: Int { steps.count }
@@ -110,7 +112,11 @@ struct LessonView: View {
                         }
                         if checked { Text(phrase.target).font(.title3) }
                     } else {
-                        Text(kind == .writing ? phrase.turkish : phrase.target).font(.title2.bold())
+                        if kind == .speaking {
+                            highlightedSentence.font(.title2.bold())
+                            Text("Duyulan kelimeler renklenir; bu bir telaffuz puanı değildir.")
+                                .font(.caption).foregroundStyle(Palette.muted)
+                        } else { Text(kind == .writing ? phrase.turkish : phrase.target).font(.title2.bold()) }
                         if kind == .speaking {
                             Text(phrase.turkish).foregroundStyle(Palette.muted)
                             Button { speech.speak(phrase.target, language: lesson.language) } label: { Label("Önce dinle", systemImage: "speaker.wave.2") }.padding(.vertical, 10)
@@ -131,24 +137,35 @@ struct LessonView: View {
                     } else {
                         Text("Mikrofon ve konuşma tanıma izni gerekir. Sesin, tanıma için Apple’a gönderilebilir.").font(.footnote).foregroundStyle(Palette.muted)
                         Button {
-                            if speech.isRecording { speech.stopRecording() }
+                            if speech.isRecording { speech.finishRecording() }
                             else {
+                                speakingAttempts += 1
+                                checked = false; correct = false
                                 requestingMicrophone = true
-                                Task { await speech.start(language: lesson.language); requestingMicrophone = false }
+                                Task { await speech.start(language: lesson.language, expectedText: phrase.target); requestingMicrophone = false }
                             }
                         } label: { Label(speech.isRecording ? "Kaydı bitir" : "Söylemeyi dene", systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill").frame(maxWidth: .infinity).padding(18).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
-                            .disabled(requestingMicrophone || (checked && correct))
+                            .disabled(requestingMicrophone || speech.isProcessing || (checked && correct))
+                        if speech.isProcessing { ProgressView("Konuşman çözümleniyor…") }
                         if !speech.transcript.isEmpty { Text("Duyduğum: \(speech.transcript)").font(.title3) }
                         Text("Bu bir telaffuz puanı değil; yalnızca duyulan kelimeleri karşılaştırıyoruz.").font(.footnote).foregroundStyle(Palette.muted)
                     }
                 }
             }
             if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
+            if kind == .speaking && speakingAttempts >= 2 && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && !(checked && correct) {
+                Button("Ses tanıma zorlanıyor · yazarak tamamla") {
+                    speech.stop(); speech.message = nil
+                    writingFallback = true; answer = ""; checked = false; correct = false
+                    inputFocused = true
+                }.padding(.vertical, 12)
+            }
+            if writingFallback { Text("Bu adımı yazarak tamamlıyorsun. Yazma çalışması kaydedilir; konuşma başarısı olarak sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
             if showTip { MemoryPicture(phrase: phrase); Text(phrase.tip).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
             if checked {
                 VStack(alignment: .leading, spacing: 8) {
                     Label(correct ? "Çok güzel, bir adım daha!" : "Birlikte tekrar bakalım.", systemImage: correct ? "checkmark.circle.fill" : "heart.fill").font(.headline)
-                    if !correct { Text(kind == .speaking ? "Telefon farklı duymuş olabilir. Örneği dinleyip tekrar dene." : "Örnek cevap: \(kind == .writing ? phrase.target : phrase.turkish)"); Text(phrase.tip) }
+                    if !correct { Text(kind == .speaking ? AnswerChecker.spokenFeedback(speech.transcript, phrase: phrase, language: lesson.language) : "Örnek cevap: \(kind == .writing ? phrase.target : phrase.turkish)"); Text(phrase.tip) }
                 }.foregroundStyle(accent).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 20))
             }
             Button(checked && correct ? "Devam et" : "Kontrol et", action: submitAnswer)
@@ -160,8 +177,18 @@ struct LessonView: View {
             }.font(.subheadline)
         }
     }
+    private var highlightedSentence: Text {
+        let words = phrase.target.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        let highlighted = AnswerChecker.spokenWordHighlights(speech.transcript, target: phrase.target, language: lesson.language)
+        return words.enumerated().reduce(Text("")) { result, item in
+            result + Text((item.offset == 0 ? "" : " ") + item.element)
+                .foregroundColor(highlighted.contains(item.offset) ? Palette.green : Palette.ink)
+                .underline(highlighted.contains(item.offset), color: Palette.green)
+        }
+    }
+
     private var canSubmit: Bool {
-        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !requestingMicrophone
+        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && (kind != .speaking || speech.finalResultReady)
     }
     private func submitAnswer() {
         guard canSubmit, !finished else { return }
@@ -170,7 +197,13 @@ struct LessonView: View {
                     inputFocused = false
                     speech.stop()
                     if kind == .speaking {
-                        correct = AnswerChecker.acceptsSpoken(speech.transcript, phrase: phrase, language: lesson.language)
+                        let assessment = AnswerChecker.assessSpoken([speech.transcript] + speech.alternatives.filter { $0 != speech.transcript }, phrase: phrase, language: lesson.language)
+                        if assessment == .uncertainName {
+                            checked = false; correct = false
+                            speech.message = "Cümlenin diğer kelimeleri eşleşiyor, ancak kişi adını net duyamadım. Bu deneme hata olarak kaydedilmedi. İsmi belirgin söyleyerek cümleyi tekrar dene."
+                            return
+                        }
+                        correct = assessment == .accepted
                     } else {
                         correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(answer, phrase: phrase)
                     }
@@ -188,6 +221,7 @@ struct LessonView: View {
         switch kind { case .reading: return "Bu ifade ne demek?"; case .listening: return "Dinle, anlamını seç."; case .writing: return "Bunu nasıl yazarsın?"; case .speaking: return "Şimdi sesli söyleyelim." }
     }
     private func advance() {
+        writingFallback = false; speakingAttempts = 0
         speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
         if step + 1 == total {
             store.finish(lesson)

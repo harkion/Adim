@@ -1,3 +1,28 @@
+# 2026-10-22 — Speaking highlight edge cases
+
+- Preserve displayed word mappings when speech normalization combines number words or maths expressions, including English “twenty one” and Dutch “gedeeld door”.
+- Confirmed the numeric-highlight regression failed before the fix; core tests, Swift syntax parsing and diff whitespace checks pass afterward. Real-device visual/audio verification remains pending.
+
+# 2026-10-21 — Live speaking highlights
+
+- Highlight and underline matching words in the speaking prompt as the best partial transcript changes, preserving the existing sentence layout and Adım colours.
+- Match in sentence order, consume repeated words individually and reuse scoped character-name variants. Revisions can remove earlier highlights.
+- Highlights are recognition feedback only; final grading still waits for a final result and checks recognition alternatives.
+- Automated checks cover partial speech, corrections, repeated words and English/Dutch names. Device visual and audio testing remains pending.
+
+# 2026-10-21 — Speech recognition uncertainty and lesson browsing
+
+- Add cautious missing-word/changed-wording feedback and explicit no-speech guidance.
+- Offer an in-place writing alternative after two speaking attempts; record the completed activity as writing, never as speaking success.
+- Add transcript tests for four characters in three sentence positions across both languages, and a pending real-device recording checklist in Audits/SPEAKING_DEVICE_CHECKLIST.md.
+
+- Supply character-name hints during speaking exercises and accept narrowly scoped spoken spelling variants without changing writing checks.
+- Keep recognition alive after audio ends, show processing, and require a final result before grading. A six-second fallback ends stalled finalization without recording a learning mistake.
+- Check up to five recognition alternatives while retaining the best transcript for display.
+- Classify name-only substitutions or omitted names as uncertain; prompt a full-sentence retry without recording success or failure. Other sentence differences still use normal correction.
+- Replace the home lesson list with an adaptive grid, title/subtitle search and a completed-lessons visibility filter.
+- Core regression and syntax checks run. Real-device recognition, final-result timing and visual layout still need testing; no pronunciation score is inferred.
+
 # 2026-10-17 — Transport, personal details and nature
 
 - Add 12 A1 meaning/context cards and four introductory lessons per language: drive/travel/arrive; age/country/language; email/phone number/person; tree/sun/wind.
