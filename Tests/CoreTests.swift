@@ -2,6 +2,7 @@ import Foundation
 
 @main struct CoreTests {
     static func main() throws {
+        try checkChallenges()
         let url = URL(fileURLWithPath: CommandLine.arguments[1])
         let lessons = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: url))
         precondition(lessons.count == 54)
@@ -235,8 +236,8 @@ import Foundation
         precondition(!PictureMatch(words: roundWords).complete)
         let dutch = Phrase(target: "één", turkish: "bir", tip: "", alternatives: [])
         precondition(!AnswerChecker.accepts("een", phrase: dutch), "Diacritics can change meaning and should not be stripped")
-        let name = Phrase(target: "Ik heet Ayşe", turkish: "Benim adım Ayşe", tip: "", alternatives: [])
-        precondition(AnswerChecker.accepts("ik heet ayse", phrase: name))
+        let name = Phrase(target: "Ik heet Ece", turkish: "Benim adım Ece", tip: "", alternatives: [])
+        precondition(AnswerChecker.accepts("ik heet ece", phrase: name))
         precondition(!AnswerChecker.accepts("ik heet fatma", phrase: name))
         precondition(AnswerChecker.spokenWordHighlights("", target: "I see Filiz.", language: .english).isEmpty)
         precondition(AnswerChecker.spokenWordHighlights("I see", target: "I see Filiz.", language: .english) == [0, 1])
@@ -248,6 +249,9 @@ import Foundation
         precondition(AnswerChecker.spokenWordHighlights("6 ÷ 2", target: "six divided by two", language: .english) == [0, 1, 2, 3])
         precondition(AnswerChecker.spokenWordHighlights("6 ÷ 2", target: "zes gedeeld door twee", language: .dutch) == [0, 1, 2, 3])
         precondition(AnswerChecker.spokenWordHighlights("22", target: "twenty one", language: .english).isEmpty)
+        precondition(AnswerChecker.recognitionNames(for: "Ik zie Ece.") == ["Ece"], "Ece must be supplied as a recognition hint")
+        precondition(StoryCharacter.allCases.contains { $0.name == "Ece" })
+        precondition(!StoryCharacter.allCases.contains { $0.name == "Ayşe" })
         let namedSpeech = Phrase(target: "Eren cooked dinner.", turkish: "", tip: "", alternatives: [])
         precondition(AnswerChecker.acceptsSpoken("Erin cooked dinner", phrase: namedSpeech, language: .english))
         precondition(!AnswerChecker.acceptsSpoken("cooked dinner", phrase: namedSpeech, language: .english))
@@ -263,7 +267,7 @@ import Foundation
         precondition(AnswerChecker.assessSpoken(["Phyllis asks Alan"], phrase: twoNames, language: .english) == .uncertainName)
         precondition(AnswerChecker.assessSpoken(["Filiz helps Eren"], phrase: twoNames, language: .english) == .mismatch)
         for language in LearningLanguage.allCases {
-            for name in ["Filiz", "Eren", "Ayşe", "Misket"] {
+            for name in ["Filiz", "Eren", "Ece", "Misket"] {
                 let targets = language == .english
                     ? ["\(name) is here.", "I see \(name) today.", "I see \(name)."]
                     : ["\(name) is hier.", "Ik zie \(name) vandaag.", "Ik zie \(name)."]
@@ -281,13 +285,13 @@ import Foundation
         precondition(AnswerChecker.spokenFeedback("Eren cooks dinner", phrase: namedSpeech, language: .english).contains("fiilin"))
         let dutchName = Phrase(target: "Ik vraag het aan Filiz.", turkish: "", tip: "", alternatives: [])
         precondition(AnswerChecker.acceptsSpoken("Ik vraag het aan Phyllis", phrase: dutchName, language: .dutch))
-        precondition(AnswerChecker.recognitionNames(for: "Ik zie Ayşe en Eren.") == ["Eren", "Ayşe"])
-        let mixed = SpeechText.parts("Hello, my name is Ayşe.", locale: "en-GB")
-        precondition(mixed.map(\.text).joined() == "Hello, my name is Ayşe.")
-        precondition(mixed.first(where: { $0.text == "Ayşe" })?.locale == "tr-TR")
-        precondition(SpeechText.parts("Ayşen", locale: "en-GB").allSatisfy { $0.locale == "en-GB" })
-        precondition(SpeechText.parts("Merhaba Ayşe", locale: "tr-TR").count == 1)
-        precondition(SpeechText.parts("Ik heet Ayşe", locale: "nl-NL").last?.locale == "tr-TR")
+        precondition(AnswerChecker.recognitionNames(for: "Ik zie Ece en Eren.") == ["Eren", "Ece"])
+        let mixed = SpeechText.parts("Hello, my name is Ece.", locale: "en-GB")
+        precondition(mixed.map(\.text).joined() == "Hello, my name is Ece.")
+        precondition(mixed.first(where: { $0.text == "Ece" })?.locale == "tr-TR")
+        precondition(SpeechText.parts("Ecen", locale: "en-GB").allSatisfy { $0.locale == "en-GB" })
+        precondition(SpeechText.parts("Merhaba Ece", locale: "tr-TR").count == 1)
+        precondition(SpeechText.parts("Ik heet Ece", locale: "nl-NL").last?.locale == "tr-TR")
         for lesson in lessons {
             precondition(lesson.phrases.allSatisfy { $0.visual != nil && !$0.memoryCue.isEmpty })
             for _ in 0..<30 {
@@ -309,10 +313,10 @@ import Foundation
         precondition(guidance.map(\.text).joined() == namePhrase.tip)
         precondition(guidance.contains { $0.locale == "nl-NL" })
         precondition(guidance.contains { $0.locale == "tr-TR" })
-        let sentence = "Örneğimiz: Ik heet Ayşe. Şimdi sen dene."
+        let sentence = "Örneğimiz: Ik heet Ece. Şimdi sen dene."
         let segments = SpeechText.guidance(sentence, phrase: namePhrase, locale: "nl-NL")
         precondition(segments.map(\.text).joined() == sentence)
-        precondition(segments.first(where: { $0.text == "Ayşe" })?.locale == "tr-TR")
+        precondition(segments.first(where: { $0.text == "Ece" })?.locale == "tr-TR")
         var progress = ProgressRecord()
         progress.completed.insert(lessons[0].id); progress.completed.insert(lessons[0].id)
         precondition(progress.completed.count == 1)

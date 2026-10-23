@@ -216,6 +216,7 @@ struct WelcomeView: View {
 struct HomeView: View {
     @EnvironmentObject private var store: LearningStore
     @State private var selectedLesson: Lesson?
+    @State private var challengeLesson: Lesson?
     @State private var teacherMode = false
     @State private var aiTeacher = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -318,6 +319,7 @@ struct HomeView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 16)], spacing: 16) {
                     ForEach(Array(visibleLessons.enumerated()), id: \.element.id) { index, lesson in
                         let completed = store.progress.completed.contains(lesson.id)
+                        VStack(alignment: .leading, spacing: 8) {
                         Button { selectedLesson = store.sessionLesson(lesson) } label: {
                             HStack(spacing: 16) {
                                 ZStack {
@@ -335,6 +337,16 @@ struct HomeView: View {
                             }.padding(18).background(completed ? Palette.completed : .white, in: RoundedRectangle(cornerRadius: 24))
                                 .overlay(RoundedRectangle(cornerRadius: 24).stroke(completed ? Palette.green.opacity(0.45) : .clear, lineWidth: 1.5))
                         }.buttonStyle(.plain)
+                        if completed {
+                            Button { challengeLesson = lesson } label: {
+                                Label("Kendini dene", systemImage: "pencil.and.list.clipboard")
+                                    .font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(16)
+                            }.background(Palette.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 18))
+                                .accessibilityLabel("Kendini dene: \(lesson.title)")
+                                .accessibilityHint("Bu dersin ifadelerini yardımsız yaz ve dinleyerek yaz.")
+                        }
+                        }
                     }
                     }
                     if visibleLessons.isEmpty { Text("Bu seçimde ders yok. Aramayı değiştir veya tamamlanan dersleri göster.").foregroundStyle(Palette.muted) }
@@ -349,6 +361,9 @@ struct HomeView: View {
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.3) : nil, value: store.language)
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: store.level)
                 .onChange(of: store.language) { _, _ in FeedbackSound.shared.play(.change) }
+                .fullScreenCover(item: $challengeLesson) { lesson in
+                    LessonChallengeView(lesson: lesson).environmentObject(store)
+                }
                 .fullScreenCover(item: $selectedLesson) { lesson in
                     if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                     else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
@@ -359,7 +374,9 @@ struct HomeView: View {
 }
 struct ProgressScreen: View {
     @EnvironmentObject private var store: LearningStore
-    private var weak: [PracticeEvidence] { store.practiceHistory.entries(language: store.language, strength: .needsPractice) }
+    private var recommendations: [PracticeRecommendation] {
+        store.practiceHistory.recommendations(language: store.language, lessons: Curriculum.lessons, words: PictureWords.all)
+    }
     private var strong: [PracticeEvidence] { store.practiceHistory.entries(language: store.language, strength: .strong) }
     private var learningCount: Int { store.practiceHistory.entries(language: store.language, strength: .learning).count }
 
@@ -368,23 +385,25 @@ struct ProgressScreen: View {
             Text("Filiz’den çalışma önerisi").font(.title2.bold())
             Card {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(weak.isEmpty ? "Küçük adımlarla devam edelim." : "Şu kelime ve ifadeleri birlikte pekiştirelim.").font(.headline)
-                    Text(weak.isEmpty
+                    Text(recommendations.isEmpty ? "Küçük adımlarla devam edelim." : "Şu kelime ve ifadeleri birlikte pekiştirelim.").font(.headline)
+                    Text(recommendations.isEmpty
                         ? "Tek bir hata seni tanımlamaz. Farklı çalışmalarda tekrar eden zorlanmalar olduğunda burada öneriler göreceksin."
                         : "Bu konularda son beş çalışmanın en az üçünde zorlandın. Aşağıdaki önerilerden biriyle başlayabilirsin.")
                     Text("Öneriler bu cihazdaki yeni çalışmalarına dayanır. Önceki sonuçların değişmez.").font(.footnote).foregroundStyle(Palette.muted)
                 }
             }
-            if !weak.isEmpty {
-                Text("Biraz daha çalışalım · \(weak.count)").font(.headline)
-                ForEach(weak) { entry in
+            if !recommendations.isEmpty {
+                Text("Biraz daha çalışalım · \(recommendations.count)").font(.headline)
+                ForEach(recommendations) { recommendation in
+                    let entry = recommendation.evidence
                     Card {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(entry.label).font(.headline)
                             Text(entry.translation).foregroundStyle(Palette.muted)
                             Text(entry.skill?.title ?? "Kelimeyi tanıma").font(.caption).foregroundStyle(Palette.green)
+                            Text("Son \(entry.attempts.suffix(5).count) ayrı çalışmanın \(entry.attempts.suffix(5).filter { !$0.correct }.count) tanesinde tekrar denedin.").font(.subheadline)
                             Text(entry.advice)
-                            practiceLink(entry)
+                            practiceLink(recommendation)
                         }
                     }
                 }
@@ -405,17 +424,20 @@ struct ProgressScreen: View {
             }
         }
     }
-    @ViewBuilder private func practiceLink(_ entry: PracticeEvidence) -> some View {
-        if let lessonID = entry.lessonID, let lesson = Curriculum.lessons.first(where: { $0.id == lessonID }) {
-            NavigationLink("Bu dersi tekrar çalış") { LessonView(lesson: lesson, teacherMode: false) }
-        } else if let wordID = entry.wordID, let word = PictureWords.all.first(where: { $0.id == wordID }) {
-            let ids = [wordID] + PictureWords.deck(word.level).filter { $0.id != wordID }.prefix(2).map(\.id)
-            NavigationLink("Bu kelimeyi kartlarla çalış") {
-                FlashcardsView(lessonLevel: word.level, lessonLanguage: entry.language, presented: true, lessonTopic: "all", lessonCardIDs: ids)
+    @ViewBuilder private func practiceLink(_ recommendation: PracticeRecommendation) -> some View {
+        if let lesson = recommendation.lesson {
+            NavigationLink {
+                LessonView(lesson: lesson, teacherMode: false)
+            } label: {
+                Label("\(lesson.title) · tekrar çalış", systemImage: "book").padding(.vertical, 10)
             }
-        } else if let wordID = entry.wordID,
-                  let lesson = Curriculum.lessons.first(where: { $0.language == entry.language && LessonCards.words(for: $0).contains(where: { $0.id == wordID }) }) {
-            NavigationLink("Bu kelimenin dersini çalış") { LessonView(lesson: lesson, teacherMode: false) }
+        } else if let word = recommendation.word {
+            let ids = [word.id] + PictureWords.deck(word.level).filter { $0.id != word.id }.prefix(2).map(\.id)
+            NavigationLink {
+                FlashcardsView(lessonLevel: word.level, lessonLanguage: recommendation.evidence.language, presented: true, lessonTopic: "all", lessonCardIDs: ids)
+            } label: {
+                Label("\(word.turkish) · kartlarla çalış", systemImage: "rectangle.on.rectangle").padding(.vertical, 10)
+            }
         }
     }
     var body: some View {

@@ -426,3 +426,92 @@ struct A1ReviewSession: View {
         hits = 0; missed = []; finished = false; prepareChoices()
     }
 }
+
+/// Optional recall practice. This flow never calls finish or markSkill.
+struct LessonChallengeView: View {
+    let lesson: Lesson
+    @EnvironmentObject private var store: LearningStore
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var speech = SpeechService()
+    @State private var round: LessonChallenge
+    @State private var answer = ""
+    @FocusState private var inputFocused: Bool
+
+    init(lesson: Lesson) {
+        self.lesson = lesson
+        _round = State(initialValue: LessonChallenge(lesson: lesson))
+    }
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text(lesson.title).font(.title.bold())
+                    Text("\(lesson.language.title) · Süre sınırı yok. İstediğin zaman ara verebilirsin.").foregroundStyle(Palette.muted)
+                    if !store.progress.completed.contains(lesson.id) {
+                        Text("Önce bu dersi tamamla. Sonra burada kendini deneyebilirsin.")
+                    } else if let question = round.question {
+                        Text("\(round.index + 1) / \(round.questions.count)").monospacedDigit()
+                        ProgressView(value: Double(round.index), total: Double(round.questions.count)).tint(Palette.green)
+                        Card {
+                            VStack(alignment: .leading, spacing: 16) {
+                                if question.skill == .writing {
+                                    Text("Hafızandan yaz").font(.title2.bold())
+                                    Text("\(lesson.language.title) yaz: \(question.phrase.turkish)").font(.title3)
+                                } else {
+                                    Text("Dinle ve yaz").font(.title2.bold())
+                                    Text("Duyduğun ifadeyi \(lesson.language.title.lowercased()) yaz. İstediğin kadar dinleyebilirsin.")
+                                    Button {
+                                        speech.speak(question.phrase.target, language: lesson.language)
+                                        round.heardPrompt = true
+                                    } label: { Label("İfadeyi dinle", systemImage: "speaker.wave.2.fill").padding(.vertical, 10) }
+                                }
+                                TextField("Cevabını yaz…", text: $answer, axis: .vertical)
+                                    .lineLimit(2...6).padding(14)
+                                    .background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
+                                    .autocorrectionDisabled().textInputAutocapitalization(.never)
+                                    .focused($inputFocused).submitLabel(.done).onSubmit(submit)
+                                    .accessibilityLabel("Cevabın").disabled(round.result == true)
+                                if let message = speech.message { Text(message).foregroundStyle(Palette.muted) }
+                                if let correct = round.result {
+                                    Label(correct ? "Doğru, güzel çalışma!" : "Bir daha deneyebilirsin. İstersen örneğe bak.",
+                                          systemImage: correct ? "checkmark.circle.fill" : "arrow.counterclockwise")
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                if round.usedHelp {
+                                    Text(question.phrase.target).font(.headline)
+                                    Text(question.phrase.turkish)
+                                    Text(question.phrase.tip).foregroundStyle(Palette.muted)
+                                    Text("Bu soru yardımlı çalışma olarak kalır.").font(.footnote)
+                                } else if round.attemptCount > 0 && round.result != true {
+                                    Button("Yardım al · örneği göster") { round.revealHelp() }.padding(.vertical, 10)
+                                }
+                            }
+                        }
+                        if round.result == true {
+                            Button(round.index + 1 == round.questions.count ? "Çalışmayı bitir" : "Sonraki soru") {
+                                speech.stop(); round.advance(); answer = ""; inputFocused = false
+                            }.buttonStyle(PrimaryButton())
+                        } else {
+                            Button("Kontrol et", action: submit).buttonStyle(PrimaryButton())
+                                .disabled(answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (question.skill == .listening && !round.heardPrompt))
+                        }
+                    } else {
+                        Text("Güzel bir tekrar oldu.").font(.title2.bold())
+                        Text("\(round.questions.count) soruyu çalıştın. \(round.independentSuccesses) soruyu ilk denemede yardımsız doğru yaptın.")
+                        Text("Dersin tamamlanmış olarak kalır. Tekrarlar bir seviye sınavı değildir.").foregroundStyle(Palette.muted)
+                        Button("Bugünlük bu kadar") { dismiss() }.buttonStyle(PrimaryButton())
+                    }
+                }.padding(24).learningWidth()
+            }.background(Palette.cream).tint(Palette.green)
+                .navigationTitle("Kendini dene").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Kapat") { dismiss() }.accessibilityLabel("Kendini dene çalışmasını kapat") } }
+                .onDisappear { speech.stop() }
+                .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
+        }
+    }
+    private func submit() {
+        store.submitChallenge(&round, lesson: lesson, answer: answer)
+        inputFocused = false
+    }
+}

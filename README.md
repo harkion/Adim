@@ -79,8 +79,10 @@ Run the dependency-free Swift checks from this folder (use an appropriate writab
 
 ```sh
 mkdir -p /tmp/adim-checks
-swiftc -module-cache-path /tmp/adim-checks/cache Adim/Models.swift Adim/OfflineTeacher.swift Tests/CoreTests.swift -o /tmp/adim-checks/core-tests
-/tmp/adim-checks/core-tests Adim/curriculum.json
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift OfflineTeacher.swift Tests/ChallengeChecks.swift Tests/CoreTests.swift -o /tmp/adim-checks/core-tests
+/tmp/adim-checks/core-tests curriculum.json
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift Store.swift StreakSnapshot.swift Tests/ChallengeStoreTests.swift -o /tmp/adim-checks/store-tests
+/tmp/adim-checks/store-tests
 ```
 
 Command-line Simulator access was restricted, but testing through Xcode and the visible Simulator became available. A full guided lesson, completion, persistence and reordered recommendations were checked this way. See RELEASE_NOTES.md for coverage. Voice quality and actual microphone recognition still need a physical iPhone; a live Groq/Render connection remains untested.

@@ -1,3 +1,19 @@
+# 2026-10-23 — Optional recall challenges and actionable guidance
+
+- Completed lessons offer “Kendini dene”: untimed writing from the Turkish prompt and listening-to-writing using existing lesson phrases.
+- Help appears after an attempt. Retries and helped answers never count as independent first-attempt success. Each round keeps one history session; only the first result per phrase/skill is recorded.
+- Challenge practice preserves completion, existing skill counts and saved progress. Sentence evidence and flashcard recognition remain distinct, with Dutch and English history separated.
+- Filiz’s recurring-difficulty suggestions show the recent session evidence and link to the matching lesson or flashcard practice. Stale content destinations are omitted.
+- Core/challenge, store persistence, streak and 19 server checks passed; full iPad Simulator build passed. A complete six-question challenge, help/retry, Enter submission, preserved completion, recurring guidance and its lesson link were exercised in the Simulator.
+- Larger-text/VoiceOver runtime checks and real-device Ece speech recognition remain pending. See Audits/CHALLENGE_VERIFICATION.md.
+
+# 2026-10-22 — Rename Ayşe to Ece
+
+- Replace the character name in curriculum, generated lesson source, flashcards, character descriptions, tutor voice sample, speech hints and Turkish TTS segmentation.
+- Remove the former character’s spoken-name aliases. Keep legacy internal character/artwork identifiers and lesson IDs stable.
+- Core regression checks pass, including Ece recognition hints and Turkish voice segmentation. Real-device recognition of Ece still needs testing.
+- Next: inspect existing personalized guidance and strong/weak-word tracking, then design harder versions of completed lessons around that evidence.
+
 # 2026-10-22 — Speaking highlight edge cases
 
 - Preserve displayed word mappings when speech normalization combines number words or maths expressions, including English “twenty one” and Dutch “gedeeld door”.

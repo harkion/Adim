@@ -28,7 +28,7 @@ description-2|Nesneleri anlat|small|küçük|klein|small|Het huis is klein.|The 
 description-2|Nesneleri anlat|soft|yumuşak|zacht|soft|Het kussen is zacht.|The pillow is soft.|Yastık yumuşak.|Zacht/soft burada dokununca hissedilen yumuşaklığı anlatır.
 description-3|Sıcak mı soğuk mu?|cold|soğuk|koud|cold|Het water is koud.|The water is cold.|Su soğuk.|Koud/cold soğuk demektir.
 description-3|Sıcak mı soğuk mu?|warm|ılık, sıcak|warm|warm|Het water is warm.|The water is warm.|Su ılık.|Warm, hot kadar yüksek bir sıcaklık anlatmak zorunda değildir.
-description-3|Sıcak mı soğuk mu?|hot|çok sıcak|heet|hot|De thee is heet.|The tea is hot.|Çay çok sıcak.|Heet burada sıcak demektir. Ik heet Ayşe kalıbındaki heet ise ad belirtir.
+description-3|Sıcak mı soğuk mu?|hot|çok sıcak|heet|hot|De thee is heet.|The tea is hot.|Çay çok sıcak.|Heet burada sıcak demektir. Ik heet Ece kalıbındaki heet ise ad belirtir.
 description-4|Nasıl bir şey?|sweet|tatlı|zoet|sweet|De aardbei is zoet.|The strawberry is sweet.|Çilek tatlı.|Zoet/sweet burada tat anlamıdır.
 description-4|Nasıl bir şey?|expensive|pahalı|duur|expensive|Dat is duur.|That is expensive.|O pahalı.|Duur/expensive fiyatı yüksek demektir.
 description-4|Nasıl bir şey?|nice|güzel, hoş|mooi|nice|Het weer is mooi.|The weather is nice.|Hava güzel.|Nice/mooi burada havanın güzel olduğunu anlatır.
@@ -50,9 +50,9 @@ nouns-1|Çevremizdeki yerler|weather|hava durumu|het weer|the weather|Het weer i
 nouns-2|Miktar ve adlar|euro|avro|de euro|the euro|Twintig euro.|Twenty euros.|Yirmi avro.|Hollandacada sayıdan sonra euro kullanılır; İngilizcede euros çoğuldur.
 nouns-2|Miktar ve adlar|page|sayfa|de pagina|the page|Vijftig pagina's.|Fifty pages.|Elli sayfa.|Çoğullar: pagina’s/pages.
 nouns-2|Miktar ve adlar|point|puan|het punt|the point|Zeventig punten.|Seventy points.|Yetmiş puan.|Punt/point burada puan anlamındadır; başka bağlamlarda nokta olabilir.
-greetings|Selamlaşma kalıpları|hello|merhaba|hallo|hello|Hallo, Ayşe.|Hello, Ayşe.|Merhaba Ayşe.|Selamlaşmak için hallo/hello kullan.
+greetings|Selamlaşma kalıpları|hello|merhaba|hallo|hello|Hallo, Ece.|Hello, Ece.|Merhaba Ece.|Selamlaşmak için hallo/hello kullan.
 greetings|Selamlaşma kalıpları|thank-you|teşekkür ederim|dank je wel|thank you|Dank je wel, Eren.|Thank you, Eren.|Teşekkür ederim Eren.|Dankjewel biçimi de kullanılır. Thank you / dank je wel bütün bir kalıptır.
-greetings|Selamlaşma kalıpları|name|isim|de naam|the name|Ik heet Ayşe.|My name is Ayşe.|Benim adım Ayşe.|Ik heet ve my name is aynı işi yapan farklı kalıplardır.
+greetings|Selamlaşma kalıpları|name|isim|de naam|the name|Ik heet Ece.|My name is Ece.|Benim adım Ece.|Ik heet ve my name is aynı işi yapan farklı kalıplardır.
 location-2|Konumlar ve yönler|next-to|yanında|naast|next to|De lamp is naast de bank.|The lamp is next to the sofa.|Lamba kanepenin yanında.|Next to/naast bir şeyin yanında demektir.
 location-2|Konumlar ve yönler|here|burada|hier|here|Ik woon hier.|I live here.|Burada yaşıyorum.|Hier/here konuşanın bulunduğu yere işaret edebilir.
 location-2|Konumlar ve yönler|outside|dışarıda|buiten|outside|Het is koud buiten.|It is cold outside.|Dışarıda hava soğuk.|Buiten/outside dışarıda demektir.
@@ -67,14 +67,14 @@ grammar-questions|Soru sözcükleri|where|nerede|waar|where|Waar is Eren?|Where 
 grammar-questions|Soru sözcükleri|how|nasıl|hoe|how|Hoe gaat het?|How are you?|Nasılsın?|How/hoe nasıl demektir; selamlaşmada tüm kalıbı birlikte öğren.
 grammar-demonstratives|Bu, o ve benim|this|bu|dit|this|Dit is mijn boek.|This is my book.|Bu benim kitabım.|Dit/this yakındaki bir şeyi gösterir.
 grammar-demonstratives|Bu, o ve benim|that|o, şu|dat|that|Dat is mijn huis.|That is my house.|O benim evim.|Dat/that uzaktaki veya sözü edilen şeyi gösterebilir.
-grammar-demonstratives|Bu, o ve benim|my|benim|mijn|my|Mijn naam is Ayşe.|My name is Ayşe.|Benim adım Ayşe.|My/mijn sahiplik bildirir; isimden önce gelir.
+grammar-demonstratives|Bu, o ve benim|my|benim|mijn|my|Mijn naam is Ece.|My name is Ece.|Benim adım Ece.|My/mijn sahiplik bildirir; isimden önce gelir.
 grammar-negative|Olumsuz cümleler|not|değil, olumsuzluk|niet|not|Het is niet koud.|It is not cold.|Soğuk değil.|Not/niet olumsuzluk yapar; cümledeki yeri dillere göre değişebilir.
 grammar-negative|Olumsuz cümleler|do-not|yapmıyorum kalıbı|ik ... niet|I do not|Ik begrijp het niet.|I do not understand.|Anlamıyorum.|İngilizcede sıradan fiillerle do not kullanılır. Hollandacada ayrı do yardımcı fiili yoktur.
 grammar-negative|Olumsuz cümleler|dont|do not kısaltması|niet (ontkenning)|don't|Ik werk vandaag niet.|I don't work today.|Bugün çalışmıyorum.|Don’t = do not. Yazılı ve konuşma dilinde iki biçim de kullanılabilir.
-grammar-pronouns|Ben, sen ve kibar hitap|i|ben|ik|I|Ik ben Ayşe.|I am Ayşe.|Ben Ayşe’yim.|I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir.
+grammar-pronouns|Ben, sen ve kibar hitap|i|ben|ik|I|Ik ben Ece.|I am Ece.|Ben Ece’yim.|I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir.
 grammar-pronouns|Ben, sen ve kibar hitap|you|sen|jij / je|you|Jij bent Eren.|You are Eren.|Sen Eren’sin.|Je ve jij samimi tekil hitaptır; İngilizce you hem sen hem siz olabilir.
 grammar-pronouns|Ben, sen ve kibar hitap|polite-you|siz (kibar hitap)|u|you (polite)|Kunt u dat herhalen?|Could you repeat that?|Bunu tekrar edebilir misiniz?|Hollandacada u kibar hitaptır. İngilizcede ayrı siz zamiri yoktur; rica kalıbı nazikleşir.
-grammar-links|Kelimeleri bağla|and|ve|en|and|Ayşe en Eren zijn hier.|Ayşe and Eren are here.|Ayşe ve Eren burada.|And/en iki öğeyi birleştirir.
+grammar-links|Kelimeleri bağla|and|ve|en|and|Ece en Eren zijn hier.|Ece and Eren are here.|Ece ve Eren burada.|And/en iki öğeyi birleştirir.
 grammar-links|Kelimeleri bağla|with|ile|met|with|Ik schrijf met een pen.|I write with a pen.|Kalemle yazıyorum.|With/met burada araç belirtir.
 grammar-links|Kelimeleri bağla|for|için|voor|for|Dit is voor Eren.|This is for Eren.|Bu Eren için.|For/voor bu örnekte kimin için olduğunu belirtir. Look for ayrı bir kalıptır.
 grammar-time|Saat, araç ve aralık|at|saatinde|om|at|Ik werk om negen uur.|I work at nine o'clock.|Saat dokuzda çalışıyorum.|At/om bu örnekte saat bildirir; o’clock tam saat ifadesidir.
@@ -90,7 +90,7 @@ grammar-future|Şimdi ve gelecek|will|gelecek: yapacağım|zal|will|Ik zal morge
 grammar-future|Şimdi ve gelecek|tomorrow|yarın|morgen|tomorrow|Ik werk morgen.|I work tomorrow.|Yarın çalışıyorum.|Morgen/tomorrow bir sonraki gündür.
 grammar-future|Şimdi ve gelecek|now|şimdi|nu|now|Ik werk nu.|I am working now.|Şimdi çalışıyorum.|İngilizcede am working şu an süren eylemdir; Hollandacada werk kullanılabilir.
 grammar-extra-pronouns|Ona ve bize|him|onu, ona (erkek)|hem|him|Ik zie hem.|I see him.|Onu görüyorum.|He/hij özne; him/hem burada nesnedir. Eren’den söz ediyoruz.
-grammar-extra-pronouns|Ona ve bize|her|onu, ona (kadın)|haar|her|Ik bel haar.|I call her.|Onu arıyorum.|She/zij özne; her/haar burada nesnedir. Ayşe’den söz ediyoruz.
+grammar-extra-pronouns|Ona ve bize|her|onu, ona (kadın)|haar|her|Ik bel haar.|I call her.|Onu arıyorum.|She/zij özne; her/haar burada nesnedir. Ece’den söz ediyoruz.
 grammar-extra-pronouns|Ona ve bize|us|bizi, bize|ons|us|Eren ziet ons.|Eren sees us.|Eren bizi görüyor.|We/wij özne; us/ons burada nesnedir.
 grammar-position|Konumları karşılaştır|over|üstünde, üzerinden|boven / over|over|De lamp hangt boven de tafel.|The lamp hangs over the table.|Lamba masanın üstünde asılı.|Over burada temas etmeden üstte olmayı anlatır. Hollandacada bu konum için boven kullanılır; hareket bağlamında over olabilir.
 grammar-position|Konumları karşılaştır|between|arasında|tussen|between|De stoel is tussen de tafel en het bed.|The chair is between the table and the bed.|Sandalye masa ile yatağın arasında.|Between/tussen iki şeyin arasında demektir.
@@ -116,14 +116,14 @@ communication-1|Soru sor ve cevap ver|answer|cevap vermek|antwoorden|answer|Ik a
 communication-2|Söyle, anlat, bil|say|söylemek|zeggen|say|Ik zeg hallo.|I say hello.|Merhaba diyorum.|Say/zeggen bir sözü söylemektir. Zeggen ik ile zeg olur.
 communication-2|Söyle, anlat, bil|tell|anlatmak, söylemek|vertellen|tell|Ik vertel het aan Eren.|I tell Eren.|Eren’e anlatıyorum.|Tell/vertellen birine bir şeyi anlatır. İngilizcede tell Eren, Hollandacada vertel het aan Eren kullanılır.
 communication-2|Söyle, anlat, bil|know|bilmek|weten|know|Ik weet het.|I know.|Biliyorum.|Weten bilgiyi bilmektir; ik weet olur. Bir kişiyi tanımak için kullanılan kennen ile aynı değildir.
-communication-3|Düşün ve yardım iste|think|düşünmek|denken|think|Ik denk aan Ayşe.|I think about Ayşe.|Ayşe’yi düşünüyorum.|Think about/denken aan birini veya bir şeyi düşünmektir. Denken ik ile denk olur.
+communication-3|Düşün ve yardım iste|think|düşünmek|denken|think|Ik denk aan Ece.|I think about Ece.|Ece’yi düşünüyorum.|Think about/denken aan birini veya bir şeyi düşünmektir. Denken ik ile denk olur.
 communication-3|Düşün ve yardım iste|need|ihtiyacı olmak|nodig hebben|need|Ik heb water nodig.|I need water.|Suya ihtiyacım var.|Need bir ihtiyacı anlatır. Hollandacada ik heb ... nodig kalıbında ihtiyaç duyduğun şey araya gelir.
 communication-3|Düşün ve yardım iste|help-verb|yardım etmek|helpen|help|Ik help Eren.|I help Eren.|Eren’e yardım ediyorum.|Help/helpen burada fiildir. De hulp ise yardım anlamındaki isimdir; bu iki kullanımı ayır.
 daily-actions-1|Kullan, bul, öğren|use|kullanmak|gebruiken|use|Ik gebruik een pen.|I use a pen.|Kalem kullanıyorum.|Use/gebruiken kullanmak demektir. Ik ile gebruik kullanılır.
 daily-actions-1|Kullan, bul, öğren|find|bulmak|vinden|find|Ik vind mijn sleutel.|I find my key.|Anahtarımı buluyorum.|Find/vinden bulmaktır. Look for/zoeken aramak demektir; bulmak aramanın sonucudur.
 daily-actions-1|Kullan, bul, öğren|learn|öğrenmek|leren|learn|Ik leer met Filiz.|I learn with Filiz.|Filiz’le öğreniyorum.|Learn/leren öğrenmektir. Hollandacada ik leer kullanılır; with/met birlikte çalıştığın kişiyi gösterir.
 daily-actions-2|Dinle, konuş, bekle|listen|dinlemek|luisteren|listen|Ik luister naar Filiz.|I listen to Filiz.|Filiz’i dinliyorum.|Listen to ve luisteren naar birlikte öğrenilir. Hollandacada ik luister naar kullanılır.
-daily-actions-2|Dinle, konuş, bekle|speak|konuşmak|spreken|speak|Ik spreek met Ayşe.|I speak with Ayşe.|Ayşe’yle konuşuyorum.|Speak/spreken konuşmaktır. Spreken ik ile spreek olur. Met/with kiminle konuştuğunu gösterir.
+daily-actions-2|Dinle, konuş, bekle|speak|konuşmak|spreken|speak|Ik spreek met Ece.|I speak with Ece.|Ece’yle konuşuyorum.|Speak/spreken konuşmaktır. Spreken ik ile spreek olur. Met/with kiminle konuştuğunu gösterir.
 daily-actions-2|Dinle, konuş, bekle|wait|beklemek|wachten|wait|Ik wacht op Eren.|I wait for Eren.|Eren’i bekliyorum.|Wait for/wachten op birini beklemektir. Op burada beklemek fiilinin parçasıdır; üstünde diye çevrilmez.
 daily-actions-3|Evde küçük işler|open|açmak|openen|open|Ik open de deur.|I open the door.|Kapıyı açıyorum.|Open/openen burada açmak fiilidir. Ik open de deur kapıyı açtığını anlatır.
 daily-actions-3|Evde küçük işler|close|kapatmak|sluiten|close|Ik sluit het raam.|I close the window.|Pencereyi kapatıyorum.|Close/sluiten kapatmaktır. Sluiten fiili ik ile sluit olur.
@@ -196,7 +196,7 @@ links-time|Ek bilgi ve zaman|also|de, da; ayrıca|ook|also|Ik lees ook.|I also r
 links-time|Ek bilgi ve zaman|before|önce (öğle yemeğinden önce)|voor de lunch|before lunch|Ik lees voor de lunch.|I read before lunch.|Öğle yemeğinden önce okuyorum.|Before/voor burada zamanca önce demektir. Daha önce öğrendiğin for/voor birisi için anlamından farklıdır.
 links-time|Ek bilgi ve zaman|there|orada|daar|there|De winkel is daar.|The shop is there.|Mağaza orada.|There/daar orada demektir. Here/hier burada anlamındadır; iki konumu karşılaştır.
 greetings-more|Günün selamları|good-morning|günaydın|goedemorgen|good morning|Goedemorgen, Filiz.|Good morning, Filiz.|Günaydın, Filiz.|Sabah selamlaşırken good morning/goedemorgen kullan. Morning/ochtend günün bölümüdür; goedemorgen bir selamdır.
-greetings-more|Günün selamları|good-evening|iyi akşamlar|goedenavond|good evening|Goedenavond, Ayşe.|Good evening, Ayşe.|İyi akşamlar, Ayşe.|Akşam karşılaştığında good evening/goedenavond de. Bu bir karşılama selamıdır.
+greetings-more|Günün selamları|good-evening|iyi akşamlar|goedenavond|good evening|Goedenavond, Ece.|Good evening, Ece.|İyi akşamlar, Ece.|Akşam karşılaştığında good evening/goedenavond de. Bu bir karşılama selamıdır.
 greetings-more|Günün selamları|goodbye|hoşça kal, görüşürüz|tot ziens|goodbye|Tot ziens, Eren.|Goodbye, Eren.|Görüşürüz, Eren.|Ayrılırken goodbye/tot ziens kullan. Tot ziens birlikte bir vedalaşma ifadesidir.
 colours-neutral|Siyah, beyaz ve gri|black|siyah|zwart|black|De tas is zwart.|The bag is black.|Çanta siyah.|Black/zwart siyah demektir. Renk bu örnekte is fiilinden sonra gelir.
 colours-neutral|Siyah, beyaz ve gri|white|beyaz|wit|white|De tafel is wit.|The table is white.|Masa beyaz.|White/wit beyaz demektir. Hollandacada is sonrasında wit kullanılır.

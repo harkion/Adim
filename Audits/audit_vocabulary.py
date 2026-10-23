@@ -44,7 +44,7 @@ for l in data['lessons']:
      key={'was':'wassen','open':'openen'}.get(w,key)
     if lang=='nl-NL' and l['id'].endswith('-foundation-transport-actions') and w=='reis':
      key='reizen'
-    if key in {'ayşe','eren','misket','filiz','amsterdam','turkey','turkije','english','nederlands'}:category='name/language label'
+    if key in {'ece','eren','misket','filiz','amsterdam','turkey','turkije','english','nederlands'}:category='name/language label'
     elif key.isdigit():category='number'
     elif w in grammar[lang] or w in {"don't", "don’t", "o’clock", "o'clock", "'s"}:category='grammar/function word'
     else:category='vocabulary'

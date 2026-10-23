@@ -51,6 +51,12 @@ import WidgetKit
             wordID: nil, lessonID: lesson.id, skill: skill)
         record(entry, correct: correct, independent: independent, session: session)
     }
+    func submitChallenge(_ round: inout LessonChallenge, lesson: Lesson, answer: String) {
+        guard progress.completed.contains(lesson.id), let question = round.question,
+              let score = round.submit(answer), score.firstAttempt else { return }
+        recordPhrase(lesson: lesson, phrase: question.phrase, skill: question.skill,
+                     correct: score.correct, independent: score.independent, session: round.sessionID)
+    }
     func recordWord(_ word: PictureWord, language: LearningLanguage, correct: Bool, independent: Bool, session: String) {
         let entry = PracticeEvidence(id: "\(language.rawValue):word:\(word.id)", language: language,
             label: word.word(language), translation: word.turkish, wordID: word.id, lessonID: nil, skill: nil)

@@ -123,6 +123,88 @@ struct PracticeHistory: Codable {
     }
 }
 
+/// One optional round; retries never create a new evidence session.
+struct LessonChallenge {
+    struct Question {
+        let phrase: Phrase
+        let skill: ExerciseKind
+    }
+    struct Score: Equatable {
+        let correct: Bool
+        let independent: Bool
+        let firstAttempt: Bool
+    }
+    let sessionID = UUID().uuidString
+    let questions: [Question]
+    private(set) var index = 0
+    private(set) var attemptCount = 0
+    private(set) var usedHelp = false
+    private(set) var result: Bool?
+    private(set) var independentSuccesses = 0
+    var heardPrompt = false
+    var question: Question? { finished ? nil : questions[index] }
+    var finished: Bool { index >= questions.count }
+    init(lesson: Lesson) {
+        questions = [.writing, .listening].flatMap { skill in
+            lesson.phrases.map { Question(phrase: $0, skill: skill) }
+        }
+    }
+    mutating func revealHelp() {
+        guard attemptCount > 0, result != true else { return }
+        usedHelp = true
+    }
+    mutating func submit(_ answer: String) -> Score? {
+        guard let question, result != true,
+              !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              question.skill != .listening || heardPrompt else { return nil }
+        let correct = AnswerChecker.accepts(answer, phrase: question.phrase)
+        let score = Score(correct: correct, independent: !usedHelp && attemptCount == 0, firstAttempt: attemptCount == 0)
+        attemptCount += 1
+        result = correct
+        if correct && score.independent { independentSuccesses += 1 }
+        return score
+    }
+    mutating func advance() {
+        guard result == true else { return }
+        index += 1
+        attemptCount = 0
+        usedHelp = false
+        result = nil
+        heardPrompt = false
+    }
+}
+
+/// Resolve against current content; never route a stale or other-language item.
+struct PracticeRecommendation: Identifiable {
+    let evidence: PracticeEvidence
+    let lesson: Lesson?
+    let phraseIndex: Int?
+    let word: PictureWord?
+    var id: String { evidence.id }
+}
+extension PracticeHistory {
+    func recommendations(language: LearningLanguage, lessons: [Lesson], words: [PictureWord]) -> [PracticeRecommendation] {
+        entries(language: language, strength: .needsPractice).compactMap { entry in
+            if let id = entry.lessonID,
+               let lesson = lessons.first(where: { $0.id == id && $0.language == language }),
+               let index = lesson.phrases.firstIndex(where: { $0.target == entry.label }), entry.skill != nil {
+                return PracticeRecommendation(evidence: entry, lesson: lesson, phraseIndex: index, word: nil)
+            }
+            if let id = entry.wordID, let word = words.first(where: { $0.id == id }) {
+                return PracticeRecommendation(evidence: entry, lesson: nil, phraseIndex: nil, word: word)
+            }
+            return nil
+        }.sorted {
+            let left = $0.evidence.attempts.suffix(5).filter { !$0.correct }.count
+            let right = $1.evidence.attempts.suffix(5).filter { !$0.correct }.count
+            if left != right { return left > right }
+            let a = $0.evidence.attempts.last?.date ?? .distantPast
+            let b = $1.evidence.attempts.last?.date ?? .distantPast
+            return a == b ? $0.id < $1.id : a > b
+        }
+    }
+}
+
 enum AnswerChecker {
     static func normalized(_ text: String) -> String {
         text.folding(options: [.caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
@@ -225,7 +307,7 @@ enum AnswerChecker {
     // Never remove names or permit an arbitrary replacement/missing word.
     private static func spokenNames(_ actual: String, expected: String) -> String {
         let variants = ["filiz": ["phyllis", "phylliz", "filis"],
-                        "eren": ["erin", "aaron"], "ayse": ["ayshe", "aysha", "aisha"]]
+                        "eren": ["erin", "aaron"]]
         let expectedWords = Set(expected.split(separator: " ").map(String.init))
         return actual.split(separator: " ").map { token in
             let word = String(token)
@@ -237,7 +319,7 @@ enum AnswerChecker {
     }
     static func recognitionNames(for text: String) -> [String] {
         let words = Set(keyboardFriendly(text).split(separator: " ").map(String.init))
-        return ["Filiz", "Eren", "Ayşe", "Misket"].filter { words.contains(keyboardFriendly($0)) }
+        return ["Filiz", "Eren", "Ece", "Misket"].filter { words.contains(keyboardFriendly($0)) }
     }
 
     private static let spokenNumbers: [LearningLanguage: [(String, String)]] =
@@ -305,7 +387,7 @@ struct SpokenPart: Equatable {
 enum SpeechText {
     // Explicit name boundaries avoid changing unrelated words or the written lesson.
     static func parts(_ text: String, locale: String) -> [SpokenPart] {
-        let pattern = "\\b(Ayşe|Mehmet|Fatma|Ahmet|İstanbul)\\b"
+        let pattern = "\\b(Ece|Mehmet|Fatma|Ahmet|İstanbul)\\b"
         guard locale != "tr-TR", let regex = try? NSRegularExpression(pattern: pattern) else { return [SpokenPart(text: text, locale: locale)] }
         let source = text as NSString
         var end = 0
@@ -1014,22 +1096,22 @@ enum A1Foundations {
     static let groups: [Group] = [
         Group(id: "people", title: "Arkadaşlarımız", entries: [
             Entry(id: "he", tr: "o (erkek)", nl: "hij", en: "he", face: "Eren → o", dutch: "Hij is Eren.", english: "He is Eren.", translation: "O Eren.", tip: "Eren yeni arkadaşımız. İngilizcede he, Hollandacada hij erkek bir kişi için kullanılır."),
-            Entry(id: "she", tr: "o …-dır (kadın)", nl: "zij is", en: "she is", face: "Ayşe → o …-dır", dutch: "Zij is Ayşe.", english: "She is Ayşe.", translation: "O Ayşe.", tip: "Ayşe yeni arkadaşımız. Zij burada tek bir kadın kişiyi anlatır."),
+            Entry(id: "she", tr: "o …-dır (kadın)", nl: "zij is", en: "she is", face: "Ece → o …-dır", dutch: "Zij is Ece.", english: "She is Ece.", translation: "O Ece.", tip: "Ece yeni arkadaşımız. Zij burada tek bir kadın kişiyi anlatır."),
             Entry(id: "it", tr: "o (nesne / durum)", nl: "het", en: "it", face: "bir şey → o", dutch: "Het is een boek.", english: "It is a book.", translation: "O bir kitap.", tip: "İngilizcede it bir nesneyi anlatabilir. Hollandacada het/de ayrımı nedeniyle her it sözcüğü het diye çevrilmez."),
         ]),
         Group(id: "together", title: "Birlikte ve onlar", entries: [
-            Entry(id: "we", tr: "biz", nl: "wij", en: "we", face: "ben + sen → biz", dutch: "Wij zijn hier.", english: "We are here.", translation: "Biz buradayız.", tip: "Ayşe ve Eren birlikte konuşuyor: wij/we biz demektir."),
-            Entry(id: "they", tr: "onlar …-dır", nl: "zij zijn", en: "they are", face: "Ayşe + Eren → onlar …-dır", dutch: "Zij zijn hier.", english: "They are here.", translation: "Onlar burada.", tip: "Zij hem o (kadın) hem onlar olabilir. Zijn çoğul olduğunu gösterir."),
-            Entry(id: "them", tr: "onları", nl: "hen", en: "them", face: "Ayşe + Eren → onları", dutch: "Ik zie hen.", english: "I see them.", translation: "Onları görüyorum.", tip: "Them/hen burada eylemden etkilenen kişileri anlatır. They/zij ise eylemi yapan özne olabilir."),
+            Entry(id: "we", tr: "biz", nl: "wij", en: "we", face: "ben + sen → biz", dutch: "Wij zijn hier.", english: "We are here.", translation: "Biz buradayız.", tip: "Ece ve Eren birlikte konuşuyor: wij/we biz demektir."),
+            Entry(id: "they", tr: "onlar …-dır", nl: "zij zijn", en: "they are", face: "Ece + Eren → onlar …-dır", dutch: "Zij zijn hier.", english: "They are here.", translation: "Onlar burada.", tip: "Zij hem o (kadın) hem onlar olabilir. Zijn çoğul olduğunu gösterir."),
+            Entry(id: "them", tr: "onları", nl: "hen", en: "them", face: "Ece + Eren → onları", dutch: "Ik zie hen.", english: "I see them.", translation: "Onları görüyorum.", tip: "Them/hen burada eylemden etkilenen kişileri anlatır. They/zij ise eylemi yapan özne olabilir."),
         ]),
         Group(id: "being", title: "Olmak: ben, sen, biz", entries: [
-            Entry(id: "i-am", tr: "ben …-im", nl: "ik ben", en: "I am", face: "ben → …-im", dutch: "Ik ben Ayşe.", english: "I am Ayşe.", translation: "Ben Ayşe’yim.", tip: "Ben/Am olmak fiilinin ben ile kullanılan biçimidir."),
+            Entry(id: "i-am", tr: "ben …-im", nl: "ik ben", en: "I am", face: "ben → …-im", dutch: "Ik ben Ece.", english: "I am Ece.", translation: "Ben Ece’yim.", tip: "Ben/Am olmak fiilinin ben ile kullanılan biçimidir."),
             Entry(id: "you-are", tr: "sen …-sin", nl: "jij bent", en: "you are", face: "sen → …-sin", dutch: "Jij bent Eren.", english: "You are Eren.", translation: "Sen Eren’sin.", tip: "Jij bent tek kişiye samimi hitaptır. You are İngilizcede sen veya siz olabilir."),
             Entry(id: "we-are", tr: "biz …-iz", nl: "wij zijn", en: "we are", face: "biz → …-iz", dutch: "Wij zijn hier.", english: "We are here.", translation: "Biz buradayız.", tip: "Özne değişince fiilin biçimi de değişebilir: ben/bent/zijn; am/is/are."),
         ]),
         Group(id: "having", title: "Sahip olmak", entries: [
-            Entry(id: "i-have", tr: "benim … var", nl: "ik heb", en: "I have", face: "benim … var", dutch: "Ik heb een kat.", english: "I have a cat.", translation: "Bir kedim var.", tip: "Ayşe’nin kedisinin adı Misket. Have/heb burada sahip olmayı anlatır."),
-            Entry(id: "she-has", tr: "onun … var (kadın)", nl: "zij heeft", en: "she has", face: "Ayşe’nin … var", dutch: "Zij heeft een boek.", english: "She has a book.", translation: "Onun bir kitabı var.", tip: "İngilizcede he/she/it ile has kullanılır; Hollandacada hij/zij ile heeft."),
+            Entry(id: "i-have", tr: "benim … var", nl: "ik heb", en: "I have", face: "benim … var", dutch: "Ik heb een kat.", english: "I have a cat.", translation: "Bir kedim var.", tip: "Ece’nin kedisinin adı Misket. Have/heb burada sahip olmayı anlatır."),
+            Entry(id: "she-has", tr: "onun … var (kadın)", nl: "zij heeft", en: "she has", face: "Ece’nin … var", dutch: "Zij heeft een boek.", english: "She has a book.", translation: "Onun bir kitabı var.", tip: "İngilizcede he/she/it ile has kullanılır; Hollandacada hij/zij ile heeft."),
             Entry(id: "we-have", tr: "bizim … var", nl: "wij hebben", en: "we have", face: "bizim … var", dutch: "Wij hebben een huis.", english: "We have a house.", translation: "Bir evimiz var.", tip: "Wij ile hebben kullanılır. İngilizcede we ile have kullanılır."),
         ]),
         Group(id: "requests", title: "Yapabilirim ve rica", entries: [
@@ -1047,10 +1129,10 @@ enum A1Foundations {
             Entry(id: "kitchen", tr: "mutfak", nl: "de keuken", en: "the kitchen", face: "ev → yemek hazırlanan oda", dutch: "Dit is de keuken.", english: "This is the kitchen.", translation: "Burası mutfak.", tip: "Kitchen/keuken yemek hazırlanan odadır."),
             Entry(id: "bathroom", tr: "banyo", nl: "de badkamer", en: "the bathroom", face: "ev → yıkanılan oda", dutch: "Waar is de badkamer?", english: "Where is the bathroom?", translation: "Banyo nerede?", tip: "Where/waar nerede diye sorar."),
         ]),
-        Group(id: "actions-learning", title: "Ayşe ile gör, oku, yüz", entries: [
+        Group(id: "actions-learning", title: "Ece ile gör, oku, yüz", entries: [
             Entry(id: "see", tr: "görmek", nl: "zien", en: "see", face: "gözlerimizle fark etmek", dutch: "Ik zie Eren.", english: "I see Eren.", translation: "Eren’i görüyorum.", tip: "Filiz Eren’i gösteriyor. See/zien görmek demektir."),
-            Entry(id: "read", tr: "okumak", nl: "lezen", en: "read", face: "yazılı kelimeleri okumak", dutch: "Ik lees een boek.", english: "I read a book.", translation: "Bir kitap okuyorum.", tip: "Ayşe kitap okuyor. Lezen fiili ik ile lees olur."),
-            Entry(id: "swim", tr: "yüzmek", nl: "zwemmen", en: "swim", face: "suda yüzmek", dutch: "Ik kan zwemmen.", english: "I can swim.", translation: "Yüzebilirim.", tip: "Ayşe yüzebiliyor. Can/kan beceri bildirir; swim/zwemmen yüzmek demektir."),
+            Entry(id: "read", tr: "okumak", nl: "lezen", en: "read", face: "yazılı kelimeleri okumak", dutch: "Ik lees een boek.", english: "I read a book.", translation: "Bir kitap okuyorum.", tip: "Ece kitap okuyor. Lezen fiili ik ile lees olur."),
+            Entry(id: "swim", tr: "yüzmek", nl: "zwemmen", en: "swim", face: "suda yüzmek", dutch: "Ik kan zwemmen.", english: "I can swim.", translation: "Yüzebilirim.", tip: "Ece yüzebiliyor. Can/kan beceri bildirir; swim/zwemmen yüzmek demektir."),
         ]),
         Group(id: "actions-food", title: "Eren ile mutfakta", entries: [
             Entry(id: "eat", tr: "yemek yemek", nl: "eten", en: "eat", face: "yiyeceği yemek", dutch: "Ik eet een appel.", english: "I eat an apple.", translation: "Bir elma yiyorum.", tip: "Eren elma yiyor. Eten fiili ik ile eet olur."),
@@ -1058,7 +1140,7 @@ enum A1Foundations {
             Entry(id: "cook", tr: "yemek pişirmek", nl: "koken", en: "cook", face: "mutfakta yemek hazırlamak", dutch: "Ik kook rijst.", english: "I cook rice.", translation: "Pirinç pişiriyorum.", tip: "Eren pişirmeyi seviyor. Koken fiili ik ile kook olur."),
         ]),
         Group(id: "actions-day", title: "Birlikte günlük işler", entries: [
-            Entry(id: "buy", tr: "satın almak", nl: "kopen", en: "buy", face: "bir şey için ödeme yapmak", dutch: "Ik koop een appel.", english: "I buy an apple.", translation: "Bir elma satın alıyorum.", tip: "Ayşe alışverişte. Kopen fiili ik ile koop olur."),
+            Entry(id: "buy", tr: "satın almak", nl: "kopen", en: "buy", face: "bir şey için ödeme yapmak", dutch: "Ik koop een appel.", english: "I buy an apple.", translation: "Bir elma satın alıyorum.", tip: "Ece alışverişte. Kopen fiili ik ile koop olur."),
             Entry(id: "work", tr: "çalışmak", nl: "werken", en: "work", face: "bir iş yapmak", dutch: "Ik werk hier.", english: "I work here.", translation: "Burada çalışıyorum.", tip: "Eren kafede çalışıyor. Here/hier burada demektir."),
             Entry(id: "sleep", tr: "uyumak", nl: "slapen", en: "sleep", face: "uykuda dinlenmek", dutch: "De kat slaapt.", english: "The cat sleeps.", translation: "Kedi uyuyor.", tip: "Misket uyuyor. İngilizcede he/she/it ile sleeps; Hollandacada de kat ile slaapt kullanılır."),
         ]),
@@ -1083,18 +1165,18 @@ enum A1Foundations {
 enum StoryCharacter: String, CaseIterable, Identifiable {
     case filiz, ayse, eren, misket
     var id: String { rawValue }
-    var name: String { switch self { case .filiz: return "Filiz"; case .ayse: return "Ayşe"; case .eren: return "Eren"; case .misket: return "Misket" } }
+    var name: String { switch self { case .filiz: return "Filiz"; case .ayse: return "Ece"; case .eren: return "Eren"; case .misket: return "Misket" } }
     var role: String { switch self {
     case .filiz: return "Öğretmenin ve rehberin"
     case .ayse: return "Meraklı arkadaşın"
     case .eren: return "Kafedeki arkadaşın"
-    case .misket: return "Ayşe’nin meraklı kedisi"
+    case .misket: return "Ece’nin meraklı kedisi"
     } }
     var story: String { switch self {
-    case .filiz: return "Filiz her konuyu küçük adımlarla açıklar. Ayşe ve Eren ile günlük yaşamdan örnekler kurar; takıldığında sana yol gösterir."
-    case .ayse: return "Ayşe kitap okumayı, yüzmeyi ve mahallesini keşfetmeyi sever. Eren ile arkadaştır; Misket onun kedisidir. Tanışma ve günlük yaşam derslerinde onunla karşılaşırsın."
+    case .filiz: return "Filiz her konuyu küçük adımlarla açıklar. Ece ve Eren ile günlük yaşamdan örnekler kurar; takıldığında sana yol gösterir."
+    case .ayse: return "Ece kitap okumayı, yüzmeyi ve mahallesini keşfetmeyi sever. Eren ile arkadaştır; Misket onun kedisidir. Tanışma ve günlük yaşam derslerinde onunla karşılaşırsın."
     case .eren: return "Eren mahalledeki kafede çalışır. Yemek hazırlamayı ve arkadaşlarıyla geziler planlamayı sever. Kafede, alışverişte ve yolculuklarda ona rastlarsın."
-    case .misket: return "Misket turuncu, meraklı bir kedidir. Ayşe ile yaşar; bazen masanın altına saklanır, bazen uyur. Evdeki nesneleri ve konumları onunla keşfederiz."
+    case .misket: return "Misket turuncu, meraklı bir kedidir. Ece ile yaşar; bazen masanın altına saklanır, bazen uyur. Evdeki nesneleri ve konumları onunla keşfederiz."
     } }
     static func guests(for lesson: Lesson) -> [StoryCharacter] {
         let id = lesson.id
@@ -1168,7 +1250,7 @@ extension A1Foundations {
         Group(id: "description-3", title: "Sıcak mı soğuk mu?", entries: [
             Entry(id: "cold", tr: "soğuk", nl: "koud", en: "cold", face: "soğuk", dutch: "Het water is koud.", english: "The water is cold.", translation: "Su soğuk.", tip: "Koud/cold soğuk demektir."),
             Entry(id: "warm", tr: "ılık, sıcak", nl: "warm", en: "warm", face: "ılık, sıcak", dutch: "Het water is warm.", english: "The water is warm.", translation: "Su ılık.", tip: "Warm, hot kadar yüksek bir sıcaklık anlatmak zorunda değildir."),
-            Entry(id: "hot", tr: "çok sıcak", nl: "heet", en: "hot", face: "çok sıcak", dutch: "De thee is heet.", english: "The tea is hot.", translation: "Çay çok sıcak.", tip: "Heet burada sıcak demektir. Ik heet Ayşe kalıbındaki heet ise ad belirtir."),
+            Entry(id: "hot", tr: "çok sıcak", nl: "heet", en: "hot", face: "çok sıcak", dutch: "De thee is heet.", english: "The tea is hot.", translation: "Çay çok sıcak.", tip: "Heet burada sıcak demektir. Ik heet Ece kalıbındaki heet ise ad belirtir."),
         ]),
         Group(id: "description-4", title: "Nasıl bir şey?", entries: [
             Entry(id: "sweet", tr: "tatlı", nl: "zoet", en: "sweet", face: "tatlı", dutch: "De aardbei is zoet.", english: "The strawberry is sweet.", translation: "Çilek tatlı.", tip: "Zoet/sweet burada tat anlamıdır."),
@@ -1206,9 +1288,9 @@ extension A1Foundations {
             Entry(id: "point", tr: "puan", nl: "het punt", en: "the point", face: "puan", dutch: "Zeventig punten.", english: "Seventy points.", translation: "Yetmiş puan.", tip: "Punt/point burada puan anlamındadır; başka bağlamlarda nokta olabilir."),
         ]),
         Group(id: "greetings", title: "Selamlaşma kalıpları", entries: [
-            Entry(id: "hello", tr: "merhaba", nl: "hallo", en: "hello", face: "merhaba", dutch: "Hallo, Ayşe.", english: "Hello, Ayşe.", translation: "Merhaba Ayşe.", tip: "Selamlaşmak için hallo/hello kullan."),
+            Entry(id: "hello", tr: "merhaba", nl: "hallo", en: "hello", face: "merhaba", dutch: "Hallo, Ece.", english: "Hello, Ece.", translation: "Merhaba Ece.", tip: "Selamlaşmak için hallo/hello kullan."),
             Entry(id: "thank-you", tr: "teşekkür ederim", nl: "dank je wel", en: "thank you", face: "teşekkür ederim", dutch: "Dank je wel, Eren.", english: "Thank you, Eren.", translation: "Teşekkür ederim Eren.", tip: "Dankjewel biçimi de kullanılır. Thank you / dank je wel bütün bir kalıptır."),
-            Entry(id: "name", tr: "isim", nl: "de naam", en: "the name", face: "isim", dutch: "Ik heet Ayşe.", english: "My name is Ayşe.", translation: "Benim adım Ayşe.", tip: "Ik heet ve my name is aynı işi yapan farklı kalıplardır."),
+            Entry(id: "name", tr: "isim", nl: "de naam", en: "the name", face: "isim", dutch: "Ik heet Ece.", english: "My name is Ece.", translation: "Benim adım Ece.", tip: "Ik heet ve my name is aynı işi yapan farklı kalıplardır."),
         ]),
         Group(id: "location-2", title: "Konumlar ve yönler", entries: [
             Entry(id: "next-to", tr: "yanında", nl: "naast", en: "next to", face: "yanında", dutch: "De lamp is naast de bank.", english: "The lamp is next to the sofa.", translation: "Lamba kanepenin yanında.", tip: "Next to/naast bir şeyin yanında demektir."),
@@ -1233,7 +1315,7 @@ extension A1Foundations {
         Group(id: "grammar-demonstratives", title: "Bu, o ve benim", entries: [
             Entry(id: "this", tr: "bu", nl: "dit", en: "this", face: "bu", dutch: "Dit is mijn boek.", english: "This is my book.", translation: "Bu benim kitabım.", tip: "Dit/this yakındaki bir şeyi gösterir."),
             Entry(id: "that", tr: "o, şu", nl: "dat", en: "that", face: "o, şu", dutch: "Dat is mijn huis.", english: "That is my house.", translation: "O benim evim.", tip: "Dat/that uzaktaki veya sözü edilen şeyi gösterebilir."),
-            Entry(id: "my", tr: "benim", nl: "mijn", en: "my", face: "benim", dutch: "Mijn naam is Ayşe.", english: "My name is Ayşe.", translation: "Benim adım Ayşe.", tip: "My/mijn sahiplik bildirir; isimden önce gelir."),
+            Entry(id: "my", tr: "benim", nl: "mijn", en: "my", face: "benim", dutch: "Mijn naam is Ece.", english: "My name is Ece.", translation: "Benim adım Ece.", tip: "My/mijn sahiplik bildirir; isimden önce gelir."),
         ]),
         Group(id: "grammar-negative", title: "Olumsuz cümleler", entries: [
             Entry(id: "not", tr: "değil, olumsuzluk", nl: "niet", en: "not", face: "değil, olumsuzluk", dutch: "Het is niet koud.", english: "It is not cold.", translation: "Soğuk değil.", tip: "Not/niet olumsuzluk yapar; cümledeki yeri dillere göre değişebilir."),
@@ -1241,12 +1323,12 @@ extension A1Foundations {
             Entry(id: "dont", tr: "do not kısaltması", nl: "niet (ontkenning)", en: "don't", face: "do not kısaltması", dutch: "Ik werk vandaag niet.", english: "I don't work today.", translation: "Bugün çalışmıyorum.", tip: "Don’t = do not. Yazılı ve konuşma dilinde iki biçim de kullanılabilir."),
         ]),
         Group(id: "grammar-pronouns", title: "Ben, sen ve kibar hitap", entries: [
-            Entry(id: "i", tr: "ben", nl: "ik", en: "I", face: "ben", dutch: "Ik ben Ayşe.", english: "I am Ayşe.", translation: "Ben Ayşe’yim.", tip: "I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir."),
+            Entry(id: "i", tr: "ben", nl: "ik", en: "I", face: "ben", dutch: "Ik ben Ece.", english: "I am Ece.", translation: "Ben Ece’yim.", tip: "I her zaman büyük yazılır. İkisi de konuşan kişiyi belirtir."),
             Entry(id: "you", tr: "sen", nl: "jij / je", en: "you", face: "sen", dutch: "Jij bent Eren.", english: "You are Eren.", translation: "Sen Eren’sin.", tip: "Je ve jij samimi tekil hitaptır; İngilizce you hem sen hem siz olabilir."),
             Entry(id: "polite-you", tr: "siz (kibar hitap)", nl: "u", en: "you (polite)", face: "siz (kibar hitap)", dutch: "Kunt u dat herhalen?", english: "Could you repeat that?", translation: "Bunu tekrar edebilir misiniz?", tip: "Hollandacada u kibar hitaptır. İngilizcede ayrı siz zamiri yoktur; rica kalıbı nazikleşir."),
         ]),
         Group(id: "grammar-links", title: "Kelimeleri bağla", entries: [
-            Entry(id: "and", tr: "ve", nl: "en", en: "and", face: "ve", dutch: "Ayşe en Eren zijn hier.", english: "Ayşe and Eren are here.", translation: "Ayşe ve Eren burada.", tip: "And/en iki öğeyi birleştirir."),
+            Entry(id: "and", tr: "ve", nl: "en", en: "and", face: "ve", dutch: "Ece en Eren zijn hier.", english: "Ece and Eren are here.", translation: "Ece ve Eren burada.", tip: "And/en iki öğeyi birleştirir."),
             Entry(id: "with", tr: "ile", nl: "met", en: "with", face: "ile", dutch: "Ik schrijf met een pen.", english: "I write with a pen.", translation: "Kalemle yazıyorum.", tip: "With/met burada araç belirtir."),
             Entry(id: "for", tr: "için", nl: "voor", en: "for", face: "için", dutch: "Dit is voor Eren.", english: "This is for Eren.", translation: "Bu Eren için.", tip: "For/voor bu örnekte kimin için olduğunu belirtir. Look for ayrı bir kalıptır."),
         ]),
@@ -1272,7 +1354,7 @@ extension A1Foundations {
         ]),
         Group(id: "grammar-extra-pronouns", title: "Ona ve bize", entries: [
             Entry(id: "him", tr: "onu, ona (erkek)", nl: "hem", en: "him", face: "onu, ona (erkek)", dutch: "Ik zie hem.", english: "I see him.", translation: "Onu görüyorum.", tip: "He/hij özne; him/hem burada nesnedir. Eren’den söz ediyoruz."),
-            Entry(id: "her", tr: "onu, ona (kadın)", nl: "haar", en: "her", face: "onu, ona (kadın)", dutch: "Ik bel haar.", english: "I call her.", translation: "Onu arıyorum.", tip: "She/zij özne; her/haar burada nesnedir. Ayşe’den söz ediyoruz."),
+            Entry(id: "her", tr: "onu, ona (kadın)", nl: "haar", en: "her", face: "onu, ona (kadın)", dutch: "Ik bel haar.", english: "I call her.", translation: "Onu arıyorum.", tip: "She/zij özne; her/haar burada nesnedir. Ece’den söz ediyoruz."),
             Entry(id: "us", tr: "bizi, bize", nl: "ons", en: "us", face: "bizi, bize", dutch: "Eren ziet ons.", english: "Eren sees us.", translation: "Eren bizi görüyor.", tip: "We/wij özne; us/ons burada nesnedir."),
         ]),
         Group(id: "grammar-position", title: "Konumları karşılaştır", entries: [
@@ -1316,7 +1398,7 @@ extension A1Foundations {
             Entry(id: "know", tr: "bilmek", nl: "weten", en: "know", face: "bilmek", dutch: "Ik weet het.", english: "I know.", translation: "Biliyorum.", tip: "Weten bilgiyi bilmektir; ik weet olur. Bir kişiyi tanımak için kullanılan kennen ile aynı değildir."),
         ]),
         Group(id: "communication-3", title: "Düşün ve yardım iste", entries: [
-            Entry(id: "think", tr: "düşünmek", nl: "denken", en: "think", face: "düşünmek", dutch: "Ik denk aan Ayşe.", english: "I think about Ayşe.", translation: "Ayşe’yi düşünüyorum.", tip: "Think about/denken aan birini veya bir şeyi düşünmektir. Denken ik ile denk olur."),
+            Entry(id: "think", tr: "düşünmek", nl: "denken", en: "think", face: "düşünmek", dutch: "Ik denk aan Ece.", english: "I think about Ece.", translation: "Ece’yi düşünüyorum.", tip: "Think about/denken aan birini veya bir şeyi düşünmektir. Denken ik ile denk olur."),
             Entry(id: "need", tr: "ihtiyacı olmak", nl: "nodig hebben", en: "need", face: "ihtiyacı olmak", dutch: "Ik heb water nodig.", english: "I need water.", translation: "Suya ihtiyacım var.", tip: "Need bir ihtiyacı anlatır. Hollandacada ik heb ... nodig kalıbında ihtiyaç duyduğun şey araya gelir."),
             Entry(id: "help-verb", tr: "yardım etmek", nl: "helpen", en: "help", face: "yardım etmek", dutch: "Ik help Eren.", english: "I help Eren.", translation: "Eren’e yardım ediyorum.", tip: "Help/helpen burada fiildir. De hulp ise yardım anlamındaki isimdir; bu iki kullanımı ayır."),
         ]),
@@ -1327,7 +1409,7 @@ extension A1Foundations {
         ]),
         Group(id: "daily-actions-2", title: "Dinle, konuş, bekle", entries: [
             Entry(id: "listen", tr: "dinlemek", nl: "luisteren", en: "listen", face: "dinlemek", dutch: "Ik luister naar Filiz.", english: "I listen to Filiz.", translation: "Filiz’i dinliyorum.", tip: "Listen to ve luisteren naar birlikte öğrenilir. Hollandacada ik luister naar kullanılır."),
-            Entry(id: "speak", tr: "konuşmak", nl: "spreken", en: "speak", face: "konuşmak", dutch: "Ik spreek met Ayşe.", english: "I speak with Ayşe.", translation: "Ayşe’yle konuşuyorum.", tip: "Speak/spreken konuşmaktır. Spreken ik ile spreek olur. Met/with kiminle konuştuğunu gösterir."),
+            Entry(id: "speak", tr: "konuşmak", nl: "spreken", en: "speak", face: "konuşmak", dutch: "Ik spreek met Ece.", english: "I speak with Ece.", translation: "Ece’yle konuşuyorum.", tip: "Speak/spreken konuşmaktır. Spreken ik ile spreek olur. Met/with kiminle konuştuğunu gösterir."),
             Entry(id: "wait", tr: "beklemek", nl: "wachten", en: "wait", face: "beklemek", dutch: "Ik wacht op Eren.", english: "I wait for Eren.", translation: "Eren’i bekliyorum.", tip: "Wait for/wachten op birini beklemektir. Op burada beklemek fiilinin parçasıdır; üstünde diye çevrilmez."),
         ]),
         Group(id: "daily-actions-3", title: "Evde küçük işler", entries: [
@@ -1446,7 +1528,7 @@ extension A1Foundations {
         ]),
         Group(id: "greetings-more", title: "Günün selamları", entries: [
             Entry(id: "good-morning", tr: "günaydın", nl: "goedemorgen", en: "good morning", face: "günaydın", dutch: "Goedemorgen, Filiz.", english: "Good morning, Filiz.", translation: "Günaydın, Filiz.", tip: "Sabah selamlaşırken good morning/goedemorgen kullan. Morning/ochtend günün bölümüdür; goedemorgen bir selamdır."),
-            Entry(id: "good-evening", tr: "iyi akşamlar", nl: "goedenavond", en: "good evening", face: "iyi akşamlar", dutch: "Goedenavond, Ayşe.", english: "Good evening, Ayşe.", translation: "İyi akşamlar, Ayşe.", tip: "Akşam karşılaştığında good evening/goedenavond de. Bu bir karşılama selamıdır."),
+            Entry(id: "good-evening", tr: "iyi akşamlar", nl: "goedenavond", en: "good evening", face: "iyi akşamlar", dutch: "Goedenavond, Ece.", english: "Good evening, Ece.", translation: "İyi akşamlar, Ece.", tip: "Akşam karşılaştığında good evening/goedenavond de. Bu bir karşılama selamıdır."),
             Entry(id: "goodbye", tr: "hoşça kal, görüşürüz", nl: "tot ziens", en: "goodbye", face: "hoşça kal, görüşürüz", dutch: "Tot ziens, Eren.", english: "Goodbye, Eren.", translation: "Görüşürüz, Eren.", tip: "Ayrılırken goodbye/tot ziens kullan. Tot ziens birlikte bir vedalaşma ifadesidir."),
         ]),
         Group(id: "colours-neutral", title: "Siyah, beyaz ve gri", entries: [

@@ -4,7 +4,7 @@ User reports the initial Turkish-name patch resolves the observed issue. This is
 
 ## Recording matrix (pending)
 
-For English and Dutch, record Filiz, Eren, Ayşe and Misket at the beginning, middle and end of a sentence (24 combinations). Use natural Turkish-accented speech on the real iPad; repeat on iPhone when available. Example frames: “Filiz is here”, “I see Filiz today”, “I see Filiz”; “Filiz is hier”, “Ik zie Filiz vandaag”, “Ik zie Filiz”. Record device/OS, language, expected sentence, visible transcript, outcome and any delay. Do not store audio without the tester’s agreement.
+For English and Dutch, record Filiz, Eren, Ece and Misket at the beginning, middle and end of a sentence (24 combinations). Use natural Turkish-accented speech on the real iPad; repeat on iPhone when available. Example frames: “Filiz is here”, “I see Filiz today”, “I see Filiz”; “Filiz is hier”, “Ik zie Filiz vandaag”, “Ik zie Filiz”. Record device/OS, language, expected sentence, visible transcript, outcome and any delay. Do not store audio without the tester’s agreement.
 
 - Correct sentence: accept when present in recognizer alternatives; preserve displayed best transcript.
 - Omitted or substituted name only: uncertain, no success/failure evidence.
