@@ -253,11 +253,11 @@ struct PictureMatchView: View {
                 if let match {
                     var saved = Set(practice.split(separator: "|").map(String.init)); saved.insert(language.rawValue + ":" + match); practice = saved.sorted().joined(separator: "|")
                     feedback = "Doğru! \(word.word(language)) · \(word.turkish)"
-                    speech.stop(); FeedbackSound.shared.play(game.complete ? .complete : .correct)
+                    if tile.picture && !speech.isPlaying { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
                 } else if game.mismatch { feedback = "Bu ikisi eş değil. Tekrar deneyelim." }
                 else { feedback = "Şimdi bu kartın eşini seç." }
             }
-            if !tile.picture && !game.matched.contains(word.id) { speech.speak(word.word(language), language: language) }
+            if !tile.picture { speech.speak(word.word(language), language: language) }
         } label: {
             VStack(spacing: 8) {
                 if visible {
@@ -535,10 +535,10 @@ struct LessonMatchingStep: View {
                     ForEach(game.tiles) { tile in
                         if let word = currentWords.first(where: { $0.id == tile.concept }) {
                             Button {
-                                speech.stop()
                                 let match = game.choose(tile.id)
                                 store.recordMatch(game, match: match, words: currentWords, language: language, independent: true, session: practiceSession)
-                                if match != nil { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
+                                if !tile.picture { speech.speak(word.word(language), language: language) }
+                                else if match != nil && !speech.isPlaying { FeedbackSound.shared.play(game.complete ? .complete : .correct) }
                             } label: {
                                 Group {
                                     if tile.picture { picture(word) }

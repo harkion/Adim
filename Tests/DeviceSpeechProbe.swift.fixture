@@ -1,0 +1,65 @@
+#if DEBUG
+/// Explicit developer-only audio fixture generation; never runs during ordinary app use.
+@MainActor final class DeviceSpeechProbe {
+    private static var retained: DeviceSpeechProbe?
+    private let synth = AVSpeechSynthesizer()
+    private var jobs: [(String, String, Float, String)] = []
+    private var output: URL!
+    private var file: AVAudioFile?
+    private var frames: Int64 = 0
+    private var sampleRate: Double = 0
+    private var results: [[String: String]] = []
+    static func startIfRequested() {
+        guard ProcessInfo.processInfo.arguments.contains("--adim-audio-probe") else { return }
+        let probe = DeviceSpeechProbe(); retained = probe; probe.start()
+    }
+    private func start() {
+        output = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("AudioProbe")
+        try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        for (locale, text) in [("en-GB", "I would like a cup of tea without sugar, please."), ("nl-NL", "Ik wil graag een kopje thee zonder suiker, alstublieft.")] {
+            for (name, rate): (String, Float) in [("normal", 0.42), ("slow075", 0.315), ("slow060", 0.252), ("slow040", 0.168)] {
+                jobs.append((locale, text, rate, locale + "-" + name))
+            }
+        }
+        next()
+    }
+    private func next() {
+        guard !jobs.isEmpty else {
+            if let data = try? JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys]) { try? data.write(to: output.appendingPathComponent("durations.json")) }
+            print("ADIM_AUDIO_PROBE_DONE \(output.path)"); Self.retained = nil; return
+        }
+        let job = jobs.removeFirst()
+        frames = 0; sampleRate = 0; file = nil
+        let utterance = AVSpeechUtterance(string: job.1)
+        utterance.voice = SpeechService.femaleVoices(job.0).first ?? AVSpeechSynthesisVoice(language: job.0)
+        utterance.rate = job.2
+        let voiceName = utterance.voice?.name ?? "unavailable"
+        synth.write(utterance) { [weak self] buffer in
+            // Own a copy before crossing from the synthesis callback to the main actor.
+            guard let source = buffer as? AVAudioPCMBuffer,
+                  let pcm = AVAudioPCMBuffer(pcmFormat: source.format, frameCapacity: max(1, source.frameLength)) else { return }
+            pcm.frameLength = source.frameLength
+            let inputs = UnsafeMutableAudioBufferListPointer(source.mutableAudioBufferList)
+            let outputs = UnsafeMutableAudioBufferListPointer(pcm.mutableAudioBufferList)
+            for (input, output) in zip(inputs, outputs) {
+                if let from = input.mData, let to = output.mData { memcpy(to, from, Int(input.mDataByteSize)) }
+            }
+            Task { @MainActor in
+                guard let self else { return }
+                if pcm.frameLength == 0 {
+                    let duration = self.sampleRate > 0 ? Double(self.frames) / self.sampleRate : 0
+                    self.results.append(["sample": job.3, "voice": voiceName, "rate": String(job.2), "seconds": String(duration)])
+                    self.file = nil
+                    Task { @MainActor in self.next() }
+                } else {
+                    self.frames += Int64(pcm.frameLength); self.sampleRate = pcm.format.sampleRate
+                    do {
+                        if self.file == nil { self.file = try AVAudioFile(forWriting: self.output.appendingPathComponent(job.3 + ".caf"), settings: pcm.format.settings) }
+                        try self.file?.write(from: pcm)
+                    } catch { print("ADIM_AUDIO_PROBE_WRITE_FAILED") }
+                }
+            }
+        }
+    }
+}
+#endif

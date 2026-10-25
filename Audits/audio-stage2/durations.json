@@ -1,0 +1,50 @@
+[
+  {
+    "rate" : "0.42",
+    "sample" : "en-GB-normal",
+    "seconds" : "3.235011337868481",
+    "voice" : "Karen"
+  },
+  {
+    "rate" : "0.315",
+    "sample" : "en-GB-slow075",
+    "seconds" : "3.523718820861678",
+    "voice" : "Karen"
+  },
+  {
+    "rate" : "0.252",
+    "sample" : "en-GB-slow060",
+    "seconds" : "3.812018140589569",
+    "voice" : "Karen"
+  },
+  {
+    "rate" : "0.168",
+    "sample" : "en-GB-slow040",
+    "seconds" : "4.112743764172335",
+    "voice" : "Karen"
+  },
+  {
+    "rate" : "0.42",
+    "sample" : "nl-NL-normal",
+    "seconds" : "3.884308390022676",
+    "voice" : "Ellen"
+  },
+  {
+    "rate" : "0.315",
+    "sample" : "nl-NL-slow075",
+    "seconds" : "4.231836734693878",
+    "voice" : "Ellen"
+  },
+  {
+    "rate" : "0.252",
+    "sample" : "nl-NL-slow060",
+    "seconds" : "4.589886621315193",
+    "voice" : "Ellen"
+  },
+  {
+    "rate" : "0.168",
+    "sample" : "nl-NL-slow040",
+    "seconds" : "4.936371882086168",
+    "voice" : "Ellen"
+  }
+]
