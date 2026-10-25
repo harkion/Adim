@@ -81,11 +81,11 @@ Run the dependency-free Swift checks from this folder (use an appropriate writab
 mkdir -p /tmp/adim-checks
 swiftc -module-cache-path /tmp/adim-checks/cache Models.swift OfflineTeacher.swift Tests/ChallengeChecks.swift Tests/CoreTests.swift -o /tmp/adim-checks/core-tests
 /tmp/adim-checks/core-tests curriculum.json
-swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Store.swift StreakSnapshot.swift Tests/ChallengeStoreTests.swift -o /tmp/adim-checks/store-tests
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift SentenceAssembly.swift Store.swift StreakSnapshot.swift Tests/ChallengeStoreTests.swift -o /tmp/adim-checks/store-tests
 /tmp/adim-checks/store-tests
 swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Tests/ProgressionTests.swift -o /tmp/adim-checks/progression-tests
 /tmp/adim-checks/progression-tests curriculum.json
-swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Store.swift StreakSnapshot.swift Tests/RedesignStoreTests.swift -o /tmp/adim-checks/redesign-store-tests
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift SentenceAssembly.swift Store.swift StreakSnapshot.swift Tests/RedesignStoreTests.swift -o /tmp/adim-checks/redesign-store-tests
 /tmp/adim-checks/redesign-store-tests
 swiftc -module-cache-path /tmp/adim-checks/cache StreakSnapshot.swift Tests/StreakTests.swift -o /tmp/adim-checks/streak-tests
 /tmp/adim-checks/streak-tests
@@ -135,3 +135,9 @@ Gelişimim uses new on-device practice outcomes to suggest what to revisit. It k
 History is stored separately from existing progress, with at most 20 outcomes per item. No raw answers or speech transcripts are stored by this feature. Feedback is deterministic and works offline; it does not call Groq.
 
 Version policy: [docs/VERSIONING.md](docs/VERSIONING.md). Learning-path migration, recap and local-day rules: [docs/LEARNING_PROGRESS.md](docs/LEARNING_PROGRESS.md).
+
+Sentence reconstruction checks:
+```sh
+swiftc Models.swift SentenceAssembly.swift Tests/SentenceAssemblyTests.swift -o /tmp/adim-assembly && /tmp/adim-assembly
+swiftc Models.swift SentenceAssembly.swift LearningPath.swift Store.swift StreakSnapshot.swift Tests/ReconstructionStoreTests.swift -o /tmp/adim-assembly-store && /tmp/adim-assembly-store
+```

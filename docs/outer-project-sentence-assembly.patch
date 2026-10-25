@@ -1,0 +1,31 @@
+--- a/Adim.xcodeproj/project.pbxproj
++++ b/Adim.xcodeproj/project.pbxproj
+@@ -5,6 +5,10 @@
+ 	};
+ 	objectVersion = 56;
+ 	objects = {
++        "AD1B00000000000000000003" = { isa = PBXFileReference; path = "SentenceAssemblyView.swift"; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
++        "AD1B00000000000000000004" = { isa = PBXBuildFile; fileRef = "AD1B00000000000000000003"; };
++        "AD1B00000000000000000001" = { isa = PBXFileReference; path = "SentenceAssembly.swift"; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
++        "AD1B00000000000000000002" = { isa = PBXBuildFile; fileRef = "AD1B00000000000000000001"; };
+ 
+ /* Begin PBXBuildFile section */
+ 		AD1A00000000000000000004 /* LearningPathViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1A00000000000000000003 /* LearningPathViews.swift */; };
+@@ -124,6 +128,8 @@
+ 				000000000000000000000067 /* SpeechService.swift */,
+ 				AD1A00000000000000000001 /* LearningPath.swift */,
+ 				AD1A00000000000000000003 /* LearningPathViews.swift */,
++				AD1B00000000000000000001,
++				AD1B00000000000000000003,
+ 				000000000000000000000068 /* Store.swift */,
+ 				000000000000000000000069 /* TutorView.swift */,
+ 				00000000000000000000012C /* curriculum.json */,
+@@ -277,6 +283,8 @@
+ 				0000000000000000000000CB /* SpeechService.swift in Sources */,
+ 				AD1A00000000000000000002 /* LearningPath.swift in Sources */,
+ 				AD1A00000000000000000004 /* LearningPathViews.swift in Sources */,
++				AD1B00000000000000000002,
++				AD1B00000000000000000004,
+ 				0000000000000000000000CC /* Store.swift in Sources */,
+ 				0000000000000000000000CD /* TutorView.swift in Sources */,
+ 				0000000000000000000002BC /* Experience.swift in Sources */,

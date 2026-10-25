@@ -70,6 +70,10 @@ struct ProgressRecord: Codable {
 }
 enum PracticeStrength { case learning, needsPractice, strong }
 
+enum PracticeFormat: String, Codable {
+    case listeningWordBank, readingWordBank
+}
+
 struct PracticeEvidence: Codable, Identifiable {
     struct Attempt: Codable {
         let session: String
@@ -84,6 +88,7 @@ struct PracticeEvidence: Codable, Identifiable {
     let wordID: String?
     let lessonID: String?
     let skill: ExerciseKind?
+    var format: PracticeFormat? = nil
     var attempts: [Attempt] = []
     var strength: PracticeStrength {
         let recent = attempts.suffix(5)
@@ -92,6 +97,7 @@ struct PracticeEvidence: Codable, Identifiable {
         return .learning
     }
     var advice: String {
+        if format != nil { return "Kelimeleri sıraya koyarak cümleyi yeniden kur. Bu çalışma, kelimeleri yardımsız yazmaktan farklıdır." }
         guard let skill else { return "Önce kelimeyi dinle ve resmine bak. Sonra kartları kapatıp yeniden eşleştir." }
         switch skill {
         case .reading: return "İfadeyi Türkçe anlamıyla karşılaştır. Sonra anlamını kapatıp yeniden oku."

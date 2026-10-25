@@ -108,6 +108,13 @@ import WidgetKit
         recordPhrase(lesson: lesson, phrase: question.phrase, skill: question.skill,
                      correct: score.correct, independent: score.independent, session: round.sessionID)
     }
+    func recordReconstruction(lesson: Lesson, phrase: Phrase, result: SentenceAssembly.Result, session: String) {
+        guard result.firstAttempt else { return }
+        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):bank:\(lesson.id):\(phrase.target):\(result.evidence.rawValue)",
+            language: lesson.language, label: phrase.target, translation: phrase.turkish,
+            wordID: nil, lessonID: lesson.id, skill: nil, format: result.evidence)
+        record(entry, correct: result.correct, independent: result.independent, session: session)
+    }
     func recordWord(_ word: PictureWord, language: LearningLanguage, correct: Bool, independent: Bool, session: String) {
         let entry = PracticeEvidence(id: "\(language.rawValue):word:\(word.id)", language: language,
             label: word.word(language), translation: word.turkish, wordID: word.id, lessonID: nil, skill: nil)

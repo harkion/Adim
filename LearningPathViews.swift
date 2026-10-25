@@ -4,6 +4,7 @@ struct TopicPathView: View {
     @EnvironmentObject private var store: LearningStore
     let openLesson: (Lesson) -> Void
     let openChallenge: (Lesson) -> Void
+    @State private var constructionLesson: Lesson?
     @State private var recapUnit: TopicUnit?
     @State private var expanded: Set<String> = []
     var body: some View {
@@ -27,6 +28,7 @@ struct TopicPathView: View {
                             }.buttonStyle(SecondaryButton()).disabled(!open && !done)
                             if done {
                                 Button("Kendini dene · \(lesson.title)") { openChallenge(lesson) }.buttonStyle(SecondaryButton())
+                                Button("Dinle ve cümleyi kur") { constructionLesson = lesson }.buttonStyle(SecondaryButton())
                             }
                         }
                         Button { recapUnit = unit } label: {
@@ -49,6 +51,7 @@ struct TopicPathView: View {
         .onChange(of: store.level) { _, _ in expanded = Set(store.currentUnit.map { [$0.id] } ?? []) }
         .onChange(of: store.currentUnit?.id) { _, id in expanded = Set(id.map { [$0] } ?? []) }
         .sheet(item: $recapUnit) { TopicRecapView(unit: $0) }
+        .fullScreenCover(item: $constructionLesson) { ListeningConstructionPractice(lesson: $0) }
     }
 }
 
