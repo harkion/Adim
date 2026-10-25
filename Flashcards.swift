@@ -76,7 +76,7 @@ struct FlashcardsView: View {
                                 VocabularyFace(word: word, height: 170).accessibilityHidden(true)
                                 Text(word.word(language)).font(.title3.bold())
                                 Text(word.turkish).foregroundStyle(Palette.muted)
-                                Text(word.cue).font(.subheadline)
+                                Text(word.guidance(language)).font(.subheadline)
                                 Button { speech.speak(word.word(language), language: language) } label: { Label("Kelimeyi dinle", systemImage: "speaker.wave.2") }
                                 if remembered.contains(language.rawValue + ":" + word.id) { Label("Eşleştirdin", systemImage: "checkmark.circle.fill").font(.caption).foregroundStyle(level.color) }
                             }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(.white, in: RoundedRectangle(cornerRadius: 22))
@@ -527,7 +527,7 @@ struct LessonMatchingStep: View {
                             picture(word)
                             Text(word.word(language)).font(.headline)
                             Text(word.turkish).foregroundStyle(Palette.muted)
-                            if word.id.hasPrefix("foundation-") { Text(word.cue).font(.footnote).foregroundStyle(Palette.muted) }
+                            if word.id.hasPrefix("foundation-") { Text(word.guidance(language)).font(.footnote).foregroundStyle(Palette.muted) }
                             Button("Dinle") { speech.speak(word.word(language), language: language) }
                         }.padding(16).frame(maxWidth: .infinity).background(.white, in: RoundedRectangle(cornerRadius: 20))
                     }

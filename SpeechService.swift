@@ -3,7 +3,23 @@ import Speech
 import NaturalLanguage
 import SwiftUI
 
-@MainActor final class SpeechService: ObservableObject {
+@MainActor final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
+    @Published private(set) var playbackCompleted = false
+    private var pendingUtterances = Set<ObjectIdentifier>()
+    override init() { super.init(); synthesizer.delegate = self }
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in
+            guard let self, self.pendingUtterances.remove(id) != nil else { return }
+            if self.pendingUtterances.isEmpty { self.playbackCompleted = true }
+        }
+    }
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in
+            if self?.pendingUtterances.remove(id) != nil { self?.playbackCompleted = false }
+        }
+    }
     @Published var transcript = ""
     @Published var isRecording = false
     @Published var isProcessing = false
@@ -20,7 +36,9 @@ import SwiftUI
     private var sessionID = UUID()
     private let audioOwner = UUID()
 
-    func speak(_ text: String, language: LearningLanguage) { speak(text, locale: language.rawValue) }
+    func speak(_ text: String, language: LearningLanguage, slower: Bool = false) {
+        play(SpeechText.parts(text, locale: language.rawValue), rateMultiplier: slower ? 0.75 : 1)
+    }
     func speakTurkish(_ text: String) { speak(text, locale: "tr-TR") }
     func speakGuidance(_ text: String, phrase: Phrase, language: LearningLanguage) {
         play(SpeechText.guidance(text, phrase: phrase, locale: language.rawValue))
@@ -46,7 +64,7 @@ import SwiftUI
         play(segments.isEmpty ? [SpokenPart(text: plain, locale: "tr-TR")] : segments)
     }
     private func speak(_ text: String, locale: String) { play(SpeechText.parts(text, locale: locale)) }
-    private func play(_ parts: [SpokenPart]) {
+    private func play(_ parts: [SpokenPart], rateMultiplier: Float = 1) {
         stop()
         FeedbackSound.shared.stop()
         message = nil
@@ -54,23 +72,24 @@ import SwiftUI
         AudioSessionControl.activate(owner: audioOwner, category: .playback, mode: .spokenAudio) { [weak self] result in
             guard let self, currentID == self.sessionID else { return }
             guard case .success = result else { self.message = "Ses çalınamadı. Lütfen tekrar dene."; return }
-            self.enqueueSpeech(parts)
+            self.enqueueSpeech(parts, rateMultiplier: rateMultiplier)
         }
     }
-    private func enqueueSpeech(_ parts: [SpokenPart]) {
+    private func enqueueSpeech(_ parts: [SpokenPart], rateMultiplier: Float) {
         let voices = parts.map { bestVoice($0.locale) }
         guard voices.allSatisfy({ $0 != nil }) else {
             let missing = zip(parts, voices).filter { $0.1 == nil }.map { $0.0.locale }
-            message = "Ses bulunamadı: " + Array(Set(missing)).sorted().joined(separator: ", ") + ". Ayarlar → Ses ve hareket bölümündeki indirme adımlarını izleyebilir veya mevcut sesle devam seçeneğini açabilirsin."; return
+            message = "Ses bulunamadı: " + Array(Set(missing)).sorted().joined(separator: ", ") + ". Ayarlar → Ses ve konuşma bölümündeki indirme adımlarını izleyebilir veya mevcut sesle devam seçeneğini açabilirsin."; return
         }
         for (part, voice) in zip(parts, voices) {
             let utterance = AVSpeechUtterance(string: part.text)
             utterance.voice = voice
-            utterance.rate = Float(UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.42)
+            utterance.rate = Float(UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.42) * rateMultiplier
             utterance.pitchMultiplier = 1.0
             utterance.volume = 0.9
             utterance.preUtteranceDelay = 0
             utterance.postUtteranceDelay = 0
+            pendingUtterances.insert(ObjectIdentifier(utterance))
             synthesizer.speak(utterance)
         }
     }
@@ -204,7 +223,7 @@ import SwiftUI
         isProcessing = false
         AudioSessionControl.deactivate(owner: audioOwner)
     }
-    func stop() { synthesizer.stopSpeaking(at: .immediate); stopRecording() }
+    func stop() { pendingUtterances.removeAll(); playbackCompleted = false; synthesizer.stopSpeaking(at: .immediate); stopRecording() }
     enum SpeechError: Error { case noInput }
 }
 

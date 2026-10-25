@@ -450,6 +450,9 @@ struct PictureWord: Identifiable, Equatable {
     var topicID: String = ""
     var face: String? = nil
     var imageName: String { artwork ?? "card-" + id }
+    func guidance(_ language: LearningLanguage) -> String {
+        A1Foundations.tip(for: id.replacingOccurrences(of: "foundation-", with: ""), language: language, fallback: cue)
+    }
     func word(_ language: LearningLanguage) -> String { language == .dutch ? dutch : english }
 }
 enum PictureWords {
@@ -1148,10 +1151,23 @@ enum A1Foundations {
     static let cards: [PictureWord] = groups.flatMap { group in
         group.entries.filter { !["medicine", "appointment"].contains($0.id) }.map { e in PictureWord(id: "foundation-" + e.id, level: .a1, turkish: e.tr, dutch: e.nl, english: e.en, cue: e.tip, topicID: group.id.hasPrefix("family-") ? "family" : "foundations", face: e.face) }
     }
+    static func tip(for id: String, language: LearningLanguage, fallback: String) -> String {
+        guard language == .english else { return fallback }
+        return [
+            "he": "Eren yeni arkadaşımız. He erkek bir kişiyi anlatır.",
+            "she": "Ece yeni arkadaşımız. She burada bir kadın kişiyi anlatır; is ile kullanılır.",
+            "they": "They birden fazla kişiyi anlatır. They are: onlar …-dır.",
+            "it": "It bir nesneyi veya durumu anlatabilir. It is a book: o bir kitap.",
+            "i-am": "I am, olmak fiilinin ben ile kullanılan biçimidir.",
+            "you-are": "You are, sen veya siz anlamında kullanılabilir.",
+            "we-are": "We are: biz …-iz. Özneye göre am, is veya are kullanılır.",
+            "the-het": "The, hangi nesneden söz ettiğimiz belli olduğunda kullanılır. The book: sözünü ettiğimiz kitap."
+        ][id] ?? fallback
+    }
     static let lessons: [Lesson] = LearningLanguage.allCases.flatMap { language in
         groups.map { group in
             Lesson(id: language.rawValue + "-foundation-" + group.id, language: language, level: .a1, title: group.title, subtitle: "Önce anlamını öğren, sonra cümlede kullan", icon: "person.2", phrases: group.entries.map { e in
-                Phrase(target: language == .dutch ? e.dutch : e.english, turkish: e.translation, tip: e.tip, alternatives: language == .dutch ? (e.id == "hungry" ? ["Ik heb honger."] : (e.id == "thirsty" ? ["Ik heb dorst."] : [])) : (e.id == "ill" ? ["I am sick."] : (e.id == "grey" ? ["The coat is gray."] : [])), visual: MemoryVisual(symbol: "text.bubble", cue: e.tip, illustration: e.id == "he" ? "character-eren" : (e.id == "she" ? "character-ayse" : nil), face: e.face))
+                Phrase(target: language == .dutch ? e.dutch : e.english, turkish: e.translation, tip: tip(for: e.id, language: language, fallback: e.tip), alternatives: language == .dutch ? (e.id == "hungry" ? ["Ik heb honger."] : (e.id == "thirsty" ? ["Ik heb dorst."] : [])) : (e.id == "ill" ? ["I am sick."] : (e.id == "grey" ? ["The coat is gray."] : [])), visual: MemoryVisual(symbol: "text.bubble", cue: tip(for: e.id, language: language, fallback: e.tip), illustration: e.id == "he" ? "character-eren" : (e.id == "she" ? "character-ayse" : nil), face: e.face))
             })
         }
     }
