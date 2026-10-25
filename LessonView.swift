@@ -6,6 +6,7 @@ struct LessonView: View {
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @StateObject private var speech = SpeechService()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
@@ -20,6 +21,8 @@ struct LessonView: View {
     @State private var usedHint = false
     @State private var introduced = false
     @State private var finished = false
+    @State private var growthFrom: Int?
+    @State private var newAwards = 0
     @State private var skipped = 0
     @State private var replacements: [LessonPracticeStep] = []
     @State private var leave = false
@@ -27,11 +30,12 @@ struct LessonView: View {
     @State private var challenge = false
     @State private var requestingMicrophone = false
     @State private var speakingAttempts = 0
+    @State private var listeningTranscript = false
+    @State private var readingFallback = false
     @State private var writingFallback = false
-    @State private var showLessonCards = false
     @FocusState private var inputFocused: Bool
     private var phrase: Phrase { lesson.phrases[steps[min(step, total - 1)].phraseIndex] }
-    private var kind: ExerciseKind { writingFallback ? .writing : (steps[min(step, total - 1)].skill ?? .reading) }
+    private var kind: ExerciseKind { readingFallback ? .reading : writingFallback ? .writing : (steps[min(step, total - 1)].skill ?? .reading) }
     private var introduction: Bool { teacherMode && !introduced }
     private var steps: [LessonPracticeStep] { lesson.practiceSteps + replacements }
     private var total: Int { steps.count }
@@ -41,16 +45,9 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     if finished { completion }
                     else {
-                        LessonCastIntro(lesson: lesson)
                         HStack { Text("\(lesson.level.rawValue) · \(lesson.title)").font(.subheadline); Spacer(); Text("\(step + 1) / \(total)").monospacedDigit() }.foregroundStyle(Palette.muted)
                         ProgressView(value: Double(step), total: Double(total)).tint(accent)
                         if step >= lesson.practiceSteps.count { Text("Atladığın etkinliği tamamlayalım. Konuşma yerine yazmayı da çalışabilirsin.").font(.subheadline).foregroundStyle(Palette.muted) }
-                        if LessonCards.topic(for: lesson) != nil {
-                            Button { speech.stop(); showLessonCards = true } label: {
-                                Label("Kartlarla konuyu pekiştir", systemImage: "rectangle.on.rectangle")
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }.padding(16).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
-                        }
                         if steps[step].skill == nil {
                             LessonMatchingStep(words: LessonCards.words(for: lesson), language: lesson.language, onContinue: advance)
                         } else if introduction { introductionCard }
@@ -58,12 +55,20 @@ struct LessonView: View {
                     }
                 }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(accent).environment(\.lessonColor, accent)
+                .safeAreaInset(edge: .bottom) {
+                    if !finished && steps[step].skill != nil && !introduction {
+                        Button(checked && correct ? "Devam et" : "Kontrol et", action: submitAnswer)
+                            .buttonStyle(PrimaryButton()).disabled(!canSubmit)
+                            .padding(.horizontal, 24).padding(.vertical, 12).learningWidth()
+                            .frame(maxWidth: .infinity).background(Palette.cream)
+                    }
+                }
                 .navigationTitle(teacherMode ? "Bire bir ders" : "Küçük adımlar").navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(Palette.cream, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { Button { if finished { dismiss() } else { leave = true } } label: { Image(systemName: "xmark") }.accessibilityLabel("Dersi kapat") }
-                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button { speech.stop(); help = true } label: { Label("Yardım", systemImage: "questionmark.circle") } } }
+                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button { speech.stop(); usedHint = true; help = true } label: { Label("Yardım", systemImage: "questionmark.circle") } } }
                 }
                 .alert("Derse ara vermek ister misin?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }
@@ -71,9 +76,6 @@ struct LessonView: View {
                 } message: { Text("Çalıştığın beceriler saklanır. Dersin kendisi bir sonraki açılışta baştan başlar.") }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
                 .sheet(isPresented: $challenge) { BonusView(phrase: lesson.phrases.last!, language: lesson.language) }
-                .sheet(isPresented: $showLessonCards) {
-                    FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true, lessonTopic: LessonCards.topic(for: lesson), lessonCardIDs: LessonCards.deckIDs(for: lesson))
-                }
                 .onAppear { reshuffleChoices() }
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: step)
                 .animation(animations && !reduceMotion ? .spring(duration: 0.4) : nil, value: checked)
@@ -103,14 +105,26 @@ struct LessonView: View {
         VStack(alignment: .leading, spacing: 20) {
             Label(kind.title, systemImage: kind.icon).font(.headline).foregroundStyle(accent)
             Text(prompt).font(.system(.title, design: .rounded, weight: .bold))
-            if kind == .reading || kind == .speaking { MemoryPicture(phrase: phrase) }
             Card {
                 VStack(alignment: .leading, spacing: 18) {
                     if kind == .listening {
-                        Button { speech.speak(phrase.target, language: lesson.language) } label: {
-                            Label("Yavaşça dinle", systemImage: "speaker.wave.2.fill").font(.title3.bold()).frame(maxWidth: .infinity).padding(24).background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 20))
+                        HStack {
+                            Button { speech.speak(phrase.target, language: lesson.language) } label: {
+                                Label("Dinle", systemImage: "speaker.wave.2.fill")
+                            }.buttonStyle(SecondaryButton())
+                            Button { speech.speak(phrase.target, language: lesson.language, slower: true) } label: {
+                                Label("Yavaş dinle", systemImage: "tortoise")
+                            }.buttonStyle(SecondaryButton())
                         }
-                        if checked { Text(phrase.target).font(.title3) }
+                        if checked || listeningTranscript { Text(phrase.target).font(.title3) }
+                        if !checked {
+                            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+                            layout {
+                            Button("Metni göster · yardım") { listeningTranscript = true; usedHint = true }.buttonStyle(SecondaryButton())
+                            Button("Şu an dinleyemiyorum") { speech.stop(); readingFallback = true; answer = ""; usedHint = true }.buttonStyle(SecondaryButton())
+                            }
+                        }
+                        if listeningTranscript { Text("Metin yardımı açık. Bu yanıt bağımsız dinleme başarısı sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
                     } else {
                         if kind == .speaking {
                             highlightedSentence.font(.title2.bold())
@@ -124,10 +138,10 @@ struct LessonView: View {
                     }
                     if kind == .reading || kind == .listening {
                         ForEach(choices, id: \.self) { choice in
-                            Button { answer = choice } label: {
+                            Button { if !(checked && correct) { answer = choice } } label: {
                                 HStack { Text(choice).multilineTextAlignment(.leading); Spacer(); Image(systemName: answer == choice ? "checkmark.circle.fill" : "circle") }
                                     .padding(16).frame(maxWidth: .infinity, alignment: .leading).background(answer == choice ? accent.opacity(0.13) : Palette.cream, in: RoundedRectangle(cornerRadius: 16))
-                            }.disabled(checked && correct).accessibilityAddTraits(answer == choice ? [.isSelected] : [])
+                            }.buttonStyle(.plain).accessibilityAddTraits(answer == choice ? [.isSelected] : [])
                         }
                     } else if kind == .writing {
                         TextField("\(lesson.language.title) yaz…", text: $answer)
@@ -160,20 +174,18 @@ struct LessonView: View {
                     inputFocused = true
                 }.padding(.vertical, 12)
             }
+            if readingFallback { Text("Bu adımı okuyarak tamamlıyorsun; dinleme başarısı olarak sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
             if writingFallback { Text("Bu adımı yazarak tamamlıyorsun. Yazma çalışması kaydedilir; konuşma başarısı olarak sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
-            if showTip { MemoryPicture(phrase: phrase); Text(phrase.tip).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
+            if showTip { Text(phrase.tip).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
             if checked {
                 VStack(alignment: .leading, spacing: 8) {
                     Label(correct ? "Çok güzel, bir adım daha!" : "Birlikte tekrar bakalım.", systemImage: correct ? "checkmark.circle.fill" : "heart.fill").font(.headline)
                     if !correct { Text(kind == .speaking ? AnswerChecker.spokenFeedback(speech.transcript, phrase: phrase, language: lesson.language) : "Örnek cevap: \(kind == .writing ? phrase.target : phrase.turkish)"); Text(phrase.tip) }
                 }.foregroundStyle(accent).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 20))
             }
-            Button(checked && correct ? "Devam et" : "Kontrol et", action: submitAnswer)
-                .buttonStyle(PrimaryButton()).disabled(!canSubmit)
             HStack {
-                Button(showTip ? "İpucunu gizle" : "Bir ipucu al") { showTip.toggle(); if showTip { usedHint = true } }.padding(.vertical, 12)
-                Spacer()
-                Button("Sonra tamamla") { if checked && correct { advance() } else { skipped += 1; replacements.append(steps[step].replacement); choiceOrders.append(lesson.phrases.map(\.turkish).shuffled()); advance() } }.padding(.vertical, 12)
+                Button { showTip.toggle(); if showTip { usedHint = true } } label: { Label(showTip ? "İpucunu gizle" : "İpucu", systemImage: "lightbulb") }.buttonStyle(SecondaryButton())
+                Button("Sonra tamamla") { if checked && correct { advance() } else { skipped += 1; replacements.append(steps[step].replacement); choiceOrders.append(lesson.phrases.map(\.turkish).shuffled()); advance() } }.buttonStyle(SecondaryButton())
             }.font(.subheadline)
         }
     }
@@ -188,7 +200,7 @@ struct LessonView: View {
     }
 
     private var canSubmit: Bool {
-        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && (kind != .speaking || speech.finalResultReady)
+        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && (kind != .speaking || speech.finalResultReady) && (checked && correct || kind != .listening || listeningTranscript || speech.playbackCompleted)
     }
     private func submitAnswer() {
         guard canSubmit, !finished else { return }
@@ -207,9 +219,9 @@ struct LessonView: View {
                     } else {
                         correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(answer, phrase: phrase)
                     }
-                    store.recordPhrase(lesson: lesson, phrase: phrase, skill: kind, correct: correct, independent: !usedHint, session: practiceSession)
+                    store.recordPhrase(lesson: lesson, phrase: phrase, skill: listeningTranscript ? .reading : kind, correct: correct, independent: !usedHint, session: practiceSession)
                     checked = true
-                    if correct { store.markSkill(lesson: lesson, phrase: phrase, kind: kind); FeedbackSound.shared.play(.correct) }
+                    if correct { store.markSkill(lesson: lesson, phrase: phrase, kind: listeningTranscript ? .reading : kind); FeedbackSound.shared.play(.correct) }
                 }
     }
     private var choices: [String] { choiceOrders.indices.contains(step) ? choiceOrders[step] : lesson.phrases.map(\.turkish) }
@@ -221,25 +233,36 @@ struct LessonView: View {
         switch kind { case .reading: return "Bu ifade ne demek?"; case .listening: return "Dinle, anlamını seç."; case .writing: return "Bunu nasıl yazarsın?"; case .speaking: return "Şimdi sesli söyleyelim." }
     }
     private func advance() {
+        listeningTranscript = false; readingFallback = false
         writingFallback = false; speakingAttempts = 0
         speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
         if step + 1 == total {
+            let previousStage = store.orchidStage
+            let wasToday = store.practicedToday
+            let awardCount = store.motivation.awards.count
             store.finish(lesson)
+            growthFrom = wasToday ? nil : previousStage
+            newAwards = store.motivation.awards.count - awardCount
             finished = true
         } else { step += 1; if kind == .reading { introduced = false } }
     }
     private var completion: some View {
         VStack(alignment: .leading, spacing: 24) {
-            CompletionCelebration()
-            Text(skipped == 0 ? "Bugünkü adımın\ntamam!" : "Güzel bir çalışma oldu.").font(.system(.largeTitle, design: .rounded, weight: .bold))
-            Text(skipped == 0 ? "Kendine zaman ayırdın. Öğrendiğin her ifade yeni bir kapı açar." : "\(skipped) adımı geçtin. Bu adımların yerine ek etkinlikleri tamamladın. Ders ve çalıştığın beceriler kaydedildi.").foregroundStyle(Palette.muted)
-            Card { VStack(alignment: .leading, spacing: 14) {
-                Text("Harika gidiyorsun.").font(.headline)
-                Text("İpuçları olmadan bir ifade yazmayı denemek ister misin? Biraz daha zor olabilir.")
-                Button("Evet, deneyelim") { challenge = true }.buttonStyle(PrimaryButton())
-                Button("Bugünlük bu kadar") { dismiss() }.frame(maxWidth: .infinity).padding(12)
-            } }
-            Button("Karışık tekrar yap") { lesson = lesson.reordered(); replacements = []; reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.frame(maxWidth: .infinity).padding(12)
+            Label("Ders tamamlandı", systemImage: "checkmark.seal.fill").font(.title2.bold()).foregroundStyle(accent)
+            Text(lesson.title).font(.system(.title, design: .rounded, weight: .bold))
+            Text(skipped == 0 ? "Çalıştığın etkinlikler kaydedildi." : "Atladığın \(skipped) adımı ek etkinliklerle tamamladın. Çalıştığın beceriler kaydedildi.").foregroundStyle(Palette.muted)
+            Label(store.practicedToday ? "Bugünkü hedef tamam" : "Kendine zaman ayırdın", systemImage: "leaf")
+            Text("\(store.streak) günlük seri").font(.subheadline).foregroundStyle(Palette.muted)
+            if let growthFrom { CompletionGrowthView(previousStage: growthFrom, stage: store.orchidStage, newAwards: newAwards) }
+            else if newAwards > 0 { Text("\(newAwards) yeni başarı kazandın. Gelişimim’de görebilirsin.") }
+            Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
+            DisclosureGroup("İstersen biraz daha çalış") {
+                VStack(spacing: 12) {
+                    Button("Bir ifadeyi hafızandan yaz") { challenge = true }.buttonStyle(SecondaryButton())
+                    Button("Karışık tekrar yap") { lesson = lesson.reordered(); replacements = []; reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.buttonStyle(SecondaryButton())
+                }.padding(.top, 12)
+            }
+
         }
     }
 }
@@ -355,7 +378,7 @@ struct A1ReviewSession: View {
                                         .submitLabel(.done).onSubmit { if !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { check() } }
                                 } else {
                                     ForEach(choices, id: \.self) { choice in
-                                        Button { answer = choice } label: {
+                                        Button { if !(checked && correct) { answer = choice } } label: {
                                             HStack { Text(choice); Spacer(); Image(systemName: answer == choice ? "checkmark.circle.fill" : "circle") }
                                                 .padding(16).background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
                                         }.disabled(checked)

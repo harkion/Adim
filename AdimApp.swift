@@ -6,6 +6,8 @@ import SwiftUI
     var body: some Scene {
         WindowGroup { RootView().environmentObject(store).environment(\.lessonColor, store.level.color).tint(store.level.color).preferredColorScheme(.light)
             .task { await StudyReminderSchedule.restore() }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in store.objectWillChange.send(); store.publishStreak() }
+            .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in store.objectWillChange.send(); store.publishStreak() }
             .onChange(of: phase) { _, value in if value == .active { store.objectWillChange.send(); store.publishStreak(); Task { await StudyReminderSchedule.restore() } } } }
     }
 }
@@ -25,6 +27,18 @@ struct PrimaryButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.headline).frame(maxWidth: .infinity).padding(18)
             .foregroundStyle(.white).background(color.opacity(!enabled ? 0.4 : configuration.isPressed ? 0.75 : 1), in: RoundedRectangle(cornerRadius: 20))
+    }
+}
+/// Visible secondary actions that retain comfortable touch targets at larger text sizes.
+struct SecondaryButton: ButtonStyle {
+    @Environment(\.lessonColor) private var color
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.body.weight(.semibold))
+            .frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 14).padding(.vertical, 6)
+            .foregroundStyle(enabled ? color : Palette.muted)
+            .background(configuration.isPressed ? color.opacity(0.12) : Color.white, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(color.opacity(0.35), lineWidth: 1))
     }
 }
 struct Card<Content: View>: View {
@@ -70,29 +84,9 @@ struct RootView: View {
             ZStack(alignment: .bottom) {
                 MainPages(selection: selectedTab.rawValue, store: store, navigationHeight: navigationHeight, teacherScrollFocus: $teacherScrollFocus)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                HStack(spacing: 4) {
-                    ForEach(MainTab.allCases) { tab in
-                        Button {
-                            withAnimation(animations && !reduceMotion ? .spring(duration: 0.3, bounce: 0.12) : nil) { selectedTab = tab }
-                        } label: {
-                            Text(tab.title)
-                                .font(.title3.weight(.semibold))
-                                .lineLimit(1).minimumScaleFactor(0.7)
-                                .padding(.horizontal, selectedTab == .teacher && teacherScrollFocus ? 10 : 18)
-                                .frame(minHeight: 44)
-                                .foregroundStyle(selectedTab == tab ? Palette.green : Color.primary)
-                                .background {
-                                    if selectedTab == tab {
-                                        Capsule().fill(Color.primary.opacity(0.065))
-                                            .matchedGeometryEffect(id: "selectedTab", in: navigationSelection)
-                                    }
-                                }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(tab.title)
-                        .accessibilityAddTraits(selectedTab == tab ? [.isSelected] : [])
-                    }
+                ViewThatFits(in: .horizontal) {
+                    navigationButtons
+                    ScrollView(.horizontal, showsIndicators: false) { navigationButtons }.fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(5)
                 .modifier(NavigationGlass())
@@ -109,6 +103,33 @@ struct RootView: View {
 
         } else { WelcomeView { onboarded = true } }
     }
+    private var navigationButtons: some View {
+        HStack(spacing: 4) {
+                    ForEach(MainTab.allCases) { tab in
+                        Button {
+                            withAnimation(animations && !reduceMotion ? .spring(duration: 0.3, bounce: 0.12) : nil) { selectedTab = tab }
+                        } label: {
+                            Text(tab.title)
+                                .font(.title3.weight(.semibold))
+                                .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                                .padding(.horizontal, selectedTab == .teacher && teacherScrollFocus ? 10 : 18)
+                                .frame(minHeight: 44)
+                                .foregroundStyle(selectedTab == tab ? Palette.green : Color.primary)
+                                .background {
+                                    if selectedTab == tab {
+                                        Capsule().fill(Color.primary.opacity(0.065))
+                                            .matchedGeometryEffect(id: "selectedTab", in: navigationSelection)
+                                    }
+                                }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.title)
+                        .accessibilityAddTraits(selectedTab == tab ? [.isSelected] : [])
+                    }
+                }
+    }
+
 }
 private struct NavigationHeightKey: PreferenceKey {
     static let defaultValue: CGFloat = 70
@@ -223,6 +244,7 @@ struct HomeView: View {
     @AppStorage("animationsEnabled") private var animations = true
     @State private var lessonQuery = ""
     @State private var showCompleted = false
+    @State private var nextRecap: TopicUnit?
     private var visibleLessons: [Lesson] {
         store.lessons.filter { lesson in
             (showCompleted || !store.progress.completed.contains(lesson.id)) &&
@@ -241,15 +263,98 @@ struct HomeView: View {
                             ForEach(LearningLanguage.allCases) { language in Button("\(language.flag) \(language.title)") { store.language = language } }
                         } label: { HStack { Text(store.language.flag); Text(store.language.title); Image(systemName: "chevron.down").font(.caption) }.font(.subheadline.bold()).padding(12).background(.white, in: Capsule()) }
                     }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Bugün kendin için\nbir adım at.").font(.system(.largeTitle, design: .rounded, weight: .bold)).foregroundStyle(Palette.ink)
-                        Text("Az az, her gün. Senin hızında.").foregroundStyle(Palette.muted)
-                    }
                     HStack(spacing: 12) {
+                        OrchidView(stage: store.orchidStage).frame(width: 40, height: 48)
                         Label("\(store.streak) günlük seri", systemImage: "flame.fill").foregroundStyle(accent)
                         Spacer()
                         Text(store.practicedToday ? "Bugünkü adım tamam ✓" : "Bugünkü hedef: 1 ders").foregroundStyle(Palette.muted)
                     }.font(.subheadline).padding(16).background(accent.opacity(0.13).opacity(0.55), in: RoundedRectangle(cornerRadius: 18))
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(CEFR.allCases) { level in
+                                Button { store.level = level; FeedbackSound.shared.play(.change) } label: {
+                                    Text(level.rawValue).font(.headline).padding(.horizontal, 20).padding(.vertical, 13)
+                                        .foregroundStyle(store.level == level ? .white : level.color)
+                                        .background(store.level == level ? level.color : .white, in: Capsule())
+                                }.accessibilityLabel("\(level.rawValue), \(level.title)").accessibilityAddTraits(store.level == level ? [.isSelected] : [])
+                            }
+                        }
+                    }.contentMargins(.bottom, 0, for: .scrollContent)
+                    if let next = store.nextLesson {
+                        Card {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text(store.currentUnit?.title ?? "Sıradaki ders").font(.subheadline).foregroundStyle(Palette.muted)
+                                Text(next.title).font(.title2.bold()).foregroundStyle(Palette.ink)
+                                Button { selectedLesson = store.sessionLesson(next) } label: {
+                                    Label("Devam et", systemImage: "arrow.right")
+                                }.buttonStyle(PrimaryButton())
+                            }
+                        }
+                    }
+                    if store.nextLesson == nil, let unit = store.currentUnit {
+                        Button { nextRecap = unit } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
+                    }
+                    HStack {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("\(store.level.rawValue) · \(store.level.title)").font(.title2.bold())
+                            Text(store.level == .a1 ? "Temelden başlayalım" : "Bu seviyeden bir örnek").font(.subheadline).foregroundStyle(Palette.muted)
+                        }
+                        Spacer()
+                        Image(systemName: "leaf").font(.title).foregroundStyle(accent)
+                    }
+                    TopicPathView(openLesson: { selectedLesson = store.sessionLesson($0) }, openChallenge: { challengeLesson = $0 })
+                    DisclosureGroup("Tüm dersler · ara ve gözden geçir") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        TextField("Ders ara…", text: $lessonQuery)
+                            .textFieldStyle(.roundedBorder).accessibilityLabel("Ders ara")
+                        Toggle("Tamamladığım dersleri de göster", isOn: $showCompleted)
+                        Text("\(visibleLessons.count) ders").font(.caption).foregroundStyle(Palette.muted)
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 16)], spacing: 16) {
+                    ForEach(Array(visibleLessons.enumerated()), id: \.element.id) { index, lesson in
+                        let completed = store.progress.completed.contains(lesson.id)
+                        VStack(alignment: .leading, spacing: 8) {
+                        Button { if store.canOpen(lesson) { selectedLesson = store.sessionLesson(lesson) } } label: {
+                            HStack(spacing: 16) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 18).fill(completed ? Palette.green : index == 0 ? accent.opacity(0.13) : Palette.cream).frame(width: 58, height: 58)
+                                    Image(systemName: completed ? "checkmark" : lesson.icon).font(.title2).foregroundStyle(completed ? .white : accent)
+                                }
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(lesson.title).font(.headline).foregroundStyle(Palette.ink)
+                                    Text(store.canOpen(lesson) ? lesson.subtitle : "Kilitli · önceki konuyu tekrar et").font(.subheadline).foregroundStyle(Palette.muted)
+                                    if completed { Label("Tamamlandı", systemImage: "checkmark.seal.fill").font(.subheadline.bold()).foregroundStyle(Palette.green) }
+                                    Text(completed ? "Karışık tekrar · 5–10 dk" : teacherMode ? "Anlatım · cümle kurma · hatırlama" : "\(lesson.practiceSteps.count) küçük adım · 5–10 dk").font(.caption).foregroundStyle(accent)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right").foregroundStyle(accent)
+                            }.padding(18).background(completed ? Palette.completed : .white, in: RoundedRectangle(cornerRadius: 24))
+                                .overlay(RoundedRectangle(cornerRadius: 24).stroke(completed ? Palette.green.opacity(0.45) : .clear, lineWidth: 1.5))
+                        }.buttonStyle(.plain).disabled(!store.canOpen(lesson))
+                        if completed {
+                            Button { challengeLesson = lesson } label: {
+                                Label("Kendini dene", systemImage: "pencil.and.list.clipboard")
+                                    .font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(16)
+                            }.background(Palette.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 18))
+                                .accessibilityLabel("Kendini dene: \(lesson.title)")
+                                .accessibilityHint("Bu dersin ifadelerini yardımsız yaz ve dinleyerek yaz.")
+                        }
+                        }
+                    }
+                    }
+                    if visibleLessons.isEmpty { Text("Bu seçimde ders yok. Aramayı değiştir veya tamamlanan dersleri göster.").foregroundStyle(Palette.muted) }
+                    }
+                    if store.level == .a1 {
+                        NavigationLink { A1ReviewHub().environmentObject(store) } label: {
+                            Label("A1 · Mini ve seviye tekrarları", systemImage: "checkmark.seal")
+                                .font(.headline).padding(18).frame(maxWidth: .infinity, alignment: .leading)
+                                .foregroundStyle(Palette.review)
+                                .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
+                                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
+                        }
+                    }
+                    DisclosureGroup("Öğrenme seçenekleri") {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Nasıl öğrenmek istersin?").font(.headline)
                         Picker("Öğrenme biçimi", selection: $teacherMode) { Text("Alıştırma").tag(false); Text("Filiz’le ders").tag(true) }.pickerStyle(.segmented)
@@ -267,89 +372,7 @@ struct HomeView: View {
                                 .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
                                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
                     }
-                    NavigationLink { StoryCastView() } label: {
-                        HStack(spacing: 16) {
-                            CharacterAvatar(character: .filiz, size: 76)
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("Filiz ve arkadaşları").font(.title3.bold()).foregroundStyle(Palette.ink)
-                                Text("Öğretmenin Filiz’i ve hikâyelerdeki arkadaşlarını tanı.").font(.subheadline).foregroundStyle(Palette.muted)
-                                Text("Karakterlerle tanış").font(.subheadline.bold()).foregroundStyle(Palette.green)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").foregroundStyle(Palette.green)
-                        }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 24))
-                            .overlay(RoundedRectangle(cornerRadius: 24).stroke(Palette.green.opacity(0.16), lineWidth: 1))
-                            .contentShape(RoundedRectangle(cornerRadius: 24))
-                    }.buttonStyle(.plain)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 10) {
-                            ForEach(CEFR.allCases) { level in
-                                Button { store.level = level; FeedbackSound.shared.play(.change) } label: {
-                                    Text(level.rawValue).font(.headline).padding(.horizontal, 20).padding(.vertical, 13)
-                                        .foregroundStyle(store.level == level ? .white : level.color)
-                                        .background(store.level == level ? level.color : .white, in: Capsule())
-                                }.accessibilityLabel("\(level.rawValue), \(level.title)").accessibilityAddTraits(store.level == level ? [.isSelected] : [])
-                            }
-                        }
-                    }.contentMargins(.bottom, 0, for: .scrollContent)
-                    HStack {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("\(store.level.rawValue) · \(store.level.title)").font(.title2.bold())
-                            Text(store.level == .a1 ? "Temelden başlayalım" : "Bu seviyeden bir örnek").font(.subheadline).foregroundStyle(Palette.muted)
-                        }
-                        Spacer()
-                        Image(systemName: "leaf").font(.title).foregroundStyle(accent)
                     }
-                    if store.level == .a1 {
-                        NavigationLink { A1ReviewHub().environmentObject(store) } label: {
-                            Label("A1 · Mini ve seviye tekrarları", systemImage: "checkmark.seal")
-                                .font(.headline).padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                                .foregroundStyle(Palette.review)
-                                .background(Palette.review.opacity(0.12), in: RoundedRectangle(cornerRadius: 20))
-                                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Palette.review.opacity(0.3), lineWidth: 1))
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: 12) {
-                        TextField("Ders ara…", text: $lessonQuery)
-                            .textFieldStyle(.roundedBorder).accessibilityLabel("Ders ara")
-                        Toggle("Tamamladığım dersleri de göster", isOn: $showCompleted)
-                        Text("\(visibleLessons.count) ders").font(.caption).foregroundStyle(Palette.muted)
-                    }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 16)], spacing: 16) {
-                    ForEach(Array(visibleLessons.enumerated()), id: \.element.id) { index, lesson in
-                        let completed = store.progress.completed.contains(lesson.id)
-                        VStack(alignment: .leading, spacing: 8) {
-                        Button { selectedLesson = store.sessionLesson(lesson) } label: {
-                            HStack(spacing: 16) {
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 18).fill(completed ? Palette.green : index == 0 ? accent.opacity(0.13) : Palette.cream).frame(width: 58, height: 58)
-                                    Image(systemName: completed ? "checkmark" : lesson.icon).font(.title2).foregroundStyle(completed ? .white : accent)
-                                }
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(lesson.title).font(.headline).foregroundStyle(Palette.ink)
-                                    Text(lesson.subtitle).font(.subheadline).foregroundStyle(Palette.muted)
-                                    if completed { Label("Tamamlandı", systemImage: "checkmark.seal.fill").font(.subheadline.bold()).foregroundStyle(Palette.green) }
-                                    Text(completed ? "Karışık tekrar · 5–10 dk" : teacherMode ? "Anlatım · cümle kurma · hatırlama" : "\(lesson.practiceSteps.count) küçük adım · 5–10 dk").font(.caption).foregroundStyle(accent)
-                                }
-                                Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").foregroundStyle(accent)
-                            }.padding(18).background(completed ? Palette.completed : .white, in: RoundedRectangle(cornerRadius: 24))
-                                .overlay(RoundedRectangle(cornerRadius: 24).stroke(completed ? Palette.green.opacity(0.45) : .clear, lineWidth: 1.5))
-                        }.buttonStyle(.plain)
-                        if completed {
-                            Button { challengeLesson = lesson } label: {
-                                Label("Kendini dene", systemImage: "pencil.and.list.clipboard")
-                                    .font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(16)
-                            }.background(Palette.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 18))
-                                .accessibilityLabel("Kendini dene: \(lesson.title)")
-                                .accessibilityHint("Bu dersin ifadelerini yardımsız yaz ve dinleyerek yaz.")
-                        }
-                        }
-                    }
-                    }
-                    if visibleLessons.isEmpty { Text("Bu seçimde ders yok. Aramayı değiştir veya tamamlanan dersleri göster.").foregroundStyle(Palette.muted) }
                     HStack(alignment: .top, spacing: 14) {
                         Image(systemName: "heart.fill").foregroundStyle(accent)
                         Text("Dün çalışmadıysan sorun değil. Bugün kaldığın yerden devam edebilirsin.").font(.subheadline).foregroundStyle(Palette.muted)
@@ -368,6 +391,7 @@ struct HomeView: View {
                     if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                     else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                 }
+                .sheet(item: $nextRecap) { TopicRecapView(unit: $0) }
                 .sheet(isPresented: $aiTeacher) { TutorView(startAsTeacher: true, presented: true).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
         }
     }
@@ -449,6 +473,7 @@ struct ProgressScreen: View {
                     Card {
                         HStack { Sprout(); Spacer(); VStack(alignment: .leading, spacing: 8) { Text("\(store.languageCompleted) ders").font(.title.bold()); Text("tamamladın").foregroundStyle(Palette.muted) }; Spacer() }
                     }
+                    MotivationView()
                     practiceFeedback
                     Text("Çalıştığın beceriler").font(.title2.bold())
                     ForEach(ExerciseKind.allCases, id: \.self) { kind in

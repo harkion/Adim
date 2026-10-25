@@ -18,13 +18,14 @@ struct GuidedLessonView: View {
     @State private var feedback: String?
     @State private var passed = false
     @State private var finished = false
+    @State private var growthFrom: Int?
+    @State private var newAwards = 0
     @State private var leave = false
     @State private var help = false
     @State private var hint = false
     @State private var usedHint = false
     @State private var listened = false
     @State private var matchingDone = false
-    @State private var showLessonCards = false
     private var lessonWords: [PictureWord] { LessonCards.words(for: lesson) }
     private var matchingNow: Bool { index == 0 && stage == (lesson.id.contains("-foundation-") ? 0 : 1) && !matchingDone && !lessonWords.isEmpty }
     private var phrase: Phrase { lesson.phrases[index] }
@@ -36,20 +37,14 @@ struct GuidedLessonView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     if finished {
-                        CompletionCelebration()
+                        Label("Ders tamamlandı", systemImage: "checkmark.seal.fill").font(.title2.bold()).foregroundStyle(color)
+                        if let growthFrom { CompletionGrowthView(previousStage: growthFrom, stage: store.orchidStage, newAwards: newAwards) }
                         Text("Birlikte başardık!").font(.largeTitle.bold())
-                        Text("Bu derste anlamı öğrendin, cümle kurdun ve hafızandan yazdın. Konuşma pratiğine alıştırma modunda devam edebilirsin.").foregroundStyle(Palette.muted)
+                        Text("Bu derste anlam, cümle kurma ve yazma çalıştın. Konuşma pratiğine alıştırma modunda devam edebilirsin.").foregroundStyle(Palette.muted)
                         Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
                     } else {
-                        HStack(spacing: 16) { Mascot(); VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
-                        LessonCastIntro(lesson: lesson)
+                        HStack(spacing: 16) { VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
                         ProgressView(value: Double(index * 3 + stage + (matchingDone ? 1 : 0)), total: Double(lesson.phrases.count * 3 + (lessonWords.isEmpty ? 0 : 1)))
-                        if LessonCards.topic(for: lesson) != nil {
-                            Button { speech.stop(); showLessonCards = true } label: {
-                                Label("Kartlarla konuyu pekiştir", systemImage: "rectangle.on.rectangle")
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }.padding(16).background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
-                        }
                         if matchingNow {
                             LessonMatchingStep(words: lessonWords, language: lesson.language) { matchingDone = true }
                         } else if stage == 0 { teach }
@@ -57,29 +52,27 @@ struct GuidedLessonView: View {
                         else { recall }
                         if let feedback { Text(feedback).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 18)) }
                         if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
-                        if stage > 0 && !matchingNow {
-                            Button(passed ? "Devam edelim" : "Birlikte kontrol edelim") {
-                                submitAnswer()
-                            }.buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        }
                     }
                 }.padding(24).learningWidth()
                     .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: stage)
+            }.safeAreaInset(edge: .bottom) {
+                if !finished && stage > 0 && !matchingNow {
+                    Button(passed ? "Devam edelim" : "Birlikte kontrol edelim", action: submitAnswer)
+                        .buttonStyle(PrimaryButton()).disabled(stage == 1 ? selected.isEmpty : draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .padding(.horizontal, 24).padding(.vertical, 12).learningWidth().background(Palette.cream)
+                }
             }.frame(maxWidth: .infinity).background(Palette.cream).tint(color).environment(\.lessonColor, color)
                 .navigationTitle(lesson.title).navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(Palette.cream, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { Button("Kapat") { if finished { dismiss() } else { leave = true } } }
-                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button("Filiz’e sor") { speech.stop(); help = true } } }
+                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button("Filiz’e sor") { speech.stop(); usedHint = true; help = true } } }
                 }
                 .alert("Derse ara verelim mi?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }; Button("Devam et", role: .cancel) {}
                 } message: { Text("Çalışılan beceriler saklanır. Bu ders yeniden açıldığında baştan başlar.") }
                 .sheet(isPresented: $help) { TutorView(context: phrase, contextLanguage: lesson.language, contextLevel: lesson.level) }
-                .sheet(isPresented: $showLessonCards) {
-                    FlashcardsView(lessonLevel: lesson.level, lessonLanguage: lesson.language, presented: true, lessonTopic: LessonCards.topic(for: lesson), lessonCardIDs: LessonCards.deckIDs(for: lesson))
-                }
                 .onDisappear { speech.stop() }
                 .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
         }
@@ -87,17 +80,16 @@ struct GuidedLessonView: View {
     private var teach: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Bugün bu ifadeyi günlük hayatına bağlayalım.").font(.title3.bold())
-            MemoryPicture(phrase: phrase)
             Card { VStack(alignment: .leading, spacing: 16) {
                 Text(phrase.target).font(.title.bold())
                 Text(phrase.turkish).font(.title3)
                 Text(phrase.tip).foregroundStyle(Palette.muted)
-                Button { speech.speakGuidance(phrase.tip, phrase: phrase, language: lesson.language) } label: { Label("Türkçe açıklamayı dinle", systemImage: "speaker.wave.2") }
+                Button { listened = false; speech.speakGuidance(phrase.tip, phrase: phrase, language: lesson.language) } label: { Label("Türkçe açıklamayı dinle", systemImage: "speaker.wave.2") }
                 Button { speech.speak(phrase.target, language: lesson.language); listened = true } label: { Label("İfadeyi dinle", systemImage: "headphones") }.padding(.vertical, 8)
             } }
             Button("Anladım, birlikte kuralım") {
                 store.markSkill(lesson: lesson, phrase: phrase, kind: .reading)
-                if listened { store.markSkill(lesson: lesson, phrase: phrase, kind: .listening) }
+                if listened && speech.playbackCompleted { store.markSkill(lesson: lesson, phrase: phrase, kind: .listening) }
                 advance()
             }.buttonStyle(PrimaryButton())
         }
@@ -157,7 +149,7 @@ struct GuidedLessonView: View {
             Text("\(lesson.language.title) yaz: \(phrase.turkish)").font(.title3)
             TextField("Hatırladığın kadarıyla…", text: $draft).lineLimit(2...6).padding(18).background(.white, in: RoundedRectangle(cornerRadius: 18)).autocorrectionDisabled().disabled(passed).submitLabel(.done).onSubmit(submitAnswer)
             Button(hint ? "İpucunu gizle" : "Resimli bir ipucu") { hint.toggle(); if hint { usedHint = true } }.padding(.vertical, 8)
-            if hint { MemoryPicture(phrase: phrase); Text(phrase.target).font(.headline) }
+            if hint { Text(phrase.target).font(.headline) }
         }
     }
     private func droppedID(_ items: [String]) -> Int? {
@@ -194,7 +186,14 @@ struct GuidedLessonView: View {
         speech.stop(); feedback = nil; passed = false; draft = ""; selected = []; hint = false; usedHint = false
         if stage < 2 { stage += 1 }
         else if index + 1 < lesson.phrases.count { index += 1; stage = 0; listened = false }
-        else { store.complete(lesson); finished = true }
+        else {
+            let previousStage = store.orchidStage, count = store.motivation.awards.count
+            let wasToday = store.practicedToday
+            store.complete(lesson)
+            growthFrom = wasToday ? nil : previousStage
+            newAwards = store.motivation.awards.count - count
+            finished = true
+        }
         wordOrder = PracticeOrder.next(Array(words.indices), avoiding: Array(words.indices))
     }
 }

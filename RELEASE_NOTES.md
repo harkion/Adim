@@ -1,3 +1,13 @@
+# 0.2.0 (2) — 2026-10-24 — Ders yolu ve orkide
+
+- Ana ekran derslerle başlar: dil/seviye, günlük hedef, seri ve belirgin Devam et düğmesi.
+- Dersler konu başlıklarında; konu sonunda altı soruluk tekrar. Beş yardımsız ilk yanıt sonraki konuyu açar. Önceden tamamlanan dersler ve başlanmış konular korunur.
+- Ders ve tamamlama ekranları sadeleştirildi. Yardım düğmeleri görünür; ana eylem güvenli alanda. Filiz ve arkadaşları Öğretmenim bölümünde.
+- Dinleme için normal/yavaş ses, açık metin yardımı ve dinleyemeyenler için farklı beceriyle tamamlama seçeneği. Yardımlı yanıtlar ve alternatif etkinlikler ayrı değerlendirilir.
+- Çalışma günleriyle kalıcı büyüyen orkide, son yedi gün görünümü ve kayıtlara dayanan küçük başarılar.
+- Ayarlar düzenlendi; gerçek uygulama sürümü, derleme numarası ve kısa Yenilikler bölümü eklendi.
+- Bu güncelleme kursun CEFR bakımından tamamlandığı veya konuşma tanımanın gerçek cihazda doğrulandığı anlamına gelmez. Ayrıntılı doğrulama kapsamı: Audits/REDESIGN_VERIFICATION.md.
+
 # 2026-10-23 — Optional recall challenges and actionable guidance
 
 - Completed lessons offer “Kendini dene”: untimed writing from the Turkish prompt and listening-to-writing using existing lesson phrases.

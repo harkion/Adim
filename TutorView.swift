@@ -245,7 +245,12 @@ struct TutorView: View {
                 .padding(.bottom, bottomNavigationClearance)
             }.onPreferenceChange(TutorComposerHeightKey.self) { composerHeight = $0 }
                 .background(Palette.cream).navigationTitle("Öğretmenim").navigationBarTitleDisplayMode(.inline)
-                .toolbar { if context != nil || presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } } }
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        NavigationLink { StoryCastView() } label: { Label("Filiz ve arkadaşları", systemImage: "person.2") }
+                    }
+                    if context != nil || presented { ToolbarItem(placement: .topBarTrailing) { Button("Kapat") { dismiss() } } }
+                }
                 .onAppear {
                     onScrollFocusChange(scrollFocus)
                     if startAsTeacher { teacherMode = true }
@@ -344,10 +349,13 @@ struct SettingsView: View {
                     Text("Açtığında gönderdiğin mesajlar ve çalıştığın ifade, uygulamanın sunucusuna ve Groq’a gönderilir. Mikrofon kayıtları bu sunucuya gönderilmez. Kişisel veya hassas bilgilerini yazma. Kapatınca hazır Türkçe açıklamalar kullanılabilir.").font(.footnote)
                 } header: { Text("İsteğe bağlı yapay zekâ") }
                 StudyReminderSettings()
-                Section("Ses ve hareket") {
+                Section("Görünüm ve erişilebilirlik") {
+                    Toggle("Geçiş animasyonları", isOn: $animations)
+                    Text("Cihazın Hareketi Azalt ayarına uyulur. Yazı boyutunu cihazın erişilebilirlik ayarlarından değiştirebilirsin.").font(.footnote)
+                }
+                Section("Ses ve konuşma") {
                     Toggle("Küçük başarı sesleri", isOn: $sounds)
-                    Toggle("Filiz ve geçiş animasyonları", isOn: $animations)
-                    Text("Telefonun Hareketi Azalt ayarına da uyulur. Başarı sesleri sessiz modda çalmaz.").font(.footnote)
+                    Text("Başarı sesleri sessiz modda çalmaz.").font(.footnote)
                     Text("Filiz sakin bir kadın sesiyle konuşur. Her dildeki mevcut kadın sesleri arasından en yüksek kaliteli olanı seçilir.").font(.footnote)
                     Picker("Türkçe rehber sesi", selection: $turkishVoice) {
                         Text("Otomatik kadın sesi").tag("")
@@ -420,9 +428,21 @@ struct SettingsView: View {
                     }
                 }
                 Section("Adım hakkında") {
+                    LabeledContent("Sürüm", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
+                    LabeledContent("Derleme", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
+                    NavigationLink("Yenilikler") {
+                        List {
+                            Text("Derslere daha hızlı ulaş: ana ekranda belirgin Devam et düğmesi.")
+                            Text("Daha sade ders ekranları, görünür yardım düğmeleri ve kısa tamamlama ekranı.")
+                            Text("Konulara ayrılmış dersler ve sonraki konuya hazırlayan kısa konu tekrarları.")
+                            Text("Çalıştığın günlerle büyüyen orkide, haftalık etkinlik görünümü ve küçük başarılar.")
+                            Text("Dinleme etkinliklerinde normal ve yavaş ses, metin yardımı ve okuma seçeneği.")
+                        }.scrollContentBackground(.hidden).background(Palette.cream)
+                            .navigationTitle("Yenilikler").navigationBarTitleDisplayMode(.inline)
+                    }
                     NavigationLink("Ders ve kart görsellerinin kaynakları") { CardCreditsView() }
                     Text("Küçük adımlar. Yeni dünyalar.").font(.headline)
-                    Text("İlk sürüm · Hollandaca ve İngilizce. A1–C2 için örnek içerik; tam kurs veya resmî seviye belgesi değildir.").font(.footnote)
+                    Text("Hollandaca ve İngilizce. A1–C2 için örnek içerik; tam kurs veya resmî seviye belgesi değildir.").font(.footnote)
                 }
             }.scrollContentBackground(.hidden).learningWidth().background(Palette.cream)
                 .navigationTitle("Ayarlar").navigationBarTitleDisplayMode(.inline)
