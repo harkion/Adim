@@ -12,7 +12,7 @@ Image credits are available inside Kartlar and in `Artwork/FLASHCARD_ASSET_NOTES
 
 ## Open and run
 
-1. Open `Adim.xcodeproj` in Xcode (iOS 17 or later).
+1. Open `Adim.xcodeproj` **inside this Git repository, beside README.md**, in Xcode (iOS 17 or later). A second project exists one directory above on this workstation and reads the same sources; both must include new Swift files in their app target. The outer project is outside this Git repository. Its 0.2.0 source-membership/version fix is retained in `docs/outer-project-redesign.patch` (already applied locally; from the parent folder, `git apply --check Adim/docs/outer-project-redesign.patch` checks applicability before applying to another unchanged copy).
 2. Select the **Adim** scheme and an iPhone simulator, then Run.
 3. For a physical iPhone, select your Apple development team under **Signing & Capabilities**. Change `com.adim.language` if a unique bundle identifier is required, then select the connected phone and Run.
 4. Choose Hollandaca or İngilizce on the Turkish welcome screen. No AI setup is needed for the lessons.
@@ -81,8 +81,14 @@ Run the dependency-free Swift checks from this folder (use an appropriate writab
 mkdir -p /tmp/adim-checks
 swiftc -module-cache-path /tmp/adim-checks/cache Models.swift OfflineTeacher.swift Tests/ChallengeChecks.swift Tests/CoreTests.swift -o /tmp/adim-checks/core-tests
 /tmp/adim-checks/core-tests curriculum.json
-swiftc -module-cache-path /tmp/adim-checks/cache Models.swift Store.swift StreakSnapshot.swift Tests/ChallengeStoreTests.swift -o /tmp/adim-checks/store-tests
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Store.swift StreakSnapshot.swift Tests/ChallengeStoreTests.swift -o /tmp/adim-checks/store-tests
 /tmp/adim-checks/store-tests
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Tests/ProgressionTests.swift -o /tmp/adim-checks/progression-tests
+/tmp/adim-checks/progression-tests curriculum.json
+swiftc -module-cache-path /tmp/adim-checks/cache Models.swift LearningPath.swift Store.swift StreakSnapshot.swift Tests/RedesignStoreTests.swift -o /tmp/adim-checks/redesign-store-tests
+/tmp/adim-checks/redesign-store-tests
+swiftc -module-cache-path /tmp/adim-checks/cache StreakSnapshot.swift Tests/StreakTests.swift -o /tmp/adim-checks/streak-tests
+/tmp/adim-checks/streak-tests
 ```
 
 Command-line Simulator access was restricted, but testing through Xcode and the visible Simulator became available. A full guided lesson, completion, persistence and reordered recommendations were checked this way. See RELEASE_NOTES.md for coverage. Voice quality and actual microphone recognition still need a physical iPhone; a live Groq/Render connection remains untested.
@@ -127,3 +133,5 @@ All 250 A1 cards link to lessons in both languages. Expanded lesson matching cov
 Gelişimim uses new on-device practice outcomes to suggest what to revisit. It keeps Dutch and English separate and distinguishes word recognition from phrase skills. At least three mistakes in the latest five separate sessions trigger practice advice; three consecutive independent first-attempt successes mark an item as stronger. Immediate retries do not inflate results, and showing a hint counts as assistance even if it is later hidden.
 
 History is stored separately from existing progress, with at most 20 outcomes per item. No raw answers or speech transcripts are stored by this feature. Feedback is deterministic and works offline; it does not call Groq.
+
+Version policy: [docs/VERSIONING.md](docs/VERSIONING.md). Learning-path migration, recap and local-day rules: [docs/LEARNING_PROGRESS.md](docs/LEARNING_PROGRESS.md).

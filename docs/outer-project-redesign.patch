@@ -1,0 +1,103 @@
+--- a/Adim.xcodeproj/project.pbxproj
++++ b/Adim.xcodeproj/project.pbxproj
+@@ -7,6 +7,8 @@
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
++		AD1A00000000000000000004 /* LearningPathViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1A00000000000000000003 /* LearningPathViews.swift */; };
++		AD1A00000000000000000002 /* LearningPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1A00000000000000000001 /* LearningPath.swift */; };
+ 		0000000000000000000000C8 /* AdimApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* AdimApp.swift */; };
+ 		0000000000000000000000C9 /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* LessonView.swift */; };
+ 		0000000000000000000000CA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* Models.swift */; };
+@@ -58,6 +60,8 @@
+ /* End PBXCopyFilesBuildPhase section */
+ 
+ /* Begin PBXFileReference section */
++		AD1A00000000000000000003 /* LearningPathViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningPathViews.swift; sourceTree = "<group>"; };
++		AD1A00000000000000000001 /* LearningPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningPath.swift; sourceTree = "<group>"; };
+ 		000000000000000000000006 /* Adim.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Adim.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		000000000000000000000064 /* AdimApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdimApp.swift; sourceTree = "<group>"; };
+ 		000000000000000000000065 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
+@@ -118,6 +122,8 @@
+ 				000000000000000000000065 /* LessonView.swift */,
+ 				000000000000000000000066 /* Models.swift */,
+ 				000000000000000000000067 /* SpeechService.swift */,
++				AD1A00000000000000000001 /* LearningPath.swift */,
++				AD1A00000000000000000003 /* LearningPathViews.swift */,
+ 				000000000000000000000068 /* Store.swift */,
+ 				000000000000000000000069 /* TutorView.swift */,
+ 				00000000000000000000012C /* curriculum.json */,
+@@ -269,6 +275,8 @@
+ 				0000000000000000000000C9 /* LessonView.swift in Sources */,
+ 				0000000000000000000000CA /* Models.swift in Sources */,
+ 				0000000000000000000000CB /* SpeechService.swift in Sources */,
++				AD1A00000000000000000002 /* LearningPath.swift in Sources */,
++				AD1A00000000000000000004 /* LearningPathViews.swift in Sources */,
+ 				0000000000000000000000CC /* Store.swift in Sources */,
+ 				0000000000000000000000CD /* TutorView.swift in Sources */,
+ 				0000000000000000000002BC /* Experience.swift in Sources */,
+@@ -393,12 +401,12 @@
+ 				CODE_SIGN_ENTITLEMENTS = Adim/Adim.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 1;
++				CURRENT_PROJECT_VERSION = 2;
+ 				DEBUG_INFORMATION_FORMAT = dwarf;
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = Adim/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+-				MARKETING_VERSION = 0.1.0;
++				MARKETING_VERSION = 0.2.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.adim.language;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+@@ -418,11 +426,11 @@
+ 				CODE_SIGN_ENTITLEMENTS = Adim/Adim.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 1;
++				CURRENT_PROJECT_VERSION = 2;
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = Adim/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+-				MARKETING_VERSION = 0.1.0;
++				MARKETING_VERSION = 0.2.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.adim.language;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+@@ -441,7 +449,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = Adim/AdimWidgets/AdimWidgets.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 1;
++				CURRENT_PROJECT_VERSION = 2;
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = Adim/AdimWidgets/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+@@ -450,7 +458,7 @@
+ 					"@executable_path/Frameworks",
+ 					"@executable_path/../../Frameworks",
+ 				);
+-				MARKETING_VERSION = 0.1.0;
++				MARKETING_VERSION = 0.2.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.adim.language.widgets;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+@@ -470,7 +478,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = Adim/AdimWidgets/AdimWidgets.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 1;
++				CURRENT_PROJECT_VERSION = 2;
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = Adim/AdimWidgets/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+@@ -479,7 +487,7 @@
+ 					"@executable_path/Frameworks",
+ 					"@executable_path/../../Frameworks",
+ 				);
+-				MARKETING_VERSION = 0.1.0;
++				MARKETING_VERSION = 0.2.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.adim.language.widgets;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
