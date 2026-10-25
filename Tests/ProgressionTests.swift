@@ -1,0 +1,50 @@
+import Foundation
+@main struct ProgressionTests {
+    static func main() throws {
+        let bundled = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+        let lessons = A1Foundations.lessons + bundled + A1Expansion.lessons
+        let units = TopicUnit.make(lessons)
+        precondition(units.flatMap(\.lessons).count == lessons.count)
+        precondition(Set(units.flatMap(\.lessons).map(\.id)).count == lessons.count)
+        let nl = units.filter { $0.language == .dutch && $0.level == .a1 }
+        let en = units.filter { $0.language == .english && $0.level == .a1 }
+        precondition((nl + en).allSatisfy { !$0.id.hasPrefix("topic:") }, "Every A1 lesson has an explicit topic")
+        let completed = nl[2].lessons[0].id
+        let progress = ProgressRecord(completed: [completed])
+        var path = TopicProgress.migrating(progress: progress, history: PracticeHistory(), units: units)
+        precondition(path.isOpen(nl[0], among: units))
+        precondition(path.isOpen(nl[2], among: units))
+        precondition(!path.isOpen(nl[3], among: units))
+        precondition(!path.isOpen(en[2], among: units))
+        precondition(path.passed.isEmpty)
+        var round = TopicRecap(unit: nl[0])
+        precondition(round.questions.count == 6)
+        for i in 0..<6 {
+            if i == 0 { round.assisted = true }
+            round.submit(correct: true)
+            round.submit(correct: true) // double tapping must not add a result
+            round.advance()
+        }
+        precondition(round.passed && round.independentCount == 5)
+        path.passed[nl[0].id] = Date()
+        precondition(path.isOpen(nl[1], among: units))
+        var retry = TopicRecap(unit: nl[0])
+        retry.submit(correct: false)
+        retry.submit(correct: true)
+        precondition(retry.independentCount == 0)
+        var failed = TopicRecap(unit: nl[0])
+        for i in 0..<6 {
+            failed.assisted = i < 2
+            failed.submit(correct: true); failed.advance()
+        }
+        precondition(!failed.passed && failed.independentCount == 4)
+        let retrySession = TopicRecap(unit: nl[0], session: failed.session)
+        precondition(retrySession.session == failed.session && retrySession.scores.isEmpty)
+        let empty = TopicProgress.migrating(progress: ProgressRecord(), history: PracticeHistory(), units: units)
+        precondition(empty.grandfathered.isEmpty && empty.isOpen(nl[0], among: units) && !empty.isOpen(nl[1], among: units))
+        let restored = try JSONDecoder().decode(TopicProgress.self, from: JSONEncoder().encode(path))
+        precondition(restored.passed.count == 1 && restored.grandfathered == path.grandfathered)
+        precondition(OrchidStage.forDays(0) == 0 && OrchidStage.forDays(3) == 1 && OrchidStage.forDays(30) == 5)
+        print("Progression checks passed: coverage, migration, isolation, first attempts, hints, threshold and persistence.")
+    }
+}

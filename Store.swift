@@ -6,6 +6,9 @@ import WidgetKit
     @Published var language: LearningLanguage { didSet { defaults.set(language.rawValue, forKey: "language") } }
     @Published private(set) var progress: ProgressRecord
     @Published private(set) var practiceHistory: PracticeHistory
+    @Published private(set) var motivation = MotivationRecord()
+    @Published private(set) var topicProgress = TopicProgress()
+    let topicUnits = TopicUnit.make(Curriculum.lessons)
     @Published var level: CEFR = .a1
     private let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) {
@@ -13,7 +16,55 @@ import WidgetKit
         language = LearningLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .dutch
         progress = defaults.data(forKey: "progress").flatMap { try? JSONDecoder().decode(ProgressRecord.self, from: $0) } ?? ProgressRecord()
         practiceHistory = defaults.data(forKey: "practiceHistory.v1").flatMap { try? JSONDecoder().decode(PracticeHistory.self, from: $0) } ?? PracticeHistory()
+        topicProgress = defaults.data(forKey: "topicProgress.v1").flatMap { try? JSONDecoder().decode(TopicProgress.self, from: $0) }
+            ?? TopicProgress.migrating(progress: progress, history: practiceHistory, units: topicUnits)
+        motivation = defaults.data(forKey: "motivation.v1").flatMap { try? JSONDecoder().decode(MotivationRecord.self, from: $0) } ?? MotivationRecord()
+        updateAwards(date: nil)
+        saveTopics()
         publishStreak()
+    }
+    var currentUnits: [TopicUnit] { topicUnits.filter { $0.language == language && $0.level == level } }
+    var currentUnit: TopicUnit? { currentUnits.first { isOpen($0) && topicProgress.passed[$0.id] == nil } }
+    var nextLesson: Lesson? { currentUnit?.lessons.first { !progress.completed.contains($0.id) } }
+    func isOpen(_ unit: TopicUnit) -> Bool { topicProgress.isOpen(unit, among: topicUnits) }
+    func canOpen(_ lesson: Lesson) -> Bool {
+        progress.completed.contains(lesson.id) || topicUnits.first(where: { $0.lessons.contains { $0.id == lesson.id } }).map(isOpen) == true
+    }
+    func finishRecap(_ recap: TopicRecap, unit: TopicUnit) {
+        guard recap.passed, recap.unitID == unit.id, isOpen(unit), unit.lessons.allSatisfy({ progress.completed.contains($0.id) }) else { return }
+        if topicProgress.passed[unit.id] == nil { topicProgress.passed[unit.id] = Date(); saveTopics(); updateAwards(date: Date()) }
+    }
+    /// The first answer is recorded once; help and non-audio replacements retain their actual evidence type.
+    @discardableResult func submitRecap(_ round: inout TopicRecap, answer: String) -> Bool? {
+        guard !round.submitted, let question = round.question,
+              !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let skill: ExerciseKind = round.substituted ? .writing : question.skill
+        let correct = skill == .writing ? AnswerChecker.accepts(answer, phrase: question.phrase) : answer == question.phrase.turkish
+        round.submit(correct: correct)
+        recordPhrase(lesson: question.lesson, phrase: question.phrase, skill: skill,
+                     correct: correct, independent: !round.assisted, session: round.session)
+        return correct
+    }
+    var orchidStage: Int { OrchidStage.forDays(progress.practiceDays.count) }
+    private func updateAwards(date: Date?) {
+        for course in LearningLanguage.allCases {
+            let count = Curriculum.lessons.filter { $0.language == course && progress.completed.contains($0.id) }.count
+            if count >= 1 { motivation.award(course.rawValue + ":first", date: date) }
+            if count >= 10 { motivation.award(course.rawValue + ":ten", date: date) }
+            let passes = topicUnits.filter { $0.language == course }.compactMap { topicProgress.passed[$0.id] }
+            if let first = passes.min() { motivation.award(course.rawValue + ":recap", date: first) }
+        }
+        let calendar = Calendar.current
+        let hadThreeDays = progress.practiceDays.contains { key in
+            let parts = key.split(separator: "-").compactMap { Int($0) }
+            guard parts.count == 3, let day = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return false }
+            return StreakSnapshot(days: progress.practiceDays).count(on: day) >= 3
+        }
+        if hadThreeDays { motivation.award("shared:three-days", date: date) }
+        if let data = try? JSONEncoder().encode(motivation) { defaults.set(data, forKey: "motivation.v1") }
+    }
+    private func saveTopics() {
+        if let data = try? JSONEncoder().encode(topicProgress) { defaults.set(data, forKey: "topicProgress.v1") }
     }
     @Published private var ordering: [String] = []
     var lessons: [Lesson] {
@@ -83,6 +134,7 @@ import WidgetKit
         ordering = PracticeOrder.next(lessons.map(\.id), avoiding: lessons.map(\.id))
         progress.completed.insert(lesson.id)
         progress.practiceDays.insert(dayKey(Date()))
+        updateAwards(date: Date())
         save()
         publishStreak()
     }
