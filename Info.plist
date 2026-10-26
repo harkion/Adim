@@ -46,5 +46,16 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.adim.language</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>adim</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

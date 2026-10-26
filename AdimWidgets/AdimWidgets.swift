@@ -59,22 +59,27 @@ struct StreakWidgetView: View {
             default:
                 HStack(spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Label("adım", systemImage: "leaf.fill").font(.headline).foregroundStyle(green).widgetAccentable()
+                        HStack {
+                            Text("adım").font(.headline).foregroundStyle(green)
+                            if family == .systemSmall { OrchidDrawing(phase: GardenProgress(totalDays: entry.snapshot.days.count).phase).frame(width: 30, height: 36) }
+                        }.widgetAccentable()
                         Text("\(entry.count)").font(.system(size: 44, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                         Text("günlük seri").font(.subheadline.weight(.semibold))
+                        Text("\(entry.snapshot.days.count) çalışma günü").font(.caption).foregroundStyle(secondaryInk)
                         Text(entry.done ? "Bugünkü adım tamam ✓" : "Bir dersle devam et").font(.caption.weight(.medium)).foregroundStyle(secondaryInk)
                     }
                     if family == .systemMedium {
                         Spacer(minLength: 0)
                         VStack(spacing: 10) {
-                            Image(systemName: entry.done ? "checkmark.seal.fill" : "sun.max.fill").font(.largeTitle).foregroundStyle(green)
-                            Text(entry.done ? "Yarın görüşürüz!" : "Küçük adımlar,\nyeni dünyalar.").font(.subheadline.weight(.medium)).foregroundStyle(secondaryInk).multilineTextAlignment(.center)
+                            OrchidDrawing(phase: GardenProgress(totalDays: entry.snapshot.days.count).phase).frame(width: 90, height: 108).widgetAccentable()
+                            Text(GardenProgress(totalDays: entry.snapshot.days.count).phase.title).font(.subheadline.weight(.medium)).foregroundStyle(secondaryInk).multilineTextAlignment(.center)
                         }
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).foregroundStyle(ink)
             }
         }
         .containerBackground(for: .widget) { background }
+        .widgetURL(URL(string: "adim://garden"))
     }
 }
 @main struct AdimStreakWidget: Widget {

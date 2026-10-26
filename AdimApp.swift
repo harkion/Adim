@@ -73,6 +73,8 @@ struct RootView: View {
                     Text("Ben Filiz. Birlikte öğrenelim.").font(.title3)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity).background(Palette.cream).transition(.opacity)
             }
+        }.onOpenURL { url in
+            if url.scheme == "adim", url.host == "garden" { selectedTab = .progress }
         }.task {
             guard opening else { return }
             if animations && !reduceMotion { try? await Task.sleep(for: .milliseconds(1100)) }
@@ -264,7 +266,7 @@ struct HomeView: View {
                         } label: { HStack { Text(store.language.flag); Text(store.language.title); Image(systemName: "chevron.down").font(.caption) }.font(.subheadline.bold()).padding(12).background(.white, in: Capsule()) }
                     }
                     HStack(spacing: 12) {
-                        OrchidView(stage: store.orchidStage).frame(width: 40, height: 48)
+                        OrchidDrawing(phase: store.gardenProgress.phase).frame(width: 40, height: 48)
                         Label("\(store.streak) günlük seri", systemImage: "flame.fill").foregroundStyle(accent)
                         Spacer()
                         Text(store.practicedToday ? "Bugünkü adım tamam ✓" : "Bugünkü hedef: 1 ders").foregroundStyle(Palette.muted)

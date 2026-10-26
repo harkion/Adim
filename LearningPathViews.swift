@@ -145,83 +145,36 @@ struct TopicRecapView: View {
     private func reset() { answer = ""; correct = false; heard = false; speech.stop() }
 }
 
-/// Original orchid drawing; only healthy stages, with no dependency on image assets.
+/// Compatibility wrapper for existing completion transitions.
 struct OrchidView: View {
     let stage: Int
-    var body: some View {
-        GeometryReader { geometry in
-            let scale = min(geometry.size.width / 200, geometry.size.height / 240)
-            ZStack {
-                Ellipse().fill(Palette.green.opacity(0.08)).frame(width: 130, height: 18).offset(y: 105)
-                if stage >= 2 {
-                    Path { path in
-                        path.move(to: CGPoint(x: 100, y: 190))
-                        path.addCurve(to: CGPoint(x: 157, y: 40), control1: CGPoint(x: 78, y: 96), control2: CGPoint(x: 104, y: 15))
-                    }.stroke(Palette.green, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-                }
-                ForEach(0..<(stage == 0 ? 2 : 4), id: \.self) { n in
-                    Ellipse().fill(n % 2 == 0 ? Palette.green : Color(red: 0.40, green: 0.57, blue: 0.35))
-                        .frame(width: 29, height: n < 2 ? 78 : 62)
-                        .rotationEffect(.degrees(n % 2 == 0 ? -55 : 55))
-                        .offset(x: n % 2 == 0 ? -23 : 23, y: n < 2 ? 48 : 65)
-                }
-                if stage >= 3 {
-                    ForEach(0..<3, id: \.self) { n in
-                        if stage == 5 || (stage == 4 && n == 0) {
-                            OrchidBlossom().frame(width: 57, height: 57).transition(.scale(scale: 0.2).combined(with: .opacity)).position(x: [111.0, 145, 158][n], y: [48.0, 35, 64][n])
-                        } else {
-                            Ellipse().fill(Color(red: 0.69, green: 0.58, blue: 0.72)).frame(width: 14, height: 20)
-                                .rotationEffect(.degrees(25)).position(x: [111.0, 145, 158][n], y: [48.0, 35, 64][n])
-                        }
-                    }
-                }
-                Path { p in
-                    p.move(to: CGPoint(x: 64, y: 185)); p.addLine(to: CGPoint(x: 136, y: 185))
-                    p.addLine(to: CGPoint(x: 127, y: 222)); p.addQuadCurve(to: CGPoint(x: 73, y: 222), control: CGPoint(x: 100, y: 233)); p.closeSubpath()
-                }.fill(Color(red: 0.84, green: 0.72, blue: 0.68))
-                Capsule().fill(Color(red: 0.89, green: 0.79, blue: 0.74)).frame(width: 82, height: 13).offset(y: 68)
-            }.frame(width: 200, height: 240).scaleEffect(scale, anchor: .topLeading)
-                .frame(width: 200 * scale, height: 240 * scale, alignment: .topLeading)
-                .frame(width: geometry.size.width, height: geometry.size.height, alignment: .top)
-        }.accessibilityElement(children: .ignore).accessibilityLabel("Orkiden: \(OrchidStage.titles[stage])")
-    }
-}
-private struct OrchidBlossom: View {
-    var body: some View {
-        ZStack {
-            ForEach(0..<5) { petal in
-                Ellipse().fill(petal % 2 == 0 ? Color(red: 0.86, green: 0.72, blue: 0.88) : Color(red: 0.95, green: 0.86, blue: 0.94))
-                    .frame(width: 23, height: 34).offset(y: -11).rotationEffect(.degrees(Double(petal) * 72))
-            }
-            Ellipse().fill(Color(red: 0.65, green: 0.36, blue: 0.61)).frame(width: 14, height: 18).offset(y: 6)
-            Circle().fill(Color(red: 0.95, green: 0.79, blue: 0.41)).frame(width: 8, height: 8)
-        }
-    }
+    var body: some View { OrchidDrawing(phase: GardenPhase(rawValue: min(6, max(1, stage + 1))) ?? .sprout) }
 }
 
 struct CompletionGrowthView: View {
     let previousStage: Int
     let stage: Int
     let newAwards: Int
-    @State private var displayedStage: Int
+    @State private var growth: CGFloat = 0.15
+    @EnvironmentObject private var store: LearningStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("animationsEnabled") private var animations = true
     init(previousStage: Int, stage: Int, newAwards: Int) {
         self.previousStage = previousStage; self.stage = stage; self.newAwards = newAwards
-        _displayedStage = State(initialValue: previousStage)
     }
     var body: some View {
         HStack(spacing: 16) {
-            OrchidView(stage: displayedStage).frame(width: 90, height: 108)
+            OrchidDrawing(phase: store.gardenProgress.phase, growth: growth, previousPhase: GardenPhase(rawValue: previousStage + 1)).frame(width: 90, height: 108)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Bugün de çiçeğine emek verdin.").font(.headline)
-                if stage > previousStage { Text(OrchidStage.titles[stage]).foregroundStyle(Palette.muted) }
+                Text(store.gardenProgress.phase.title).foregroundStyle(Palette.muted)
+                if store.gardenProgress.cycleDay == 30 { Text("Orkiden bahçene katıldı.").font(.subheadline) }
                 if newAwards > 0 { Text("\(newAwards) yeni başarı · Gelişimim’de görebilirsin.").font(.subheadline) }
             }
         }.task {
-            if animations && !reduceMotion && stage > previousStage {
-                withAnimation(.easeInOut(duration: 0.8)) { displayedStage = stage }
-            } else { displayedStage = stage }
+            if animations && !reduceMotion && stage != previousStage {
+                withAnimation(.easeInOut(duration: 0.8)) { growth = 1 }
+            } else { growth = 1 }
         }
     }
 }
@@ -233,13 +186,14 @@ struct MotivationView: View {
         VStack(alignment: .leading, spacing: 16) {
             Card {
                 VStack(alignment: .leading, spacing: 12) {
-                    OrchidView(stage: store.orchidStage).frame(height: 240)
-                    Text(OrchidStage.titles[store.orchidStage]).font(.title2.bold())
+                    OrchidDrawing(phase: store.gardenProgress.phase).frame(height: 210)
+                    Text(store.gardenProgress.phase.title).font(.title2.bold())
                     Text("\(store.progress.practiceDays.count) çalışma günü · \(store.streak) günlük seri")
                     Text("Orkiden İngilizce ve Hollandaca çalışmalarınla birlikte büyür. Ara verdiğinde büyümesi kaybolmaz.").font(.subheadline).foregroundStyle(Palette.muted)
-                    if store.orchidStage < 5 { Text("Sıradaki aşama: toplam \(OrchidStage.days[store.orchidStage + 1]) çalışma günü.").font(.subheadline) }
+                    Text("\(store.gardenProgress.plantNumber). orkide · sıradaki aşama: toplam \(store.gardenProgress.nextMilestone) çalışma günü.").font(.subheadline)
                 }
             }
+            GardenCollectionView()
             Text("Son 7 gün").font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 75))], spacing: 12) {
                 ForEach(0..<7) { offset in
@@ -272,6 +226,52 @@ struct MotivationView: View {
                         else { Text("Kazanıldı · önceki çalışmalarından").font(.caption) }
                     } else { Text("Henüz kazanılmadı").font(.caption).foregroundStyle(Palette.muted) }
                 }
+            }
+        }
+    }
+}
+
+struct GardenCollectionView: View {
+    @EnvironmentObject private var store: LearningStore
+    private var awards: [GardenAward] { store.garden.collection.values.sorted { $0.id.localizedStandardCompare($1.id) == .orderedAscending } }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Çiçek bahçen").font(.title2.bold())
+            if awards.isEmpty { Text("İlk orkiden 30 çalışma gününde bahçene katılacak. Kazandığın çiçekler hep seninle kalır.").foregroundStyle(Palette.muted) }
+            else {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150))], spacing: 16) {
+                    ForEach(awards) { award in
+                        Card {
+                            VStack(spacing: 8) {
+                                if let flower = award.flower { SpecialFlowerDrawing(flower: flower).frame(height: 130) }
+                                else { OrchidDrawing(phase: .full).frame(height: 130) }
+                                Text(award.flower?.title ?? "Orkide").font(.headline)
+                                if let date = award.date { Text(date, format: .dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))).font(.caption) }
+                                else { Text("Önceki çalışmalarından").font(.caption) }
+                            }.frame(maxWidth: .infinity)
+                        }
+                    }
+                }
+            }
+            Text("İstersen küçük bir hedef seç").font(.headline)
+            if store.garden.challengesEnabledAt == nil {
+                Text("Haftada 3, ayda 12 farklı gün çalışarak özel çiçekler kazanabilirsin. Katıldıktan sonraki tamamlanan dersler sayılır. Kaçırdığın çiçekler ileride yeniden gelir.").font(.subheadline)
+                Button("Çiçek hedeflerine katıl") { store.enableFlowerChallenges() }.buttonStyle(SecondaryButton())
+            } else {
+                ForEach([GardenPeriod.week, .month], id: \.rawValue) { period in
+                    let status = store.garden.challenge(period, on: Date())
+                    Card {
+                        HStack(spacing: 16) {
+                            SpecialFlowerDrawing(flower: status.flower).frame(width: 65, height: 90)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(period == .week ? "Bu hafta · \(status.flower.title)" : "Bu ay · \(status.flower.title)").font(.headline)
+                                Text(status.earned ? "Çiçeğin bahçene katıldı ✓" : "\(min(status.days, status.required)) / \(status.required) farklı çalışma günü")
+                                Text("Son gün: \(status.end.addingTimeInterval(-1).formatted(.dateTime.day().month(.abbreviated).locale(Locale(identifier: "tr_TR"))))").font(.caption)
+                            }
+                        }
+                    }
+                }
+                Text("Aynı gün tekrar çalışmak hedefe fazladan gün eklemez. Yeni dönemde hedef yenilenir; kazanılan çiçekler kalır.").font(.footnote).foregroundStyle(Palette.muted)
             }
         }
     }
