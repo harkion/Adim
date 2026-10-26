@@ -8,8 +8,10 @@ struct SentenceAssemblyExercise: View {
     let onContinue: () -> Void
     @StateObject private var speech = SpeechService()
     @Environment(\.scenePhase) private var scenePhase
-    @State private var feedback: String?
-    @State private var passed = false
+    private var passed: Bool { round.lastCorrect == true }
+    private var feedback: String? {
+        round.lastCorrect.map { $0 ? "Cümleyi doğru kurdun." : "Birlikte bakalım. Kelimelerin sırasını değiştirip yeniden deneyebilirsin." }
+    }
     private var canCheck: Bool { !round.selected.isEmpty && (round.assisted || speech.playbackCompleted) }
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -28,7 +30,7 @@ struct SentenceAssemblyExercise: View {
                     ForEach(round.selected, id: \.self) { id in
                         let word = round.tokens[id].text
                         VStack(spacing: 6) {
-                            Button(word) { round.remove(id); feedback = nil }.buttonStyle(SecondaryButton())
+                            Button(word) { round.remove(id); round.clearFeedback() }.buttonStyle(SecondaryButton())
                                 .accessibilityLabel("\(word), cümleden çıkar")
                                 .draggable(round.session + ":" + String(id))
                                 .dropDestination(for: String.self) { items, _ in drop(items, before: id) }
@@ -47,7 +49,7 @@ struct SentenceAssemblyExercise: View {
             Text("Kelimeler").font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
                 ForEach(round.bank, id: \.self) { id in
-                    Button(round.tokens[id].text) { round.place(id); feedback = nil }
+                    Button(round.tokens[id].text) { round.place(id); round.clearFeedback() }
                         .buttonStyle(SecondaryButton()).disabled(round.selected.contains(id) || passed)
                         .draggable(round.session + ":" + String(id))
                         .accessibilityHint("Cümlenin sonuna ekler.")
@@ -79,35 +81,28 @@ struct SentenceAssemblyExercise: View {
     private func check() {
         guard !passed, let result = round.submit(audioCompleted: speech.playbackCompleted) else { return }
         onResult(result)
-        passed = result.correct
-        feedback = result.correct ? "Cümleyi doğru kurdun." : "Birlikte bakalım. Kelimelerin sırasını değiştirip yeniden deneyebilirsin."
         if !result.correct { round.revealTranscript() }
     }
 }
 
 struct ListeningConstructionPractice: View {
-    let lesson: Lesson
+    @ObservedObject var session: ListeningConstructionSession
+    private var lesson: Lesson { session.lesson }
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
-    @State private var index = 0
-    @State private var round: SentenceAssembly
-    init(lesson: Lesson) {
-        self.lesson = lesson
-        _round = State(initialValue: SentenceAssembly(phrase: lesson.phrases[0]))
-    }
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(lesson.title).font(.headline)
-                    if index < lesson.phrases.count {
-                        Text("\(index + 1) / \(lesson.phrases.count)").foregroundStyle(Palette.muted)
-                        SentenceAssemblyExercise(round: $round, language: lesson.language, onResult: { result in
-                            if result.firstAttempt { store.recordReconstruction(lesson: lesson, phrase: round.phrase, result: result, session: round.session) }
+                    if session.index < lesson.phrases.count {
+                        Text("\(session.index + 1) / \(lesson.phrases.count)").foregroundStyle(Palette.muted)
+                        SentenceAssemblyExercise(round: $session.round, language: lesson.language, onResult: { result in
+                            if result.firstAttempt { store.recordReconstruction(lesson: lesson, phrase: session.round.phrase, result: result, session: session.round.session) }
                         }, onContinue: {
-                            index += 1
-                            if index < lesson.phrases.count { round = SentenceAssembly(phrase: lesson.phrases[index], session: round.session) }
-                        }).id(index)
+                            session.index += 1
+                            if session.index < lesson.phrases.count { session.round = SentenceAssembly(phrase: lesson.phrases[session.index], session: session.round.session) }
+                        }).id(session.index)
                     } else {
                         Label("Cümle kurma çalışman tamamlandı.", systemImage: "checkmark.circle.fill").font(.title2)
                         Text("Bu çalışma kelime bankasıyla cümle kurma olarak kaydedildi. Ders tamamlanma durumun değişmedi.")
@@ -117,5 +112,17 @@ struct ListeningConstructionPractice: View {
             }.background(Palette.cream).navigationTitle("Dinle ve kur").navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Kapat") { dismiss() } } }
         }
+    }
+}
+
+/// The presenting topic owns this session, so history-driven modal updates cannot reset answers.
+@MainActor final class ListeningConstructionSession: ObservableObject, Identifiable {
+    let id = UUID()
+    let lesson: Lesson
+    @Published var index = 0
+    @Published var round: SentenceAssembly
+    init(lesson: Lesson) {
+        self.lesson = lesson
+        round = SentenceAssembly(phrase: lesson.phrases[0])
     }
 }

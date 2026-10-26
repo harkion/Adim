@@ -12,6 +12,8 @@ struct SentenceAssembly: Codable {
     private(set) var assisted = false
     private(set) var readingAlternative = false
     private(set) var attempts = 0
+    private(set) var lastCorrect: Bool?
+    mutating func clearFeedback() { lastCorrect = nil }
     init(phrase: Phrase, session: String = UUID().uuidString) {
         self.phrase = phrase; self.session = session
         tokens = phrase.target.split(whereSeparator: \.isWhitespace).enumerated().map { Token(id: $0.offset, text: String($0.element)) }
@@ -43,6 +45,7 @@ struct SentenceAssembly: Codable {
         guard !selected.isEmpty, audioCompleted || assisted || readingAlternative else { return nil }
         let first = attempts == 0
         attempts += 1
+        lastCorrect = isCorrect
         return Result(correct: isCorrect, independent: first && !assisted, firstAttempt: first,
                       evidence: readingAlternative || assisted ? .readingWordBank : .listeningWordBank)
     }

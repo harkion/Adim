@@ -20,3 +20,8 @@
 - Canonical project contains both new files. Outer project's additions are preserved separately in `docs/outer-project-sentence-assembly.patch`; apply from the outer directory after the redesign repair. Reverse-apply check passed against the current outer project.
 
 Outer project app/widget build also passed on 25 October after the sentence source additions.
+
+## Follow-up runtime regression
+Simulator interaction reproduced a reset on submitting an answer: publishing history recreated the presented exercise. Isolating the history callback confirmed the trigger. The presenting topic now owns an observable practice session; selection, position, assistance and submitted feedback survive presentation refreshes. No hosting-controller workaround is retained.
+
+Canonical build/run passed without warnings/errors (build_run_sim_2026-10-25T19-22-13-511Z_pid34690_3d5bec18.log). With history recording restored, simulator checks passed for reading fallback submission, advancement to phrase 2, audio-completion gating, incorrect order, visible reorder arrows, and successful assisted retry. Portrait feedback screenshot: screenshots-stage2/retry-feedback-portrait.jpg. SentenceAssemblyTests and ReconstructionStoreTests passed again, including feedback restoration. Landscape, larger text, drag gestures and actual VoiceOver traversal remain pending.

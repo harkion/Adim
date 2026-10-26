@@ -22,6 +22,8 @@ import Foundation
   for id in 0..<5 { fallback.place(id) }
   precondition(fallback.submit(audioCompleted: false)?.evidence == .readingWordBank)
   let restored = try JSONDecoder().decode(SentenceAssembly.self, from: JSONEncoder().encode(fallback))
+  precondition(restored.lastCorrect == true)
+  fallback.clearFeedback(); precondition(fallback.lastCorrect == nil && fallback.attempts == 1)
   precondition(restored.session == fallback.session && restored.selected == fallback.selected && restored.attempts == 1)
   for target in ["I'm here, aren't I?", "Ece heeft een boek.", "Ik heb thee en thee."] {
    var r = SentenceAssembly(phrase: Phrase(target: target, turkish: "", tip: "", alternatives: []))
