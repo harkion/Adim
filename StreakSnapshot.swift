@@ -26,3 +26,108 @@ struct StreakSnapshot {
         Self(days: Set(UserDefaults(suiteName: group)?.stringArray(forKey: key) ?? []))
     }
 }
+
+/// Shared growth arithmetic for the app and its existing widget. Days never expire.
+struct GardenProgress {
+    let totalDays: Int
+    var completedPlants: Int { max(0, totalDays) / 30 }
+    var plantNumber: Int { max(0, totalDays - 1) / 30 + 1 }
+    var cycleDay: Int { totalDays <= 0 ? 0 : (totalDays - 1) % 30 + 1 }
+    var phase: GardenPhase {
+        if plantNumber == 1 {
+            switch cycleDay {
+            case 30...: return .full
+            case 21...: return .bloom
+            case 14...: return .buds
+            case 7...: return .stem
+            case 3...: return .leaves
+            default: return .sprout
+            }
+        }
+        switch cycleDay {
+        case 30...: return .full
+        case 26...: return .bloom
+        case 21...: return .buds
+        case 14...: return .stem
+        case 7...: return .leaves
+        case 3...: return .sprout
+        default: return .seed
+        }
+    }
+    var nextMilestone: Int {
+        let milestones = plantNumber == 1 ? [3, 7, 14, 21, 30] : [3, 7, 14, 21, 26, 30]
+        return milestones.first { $0 > cycleDay }.map { (plantNumber - 1) * 30 + $0 } ?? totalDays + 1
+    }
+}
+enum GardenPhase: Int, Codable, CaseIterable {
+    case seed, sprout, leaves, stem, buds, bloom, full
+    var title: String { ["Yeni bir tohum", "İlk yapraklar", "Büyüyen yapraklar", "Çiçek sapı", "Tomurcuklar", "İlk çiçek", "Çiçek açan orkide"][rawValue] }
+}
+enum SpecialFlower: String, Codable, CaseIterable {
+    case tulip, daisy, sunflower, lavender, rose
+    var title: String {
+        switch self { case .tulip: return "Lale"; case .daisy: return "Papatya"; case .sunflower: return "Ayçiçeği"; case .lavender: return "Lavanta"; case .rose: return "Gül" }
+    }
+}
+struct GardenAward: Codable, Identifiable {
+    let id: String
+    let flower: SpecialFlower?
+    let date: Date?
+}
+struct GardenRecord: Codable {
+    var collection: [String: GardenAward] = [:]
+    var challengesEnabledAt: Date?
+    var challengeDays: Set<String> = []
+    /// Existing practice supports the count, but not a historical award timestamp.
+    mutating func reconcile(totalDays: Int, earnedAt: Date? = nil) {
+        let count = GardenProgress(totalDays: totalDays).completedPlants
+        guard count > 0 else { return }
+        for number in 1...count {
+            let id = "orchid:\(number)"
+            if collection[id] == nil { collection[id] = GardenAward(id: id, flower: nil, date: earnedAt) }
+        }
+    }
+    mutating func enableChallenges(at date: Date) {
+        if challengesEnabledAt == nil { challengesEnabledAt = date }
+    }
+    mutating func recordPractice(on date: Date, calendar: Calendar = .current) {
+        guard let start = challengesEnabledAt, date >= start else { return }
+        challengeDays.insert(StreakSnapshot.dayKey(date, calendar: calendar))
+        for period in [GardenPeriod.week, .month] {
+            let status = challenge(period, on: date, calendar: calendar)
+            guard status.days >= status.required, collection[status.id] == nil else { continue }
+            collection[status.id] = GardenAward(id: status.id, flower: status.flower, date: date)
+        }
+    }
+    func challenge(_ period: GardenPeriod, on date: Date, calendar source: Calendar = .current) -> GardenChallenge {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = source.timeZone; calendar.firstWeekday = 2; calendar.minimumDaysInFirstWeek = 4
+        let interval = calendar.dateInterval(of: period == .week ? .weekOfYear : .month, for: date)!
+        var dateKeys = Set<String>()
+        var day = interval.start
+        while day < interval.end {
+            dateKeys.insert(StreakSnapshot.dayKey(day, calendar: calendar))
+            day = calendar.date(byAdding: .day, value: 1, to: day)!
+        }
+        let id = "\(period.rawValue):\(StreakSnapshot.dayKey(interval.start, calendar: calendar))"
+        // A documented, repeating calendar rotation makes every flower available again.
+        let ordinal: Int
+        if period == .week { ordinal = calendar.dateComponents([.weekOfYear], from: calendar.date(from: DateComponents(year: 1970, month: 1, day: 5))!, to: interval.start).weekOfYear ?? 0 }
+        else { let c = calendar.dateComponents([.year, .month], from: date); ordinal = (c.year ?? 1970) * 12 + (c.month ?? 1) - 1 }
+        let flowers = SpecialFlower.allCases
+        let flower = flowers[(ordinal % flowers.count + flowers.count) % flowers.count]
+        return GardenChallenge(id: id, period: period, days: challengeDays.intersection(dateKeys).count,
+            required: period == .week ? 3 : 12, start: interval.start, end: interval.end, flower: flower, earned: collection[id] != nil)
+    }
+}
+enum GardenPeriod: String { case week, month }
+struct GardenChallenge {
+    let id: String
+    let period: GardenPeriod
+    let days: Int
+    let required: Int
+    let start: Date
+    let end: Date
+    let flower: SpecialFlower
+    let earned: Bool
+}

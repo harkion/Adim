@@ -7,6 +7,7 @@ import WidgetKit
     @Published private(set) var progress: ProgressRecord
     @Published private(set) var practiceHistory: PracticeHistory
     @Published private(set) var motivation = MotivationRecord()
+    @Published private(set) var garden = GardenRecord()
     @Published private(set) var topicProgress = TopicProgress()
     let topicUnits = TopicUnit.make(Curriculum.lessons)
     @Published var level: CEFR = .a1
@@ -19,6 +20,9 @@ import WidgetKit
         topicProgress = defaults.data(forKey: "topicProgress.v1").flatMap { try? JSONDecoder().decode(TopicProgress.self, from: $0) }
             ?? TopicProgress.migrating(progress: progress, history: practiceHistory, units: topicUnits)
         motivation = defaults.data(forKey: "motivation.v1").flatMap { try? JSONDecoder().decode(MotivationRecord.self, from: $0) } ?? MotivationRecord()
+        garden = defaults.data(forKey: "garden.v1").flatMap { try? JSONDecoder().decode(GardenRecord.self, from: $0) } ?? GardenRecord()
+        garden.reconcile(totalDays: progress.practiceDays.count)
+        saveGarden()
         updateAwards(date: nil)
         saveTopics()
         publishStreak()
@@ -45,7 +49,12 @@ import WidgetKit
                      correct: correct, independent: !round.assisted, session: round.session)
         return correct
     }
-    var orchidStage: Int { OrchidStage.forDays(progress.practiceDays.count) }
+    var gardenProgress: GardenProgress { GardenProgress(totalDays: progress.practiceDays.count) }
+    var orchidStage: Int { max(0, gardenProgress.phase.rawValue - 1) }
+    func enableFlowerChallenges(at date: Date = Date()) { garden.enableChallenges(at: date); saveGarden() }
+    private func saveGarden() {
+        if let data = try? JSONEncoder().encode(garden) { defaults.set(data, forKey: "garden.v1") }
+    }
     private func updateAwards(date: Date?) {
         for course in LearningLanguage.allCases {
             let count = Curriculum.lessons.filter { $0.language == course && progress.completed.contains($0.id) }.count
@@ -137,10 +146,13 @@ import WidgetKit
     /// daily practice streak. The lesson flow requires deferred activities to
     /// be completed first. Skill mastery remains separate: a written replacement
     /// for speaking does not grant speaking mastery.
-    func finish(_ lesson: Lesson) {
+    func finish(_ lesson: Lesson, on now: Date = Date()) {
         ordering = PracticeOrder.next(lessons.map(\.id), avoiding: lessons.map(\.id))
         progress.completed.insert(lesson.id)
-        progress.practiceDays.insert(dayKey(Date()))
+        progress.practiceDays.insert(dayKey(now))
+        garden.reconcile(totalDays: progress.practiceDays.count, earnedAt: now)
+        garden.recordPractice(on: now)
+        saveGarden()
         updateAwards(date: Date())
         save()
         publishStreak()
