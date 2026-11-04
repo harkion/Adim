@@ -1,0 +1,564 @@
+concept_id	level	turkish	dutch	english	lesson_deck_count	image_name	image_files	text_face	current_visual	issue	proposed_review
+foundation-bill	A1	hesap (kafede)	de rekening	the bill	6	card-foundation-bill		kafe → ödenecek hesap	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-please	A1	lütfen	alstublieft	please	6	card-foundation-please		nazik bir rica	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-without	A1	olmadan / -siz	zonder	without	6	card-foundation-without		şeker yok → şekersiz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+sugar	A1	şeker	de suiker	the sugar	6	card-sugar	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+tea	A1	çay	de thee	the tea	6	card-tea	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+apple	A1	elma	de appel	the apple	4	card-apple	image.png		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+clock	A1	saat	de klok	the clock	4	card-clock	card-clock.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+coffee	A1	kahve	de koffie	the coffee	4	card-coffee	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+foundation-at	A1	saatinde	om	at	4	card-foundation-at		saatinde	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-bathroom	A1	banyo	de badkamer	the bathroom	4	card-foundation-bathroom		ev → yıkanılan oda	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-buy	A1	satın almak	kopen	buy	4	card-foundation-buy		bir şey için ödeme yapmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cold	A1	soğuk	koud	cold	4	card-foundation-cold		soğuk	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-come	A1	gelmek	komen	come	4	card-foundation-come		gelmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cost	A1	fiyatı olmak	kosten	cost	4	card-foundation-cost		fiyatı olmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-drink	A1	içmek	drinken	drink	4	card-foundation-drink		bir içeceği içmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-expensive	A1	pahalı	duur	expensive	4	card-foundation-expensive		pahalı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-from	A1	bir yerden	uit	from	4	card-foundation-from		bir yerden	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-get-up	A1	kalkmak	opstaan	get up	4	card-foundation-get-up		kalkmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-go	A1	gitmek	gaan	go	4	card-foundation-go		gitmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-go-straight	A1	düz gitmek	rechtdoor gaan	go straight ahead	4	card-foundation-go-straight		düz gitmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-here	A1	burada	hier	here	4	card-foundation-here		burada	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-home	A1	ev, eve	thuis / naar huis	home	4	card-foundation-home		ev, eve	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-how-much	A1	ne kadar	hoeveel	how much	4	card-foundation-how-much		ne kadar	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-i	A1	ben	ik	I	4	card-foundation-i		ben	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-kitchen	A1	mutfak	de keuken	the kitchen	4	card-foundation-kitchen		ev → yemek hazırlanan oda	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-live	A1	yaşamak, oturmak	wonen	live	4	card-foundation-live		yaşamak, oturmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-nice	A1	güzel, hoş	mooi	nice	4	card-foundation-nice		güzel, hoş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-outside	A1	dışarıda	buiten	outside	4	card-foundation-outside		dışarıda	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-rain	A1	yağmur yağmak	regenen	rain	4	card-foundation-rain		yağmur yağmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-supermarket	A1	süpermarket	de supermarkt	the supermarket	4	card-foundation-supermarket		süpermarket	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-time	A1	zaman, saat bilgisi	de tijd	the time	4	card-foundation-time		zaman, saat bilgisi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-today	A1	bugün	vandaag	today	4	card-foundation-today		bugün	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-turn-left	A1	sola dönmek	linksaf slaan	turn left	4	card-foundation-turn-left		sola dönmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-want	A1	istemek	willen	want	4	card-foundation-want		istemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-weather	A1	hava durumu	het weer	the weather	4	card-foundation-weather		hava durumu	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-where	A1	nerede	waar	where	4	card-foundation-where		nerede	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-work	A1	çalışmak	werken	work	4	card-foundation-work		bir iş yapmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-you	A1	sen	jij / je	you	4	card-foundation-you		sen	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+house	A1	ev	het huis	the house	4	card-house	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+train	A1	tren	de trein	the train	4	card-train	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+weekday-1	A1	pazartesi	maandag	Monday	4	card-weekday-1		pazartesi	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+appointment	A1	randevu	de afspraak	the appointment	2	card-appointment	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+apricot	A1	kayısı	de abrikoos	the apricot	2	card-apricot	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+autumn	A1	sonbahar	de herfst	autumn	2	card-autumn	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+avocado	A1	avokado	de avocado	the avocado	2	card-avocado	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bag	A1	çanta	de tas	the bag	2	card-bag	card-bag.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+banana	A1	muz	de banaan	the banana	2	card-banana	card-banana.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bed	A1	yatak	het bed	the bed	2	card-bed	card-bed.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bicycle	A1	bisiklet	de fiets	the bicycle	2	card-bicycle	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bin	A1	çöp kutusu	de prullenbak	the bin	2	card-bin	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+blanket	A1	battaniye	de deken	the blanket	2	card-blanket	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+blueberry	A1	yaban mersini	de blauwe bes	the blueberry	2	card-blueberry	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+boat	A1	tekne	de boot	the boat	2	card-boat	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+book	A1	kitap	het boek	the book	2	card-book	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bowl	A1	kâse	de kom	the bowl	2	card-bowl	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bread	A1	ekmek	het brood	the bread	2	card-bread	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bread-roll	A1	küçük ekmek	het broodje	the bread roll	2	card-bread-roll	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bridge	A1	köprü	de brug	the bridge	2	card-bridge	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+broccoli	A1	brokoli	de broccoli	the broccoli	2	card-broccoli	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+broom	A1	süpürge	de bezem	the broom	2	card-broom	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bucket	A1	kova	de emmer	the bucket	2	card-bucket	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+bus	A1	otobüs	de bus	the bus	2	card-bus	card-bus.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+butter	A1	tereyağı	de boter	the butter	2	card-butter	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cabbage	A1	lahana	de kool	the cabbage	2	card-cabbage	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+car	A1	araba	de auto	the car	2	card-car	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+carpet	A1	halı	het tapijt	the carpet	2	card-carpet	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+carrot	A1	havuç	de wortel	the carrot	2	card-carrot	card-carrot.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cat	A1	kedi	de kat	the cat	2	card-cat	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cauliflower	A1	karnabahar	de bloemkool	the cauliflower	2	card-cauliflower	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+chair	A1	sandalye	de stoel	the chair	2	card-chair	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cheese	A1	peynir	de kaas	the cheese	2	card-cheese	card-cheese.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cherry	A1	kiraz	de kers	the cherry	2	card-cherry	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+coat	A1	palto	de jas	the coat	2	card-coat	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+coconut	A1	Hindistan cevizi	de kokosnoot	the coconut	2	card-coconut	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+computer	A1	bilgisayar	de computer	the computer	2	card-computer	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+courgette	A1	kabak	de courgette	the courgette	2	card-courgette	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cucumber	A1	salatalık	de komkommer	the cucumber	2	card-cucumber	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cup	A1	fincan	het kopje	the cup	2	card-cup	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+curtain	A1	perde	het gordijn	the curtain	2	card-curtain	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+dog	A1	köpek	de hond	the dog	2	card-dog	card-dog.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+door	A1	kapı	de deur	the door	2	card-door	card-door.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+dress	A1	elbise	de jurk	the dress	2	card-dress	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+egg	A1	yumurta	het ei	the egg	2	card-egg	card-egg.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+eggplant	A1	patlıcan	de aubergine	the aubergine	2	card-eggplant	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+eraser	A1	silgi	de gum	the eraser	2	card-eraser	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+fig	A1	incir	de vijg	the fig	2	card-fig	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+flower	A1	çiçek	de bloem	the flower	2	card-flower	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+fork	A1	çatal	de vork	the fork	2	card-fork	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+foundation-a-an	A1	bir (belirsiz)	een	a / an	2	card-foundation-a-an		bir (belirsiz)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-address	A1	adres	het adres	the address	2	card-foundation-address		adres	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-after	A1	sonra	na	after	2	card-foundation-after		sonra	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-afternoon	A1	öğleden sonra	de middag	the afternoon	2	card-foundation-afternoon		öğleden sonra	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-age	A1	yaş	de leeftijd	the age	2	card-foundation-age		yaş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-also	A1	de, da; ayrıca	ook	also	2	card-foundation-also		de, da; ayrıca	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-always	A1	her zaman	altijd	always	2	card-foundation-always		her zaman	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-and	A1	ve	en	and	2	card-foundation-and		ve	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-answer	A1	cevap vermek	antwoorden	answer	2	card-foundation-answer		cevap vermek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-arrive	A1	varmak	aankomen	arrive	2	card-foundation-arrive		varmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-ask	A1	sormak	vragen	ask	2	card-foundation-ask		sormak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-aunt	A1	teyze, hala	de tante	the aunt	2	card-foundation-aunt		teyze, hala	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-baby	A1	bebek	de baby	the baby	2	card-foundation-baby		bebek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-bad	A1	kötü	slecht	bad	2	card-foundation-bad		kötü	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-be	A1	olmak	zijn (werkwoord)	be	2	card-foundation-be		olmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-because	A1	çünkü	omdat	because	2	card-foundation-because		çünkü	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-bedroom	A1	yatak odası	de slaapkamer	the bedroom	2	card-foundation-bedroom		yatak odası	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-before	A1	önce (öğle yemeğinden önce)	voor de lunch	before lunch	2	card-foundation-before		önce (öğle yemeğinden önce)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-beside	A1	hemen yanında	naast (positie)	beside	2	card-foundation-beside		hemen yanında	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-between	A1	arasında	tussen	between	2	card-foundation-between		arasında	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-big	A1	büyük	groot	big	2	card-foundation-big		büyük	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-birthday	A1	doğum günü	de verjaardag	the birthday	2	card-foundation-birthday		doğum günü	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-black	A1	siyah	zwart	black	2	card-foundation-black		siyah	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-blue	A1	mavi	blauw	blue	2	card-foundation-blue		mavi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-breakfast	A1	kahvaltı	het ontbijt	the breakfast	2	card-foundation-breakfast		kahvaltı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-but	A1	ama	maar	but	2	card-foundation-but		ama	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-by	A1	araç ile	met (vervoer)	by	2	card-foundation-by		araç ile	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-call	A1	telefon etmek	bellen	call	2	card-foundation-call		telefon etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-can	A1	yapabilmek	kunnen	can	2	card-foundation-can		yapabilmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cheap	A1	ucuz	goedkoop	cheap	2	card-foundation-cheap		ucuz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-checkout	A1	kasa (ödeme yeri)	de kassa	the checkout	2	card-foundation-checkout		kasa (ödeme yeri)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-child	A1	çocuk	het kind	the child	2	card-foundation-child		çocuk	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-city	A1	şehir	de stad	the city	2	card-foundation-city		şehir	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-close	A1	kapatmak	sluiten	close	2	card-foundation-close		kapatmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-colleague	A1	iş arkadaşı	de collega	the colleague	2	card-foundation-colleague		iş arkadaşı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cook	A1	yemek pişirmek	koken	cook	2	card-foundation-cook		mutfakta yemek hazırlamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-could-you	A1	yapabilir misiniz?	kunt u	could you	2	card-foundation-could-you		yapabilir misiniz?	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-count	A1	saymak	tellen	count	2	card-foundation-count		saymak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-country	A1	ülke	het land	the country	2	card-foundation-country		ülke	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cousin	A1	kuzen	de neef / de nicht	the cousin	2	card-foundation-cousin		kuzen	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-cut	A1	kesmek	snijden	cut	2	card-foundation-cut		kesmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-daughter	A1	kız evlat	de dochter	the daughter	2	card-foundation-daughter		kız evlat	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-dentist	A1	diş hekimi	de tandarts	the dentist	2	card-foundation-dentist		diş hekimi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-dinner	A1	akşam yemeği	het avondeten	the dinner	2	card-foundation-dinner		akşam yemeği	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-do-not	A1	yapmıyorum kalıbı	ik ... niet	I do not	2	card-foundation-do-not		yapmıyorum kalıbı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-doctor	A1	doktor	de dokter	the doctor	2	card-foundation-doctor		doktor	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-dont	A1	do not kısaltması	niet (ontkenning)	don't	2	card-foundation-dont		do not kısaltması	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-drive	A1	araç sürmek	rijden	drive	2	card-foundation-drive		araç sürmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-ear	A1	kulak	het oor	the ear	2	card-foundation-ear		kulak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-eat	A1	yemek yemek	eten	eat	2	card-foundation-eat		yiyeceği yemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-email	A1	e-posta	de e-mail	the email	2	card-foundation-email		e-posta	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-euro	A1	avro	de euro	the euro	2	card-foundation-euro		avro	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-evening	A1	akşam	de avond	the evening	2	card-foundation-evening		akşam	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-eye	A1	göz	het oog	the eye	2	card-foundation-eye		göz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-father	A1	baba	de vader	the father	2	card-foundation-father		baba	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-find	A1	bulmak	vinden	find	2	card-foundation-find		bulmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-finish	A1	bitirmek, tamamlamak	afmaken	finish	2	card-foundation-finish		bitirmek, tamamlamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-first	A1	ilk	eerste	first	2	card-foundation-first		ilk	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-foot	A1	ayak	de voet	the foot	2	card-foundation-foot		ayak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-for	A1	için	voor	for	2	card-foundation-for		için	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-friend	A1	arkadaş	de vriend	the friend	2	card-foundation-friend		arkadaş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-garden	A1	bahçe	de tuin	the garden	2	card-foundation-garden		bahçe	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-give	A1	vermek	geven	give	2	card-foundation-give		vermek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-good	A1	iyi	goed	good	2	card-foundation-good		iyi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-good-evening	A1	iyi akşamlar	goedenavond	good evening	2	card-foundation-good-evening		iyi akşamlar	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-good-morning	A1	günaydın	goedemorgen	good morning	2	card-foundation-good-morning		günaydın	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-goodbye	A1	hoşça kal, görüşürüz	tot ziens	goodbye	2	card-foundation-goodbye		hoşça kal, görüşürüz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-graag	A1	memnuniyetle, lütfen	graag	gladly / please	2	card-foundation-graag		memnuniyetle, lütfen	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-grandfather	A1	büyükbaba	de opa	the grandfather	2	card-foundation-grandfather		büyükbaba	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-grandmother	A1	büyükanne	de oma	the grandmother	2	card-foundation-grandmother		büyükanne	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-green	A1	yeşil	groen	green	2	card-foundation-green		yeşil	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-grey	A1	gri	grijs	grey	2	card-foundation-grey		gri	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hand	A1	el	de hand	the hand	2	card-foundation-hand		el	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hang	A1	asılı durmak	hangen	hang	2	card-foundation-hang		asılı durmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-happy	A1	mutlu	blij	happy	2	card-foundation-happy		mutlu	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-he	A1	o (erkek)	hij	he	2	card-foundation-he		Eren → o	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-head	A1	baş	het hoofd	the head	2	card-foundation-head		baş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hello	A1	merhaba	hallo	hello	2	card-foundation-hello		merhaba	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-help-verb	A1	yardım etmek	helpen	help	2	card-foundation-help-verb		yardım etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-her	A1	onu, ona (kadın)	haar	her	2	card-foundation-her		onu, ona (kadın)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-him	A1	onu, ona (erkek)	hem	him	2	card-foundation-him		onu, ona (erkek)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-holiday	A1	tatil	de vakantie	the holiday	2	card-foundation-holiday		tatil	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-homework	A1	ev ödevi	het huiswerk	the homework	2	card-foundation-homework		ev ödevi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hospital	A1	hastane	het ziekenhuis	the hospital	2	card-foundation-hospital		hastane	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hot	A1	çok sıcak	heet	hot	2	card-foundation-hot		çok sıcak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hour	A1	saat (süre)	het uur	the hour	2	card-foundation-hour		saat (süre)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-how	A1	nasıl	hoe	how	2	card-foundation-how		nasıl	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-hungry	A1	aç	hongerig	hungry	2	card-foundation-hungry		aç	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-husband	A1	koca, erkek eş	de echtgenoot	the husband	2	card-foundation-husband		koca, erkek eş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-i-am	A1	ben …-im	ik ben	I am	2	card-foundation-i-am		ben → …-im	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-i-have	A1	benim … var	ik heb	I have	2	card-foundation-i-have		benim … var	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-ill	A1	hasta	ziek	ill	2	card-foundation-ill		hasta	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-in	A1	içinde	in	in	2	card-foundation-in		kutunun içinde	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-it	A1	o (nesne / durum)	het	it	2	card-foundation-it		bir şey → o	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-job	A1	iş (meslek, çalışma yeri)	de baan	the job	2	card-foundation-job		iş (meslek, çalışma yeri)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-know	A1	bilmek	weten	know	2	card-foundation-know		bilmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-language	A1	dil	de taal	the language	2	card-foundation-language		dil	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-last	A1	son	laatste	last	2	card-foundation-last		son	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-learn	A1	öğrenmek	leren	learn	2	card-foundation-learn		öğrenmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-leave	A1	ayrılmak, hareket etmek	vertrekken	leave	2	card-foundation-leave		ayrılmak, hareket etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-lie	A1	yatay durmak	liggen	lie	2	card-foundation-lie		yatay durmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-listen	A1	dinlemek	luisteren	listen	2	card-foundation-listen		dinlemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-look-for	A1	aramak	zoeken	look for	2	card-foundation-look-for		aramak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-lunch	A1	öğle yemeği	de lunch	the lunch	2	card-foundation-lunch		öğle yemeği	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-make	A1	yapmak, hazırlamak	maken	make	2	card-foundation-make		yapmak, hazırlamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-man	A1	erkek	de man	the man	2	card-foundation-man		erkek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-may-i	A1	alabilir miyim?	mag ik	may I	2	card-foundation-may-i		alabilir miyim?	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-me	A1	beni, bana	mij	me	2	card-foundation-me		beni, bana	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-minute	A1	dakika	de minuut	the minute	2	card-foundation-minute		dakika	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-money	A1	para	het geld	the money	2	card-foundation-money		para	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-month	A1	ay (takvim)	de maand	the month	2	card-foundation-month		ay (takvim)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-morning	A1	sabah	de ochtend	the morning	2	card-foundation-morning		sabah	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-mouth	A1	ağız	de mond	the mouth	2	card-foundation-mouth		ağız	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-my	A1	benim	mijn	my	2	card-foundation-my		benim	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-name	A1	isim	de naam	the name	2	card-foundation-name		isim	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-need	A1	ihtiyacı olmak	nodig hebben	need	2	card-foundation-need		ihtiyacı olmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-never	A1	hiçbir zaman, asla	nooit	never	2	card-foundation-never		hiçbir zaman, asla	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-new	A1	yeni	nieuw	new	2	card-foundation-new		yeni	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-next-to	A1	yanında	naast	next to	2	card-foundation-next-to		yanında	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-night	A1	gece	de nacht	the night	2	card-foundation-night		gece	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-not	A1	değil, olumsuzluk	niet	not	2	card-foundation-not		değil, olumsuzluk	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-now	A1	şimdi	nu	now	2	card-foundation-now		şimdi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-nurse	A1	hemşire	de verpleegkundige	the nurse	2	card-foundation-nurse		hemşire	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-oclock	A1	tam saat	uur (kloktijd)	o'clock	2	card-foundation-oclock		tam saat	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-office	A1	ofis	het kantoor	the office	2	card-foundation-office		ofis	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-often	A1	sık sık	vaak	often	2	card-foundation-often		sık sık	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-old	A1	eski; yaşlı	oud	old	2	card-foundation-old		eski; yaşlı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-on	A1	üstünde (temas ederek)	op	on	2	card-foundation-on		yüzeye temas → üstünde	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-open	A1	açmak	openen	open	2	card-foundation-open		açmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-or	A1	veya	of	or	2	card-foundation-or		veya	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-over	A1	üstünde, üzerinden	boven / over	over	2	card-foundation-over		üstünde, üzerinden	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-page	A1	sayfa	de pagina	the page	2	card-foundation-page		sayfa	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-pain	A1	ağrı	de pijn	the pain	2	card-foundation-pain		ağrı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-parents	A1	anne ve baba, ebeveynler	de ouders	the parents	2	card-foundation-parents		anne ve baba, ebeveynler	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-pay	A1	ödemek	betalen	pay	2	card-foundation-pay		ödemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-person	A1	kişi	de persoon	the person	2	card-foundation-person		kişi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-pharmacy	A1	eczane	de apotheek	the pharmacy	2	card-foundation-pharmacy		eczane	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-phone-number	A1	telefon numarası	het telefoonnummer	the phone number	2	card-foundation-phone-number		telefon numarası	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-play	A1	oynamak	spelen	play	2	card-foundation-play		oynamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-point	A1	puan	het punt	the point	2	card-foundation-point		puan	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-polite-you	A1	siz (kibar hitap)	u	you (polite)	2	card-foundation-polite-you		siz (kibar hitap)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-price	A1	fiyat	de prijs	the price	2	card-foundation-price		fiyat	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-question	A1	soru	de vraag	the question	2	card-foundation-question		soru	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-read	A1	okumak	lezen	read	2	card-foundation-read		yazılı kelimeleri okumak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-red	A1	kırmızı	rood	red	2	card-foundation-red		kırmızı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-repeat	A1	tekrar etmek	herhalen	repeat	2	card-foundation-repeat		tekrar etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-room	A1	oda	de kamer	the room	2	card-foundation-room		oda	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sad	A1	üzgün	verdrietig	sad	2	card-foundation-sad		üzgün	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-say	A1	söylemek	zeggen	say	2	card-foundation-say		söylemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-school	A1	okul	de school	the school	2	card-foundation-school		okul	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-second	A1	saniye	de seconde	the second	2	card-foundation-second		saniye	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-second-ordinal	A1	ikinci	tweede	second	2	card-foundation-second-ordinal		ikinci	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-see	A1	görmek	zien	see	2	card-foundation-see		gözlerimizle fark etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-she	A1	o …-dır (kadın)	zij is	she is	2	card-foundation-she		Ece → o …-dır	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-she-has	A1	onun … var (kadın)	zij heeft	she has	2	card-foundation-she-has		Ece’nin … var	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-shop	A1	mağaza, dükkân	de winkel	the shop	2	card-foundation-shop		mağaza, dükkân	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sister	A1	kız kardeş	de zus	the sister	2	card-foundation-sister		kız kardeş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sleep	A1	uyumak	slapen	sleep	2	card-foundation-sleep		uykuda dinlenmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-small	A1	küçük	klein	small	2	card-foundation-small		küçük	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-soft	A1	yumuşak	zacht	soft	2	card-foundation-soft		yumuşak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sometimes	A1	bazen	soms	sometimes	2	card-foundation-sometimes		bazen	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-son	A1	oğul	de zoon	the son	2	card-foundation-son		oğul	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-speak	A1	konuşmak	spreken	speak	2	card-foundation-speak		konuşmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-stand	A1	dik durmak	staan	stand	2	card-foundation-stand		dik durmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-start	A1	başlamak	beginnen	start	2	card-foundation-start		başlamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-street	A1	sokak	de straat	the street	2	card-foundation-street		sokak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-student	A1	öğrenci	de leerling	the student	2	card-foundation-student		öğrenci	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-summer-month	A1	yaz ayı	de zomermaand	the summer month	2	card-foundation-summer-month		yaz ayı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sun	A1	güneş	de zon	the sun	2	card-foundation-sun		güneş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-sweet	A1	tatlı	zoet	sweet	2	card-foundation-sweet		tatlı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-swim	A1	yüzmek	zwemmen	swim	2	card-foundation-swim		suda yüzmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-take	A1	almak, kullanmak	nemen	take	2	card-foundation-take		almak, kullanmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-teacher	A1	öğretmen	de leraar	the teacher	2	card-foundation-teacher		öğretmen	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-tell	A1	anlatmak, söylemek	vertellen	tell	2	card-foundation-tell		anlatmak, söylemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-than	A1	karşılaştırmada -den	dan	than	2	card-foundation-than		karşılaştırmada -den	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-thank-you	A1	teşekkür ederim	dank je wel	thank you	2	card-foundation-thank-you		teşekkür ederim	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-that	A1	o, şu	dat	that	2	card-foundation-that		o, şu	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-the-de	A1	belirli bir şey (de)	de	the (de)	2	card-foundation-the-de		belirli bir şey (de)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-the-het	A1	belirli bir şey (het)	het (lidwoord)	the (het)	2	card-foundation-the-het		belirli bir şey (het)	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-them	A1	onları	hen	them	2	card-foundation-them		Ece + Eren → onları	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-there	A1	orada	daar	there	2	card-foundation-there		orada	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-these	A1	bunlar	dit (meervoud)	these	2	card-foundation-these		bunlar	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-they	A1	onlar …-dır	zij zijn	they are	2	card-foundation-they		Ece + Eren → onlar …-dır	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-think	A1	düşünmek	denken	think	2	card-foundation-think		düşünmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-third-ordinal	A1	üçüncü	derde	third	2	card-foundation-third-ordinal		üçüncü	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-thirsty	A1	susamış	dorstig	thirsty	2	card-foundation-thirsty		susamış	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-this	A1	bu	dit	this	2	card-foundation-this		bu	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-tired	A1	yorgun	moe	tired	2	card-foundation-tired		yorgun	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-to	A1	bir yere doğru	naar	to	2	card-foundation-to		bir yere doğru	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-tomorrow	A1	yarın	morgen	tomorrow	2	card-foundation-tomorrow		yarın	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-too	A1	fazla, gereğinden çok	te	too	2	card-foundation-too		fazla, gereğinden çok	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-tooth	A1	diş	de tand	the tooth	2	card-foundation-tooth		diş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-travel	A1	seyahat etmek	reizen	travel	2	card-foundation-travel		seyahat etmek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-tree	A1	ağaç	de boom	the tree	2	card-foundation-tree		ağaç	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-uncle	A1	dayı, amca	de oom	the uncle	2	card-foundation-uncle		dayı, amca	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-under	A1	altında	onder	under	2	card-foundation-under		masanın altında	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-understand	A1	anlamak	begrijpen	understand	2	card-foundation-understand		anlamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-until	A1	kadar	tot	until / to	2	card-foundation-until		kadar	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-us	A1	bizi, bize	ons	us	2	card-foundation-us		bizi, bize	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-use	A1	kullanmak	gebruiken	use	2	card-foundation-use		kullanmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-usually	A1	genellikle	meestal	usually	2	card-foundation-usually		genellikle	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wait	A1	beklemek	wachten	wait	2	card-foundation-wait		beklemek	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wall	A1	duvar	de muur	the wall	2	card-foundation-wall		duvar	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-warm	A1	ılık, sıcak	warm	warm	2	card-foundation-warm		ılık, sıcak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wash	A1	yıkamak	wassen	wash	2	card-foundation-wash		yıkamak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-we	A1	biz	wij	we	2	card-foundation-we		ben + sen → biz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-we-are	A1	biz …-iz	wij zijn	we are	2	card-foundation-we-are		biz → …-iz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-we-have	A1	bizim … var	wij hebben	we have	2	card-foundation-we-have		bizim … var	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wear	A1	giymek, üzerinde olmak	dragen	wear	2	card-foundation-wear		giymek, üzerinde olmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-week	A1	hafta	de week	the week	2	card-foundation-week		hafta	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-what	A1	ne	wat	what	2	card-foundation-what		ne	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-when	A1	ne zaman	wanneer	when	2	card-foundation-when		ne zaman	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-which	A1	hangi	welke	which	2	card-foundation-which		hangi	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-white	A1	beyaz	wit	white	2	card-foundation-white		beyaz	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-who	A1	kim	wie	who	2	card-foundation-who		kim	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-why	A1	neden	waarom	why	2	card-foundation-why		neden	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wife	A1	kadın eş	de echtgenote	the wife	2	card-foundation-wife		kadın eş	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-will	A1	gelecek: yapacağım	zal	will	2	card-foundation-will		gelecek: yapacağım	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-wind	A1	rüzgâr	de wind	the wind	2	card-foundation-wind		rüzgâr	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-with	A1	ile	met	with	2	card-foundation-with		ile	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-woman	A1	kadın	de vrouw	the woman	2	card-foundation-woman		kadın	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-write	A1	yazmak	schrijven	write	2	card-foundation-write		yazmak	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-year	A1	yıl	het jaar	the year	2	card-foundation-year		yıl	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-yellow	A1	sarı	geel	yellow	2	card-foundation-yellow		sarı	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-yesterday	A1	dün	gisteren	yesterday	2	card-foundation-yesterday		dün	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-you-are	A1	sen …-sin	jij bent	you are	2	card-foundation-you-are		sen → …-sin	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+foundation-zero	A1	sıfır	nul	zero	2	card-foundation-zero		sıfır	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+fridge	A1	buzdolabı	de koelkast	the fridge	2	card-fridge	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+glass	A1	bardak	het glas	the glass	2	card-glass	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+hat	A1	şapka	de hoed	the hat	2	card-hat	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+honey	A1	bal	de honing	the honey	2	card-honey	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+kettle	A1	su ısıtıcısı	de waterkoker	the kettle	2	card-kettle	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+key	A1	anahtar	de sleutel	the key	2	card-key	card-key.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+kiwi	A1	kivi	de kiwi	the kiwi	2	card-kiwi	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+knife	A1	bıçak	het mes	the knife	2	card-knife	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lamp	A1	lamba	de lamp	the lamp	2	card-lamp	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lemon	A1	limon	de citroen	the lemon	2	card-lemon	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lesson-brother	A1	erkek kardeş	de broer	the brother	2	lesson-photo-brother	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lesson-family	A1	aile	de familie	the family	2	lesson-photo-family	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lesson-mother	A1	anne	de moeder	the mother	2	lesson-photo-mother	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+lettuce	A1	marul	de sla	the lettuce	2	card-lettuce	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+mandarin	A1	mandalina	de mandarijn	the mandarin	2	card-mandarin	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+mango	A1	mango	de mango	the mango	2	card-mango	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+math-divide	A1	bölü	gedeeld door	divided by	2	card-math-divide		÷	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-equals	A1	eşittir	is gelijk aan	equals	2	card-math-equals		=	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-greater	A1	büyüktür	groter dan	greater than	2	card-math-greater		>	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-less	A1	küçüktür	kleiner dan	less than	2	card-math-less		<	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-minus	A1	eksi	min	minus	2	card-math-minus		−	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-not-equal	A1	eşit değildir	niet gelijk aan	not equal to	2	card-math-not-equal		≠	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-percent	A1	yüzde	procent	percent	2	card-math-percent		%	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-plus	A1	artı	plus	plus	2	card-math-plus		+	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+math-times	A1	çarpı	keer	times	2	card-math-times		×	text	text_face_no_image	Review text cue; prefer a contextual scene for actions/relationships, a diagram for abstract meaning
+medicine	A1	ilaç	het medicijn	the medicine	2	card-medicine	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+melon	A1	kavun	de meloen	the melon	2	card-melon	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+milk	A1	süt	de melk	the milk	2	card-milk	card-milk.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+mirror	A1	ayna	de spiegel	the mirror	2	card-mirror	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+month-1	A1	ocak	januari	January	2	card-month-1		ocak	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-10	A1	ekim	oktober	October	2	card-month-10		ekim	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-11	A1	kasım	november	November	2	card-month-11		kasım	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-12	A1	aralık	december	December	2	card-month-12		aralık	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-2	A1	şubat	februari	February	2	card-month-2		şubat	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-3	A1	mart	maart	March	2	card-month-3		mart	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-4	A1	nisan	april	April	2	card-month-4		nisan	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-5	A1	mayıs	mei	May	2	card-month-5		mayıs	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-6	A1	haziran	juni	June	2	card-month-6		haziran	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-7	A1	temmuz	juli	July	2	card-month-7		temmuz	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-8	A1	ağustos	augustus	August	2	card-month-8		ağustos	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+month-9	A1	eylül	september	September	2	card-month-9		eylül	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+napkin	A1	peçete	het servet	the napkin	2	card-napkin	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+notebook	A1	defter	het schrift	the notebook	2	card-notebook	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+number-1	A1	bir	één	one	2	card-number-1		1	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-10	A1	on	tien	ten	2	card-number-10		10	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-100	A1	yüz	honderd	one hundred	2	card-number-100		100	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-11	A1	on bir	elf	eleven	2	card-number-11		11	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-12	A1	on iki	twaalf	twelve	2	card-number-12		12	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-13	A1	on üç	dertien	thirteen	2	card-number-13		13	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-14	A1	on dört	veertien	fourteen	2	card-number-14		14	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-15	A1	on beş	vijftien	fifteen	2	card-number-15		15	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-16	A1	on altı	zestien	sixteen	2	card-number-16		16	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-17	A1	on yedi	zeventien	seventeen	2	card-number-17		17	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-18	A1	on sekiz	achttien	eighteen	2	card-number-18		18	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-19	A1	on dokuz	negentien	nineteen	2	card-number-19		19	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-2	A1	iki	twee	two	2	card-number-2		2	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-20	A1	yirmi	twintig	twenty	2	card-number-20		20	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-21	A1	yirmi bir	eenentwintig	twenty-one	2	card-number-21		21	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-22	A1	yirmi iki	tweeëntwintig	twenty-two	2	card-number-22		22	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-23	A1	yirmi üç	drieëntwintig	twenty-three	2	card-number-23		23	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-24	A1	yirmi dört	vierentwintig	twenty-four	2	card-number-24		24	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-25	A1	yirmi beş	vijfentwintig	twenty-five	2	card-number-25		25	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-26	A1	yirmi altı	zesentwintig	twenty-six	2	card-number-26		26	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-27	A1	yirmi yedi	zevenentwintig	twenty-seven	2	card-number-27		27	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-28	A1	yirmi sekiz	achtentwintig	twenty-eight	2	card-number-28		28	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-29	A1	yirmi dokuz	negenentwintig	twenty-nine	2	card-number-29		29	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-3	A1	üç	drie	three	2	card-number-3		3	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-30	A1	otuz	dertig	thirty	2	card-number-30		30	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-31	A1	otuz bir	eenendertig	thirty-one	2	card-number-31		31	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-32	A1	otuz iki	tweeëndertig	thirty-two	2	card-number-32		32	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-33	A1	otuz üç	drieëndertig	thirty-three	2	card-number-33		33	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-34	A1	otuz dört	vierendertig	thirty-four	2	card-number-34		34	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-35	A1	otuz beş	vijfendertig	thirty-five	2	card-number-35		35	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-36	A1	otuz altı	zesendertig	thirty-six	2	card-number-36		36	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-37	A1	otuz yedi	zevenendertig	thirty-seven	2	card-number-37		37	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-38	A1	otuz sekiz	achtendertig	thirty-eight	2	card-number-38		38	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-39	A1	otuz dokuz	negenendertig	thirty-nine	2	card-number-39		39	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-4	A1	dört	vier	four	2	card-number-4		4	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-40	A1	kırk	veertig	forty	2	card-number-40		40	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-41	A1	kırk bir	eenenveertig	forty-one	2	card-number-41		41	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-42	A1	kırk iki	tweeënveertig	forty-two	2	card-number-42		42	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-43	A1	kırk üç	drieënveertig	forty-three	2	card-number-43		43	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-44	A1	kırk dört	vierenveertig	forty-four	2	card-number-44		44	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-45	A1	kırk beş	vijfenveertig	forty-five	2	card-number-45		45	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-46	A1	kırk altı	zesenveertig	forty-six	2	card-number-46		46	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-47	A1	kırk yedi	zevenenveertig	forty-seven	2	card-number-47		47	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-48	A1	kırk sekiz	achtenveertig	forty-eight	2	card-number-48		48	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-49	A1	kırk dokuz	negenenveertig	forty-nine	2	card-number-49		49	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-5	A1	beş	vijf	five	2	card-number-5		5	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-50	A1	elli	vijftig	fifty	2	card-number-50		50	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-51	A1	elli bir	eenenvijftig	fifty-one	2	card-number-51		51	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-52	A1	elli iki	tweeënvijftig	fifty-two	2	card-number-52		52	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-53	A1	elli üç	drieënvijftig	fifty-three	2	card-number-53		53	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-54	A1	elli dört	vierenvijftig	fifty-four	2	card-number-54		54	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-55	A1	elli beş	vijfenvijftig	fifty-five	2	card-number-55		55	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-56	A1	elli altı	zesenvijftig	fifty-six	2	card-number-56		56	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-57	A1	elli yedi	zevenenvijftig	fifty-seven	2	card-number-57		57	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-58	A1	elli sekiz	achtenvijftig	fifty-eight	2	card-number-58		58	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-59	A1	elli dokuz	negenenvijftig	fifty-nine	2	card-number-59		59	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-6	A1	altı	zes	six	2	card-number-6		6	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-60	A1	altmış	zestig	sixty	2	card-number-60		60	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-61	A1	altmış bir	eenenzestig	sixty-one	2	card-number-61		61	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-62	A1	altmış iki	tweeënzestig	sixty-two	2	card-number-62		62	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-63	A1	altmış üç	drieënzestig	sixty-three	2	card-number-63		63	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-64	A1	altmış dört	vierenzestig	sixty-four	2	card-number-64		64	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-65	A1	altmış beş	vijfenzestig	sixty-five	2	card-number-65		65	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-66	A1	altmış altı	zesenzestig	sixty-six	2	card-number-66		66	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-67	A1	altmış yedi	zevenenzestig	sixty-seven	2	card-number-67		67	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-68	A1	altmış sekiz	achtenzestig	sixty-eight	2	card-number-68		68	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-69	A1	altmış dokuz	negenenzestig	sixty-nine	2	card-number-69		69	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-7	A1	yedi	zeven	seven	2	card-number-7		7	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-70	A1	yetmiş	zeventig	seventy	2	card-number-70		70	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-71	A1	yetmiş bir	eenenzeventig	seventy-one	2	card-number-71		71	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-72	A1	yetmiş iki	tweeënzeventig	seventy-two	2	card-number-72		72	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-73	A1	yetmiş üç	drieënzeventig	seventy-three	2	card-number-73		73	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-74	A1	yetmiş dört	vierenzeventig	seventy-four	2	card-number-74		74	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-75	A1	yetmiş beş	vijfenzeventig	seventy-five	2	card-number-75		75	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-76	A1	yetmiş altı	zesenzeventig	seventy-six	2	card-number-76		76	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-77	A1	yetmiş yedi	zevenenzeventig	seventy-seven	2	card-number-77		77	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-78	A1	yetmiş sekiz	achtenzeventig	seventy-eight	2	card-number-78		78	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-79	A1	yetmiş dokuz	negenenzeventig	seventy-nine	2	card-number-79		79	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-8	A1	sekiz	acht	eight	2	card-number-8		8	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-80	A1	seksen	tachtig	eighty	2	card-number-80		80	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-81	A1	seksen bir	eenentachtig	eighty-one	2	card-number-81		81	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-82	A1	seksen iki	tweeëntachtig	eighty-two	2	card-number-82		82	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-83	A1	seksen üç	drieëntachtig	eighty-three	2	card-number-83		83	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-84	A1	seksen dört	vierentachtig	eighty-four	2	card-number-84		84	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-85	A1	seksen beş	vijfentachtig	eighty-five	2	card-number-85		85	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-86	A1	seksen altı	zesentachtig	eighty-six	2	card-number-86		86	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-87	A1	seksen yedi	zevenentachtig	eighty-seven	2	card-number-87		87	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-88	A1	seksen sekiz	achtentachtig	eighty-eight	2	card-number-88		88	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-89	A1	seksen dokuz	negenentachtig	eighty-nine	2	card-number-89		89	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-9	A1	dokuz	negen	nine	2	card-number-9		9	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-90	A1	doksan	negentig	ninety	2	card-number-90		90	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-91	A1	doksan bir	eenennegentig	ninety-one	2	card-number-91		91	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-92	A1	doksan iki	tweeënnegentig	ninety-two	2	card-number-92		92	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-93	A1	doksan üç	drieënnegentig	ninety-three	2	card-number-93		93	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-94	A1	doksan dört	vierennegentig	ninety-four	2	card-number-94		94	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-95	A1	doksan beş	vijfennegentig	ninety-five	2	card-number-95		95	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-96	A1	doksan altı	zesennegentig	ninety-six	2	card-number-96		96	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-97	A1	doksan yedi	zevenennegentig	ninety-seven	2	card-number-97		97	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-98	A1	doksan sekiz	achtennegentig	ninety-eight	2	card-number-98		98	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+number-99	A1	doksan dokuz	negenennegentig	ninety-nine	2	card-number-99		99	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+onion	A1	soğan	de ui	the onion	2	card-onion	image.png		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+orange	A1	portakal	de sinaasappel	the orange	2	card-orange	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+oven	A1	fırın	de oven	the oven	2	card-oven	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pan	A1	tava	de koekenpan	the frying pan	2	card-pan	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pasta	A1	makarna	de pasta	the pasta	2	card-pasta	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+peach	A1	şeftali	de perzik	the peach	2	card-peach	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pear	A1	armut	de peer	the pear	2	card-pear	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pen	A1	tükenmez kalem	de pen	the pen	2	card-pen	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pencil	A1	kurşun kalem	het potlood	the pencil	2	card-pencil	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pepper	A1	dolmalık biber	de paprika	the bell pepper	2	card-pepper	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+phone	A1	telefon	de telefoon	the phone	2	card-phone	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pillow	A1	yastık	het kussen	the pillow	2	card-pillow	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pineapple	A1	ananas	de ananas	the pineapple	2	card-pineapple	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+plane	A1	uçak	het vliegtuig	the plane	2	card-plane	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+plate	A1	tabak	het bord	the plate	2	card-plate	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+plum	A1	erik	de pruim	the plum	2	card-plum	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pomegranate	A1	nar	de granaatappel	the pomegranate	2	card-pomegranate	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pot	A1	tencere	de pan	the cooking pot	2	card-pot	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+potato	A1	patates	de aardappel	the potato	2	card-potato	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+pumpkin	A1	bal kabağı	de pompoen	the pumpkin	2	card-pumpkin	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+raspberry	A1	ahududu	de framboos	the raspberry	2	card-raspberry	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+rice	A1	pirinç	de rijst	the rice	2	card-rice	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+road	A1	yol	de weg	the road	2	card-road	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+salt	A1	tuz	het zout	the salt	2	card-salt	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+scarf	A1	atkı	de sjaal	the scarf	2	card-scarf	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+scissors	A1	makas	de schaar	the scissors	2	card-scissors	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+shelf	A1	raf	de plank	the shelf	2	card-shelf	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+shirt	A1	gömlek	het overhemd	the shirt	2	card-shirt	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+shoe	A1	ayakkabı	de schoen	the shoe	2	card-shoe	card-shoe.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+soap	A1	sabun	de zeep	the soap	2	card-soap	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+sock	A1	çorap	de sok	the sock	2	card-sock	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+sofa	A1	kanepe	de bank	the sofa	2	card-sofa	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+soup	A1	çorba	de soep	the soup	2	card-soup	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+spoon	A1	kaşık	de lepel	the spoon	2	card-spoon	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+spring	A1	ilkbahar	de lente	spring	2	card-spring	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+station	A1	istasyon	het station	the station	2	card-station	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+strawberry	A1	çilek	de aardbei	the strawberry	2	card-strawberry	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+summer	A1	yaz	de zomer	summer	2	card-summer	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+table	A1	masa	de tafel	the table	2	card-table	card-table.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+ticket	A1	bilet	het kaartje	the ticket	2	card-ticket	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+tomato	A1	domates	de tomaat	the tomato	2	card-tomato	card-tomato.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+toothbrush	A1	diş fırçası	de tandenborstel	the toothbrush	2	card-toothbrush	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+toothpaste	A1	diş macunu	de tandpasta	the toothpaste	2	card-toothpaste	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+towel	A1	havlu	de handdoek	the towel	2	card-towel	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+trousers	A1	pantolon	de broek	the trousers	2	card-trousers	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+vacuum	A1	elektrikli süpürge	de stofzuiger	the vacuum cleaner	2	card-vacuum	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+wallet	A1	cüzdan	de portemonnee	the wallet	2	card-wallet	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+wardrobe	A1	gardırop	de kledingkast	the wardrobe	2	card-wardrobe	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+washing-machine	A1	çamaşır makinesi	de wasmachine	the washing machine	2	card-washing-machine	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+water	A1	su	het water	the water	2	card-water	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+watermelon	A1	karpuz	de watermeloen	the watermelon	2	card-watermelon	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+weekday-2	A1	salı	dinsdag	Tuesday	2	card-weekday-2		salı	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+weekday-3	A1	çarşamba	woensdag	Wednesday	2	card-weekday-3		çarşamba	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+weekday-4	A1	perşembe	donderdag	Thursday	2	card-weekday-4		perşembe	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+weekday-5	A1	cuma	vrijdag	Friday	2	card-weekday-5		cuma	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+weekday-6	A1	cumartesi	zaterdag	Saturday	2	card-weekday-6		cumartesi	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+weekday-7	A1	pazar	zondag	Sunday	2	card-weekday-7		pazar	text	text_face_no_image	Retain readable symbol/calendar cue; inspect meaning and clipping
+window	A1	pencere	het raam	the window	2	card-window	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+winter	A1	kış	de winter	winter	2	card-winter	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cook	A2	yemek pişirmek	koken	to cook	0	card-cook	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+market	A2	pazar	de markt	the market	0	card-market	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+neighbor	A2	komşu	de buur	the neighbor	0	card-neighbor	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+suitcase	A2	bavul	de koffer	the suitcase	0	card-suitcase	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+umbrella	A2	şemsiye	de paraplu	the umbrella	0	card-umbrella	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+walk	A2	yürümek	wandelen	to walk	0	card-walk	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+celebrate	B1	kutlamak	vieren	to celebrate	0	card-celebrate	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+choice	B1	seçim	de keuze	the choice	0	card-choice	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+compare	B1	karşılaştırmak	vergelijken	to compare	0	card-compare	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+goal	B1	hedef	het doel	the goal	0	card-goal	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+help	B1	yardım	de hulp	the help	0	card-help	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+invite	B1	davet etmek	uitnodigen	to invite	0	card-invite	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+journey	B1	yolculuk	de reis	the journey	0	card-journey	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+memory	B1	anı	de herinnering	the memory	0	card-memory	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+repair	B1	onarmak	repareren	to repair	0	card-repair	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+worry	B1	endişe	de zorg	the worry	0	card-worry	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+advantage	B2	avantaj	het voordeel	the advantage	0	card-advantage	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+compromise	B2	uzlaşma	het compromis	the compromise	0	card-compromise	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+consequence	B2	sonuç	het gevolg	the consequence	0	card-consequence	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+cooperation	B2	iş birliği	de samenwerking	cooperation	0	card-cooperation	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+evidence	B2	kanıt	het bewijs	the evidence	0	card-evidence	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+negotiate	B2	müzakere etmek	onderhandelen	to negotiate	0	card-negotiate	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+obstacle	B2	engel	het obstakel	the obstacle	0	card-obstacle	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+perspective	B2	bakış açısı	het perspectief	the perspective	0	card-perspective	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+responsibility	B2	sorumluluk	de verantwoordelijkheid	the responsibility	0	card-responsibility	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+sustainability	B2	sürdürülebilirlik	de duurzaamheid	sustainability	0	card-sustainability	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+adaptability	C1	uyum sağlama becerisi	het aanpassingsvermogen	adaptability	0	card-adaptability	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+assumption	C1	varsayım	de aanname	the assumption	0	card-assumption	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+coherence	C1	tutarlılık	de samenhang	coherence	0	card-coherence	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+contradiction	C1	çelişki	de tegenstrijdigheid	the contradiction	0	card-contradiction	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+credibility	C1	güvenilirlik	de geloofwaardigheid	credibility	0	card-credibility	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+incentive	C1	teşvik	de stimulans	the incentive	0	card-incentive	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+interpretation	C1	yorum	de interpretatie	the interpretation	0	card-interpretation	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+nuance	C1	ince fark	de nuance	the nuance	0	card-nuance	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+uncertainty	C1	belirsizlik	de onzekerheid	uncertainty	0	card-uncertainty	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+weigh	C1	artısını eksisini tartmak	afwegen	to weigh up	0	card-weigh	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+ambiguity	C2	çok anlamlılık	de dubbelzinnigheid	ambiguity	0	card-ambiguity	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+eloquence	C2	etkili anlatım	de welsprekendheid	eloquence	0	card-eloquence	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+impartiality	C2	tarafsızlık	de onpartijdigheid	impartiality	0	card-impartiality	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+inference	C2	çıkarım	de gevolgtrekking	the inference	0	card-inference	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+interdependence	C2	karşılıklı bağımlılık	de onderlinge afhankelijkheid	interdependence	0	card-interdependence	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+paradox	C2	paradoks	de paradox	the paradox	0	card-paradox	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+qualify	C2	sınırlarını belirterek ifade etmek	nuanceren	to qualify a statement	0	card-qualify	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+reconciliation	C2	uzlaştırma	de verzoening	reconciliation	0	card-reconciliation	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+resilience	C2	dayanıklılık	de veerkracht	resilience	0	card-resilience	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
+understatement	C2	hafifleterek ifade etme	het understatement	understatement	0	card-understatement	image.jpg		image	image_present_not_visually_reviewed	Inspect teaching clarity and accessibility; file presence does not establish quality
