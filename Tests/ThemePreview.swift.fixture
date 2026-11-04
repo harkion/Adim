@@ -1,0 +1,58 @@
+#if DEBUG
+private struct ThemeDirectionPreview: View {
+    let botanical: Bool
+    private func color(_ hex: UInt32) -> Color { Color(red: Double((hex >> 16) & 255)/255, green: Double((hex >> 8) & 255)/255, blue: Double(hex & 255)/255) }
+    private var background: Color { color(botanical ? 0xFEFAE0 : 0xFFF5F2) }
+    private var surface: Color { color(botanical ? 0xF2EED7 : 0xFBE9E5) }
+    private var ink: Color { color(botanical ? 0x354329 : 0x064232) }
+    private var accent: Color { color(botanical ? 0x626F47 : 0x064232) }
+    private var soft: Color { color(botanical ? 0xDDE4CE : 0xF5BABB) }
+    private func action(_ text: String) -> some View { Text(text).font(.headline).frame(maxWidth: .infinity).padding(12).foregroundStyle(.white).background(accent, in: RoundedRectangle(cornerRadius: 14)) }
+    private func panel<C: View>(@ViewBuilder _ content: () -> C) -> some View { content().padding(18).frame(maxWidth: .infinity, alignment: .leading).background(surface, in: RoundedRectangle(cornerRadius: 20)) }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(botanical ? "B · Botanik" : "A · Yumuşak pembe ve yeşil").font(.title2.bold())
+            Text(botanical ? "Zeytin · adaçayı · sıcak krem" : "Pudra · mat turkuaz · koyu yeşil").font(.subheadline)
+            panel {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack { Text("Öğren").font(.headline); Spacer(); Text("İngilizce · A1").font(.subheadline) }
+                    HStack { OrchidDrawing(phase: .bloom).frame(width: 44, height: 53); Text("3 günlük seri"); Spacer(); Image(systemName: "checkmark.circle.fill") }
+                    Text("Tanışalım").font(.title3.bold())
+                    Text("Sıradaki ders · Arkadaşlarımız").font(.subheadline)
+                    action("Devam et")
+                }
+            }
+            panel {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack { Text("Dinle, anlamını seç.").font(.headline); Spacer(); Text("3 / 8").font(.subheadline) }
+                    HStack { Label("Dinle", systemImage: "speaker.wave.2"); Spacer(); Label("Yavaş", systemImage: "tortoise") }.padding(12).background(soft.opacity(0.45), in: RoundedRectangle(cornerRadius: 12))
+                    HStack { Text("O Ece."); Spacer(); Image(systemName: "checkmark.circle.fill") }.padding(12).background(soft, in: RoundedRectangle(cornerRadius: 12))
+                    HStack { Text("O Eren."); Spacer(); Image(systemName: "circle") }.padding(12).overlay(RoundedRectangle(cornerRadius: 12).stroke(accent.opacity(0.5)))
+                    action("Kontrol et")
+                }
+            }
+            panel {
+                HStack(spacing: 14) {
+                    CharacterAvatar(character: .filiz, size: 68).padding(8).background(soft, in: RoundedRectangle(cornerRadius: 20))
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("İlk adım").font(.headline)
+                        Text("Bir ders tamamla.").font(.subheadline)
+                        Label("Kazanıldı", systemImage: "checkmark.seal.fill").font(.subheadline.bold())
+                    }
+                }
+            }
+        }.foregroundStyle(ink).padding(22).background(background, in: RoundedRectangle(cornerRadius: 26))
+    }
+}
+struct ThemeComparisonPreview: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Adım · renk yönleri").font(.title.bold())
+                Text("Karşılaştırma taslağı: aynı içerik, iki palet. Rozet çizimi henüz son tasarım değil.").font(.subheadline)
+                HStack(alignment: .top, spacing: 18) { ThemeDirectionPreview(botanical: false); ThemeDirectionPreview(botanical: true) }
+            }.padding(22)
+        }.background(Color(red: 0.90, green: 0.90, blue: 0.88))
+    }
+}
+#endif
