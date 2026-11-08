@@ -56,13 +56,23 @@ struct StreakWidgetView: View {
                     Label("\(entry.count) günlük seri", systemImage: "flame.fill").font(.headline)
                     Text(entry.done ? "Bugünkü adım tamam ✓" : "Bugün bir ders tamamla").font(.caption)
                 }
+            case .systemSmall:
+                VStack(spacing: 0) {
+                    Text("\(entry.count)")
+                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                        .foregroundStyle(ink)
+                    OrchidDrawing(phase: GardenProgress(totalDays: entry.snapshot.days.count).phase)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .widgetAccentable()
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(entry.count) günlük seri. Orkiden: \(GardenProgress(totalDays: entry.snapshot.days.count).phase.title)")
             default:
                 HStack(spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text("adım").font(.headline).foregroundStyle(green)
-                            if family == .systemSmall { OrchidDrawing(phase: GardenProgress(totalDays: entry.snapshot.days.count).phase).frame(width: 30, height: 36) }
-                        }.widgetAccentable()
+                        Text("adım").font(.headline).foregroundStyle(green).widgetAccentable()
                         Text("\(entry.count)").font(.system(size: 44, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                         Text("günlük seri").font(.subheadline.weight(.semibold))
                         Text("\(entry.snapshot.days.count) çalışma günü").font(.caption).foregroundStyle(secondaryInk)
