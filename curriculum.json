@@ -19,8 +19,8 @@
         }
       },
       {
-        "target": "Ik heet Ece",
-        "turkish": "Benim adım Ece",
+        "target": "Ik heet Katya",
+        "turkish": "Benim adım Katya",
         "tip": "“Ik heet …” adını söylemek için kullanılır.",
         "alternatives": [],
         "visual": {
@@ -365,8 +365,8 @@
         }
       },
       {
-        "target": "My name is Ece",
-        "turkish": "Benim adım Ece",
+        "target": "My name is Katya",
+        "turkish": "Benim adım Katya",
         "tip": "“My name is …” adını söylemek için kullanılır.",
         "alternatives": [],
         "visual": {

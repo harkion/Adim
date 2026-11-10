@@ -381,7 +381,7 @@ struct SettingsView: View {
                     Slider(value: $speechRate, in: 0.35...0.5, step: 0.01) { Text("Okuma hızı") }
                     HStack { Text("Yavaş"); Spacer(); Text("Doğal") }.font(.caption).foregroundStyle(Palette.muted)
                     Text("Okuma hızı: \(speechRate < 0.4 ? "Yavaş" : speechRate < 0.47 ? "Rahat" : "Doğal")").font(.subheadline)
-                    Button("Ses örneğini dinle") { speech.speak(store.language == .dutch ? "Hallo, ik heet Ece" : "Hello, my name is Ece", language: store.language) }
+                    Button("Ses örneğini dinle") { speech.speak(store.language == .dutch ? "Hallo, ik heet Katya" : "Hello, my name is Katya", language: store.language) }
                     Text("Varsa indirilmiş yüksek kaliteli kadın sesi kullanılır. Türkçe isimler Türkçe sesle okunur. Daha doğal sesler için cihazının erişilebilirlik ayarlarından Türkçe ve öğrendiğin dilin geliştirilmiş seslerini indirebilirsin.").font(.footnote)
                     if let message = speech.message { Text(message).font(.footnote) }
                 }

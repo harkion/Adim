@@ -17,6 +17,7 @@ import WidgetKit
         language = LearningLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .dutch
         progress = defaults.data(forKey: "progress").flatMap { try? JSONDecoder().decode(ProgressRecord.self, from: $0) } ?? ProgressRecord()
         practiceHistory = defaults.data(forKey: "practiceHistory.v1").flatMap { try? JSONDecoder().decode(PracticeHistory.self, from: $0) } ?? PracticeHistory()
+        practiceHistory.refreshCharacterNames()
         topicProgress = defaults.data(forKey: "topicProgress.v1").flatMap { try? JSONDecoder().decode(TopicProgress.self, from: $0) }
             ?? TopicProgress.migrating(progress: progress, history: practiceHistory, units: topicUnits)
         motivation = defaults.data(forKey: "motivation.v1").flatMap { try? JSONDecoder().decode(MotivationRecord.self, from: $0) } ?? MotivationRecord()
@@ -102,11 +103,11 @@ import WidgetKit
     }
     func markSkill(lesson: Lesson, phrase: Phrase, kind: ExerciseKind) {
         let key = "\(lesson.language.rawValue):\(kind.rawValue)"
-        progress.skills[key, default: []].insert("\(lesson.id):\(phrase.target)")
+        progress.skills[key, default: []].insert("\(lesson.id):\(CharacterNames.historyKey(phrase.target))")
         save()
     }
     func recordPhrase(lesson: Lesson, phrase: Phrase, skill: ExerciseKind, correct: Bool, independent: Bool, session: String) {
-        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):phrase:\(lesson.id):\(phrase.target):\(skill.rawValue)",
+        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):phrase:\(lesson.id):\(CharacterNames.historyKey(phrase.target)):\(skill.rawValue)",
             language: lesson.language, label: phrase.target, translation: phrase.turkish,
             wordID: nil, lessonID: lesson.id, skill: skill)
         record(entry, correct: correct, independent: independent, session: session)
@@ -119,7 +120,7 @@ import WidgetKit
     }
     func recordReconstruction(lesson: Lesson, phrase: Phrase, result: SentenceAssembly.Result, session: String) {
         guard result.firstAttempt else { return }
-        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):bank:\(lesson.id):\(phrase.target):\(result.evidence.rawValue)",
+        let entry = PracticeEvidence(id: "\(lesson.language.rawValue):bank:\(lesson.id):\(CharacterNames.historyKey(phrase.target)):\(result.evidence.rawValue)",
             language: lesson.language, label: phrase.target, translation: phrase.turkish,
             wordID: nil, lessonID: lesson.id, skill: nil, format: result.evidence)
         record(entry, correct: result.correct, independent: result.independent, session: session)
