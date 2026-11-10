@@ -25,9 +25,12 @@ struct TopicPathView: View {
                                     }
                                     Spacer(); Image(systemName: "chevron.right")
                                 }.frame(minHeight: 44)
-                            }.buttonStyle(SecondaryButton()).disabled(!open && !done)
+                            }.buttonStyle(SecondaryButton(fill: done ? Palette.green : nil, foreground: done ? .white : nil)).disabled(!open && !done)
                             if done {
-                                Button("Kendini dene · \(lesson.title)") { openChallenge(lesson) }.buttonStyle(SecondaryButton())
+                                Button { openChallenge(lesson) } label: {
+                                    Label("Kendini dene · \(lesson.title)", systemImage: "sparkles")
+                                }.buttonStyle(SecondaryButton(fill: Color(red: 228.0 / 255, green: 235.0 / 255, blue: 221.0 / 255), foreground: Palette.green))
+                                    .environment(\.lessonColor, Palette.green)
                                 Button("Dinle ve cümleyi kur") { constructionSession = ListeningConstructionSession(lesson: lesson) }.buttonStyle(SecondaryButton())
                             }
                         }
@@ -188,25 +191,36 @@ struct MotivationView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     OrchidDrawing(phase: store.gardenProgress.phase).frame(height: 210)
                     Text(store.gardenProgress.phase.title).font(.title2.bold())
-                    Text("\(store.progress.practiceDays.count) çalışma günü · \(store.streak) günlük seri")
+                    NavigationLink { PracticeMonthView() } label: { Label("\(store.progress.practiceDays.count) çalışma günü · \(store.streak) günlük seri", systemImage: "calendar").frame(minHeight: 44) }
                     Text("Orkiden İngilizce ve Hollandaca çalışmalarınla birlikte büyür. Ara verdiğinde büyümesi kaybolmaz.").font(.subheadline).foregroundStyle(Palette.muted)
                     Text("\(store.gardenProgress.plantNumber). orkide · sıradaki aşama: toplam \(store.gardenProgress.nextMilestone) çalışma günü.").font(.subheadline)
                 }
             }
             GardenCollectionView()
-            Text("Son 7 gün").font(.headline)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 75))], spacing: 12) {
-                ForEach(0..<7) { offset in
-                    if let date = Calendar.current.date(byAdding: .day, value: offset - 6, to: Date()) {
-                        let active = store.progress.practiceDays.contains(store.dayKey(date))
-                        VStack(spacing: 8) {
-                            Text(date, format: .dateTime.weekday(.abbreviated).locale(Locale(identifier: "tr_TR")))
-                            Image(systemName: active ? "checkmark.circle.fill" : "circle").foregroundStyle(active ? Palette.green : Palette.muted)
-                        }.font(.subheadline).frame(minHeight: 58)
-                            .accessibilityElement(children: .ignore).accessibilityLabel("\(date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR")))): \(active ? "Çalıştın" : "Çalışma kaydı yok")")
+            let week = PracticeWeek(containing: Date(), days: store.progress.practiceDays)
+            NavigationLink {
+                PracticeMonthView()
+            } label: {
+                Card {
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            Text("Bu hafta").font(.headline)
+                            Spacer()
+                            Label("Ayı gör", systemImage: "calendar").font(.subheadline)
+                        }
+                        LazyVGrid(columns: weekColumns, spacing: 6) {
+                            ForEach(week.dates, id: \.self) { date in
+                                PracticeDayMark(date: date, active: week.studied.contains(date), weekly: true)
+                            }
+                        }
+                        HStack {
+                            WeekOrchid(week: week)
+                            Text("Haftanın orkidesi · \(week.studied.count)/7 gün")
+                        }
+                        Text("Dolu orkideler çalıştığın günleri gösterir.").font(.footnote)
                     }
                 }
-            }
+            }.buttonStyle(.plain).foregroundStyle(Palette.green)
             Text("Başarıların").font(.title2.bold())
             ForEach(milestones, id: \.0) { key, title, criteria in
                 awardRow(id: store.language.rawValue + ":" + key, title: title, criteria: criteria)
@@ -274,5 +288,138 @@ struct GardenCollectionView: View {
                 Text("Aynı gün tekrar çalışmak hedefe fazladan gün eklemez. Yeni dönemde hedef yenilenir; kazanılan çiçekler kalır.").font(.footnote).foregroundStyle(Palette.muted)
             }
         }
+    }
+}
+
+private let weekColumns = Array(repeating: GridItem(.flexible(minimum: 0), spacing: 2), count: 7)
+private let practiceLocale = Locale(identifier: "tr_TR")
+
+private struct PracticeDayMark: View {
+    let date: Date
+    let active: Bool
+    var weekly = false
+    var body: some View {
+        VStack(spacing: 5) {
+            if weekly { Text(date.formatted(.dateTime.weekday(.abbreviated).locale(practiceLocale))).font(.caption) }
+            Text(date.formatted(.dateTime.day()))
+                .font(.body.monospacedDigit())
+                .fontWeight(active ? .bold : .regular)
+                .foregroundStyle(active ? Palette.green : Palette.ink)
+            DayOrchid(filled: active)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(date.formatted(.dateTime.day().month(.wide).locale(practiceLocale))), \(active ? "çalıştın" : date > Date() ? "gelecek gün" : "çalışma kaydı yok")")
+    }
+}
+
+private struct DayOrchid: View {
+    let filled: Bool
+    @ScaledMetric(relativeTo: .subheadline) private var size: CGFloat = 22
+
+    var body: some View {
+        Canvas { context, bounds in
+            context.scaleBy(x: bounds.width / 24, y: bounds.height / 24)
+            // A moth orchid seen head-on: broad paired wings, a top sepal and a lip.
+            var flower = Path()
+            flower.move(to: CGPoint(x: 12, y: 5))
+            flower.addQuadCurve(to: CGPoint(x: 16, y: 7), control: CGPoint(x: 16, y: 0))
+            flower.addCurve(to: CGPoint(x: 17, y: 15), control1: CGPoint(x: 25, y: 0), control2: CGPoint(x: 25, y: 16))
+            flower.addQuadCurve(to: CGPoint(x: 14, y: 19), control: CGPoint(x: 20, y: 22))
+            flower.addQuadCurve(to: CGPoint(x: 10, y: 19), control: CGPoint(x: 12, y: 25))
+            flower.addQuadCurve(to: CGPoint(x: 7, y: 15), control: CGPoint(x: 4, y: 22))
+            flower.addCurve(to: CGPoint(x: 8, y: 7), control1: CGPoint(x: -1, y: 16), control2: CGPoint(x: -1, y: 0))
+            flower.addQuadCurve(to: CGPoint(x: 12, y: 5), control: CGPoint(x: 8, y: 0))
+            flower.closeSubpath()
+            if filled { context.fill(flower, with: .color(Color(red: 0.77, green: 0.60, blue: 0.80))) }
+            context.stroke(flower, with: .color(filled ? Palette.review : Palette.muted), lineWidth: 1.25)
+            var lip = Path()
+            lip.move(to: CGPoint(x: 8, y: 11))
+            lip.addQuadCurve(to: CGPoint(x: 16, y: 11), control: CGPoint(x: 12, y: 21))
+            context.stroke(lip, with: .color(filled ? Palette.review : Palette.muted), lineWidth: 1.3)
+        }.frame(width: size, height: size).accessibilityHidden(true)
+    }
+}
+
+private struct WeekOrchid: View {
+    let week: PracticeWeek
+    var size: CGFloat = 44
+    var body: some View {
+        Group {
+            if let phase = week.phase {
+                OrchidDrawing(phase: phase)
+            } else {
+                Image(systemName: "leaf").foregroundStyle(Palette.muted)
+            }
+        }.frame(width: size, height: size * 52 / 44)
+    }
+}
+
+struct PracticeMonthView: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var offset = 0
+    @State private var expandedWeek: Date?
+    private let calendar = Calendar.current
+    private let columns = [GridItem(.fixed(44), spacing: 2)] + weekColumns
+    var body: some View {
+        let current = calendar.dateInterval(of: .month, for: Date())!.start
+        let start = calendar.date(byAdding: .month, value: offset, to: current)!
+        let month = calendar.dateInterval(of: .month, for: start)!
+        let weeks = PracticeWeek.inMonth(month, days: store.progress.practiceDays, calendar: calendar)
+        let counts = weeks.map { $0.daysStudied(in: month) }
+        let activeWeeks = counts.filter { $0 > 0 }.count
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    Button { offset -= 1 } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }.accessibilityLabel("Önceki ay")
+                    Spacer()
+                    Text(start.formatted(.dateTime.month(.wide).year().locale(practiceLocale))).font(.headline)
+                    Spacer()
+                    Button { offset += 1 } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }.disabled(offset >= 0).accessibilityLabel("Sonraki ay")
+                }
+                HStack {
+                    if activeWeeks >= 4 {
+                        OrchidDrawing(phase: .full).frame(width: 68, height: 82)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(activeWeeks >= 4 ? "Bu ay dört farklı hafta çalıştın. Orkiden açtı!" : "Aylık orkide için 4 farklı hafta çalış.")
+                        Text("\(counts.reduce(0, +)) çalışma günü · \(activeWeeks) aktif hafta").font(.subheadline)
+                    }
+                }
+                Card {
+                    VStack(spacing: 8) {
+                        LazyVGrid(columns: columns) {
+                            Text("Hafta").font(.caption)
+                            ForEach(["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"], id: \.self) { Text($0).font(.caption.bold()) }
+                        }
+                        ForEach(weeks) { week in
+                            LazyVGrid(columns: columns) {
+                                Button {
+                                    expandedWeek = expandedWeek == week.id ? nil : week.id
+                                } label: {
+                                    WeekOrchid(week: week)
+                                }.accessibilityLabel("Haftanın orkidesi, \(week.studied.count) çalışma günü")
+                                ForEach(week.dates, id: \.self) { date in
+                                    if date >= month.start && date < month.end {
+                                        PracticeDayMark(date: date, active: week.studied.contains(date))
+                                    } else {
+                                        Color.clear.frame(height: 1).accessibilityHidden(true)
+                                    }
+                                }
+                            }
+                            if expandedWeek == week.id {
+                                HStack {
+                                    WeekOrchid(week: week, size: 60)
+                                    Text("\(week.id.formatted(.dateTime.day().month(.abbreviated).locale(practiceLocale))) – \(week.dates[6].formatted(.dateTime.day().month(.abbreviated).locale(practiceLocale))) · \(week.studied.count) çalışma günü")
+                                }.font(.subheadline)
+                            }
+                        }
+                    }
+                }
+                Text("Dolu orkideler çalıştığın günleri gösterir.").font(.subheadline)
+                Label("Güncel seri: \(store.streak) gün", systemImage: "leaf")
+            }.padding().frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
+        }.background(Palette.cream).foregroundStyle(Palette.green).navigationTitle("Çalışma takvimin")
     }
 }

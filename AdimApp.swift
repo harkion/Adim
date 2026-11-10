@@ -31,13 +31,15 @@ struct PrimaryButton: ButtonStyle {
 }
 /// Visible secondary actions that retain comfortable touch targets at larger text sizes.
 struct SecondaryButton: ButtonStyle {
+    var fill: Color? = nil
+    var foreground: Color? = nil
     @Environment(\.lessonColor) private var color
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.body.weight(.semibold))
             .frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 14).padding(.vertical, 6)
-            .foregroundStyle(enabled ? color : Palette.muted)
-            .background(configuration.isPressed ? color.opacity(0.12) : Color.white, in: RoundedRectangle(cornerRadius: 16))
+            .foregroundStyle(enabled ? (foreground ?? color) : Palette.muted)
+            .background(configuration.isPressed ? (fill ?? color.opacity(0.12)).opacity(0.8) : (fill ?? Color.white), in: RoundedRectangle(cornerRadius: 16))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(color.opacity(0.35), lineWidth: 1))
     }
 }
@@ -265,12 +267,14 @@ struct HomeView: View {
                             ForEach(LearningLanguage.allCases) { language in Button("\(language.flag) \(language.title)") { store.language = language } }
                         } label: { HStack { Text(store.language.flag); Text(store.language.title); Image(systemName: "chevron.down").font(.caption) }.font(.subheadline.bold()).padding(12).background(.white, in: Capsule()) }
                     }
+                    NavigationLink { PracticeMonthView() } label: {
                     HStack(spacing: 12) {
                         OrchidDrawing(phase: store.gardenProgress.phase).frame(width: 40, height: 48)
                         Label("\(store.streak) günlük seri", systemImage: "flame.fill").foregroundStyle(accent)
                         Spacer()
                         Text(store.practicedToday ? "Bugünkü adım tamam ✓" : "Bugünkü hedef: 1 ders").foregroundStyle(Palette.muted)
                     }.font(.subheadline).padding(16).background(accent.opacity(0.13).opacity(0.55), in: RoundedRectangle(cornerRadius: 18))
+                    }.buttonStyle(.plain).accessibilityHint("Aylık çalışma takvimini açar")
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
                             ForEach(CEFR.allCases) { level in

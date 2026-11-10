@@ -131,3 +131,43 @@ struct GardenChallenge {
     let flower: SpecialFlower
     let earned: Bool
 }
+
+struct PracticeWeek: Identifiable {
+    let dates: [Date]
+    let studied: Set<Date>
+    var id: Date { dates[0] }
+
+    init(containing date: Date, days: Set<String>, calendar: Calendar = .current) {
+        let day = calendar.startOfDay(for: date)
+        let sinceMonday = (calendar.component(.weekday, from: day) + 5) % 7
+        dates = (0..<7).map { calendar.date(byAdding: .day, value: $0 - sinceMonday, to: day)! }
+        studied = Set(dates.filter { days.contains(StreakSnapshot.dayKey($0, calendar: calendar)) })
+    }
+
+    var phase: GardenPhase? {
+        switch studied.count {
+        case 0: return nil
+        case 1: return .seed
+        case 2: return .sprout
+        case 3, 4: return .leaves
+        case 5: return .stem
+        case 6: return .buds
+        default: return .full
+        }
+    }
+
+    static func inMonth(_ month: DateInterval, days: Set<String>, calendar: Calendar = .current) -> [Self] {
+        var weeks = [Self]()
+        var date = month.start
+        while date < month.end {
+            let week = Self(containing: date, days: days, calendar: calendar)
+            weeks.append(week)
+            date = calendar.date(byAdding: .day, value: 7, to: week.id)!
+        }
+        return weeks
+    }
+
+    func daysStudied(in month: DateInterval) -> Int {
+        studied.filter { $0 >= month.start && $0 < month.end }.count
+    }
+}
