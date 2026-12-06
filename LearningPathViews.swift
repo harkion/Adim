@@ -5,7 +5,7 @@ struct TopicPathView: View {
     let openLesson: (Lesson) -> Void
     let openChallenge: (Lesson) -> Void
     @State private var constructionSession: ListeningConstructionSession?
-    @State private var recapUnit: TopicUnit?
+    @State private var recapSession: TopicRecapSession?
     @State private var expanded: Set<String> = []
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -34,7 +34,7 @@ struct TopicPathView: View {
                                 Button("Dinle ve cümleyi kur") { constructionSession = ListeningConstructionSession(lesson: lesson) }.buttonStyle(SecondaryButton())
                             }
                         }
-                        Button { recapUnit = unit } label: {
+                        Button { recapSession = TopicRecapSession(unit: unit) } label: {
                             Label("Konu tekrarı", systemImage: "checkmark.seal")
                         }.buttonStyle(PrimaryButton()).disabled(!open || completed != unit.lessons.count)
                         Text(store.topicProgress.passed[unit.id] != nil ? "Konu tekrarı geçildi." : completed == unit.lessons.count ? "Dersler tamam. Yeni konu tekrarı henüz geçilmedi." : "Konu tekrarı için bu konunun derslerini tamamla.")
@@ -53,75 +53,71 @@ struct TopicPathView: View {
         }.onAppear { if let current = store.currentUnit { expanded.insert(current.id) } }
         .onChange(of: store.level) { _, _ in expanded = Set(store.currentUnit.map { [$0.id] } ?? []) }
         .onChange(of: store.currentUnit?.id) { _, id in expanded = Set(id.map { [$0] } ?? []) }
-        .sheet(item: $recapUnit) { TopicRecapView(unit: $0) }
+        .sheet(item: $recapSession) { TopicRecapView(session: $0) }
         .fullScreenCover(item: $constructionSession) { ListeningConstructionPractice(session: $0) }
     }
 }
 
 struct TopicRecapView: View {
     @Environment(\.scenePhase) private var scenePhase
-    let unit: TopicUnit
-    @State private var round: TopicRecap
-    @State private var answer = ""
-    @State private var correct = false
-    @State private var heard = false
+    @ObservedObject var session: TopicRecapSession
+    private var unit: TopicUnit { session.unit }
     @StateObject private var speech = SpeechService()
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
-    init(unit: TopicUnit) { self.unit = unit; _round = State(initialValue: TopicRecap(unit: unit)) }
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Text(unit.title).font(.title2.bold())
-                    if round.finished {
-                        Label(round.passed ? "Konu tekrarı tamam!" : "Biraz daha pekiştirelim.", systemImage: round.passed ? "checkmark.seal.fill" : "heart")
+                    if session.round.finished {
+                        Label(session.round.passed ? "Konu tekrarı tamam!" : "Biraz daha pekiştirelim.", systemImage: session.round.passed ? "checkmark.seal.fill" : "heart")
                             .font(.title2.bold())
-                        Text("6 sorudan \(round.independentCount) tanesini ilk denemede yardımsız yanıtladın.")
-                        Text(round.passed ? "Sıradaki konuya geçebilirsin." : "Geçmek için 5 yardımsız ilk yanıt gerekiyor. Konunun derslerini yeniden çalışabilir veya tekrar deneyebilirsin.")
-                        if !round.passed {
-                            ForEach(unit.lessons.filter { lesson in round.questions.enumerated().contains { index, q in q.lesson.id == lesson.id && round.scores.indices.contains(index) && !round.scores[index] } }) { lesson in
+                        Text("6 sorudan \(session.round.independentCount) tanesini ilk denemede yardımsız yanıtladın.")
+                        Text(session.round.passed ? "Sıradaki konuya geçebilirsin." : "Geçmek için 5 yardımsız ilk yanıt gerekiyor. Konunun derslerini yeniden çalışabilir veya tekrar deneyebilirsin.")
+                        if !session.round.passed {
+                            ForEach(unit.lessons.filter { lesson in session.round.questions.enumerated().contains { index, q in q.lesson.id == lesson.id && session.round.scores.indices.contains(index) && !session.round.scores[index] } }) { lesson in
                                 NavigationLink { LessonView(lesson: lesson, teacherMode: false) } label: {
                                     Label("Pekiştir: \(lesson.title)", systemImage: "book")
                                 }.buttonStyle(SecondaryButton())
                             }
                         }
                         Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
-                        Button("Yeniden dene") { round = TopicRecap(unit: unit, session: round.session); reset() }.buttonStyle(SecondaryButton())
-                    } else if let q = round.question {
-                        ProgressView(value: Double(round.index), total: 6)
-                        Text("\(round.index + 1) / 6 · Konu tekrarı").font(.subheadline).foregroundStyle(Palette.muted)
-                        Text(q.skill == .writing || round.substituted ? "Türkçe ifadeyi öğrendiğin dilde yaz." : q.skill == .listening ? "Dinle, anlamını seç." : "İfadenin anlamını seç.").font(.title3.bold())
-                        if q.skill == .listening && !round.substituted {
+                        Button("Yeniden dene") { session.round = TopicRecap(unit: unit, session: session.round.session); reset() }.buttonStyle(SecondaryButton())
+                    } else if let q = session.round.question {
+                        ProgressView(value: Double(session.round.index), total: 6)
+                        Text("\(session.round.index + 1) / 6 · Konu tekrarı").font(.subheadline).foregroundStyle(Palette.muted)
+                        Text(q.skill == .writing || session.round.substituted ? "Türkçe ifadeyi öğrendiğin dilde yaz." : q.skill == .listening ? "Dinle, anlamını seç." : "İfadenin anlamını seç.").font(.title3.bold())
+                        if q.skill == .listening && !session.round.substituted {
                             HStack {
-                                Button { speech.speak(q.phrase.target, language: unit.language); heard = true } label: { Label("Dinle", systemImage: "speaker.wave.2") }.buttonStyle(SecondaryButton())
-                                Button { speech.speak(q.phrase.target, language: unit.language, slower: true); heard = true } label: { Label("Yavaş", systemImage: "tortoise") }.buttonStyle(SecondaryButton())
+                                Button { speech.speak(q.phrase.target, language: unit.language); session.heard = true } label: { Label("Dinle", systemImage: "speaker.wave.2") }.buttonStyle(SecondaryButton())
+                                Button { speech.speak(q.phrase.target, language: unit.language, slower: true); session.heard = true } label: { Label("Yavaş", systemImage: "tortoise") }.buttonStyle(SecondaryButton())
                             }
-                            if !round.submitted {
-                                Button("Şu an dinleyemiyorum · yazarak dene") { speech.stop(); round.substituted = true; answer = "" }.buttonStyle(SecondaryButton())
+                            if !session.round.submitted {
+                                Button("Şu an dinleyemiyorum · yazarak dene") { speech.stop(); session.round.substituted = true; session.answer = "" }.buttonStyle(SecondaryButton())
                             }
-                        } else { Text(q.skill == .writing || round.substituted ? q.phrase.turkish : q.phrase.target).font(.title2.bold()) }
-                        if q.skill == .writing || round.substituted {
-                            TextField("Yanıtını yaz…", text: $answer).textFieldStyle(.roundedBorder).autocorrectionDisabled().submitLabel(.done).onSubmit(submit)
-                                .disabled(round.submitted)
+                        } else { Text(q.skill == .writing || session.round.substituted ? q.phrase.turkish : q.phrase.target).font(.title2.bold()) }
+                        if q.skill == .writing || session.round.substituted {
+                            TextField("Yanıtını yaz…", text: $session.answer).textFieldStyle(.roundedBorder).autocorrectionDisabled().submitLabel(.done).onSubmit(submit)
+                                .disabled(session.round.submitted)
                         } else {
                             ForEach(choices(q), id: \.self) { choice in
-                                Button { if !round.submitted { answer = choice } } label: {
-                                    HStack { Text(choice); Spacer(); Image(systemName: answer == choice ? "checkmark.circle.fill" : "circle") }
-                                }.buttonStyle(SecondaryButton()).accessibilityAddTraits(answer == choice ? [.isSelected] : [])
+                                Button { if !session.round.submitted { session.answer = choice } } label: {
+                                    HStack { Text(choice); Spacer(); Image(systemName: session.answer == choice ? "checkmark.circle.fill" : "circle") }
+                                }.buttonStyle(SecondaryButton()).accessibilityAddTraits(session.answer == choice ? [.isSelected] : [])
                             }
                         }
-                        if round.assisted { Text("Örnek: \(q.phrase.target) — \(q.phrase.turkish)").padding().background(Palette.peach, in: RoundedRectangle(cornerRadius: 16)) }
+                        if session.round.assisted { Text("Örnek: \(q.phrase.target) — \(q.phrase.turkish)").padding().background(Palette.peach, in: RoundedRectangle(cornerRadius: 16)) }
                         if let message = speech.message { Text(message).foregroundStyle(Palette.muted) }
-                        if round.submitted {
-                            Text(correct ? "Doğru. \(round.assisted ? "Yardımla tamamladın." : "")" : "Birlikte bakalım: \(q.phrase.target) — \(q.phrase.turkish)").font(.headline)
+                        if session.round.submitted {
+                            Text(session.correct ? "Doğru. \(session.round.assisted ? "Yardımla tamamladın." : "")" : "Birlikte bakalım: \(q.phrase.target) — \(q.phrase.turkish)").font(.headline)
                             Button("Devam et") {
-                                round.advance(); reset()
-                                if round.finished { store.finishRecap(round, unit: unit) }
+                                session.round.advance(); reset()
+                                if session.round.finished { store.finishRecap(session.round, unit: unit) }
                             }.buttonStyle(PrimaryButton())
                         } else {
                             Button("Kontrol et", action: submit).buttonStyle(PrimaryButton()).disabled(!canSubmit)
-                            Button("Yanıtı göster · yardım") { round.assisted = true }.buttonStyle(SecondaryButton())
+                            Button("Yanıtı göster · yardım") { session.round.assisted = true }.buttonStyle(SecondaryButton())
                             Text("Yardımla verilen yanıt geçme puanına eklenmez. Süre sınırı yok.").font(.footnote).foregroundStyle(Palette.muted)
                         }
                     }
@@ -133,19 +129,19 @@ struct TopicRecapView: View {
         }
     }
     private var canSubmit: Bool {
-        !round.submitted && !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        (round.question?.skill != .listening || round.substituted || (heard && speech.playbackCompleted && speech.message == nil))
+        !session.round.submitted && !session.answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        (session.round.question?.skill != .listening || session.round.substituted || (session.heard && speech.playbackCompleted && speech.message == nil))
     }
     private func choices(_ q: TopicRecap.Question) -> [String] {
         let others = unit.lessons.flatMap(\.phrases).map(\.turkish).filter { $0 != q.phrase.turkish }
         return Array(Set([q.phrase.turkish] + Array(others.prefix(3)))).sorted()
     }
     private func submit() {
-        guard canSubmit, let result = store.submitRecap(&round, answer: answer) else { return }
-        correct = result
+        guard canSubmit, let result = store.submitRecap(&session.round, answer: session.answer) else { return }
+        session.correct = result
         speech.stop()
     }
-    private func reset() { answer = ""; correct = false; heard = false; speech.stop() }
+    private func reset() { session.answer = ""; session.correct = false; session.heard = false; speech.stop() }
 }
 
 /// Compatibility wrapper for existing completion transitions.

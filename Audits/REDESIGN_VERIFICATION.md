@@ -69,3 +69,14 @@ No reset control existed or was added, so destructive-reset testing is not appli
 The earlier successful build covered the nested, Git-tracked `Adim/Adim.xcodeproj` only. A second project at `outputs/Adim/Adim.xcodeproj` compiled the same source directory but omitted LearningPath.swift and LearningPathViews.swift. A fresh build of that outer project reproduced the user's missing TopicUnit, TopicProgress, TopicRecap, MotivationRecord and OrchidStage errors, including the failed-to-produce-diagnostic cascade.
 
 Added both files to the outer project's file group and app Sources phase, and aligned its app/widget versions to 0.2.0 / 2. Its fresh Debug simulator build and subsequent build/run passed with zero reported errors or warnings. Log: `build_run_sim_2026-10-24T23-24-12-731Z_pid4544_7f13fe97.log` (UTC filename; 25 October Amsterdam). The local outer project is outside the Git repository; `docs/outer-project-redesign.patch` preserves that fix for review/reapplication. No app logic or saved-progress keys changed in this fix. This resolves the reproduced build failure, not a claim that every runtime behavior is bug-free.
+
+## 6 December 2026: recap first-question loop
+
+Moved active recap state into a presenter-owned `TopicRecapSession` for both Home and topic-list entry points. Saving an answer publishes store changes; the recap must retain its position and submitted feedback across presentation refreshes. Scoring, assistance rules, saved-progress keys and topic gates are unchanged.
+
+Validation:
+- RedesignStoreTests passed, including six-question retained-session regression cases in Dutch and English, assistance, substituted listening, duplicate submission and retry identity. These are model tests, not SwiftUI lifecycle simulation.
+- ProgressionTests passed against curriculum.json; git diff --check passed.
+- iPad Pro 11-inch (M5), iPadOS 27 simulator: used disposable progress to enter the English recap from Home, answered all six questions (including playback-gated listening), observed 6/6 completion, then confirmed “İstekler ve iletişim” unlocked while the subsequent topic remained locked.
+- Temporary test-store wiring was removed; the final canonical build/run passed. The outer compatibility project also built successfully. Logs: build_run_sim_2026-12-06T12-41-56-057Z_pid11360_58e7521b.log and build_sim_2026-12-06T17-53-53-726Z_pid11360_f70165be.log in the local XcodeBuildMCP workspace logs.
+- Physical iPad verification remains pending: install the updated build, open Konu tekrarı, submit question one, press Devam et, finish all six questions and confirm the next topic opens on passing. Dutch UI walkthrough remains pending; Dutch model regression passed.

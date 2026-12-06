@@ -49,6 +49,30 @@ import Foundation
         store.submitRecap(&sameSession, answer: sameSession.question!.phrase.turkish)
         let again = store.practiceHistory.items[assistedEntry.id]!
         precondition(again.attempts.count == 1 && !again.attempts[0].independent)
+        // A sheet may be recreated whenever recording an answer publishes store changes.
+        // Both entry points retain this object, including submitted feedback and position.
+        for course in [LearningLanguage.dutch, .english] {
+            let topic = units.first { $0.language == course && $0.level == .a1 }!
+            let active = TopicRecapSession(unit: topic)
+            let identity = active.id
+            for index in 0..<6 {
+                let question = active.round.question!
+                precondition(active.round.index == index)
+                active.round.substituted = question.skill == .listening
+                active.round.assisted = index == 0
+                active.answer = question.skill == .reading ? question.phrase.turkish : question.phrase.target
+                active.correct = store.submitRecap(&active.round, answer: active.answer)!
+                let recreatedPresentation = active
+                precondition(recreatedPresentation.id == identity)
+                precondition(recreatedPresentation.round.submitted && recreatedPresentation.correct)
+                precondition(store.submitRecap(&active.round, answer: active.answer) == nil)
+                recreatedPresentation.round.advance()
+                precondition(active.round.index == index + 1)
+            }
+            precondition(active.round.finished && active.round.passed && active.round.independentCount == 5)
+            let retry = TopicRecap(unit: topic, session: active.round.session)
+            precondition(retry.index == 0 && retry.session == active.round.session)
+        }
         let reopened = LearningStore(defaults: defaults)
         precondition(reopened.topicProgress.passed[first.id] == date)
         precondition(reopened.progress.practiceDays == days)

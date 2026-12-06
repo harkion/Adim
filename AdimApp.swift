@@ -248,7 +248,7 @@ struct HomeView: View {
     @AppStorage("animationsEnabled") private var animations = true
     @State private var lessonQuery = ""
     @State private var showCompleted = false
-    @State private var nextRecap: TopicUnit?
+    @State private var nextRecap: TopicRecapSession?
     private var visibleLessons: [Lesson] {
         store.lessons.filter { lesson in
             (showCompleted || !store.progress.completed.contains(lesson.id)) &&
@@ -298,7 +298,7 @@ struct HomeView: View {
                         }
                     }
                     if store.nextLesson == nil, let unit = store.currentUnit {
-                        Button { nextRecap = unit } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
+                        Button { nextRecap = TopicRecapSession(unit: unit) } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
                     }
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {
@@ -397,7 +397,7 @@ struct HomeView: View {
                     if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                     else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                 }
-                .sheet(item: $nextRecap) { TopicRecapView(unit: $0) }
+                .sheet(item: $nextRecap) { TopicRecapView(session: $0) }
                 .sheet(isPresented: $aiTeacher) { TutorView(startAsTeacher: true, presented: true).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
         }
     }

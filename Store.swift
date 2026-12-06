@@ -183,3 +183,18 @@ enum SecureToken {
         return status == errSecSuccess
     }
 }
+
+/// Owned by the presenting screen so saving history cannot recreate the active recap.
+@MainActor final class TopicRecapSession: ObservableObject, Identifiable {
+    let id = UUID()
+    let unit: TopicUnit
+    @Published var round: TopicRecap
+    @Published var answer = ""
+    @Published var correct = false
+    @Published var heard = false
+
+    init(unit: TopicUnit) {
+        self.unit = unit
+        round = TopicRecap(unit: unit)
+    }
+}
