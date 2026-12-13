@@ -1,0 +1,88 @@
+
+// Append to AdimApp.swift in a disposable simulator build and call from WindowGroup.
+@MainActor
+func verifyStoryMatrix() async throws -> String {
+    let domain = "adim.matrix." + UUID().uuidString
+    let defaults = UserDefaults(suiteName: domain)!
+    defer { defaults.removePersistentDomain(forName: domain) }
+    var results = [String]()
+    for language in [LearningLanguage.english, .dutch] {
+        let store = LearningStore(defaults: defaults)
+        store.language = language
+        let course = store.currentUnits
+        precondition(course.count == 46)
+        for (i, unit) in course.enumerated() {
+            precondition(store.currentUnit?.id == unit.id)
+            for lesson in unit.lessons {
+                precondition(store.nextLesson?.id == lesson.id)
+                store.finish(lesson)
+            }
+            precondition(store.nextLesson == nil && store.needsStory(unit))
+            let story = ReadingStory(unit)!
+            let key = "story.v1." + story.id
+            var state = StoryState()
+            func resume() throws {
+                defaults.set(try JSONEncoder().encode(state), forKey: key)
+                state = StoryState.load(defaults.data(forKey: key)!)
+            }
+            for (position, line) in story.lines.enumerated() {
+                precondition(state.index == position)
+                if line[0].hasPrefix("?") {
+                    let choices = line.dropFirst()
+                    let answer = choices.first { $0.contains(" ✓") }!
+                    state.answers.append(choices.first { $0 != answer }!)
+                    try resume()
+                    state.answers.append(answer.replacingOccurrences(of: " ✓", with: ""))
+                } else if line[0].hasPrefix("!") {
+                    var bank = SentenceAssembly(phrase: Phrase(target: line[1], turkish: "", tip: "", alternatives: []))
+                    bank.place(0)
+                    precondition(bank.submit(audioCompleted: false) == nil)
+                    bank.useReadingAlternative()
+                    for token in bank.tokens { bank.place(token.id) }
+                    let result = bank.submit(audioCompleted: false)!
+                    precondition(result.correct && !result.independent)
+                    state.bank = bank
+                }
+                state.index += 1
+                try resume()
+            }
+            precondition(state.bank?.lastCorrect == true && state.answers.count == 2)
+            state.match = PictureMatch(words: story.words)
+            _ = state.match!.choose(story.words[0].id + ":picture")
+            _ = state.match!.choose(story.words[1].id + ":word")
+            precondition(state.match!.mismatch)
+            state.match!.retry()
+            for word in story.words {
+                _ = state.match!.choose(word.id + ":word")
+                _ = state.match!.choose(word.id + ":picture")
+                try resume()
+            }
+            precondition(state.match!.complete && store.needsStory(unit))
+            state.completed = true
+            state.index += 1
+            try resume()
+            store.recordPracticeDay()
+            precondition(!store.needsStory(unit))
+            let session = TopicRecapSession(unit: unit)
+            for n in 0..<6 {
+                precondition(session.round.index == n)
+                let q = session.round.question!
+                session.round.substituted = q.skill == .listening
+                session.round.assisted = n == 0
+                let answer = q.skill == .reading ? q.phrase.turkish : q.phrase.target
+                precondition(store.submitRecap(&session.round, answer: answer) == true)
+                precondition(store.submitRecap(&session.round, answer: answer) == nil)
+                session.round.advance()
+            }
+            precondition(session.round.passed && session.round.independentCount == 5)
+            store.finishRecap(session.round, unit: unit)
+            precondition(store.topicProgress.passed[unit.id] != nil)
+            precondition(store.currentUnit?.id == course.dropFirst(i + 1).first?.id)
+            results.append(unit.id + " PASS")
+            await Task.yield()
+        }
+        let reopened = LearningStore(defaults: defaults)
+        precondition(reopened.currentUnit == nil && reopened.progress.practiceDays.count == 1)
+    }
+    return results.joined(separator: "\n")
+}
