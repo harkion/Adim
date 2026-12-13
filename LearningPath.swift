@@ -149,6 +149,107 @@ struct MotivationRecord: Codable {
 }
 
 private let storyScripts = """
+#introductions|İlk merhaba|hello,name,here
+Katya|Hallo! Mijn naam is Katya.|Hello! My name is Katya.
+John|Hallo, Katya. Ik ben John. Woon je hier?|Hello, Katya. I am John. Do you live here?
+Katya|Ja. En jij?|Yes. And you?
+?Katya burada mı oturuyor?|Evet ✓|Hayır
+!John|Ik woon hier ook.|I live here too.
+Katya|Kijk, daar is Filiz!|Look, there is Filiz!
+Filiz|Goedemorgen, buren!|Good morning, neighbours!
+#needs|Küçük bir rica|can,please,question
+John|Filiz, mag ik iets vragen?|Filiz, may I ask a question?
+Filiz|Ja, natuurlijk. Wat heb je nodig?|Yes, of course. What do you need?
+John|Mijn tas is zwaar. Kun je me helpen?|My bag is heavy. Can you help me?
+?John neden yardım istiyor?|Yolu bilmiyor|Çantası ağır ✓|Anahtarı yok
+!Filiz|Geef me de tas, alsjeblieft.|Give me the bag, please.
+Filiz|Wat zit erin?|What is inside?
+John|Mijn boeken. En Misket!|My books. And Misket!
+#daily|Sessiz bir sabah|read,sleep,play
+Katya|Wil je spelen, John?|Do you want to play, John?
+John|Straks. Ik lees nu een boek.|Later. I am reading a book now.
+Katya|En Misket?|And Misket?
+?John şu an ne yapıyor?|Yüzüyor|Uyuyor|Kitap okuyor ✓
+!John|Misket slaapt nog.|Misket is still sleeping.
+Katya|Waar dan?|Where?
+John|Op mijn boek!|On my book!
+#family|Fotoğraftaki bebek|sister,grandmother,baby
+Filiz|Wie is dat op de foto?|Who is that in the photo?
+Katya|Mijn oma. En dit is mijn zus.|My grandmother. And this is my sister.
+Filiz|Is die baby je broer?|Is that baby your brother?
+Katya|Nee, dat ben ik!|No, that is me!
+?Fotoğraftaki bebek kim?|Katya ✓|Katya’nın kardeşi|Filiz
+!Filiz|Je hebt dezelfde ogen.|You have the same eyes.
+Katya|En dezelfde glimlach!|And the same smile!
+#home|Bahçede kahvaltı|kitchen,garden,table
+John|Is het ontbijt in de keuken?|Is breakfast in the kitchen?
+Filiz|Nee, vandaag eten we in de tuin.|No, today we are eating in the garden.
+John|Waar is de tafel?|Where is the table?
+?Bugün kahvaltı nerede?|Mutfakta|Bahçede ✓|Yatak odasında
+!Filiz|De tafel staat bij de deur.|The table is by the door.
+John|Ik zie maar één stoel.|I can only see one chair.
+Filiz|En Misket zit erop!|And Misket is sitting on it!
+#food|İki fincan|tea,sugar,without
+Katya|Wil je thee, John?|Would you like tea, John?
+John|Ja, zonder suiker, graag.|Yes, without sugar, please.
+Katya|En jij, Filiz?|And you, Filiz?
+?John çayını nasıl istiyor?|Şekerli|Sütsüz|Şekersiz ✓
+!Filiz|Voor mij ook zonder suiker.|No sugar for me either.
+Katya|Twee kopjes thee. En de suiker?|Two cups of tea. And the sugar?
+Filiz|Voor de taart!|For the cake!
+#descriptions|Hangi kutu?|red,small,blue
+Filiz|Mijn cadeau zit in een kleine doos.|My present is in a small box.
+John|In de rode doos?|In the red box?
+Filiz|Nee, in de blauwe.|No, in the blue one.
+?Hediye hangi kutuda?|Küçük mavi kutuda ✓|Büyük kırmızı kutuda|Küçük kırmızı kutuda
+!John|De rode doos is leeg.|The red box is empty.
+Filiz|Kijk nog eens!|Look again!
+John|O, een klein kaartje!|Oh, a little card!
+#time|Bugün mü, yarın mı?|today,birthday,morning
+John|Gefeliciteerd, Katya!|Happy birthday, Katya!
+Katya|Vandaag? Mijn verjaardag is morgen!|Today? My birthday is tomorrow!
+John|O, ik ben te vroeg.|Oh, I am early.
+?Katya’nın doğum günü ne zaman?|Bugün|Yarın ✓|Dün
+!Katya|Kom morgen in de ochtend.|Come tomorrow morning.
+John|En de taart?|And the cake?
+Katya|Die eten we vandaag!|We can eat that today!
+#numbers|Üç elma|number-1,number-2,number-3
+Katya|Ik heb drie appels.|I have three apples.
+John|Eén voor jou en één voor mij.|One for you and one for me.
+Katya|Dat zijn er twee.|That makes two.
+?Başlangıçta kaç elma var?|Bir|İki|Üç ✓
+!John|Voor wie is de derde appel?|Who is the third apple for?
+Filiz|Voor mij, hoop ik!|For me, I hope!
+Katya|Precies!|Exactly!
+#places|Yanlış dükkân|supermarket,school,street
+John|Waar is de supermarkt?|Where is the supermarket?
+Filiz|In deze straat, naast de school.|In this street, next to the school.
+John|Is het die winkel daar?|Is it that shop over there?
+?Market neyin yanında?|Okulun ✓|Evin|Hastanenin
+!Filiz|Nee, dat is de bakker.|No, that is the bakery.
+John|Dan koop ik eerst brood!|Then I will buy bread first!
+#health|Doğru randevu|tooth,dentist,appointment
+Filiz|Heb je pijn, John?|Are you in pain, John?
+John|Ja, mijn tand doet pijn.|Yes, my tooth hurts.
+Filiz|Heb je al een afspraak?|Do you have an appointment yet?
+?John’un neresi ağrıyor?|Kulağı|Dişi ✓|Ayağı
+!John|Ik ga naar de tandarts.|I am going to the dentist.
+Filiz|Wanneer?|When?
+John|Om tien uur. Dat is over vijf minuten!|At ten. That is in five minutes!
+#school-work|Kalem nerede?|homework,pen,notebook
+Katya|Ik wil mijn huiswerk maken.|I want to do my homework.
+John|Hier is je schrift.|Here is your notebook.
+Katya|Dank je. Waar is mijn pen?|Thank you. Where is my pen?
+?Katya ne arıyor?|Bilgisayarını|Defterini|Kalemini ✓
+!John|Kijk achter je oor.|Look behind your ear.
+Katya|O! Daar is hij!|Oh! There it is!
+#sentences|Çay mı kahve mi?|or,with,and
+Filiz|Thee of koffie, Katya?|Tea or coffee, Katya?
+Katya|Koffie met melk, graag.|Coffee with milk, please.
+Filiz|En jij, John?|And you, John?
+?Katya ne istedi?|Sütlü kahve ✓|Sade kahve|Çay
+!John|Ik wil thee en een koekje.|I want tea and a biscuit.
+Katya|En ik wil ook een koekje!|And I want a biscuit too!
 #clothes|Katya’nın kazağı|jumper,fitting-room,tight,larger
 Katya|Ik zoek een trui.|I am looking for a sweater.
 Filiz|Welke maat heb je?|What size are you?
@@ -435,7 +536,7 @@ struct ReadingStory: Identifiable {
         title = rows[0][1]
         let deck = unit.lessons.flatMap { LessonCards.words(for: $0) }
         words = rows[0][2].split(separator: ",").compactMap { suffix in
-            deck.first { $0.id == "foundation-" + suffix }
+            deck.first { $0.id == "foundation-" + suffix } ?? deck.first { $0.id == String(suffix) }
         }
         lines = rows.dropFirst().map { row in
             row[0].hasPrefix("?") ? row : [row[0], row[unit.language == .dutch ? 1 : 2]]

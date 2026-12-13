@@ -26,6 +26,13 @@ import Foundation
         var round = TopicRecap(unit: first)
         for _ in 0..<6 { round.submit(correct: true); round.advance() }
         store.finishRecap(round, unit: first)
+        precondition(store.needsStory(first) && !store.isOpen(nl[1]))
+        defaults.set(try JSONEncoder().encode(StoryState(completed: true)), forKey: "story.v1." + first.id)
+        precondition(!store.needsStory(first))
+        precondition(store.needsStory(units.first { $0.language == .english && $0.level == .a1 }!))
+        store.finishRecap(round, unit: first)
+        defaults.removeObject(forKey: "story.v1." + first.id)
+        precondition(!store.needsStory(first))
         let date = store.topicProgress.passed[first.id]
         precondition(date != nil && store.isOpen(nl[1]))
         store.finishRecap(round, unit: first)

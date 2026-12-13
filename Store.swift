@@ -35,8 +35,13 @@ import WidgetKit
     func canOpen(_ lesson: Lesson) -> Bool {
         progress.completed.contains(lesson.id) || topicUnits.first(where: { $0.lessons.contains { $0.id == lesson.id } }).map(isOpen) == true
     }
+    func needsStory(_ unit: TopicUnit) -> Bool {
+        guard unit.level == .a1, topicProgress.passed[unit.id] == nil else { return false }
+        let data = defaults.data(forKey: "story.v1." + unit.id) ?? Data()
+        return !StoryState.load(data).completed && ReadingStory(unit) != nil
+    }
     func finishRecap(_ recap: TopicRecap, unit: TopicUnit) {
-        guard recap.passed, recap.unitID == unit.id, isOpen(unit), unit.lessons.allSatisfy({ progress.completed.contains($0.id) }) else { return }
+        guard !needsStory(unit), recap.passed, recap.unitID == unit.id, isOpen(unit), unit.lessons.allSatisfy({ progress.completed.contains($0.id) }) else { return }
         if topicProgress.passed[unit.id] == nil { topicProgress.passed[unit.id] = Date(); saveTopics(); updateAwards(date: Date()) }
     }
     /// The first answer is recorded once; help and non-audio replacements retain their actual evidence type.
@@ -199,5 +204,16 @@ enum SecureToken {
     init(unit: TopicUnit) {
         self.unit = unit
         round = TopicRecap(unit: unit)
+    }
+}
+
+struct StoryState: Codable {
+    var index = 0
+    var answers: [String] = []
+    var bank: SentenceAssembly?
+    var match: PictureMatch?
+    var completed = false
+    static func load(_ data: Data) -> Self {
+        (try? JSONDecoder().decode(Self.self, from: data)) ?? Self()
     }
 }

@@ -299,7 +299,11 @@ struct HomeView: View {
                         }
                     }
                     if store.nextLesson == nil, let unit = store.currentUnit {
-                        Button { nextRecap = TopicRecapSession(unit: unit) } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
+                        if store.needsStory(unit), let story = ReadingStory(unit) {
+                            StoryLink(story: story)
+                        } else {
+                            Button { nextRecap = TopicRecapSession(unit: unit) } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
+                        }
                     }
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {

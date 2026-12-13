@@ -39,8 +39,8 @@ struct TopicPathView: View {
                         }
                         Button { recapSession = TopicRecapSession(unit: unit) } label: {
                             Label("Konu tekrarı", systemImage: "checkmark.seal")
-                        }.buttonStyle(PrimaryButton()).disabled(!open || completed != unit.lessons.count)
-                        Text(store.topicProgress.passed[unit.id] != nil ? "Konu tekrarı geçildi." : completed == unit.lessons.count ? "Dersler tamam. Yeni konu tekrarı henüz geçilmedi." : "Konu tekrarı için bu konunun derslerini tamamla.")
+                        }.buttonStyle(PrimaryButton()).disabled(!open || completed != unit.lessons.count || store.needsStory(unit))
+                        Text(store.topicProgress.passed[unit.id] != nil ? "Konu tekrarı geçildi." : completed == unit.lessons.count ? (store.needsStory(unit) ? "Konu tekrarından önce hikâyeyi tamamla." : "Dersler tamam. Konu tekrarına hazırsın.") : "Konu tekrarı için bu konunun derslerini tamamla.")
                             .font(.footnote).foregroundStyle(Palette.muted)
                     }.padding(.top, 16)
                 } label: {
@@ -430,7 +430,7 @@ struct StoryLibrary: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
                     Text("A1 · " + (store.language == .dutch ? "Hollandaca" : "İngilizce")).font(.headline)
-                    Text("İstediğin hikâyeyi seç. Kaldığın yer kaydedilir. Hikâyeler konu geçişini etkilemez.").foregroundStyle(Palette.muted)
+                    Text("İstediğin hikâyeyi seç. Kaldığın yer kaydedilir. Konu tekrarını açmak için dersleri ve hikâyeyi tamamla.").foregroundStyle(Palette.muted)
                     ForEach(store.topicUnits.filter { $0.language == store.language }.compactMap(ReadingStory.init)) { story in
                         StoryLink(story: story)
                     }
@@ -440,7 +440,7 @@ struct StoryLibrary: View {
     }
 }
 
-private struct StoryLink: View {
+struct StoryLink: View {
     let story: ReadingStory
     @State private var showing = false
     @AppStorage private var saved: Data
@@ -462,17 +462,6 @@ private struct StoryLink: View {
             }
         }.buttonStyle(SecondaryButton())
         .fullScreenCover(isPresented: $showing) { StoryReader(story: story, saved: $saved) }
-    }
-}
-
-private struct StoryState: Codable {
-    var index = 0
-    var answers: [String] = []
-    var bank: SentenceAssembly?
-    var match: PictureMatch?
-    var completed = false
-    static func load(_ data: Data) -> Self {
-        (try? JSONDecoder().decode(Self.self, from: data)) ?? Self()
     }
 }
 
@@ -499,18 +488,19 @@ private struct StoryReader: View {
     }
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    ProgressView(value: Double(min(state.index, story.lines.count + 1)), total: Double(story.lines.count + 1))
-                    if reading {
+                VStack(alignment: .leading, spacing: 18) {
+                    if reading || state.index < story.lines.count {
                         ForEach(story.lines.indices, id: \.self) { i in
                             let line = story.lines[i]
-                            if !line[0].hasPrefix("?") {
-                                Text(line[0].replacingOccurrences(of: "!", with: "")).font(.headline)
-                                Text(line[1]).font(.title3)
+                            if !line[0].hasPrefix("?") && (reading || i < state.index || (i == state.index && !line[0].hasPrefix("!"))) {
+                                bubble(line, current: i == state.index && !reading)
                             }
                         }
-                        Button("Geri dön") { reading = false }.buttonStyle(SecondaryButton())
+                    }
+                    if reading {
+                        Button("Geri dön") { speech.stop(); reading = false }.buttonStyle(SecondaryButton())
                     } else if state.index < story.lines.count {
                         step(story.lines[state.index]).id(state.index)
                     } else if state.index == story.lines.count {
@@ -525,8 +515,23 @@ private struct StoryReader: View {
                             Text(word.word(story.unit.language) + " — " + word.turkish)
                         }
                     }
+                    Color.clear.frame(height: 1).id("end")
                 }.frame(maxWidth: 720).padding(24)
             }.frame(maxWidth: .infinity).background(Palette.cream)
+            .onChange(of: state.index, initial: true) { _, index in
+                if index < story.lines.count {
+                    if story.lines[index][0].hasPrefix("!") {
+                        proxy.scrollTo(index, anchor: .top)
+                    } else {
+                        proxy.scrollTo("end", anchor: .bottom)
+                    }
+                }
+            }
+            }
+            .safeAreaInset(edge: .top) {
+                ProgressView(value: Double(min(state.index, story.lines.count + 1)), total: Double(story.lines.count + 1))
+                    .padding(.horizontal).padding(.vertical, 8).background(Palette.cream)
+            }
             .navigationTitle(story.title).navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Kapat") { dismiss() } }
         }.onDisappear { speech.stop() }
@@ -571,6 +576,38 @@ private struct StoryReader: View {
             ProgressView().onAppear { state.match = PictureMatch(words: story.words); persist() }
         }
     }
+    private func bubble(_ line: [String], current: Bool) -> some View {
+        let name = line[0].replacingOccurrences(of: "!", with: "")
+        return HStack(alignment: .top, spacing: 12) {
+            Group {
+                if let character = StoryCharacter.allCases.first(where: { $0.name == name }) {
+                    CharacterAvatar(character: character, size: 52)
+                } else {
+                    Text(String(name.prefix(1))).font(.title2.bold()).foregroundStyle(Palette.green)
+                        .frame(width: 48, height: 48).background(Palette.green.opacity(0.1), in: Circle())
+                }
+            }.accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(name).font(.headline)
+                    Spacer()
+                    if reading || story.lines.indices.contains(state.index) && !story.lines[state.index][0].hasPrefix("!") {
+                    Button { speech.speak(line[1], language: story.unit.language) } label: {
+                        Image(systemName: "speaker.wave.2.fill").frame(width: 44, height: 44)
+                    }.accessibilityLabel("Dinle · " + name)
+                    Button { speech.speak(line[1], language: story.unit.language, slower: true) } label: {
+                        Image(systemName: "tortoise.fill").frame(width: 44, height: 44)
+                    }.accessibilityLabel("Yavaş dinle · " + name)
+                    }
+                }.foregroundStyle(Palette.green)
+                if current {
+                    FirstEncounter(text: line[1], words: story.unit.lessons.flatMap { LessonCards.words(for: $0) }, language: story.unit.language, context: "story").font(.title2)
+                } else { Text(line[1]).font(.title2) }
+            }.padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 4)
+                .background(.white, in: UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 20, bottomTrailingRadius: 20, topTrailingRadius: 20))
+        }
+    }
+
     @ViewBuilder private func step(_ line: [String]) -> some View {
         if line[0].hasPrefix("?") {
             Text(String(line[0].dropFirst())).font(.title2.bold())
@@ -595,12 +632,6 @@ private struct StoryReader: View {
                 }
             }
         } else {
-            Text(line[0]).font(.headline).foregroundStyle(Palette.green)
-            FirstEncounter(text: line[1], words: story.unit.lessons.flatMap { LessonCards.words(for: $0) }, language: story.unit.language, context: "story").font(.title)
-            HStack {
-                Button { speech.speak(line[1], language: story.unit.language) } label: { Label("Dinle", systemImage: "speaker.wave.2") }
-                Button { speech.speak(line[1], language: story.unit.language, slower: true) } label: { Label("Yavaş", systemImage: "tortoise") }
-            }.buttonStyle(SecondaryButton())
             Button("Devam et", action: advance).buttonStyle(PrimaryButton())
         }
     }

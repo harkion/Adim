@@ -12,7 +12,7 @@ import Foundation
         for course in [nl, en] {
             print(course.count, course.flatMap(\.lessons).count)
             let stories = course.compactMap(ReadingStory.init)
-            precondition(stories.count == 33)
+            precondition(stories.count == course.count)
             for story in stories {
                 precondition((3...5).contains(story.words.count), story.title)
                 var game = PictureMatch(words: story.words)
