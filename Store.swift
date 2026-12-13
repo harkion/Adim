@@ -150,6 +150,9 @@ import WidgetKit
     func finish(_ lesson: Lesson, on now: Date = Date()) {
         ordering = PracticeOrder.next(lessons.map(\.id), avoiding: lessons.map(\.id))
         progress.completed.insert(lesson.id)
+        recordPracticeDay(on: now)
+    }
+    func recordPracticeDay(on now: Date = Date()) {
         progress.practiceDays.insert(dayKey(now))
         garden.reconcile(totalDays: progress.practiceDays.count, earnedAt: now)
         garden.recordPractice(on: now)

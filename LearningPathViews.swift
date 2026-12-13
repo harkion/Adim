@@ -34,6 +34,9 @@ struct TopicPathView: View {
                                 Button("Dinle ve cümleyi kur") { constructionSession = ListeningConstructionSession(lesson: lesson) }.buttonStyle(SecondaryButton())
                             }
                         }
+                        if open, completed == unit.lessons.count, let story = ReadingStory(unit) {
+                            StoryLink(story: story)
+                        }
                         Button { recapSession = TopicRecapSession(unit: unit) } label: {
                             Label("Konu tekrarı", systemImage: "checkmark.seal")
                         }.buttonStyle(PrimaryButton()).disabled(!open || completed != unit.lessons.count)
@@ -417,5 +420,214 @@ struct PracticeMonthView: View {
             }.padding().frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
         }.background(Palette.cream).foregroundStyle(Palette.green).navigationTitle("Çalışma takvimin")
+    }
+}
+
+struct StoryLibrary: View {
+    @EnvironmentObject private var store: LearningStore
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 14) {
+                    Text("A1 · " + (store.language == .dutch ? "Hollandaca" : "İngilizce")).font(.headline)
+                    Text("İstediğin hikâyeyi seç. Kaldığın yer kaydedilir. Hikâyeler konu geçişini etkilemez.").foregroundStyle(Palette.muted)
+                    ForEach(store.topicUnits.filter { $0.language == store.language }.compactMap(ReadingStory.init)) { story in
+                        StoryLink(story: story)
+                    }
+                }.frame(maxWidth: 760).padding()
+            }.frame(maxWidth: .infinity).background(Palette.cream).navigationTitle("Hikâyeler")
+        }
+    }
+}
+
+private struct StoryLink: View {
+    let story: ReadingStory
+    @State private var showing = false
+    @AppStorage private var saved: Data
+    init(story: ReadingStory) {
+        self.story = story
+        _saved = AppStorage(wrappedValue: Data(), "story.v1." + story.id)
+    }
+    var body: some View {
+        let state = StoryState.load(saved)
+        Button { showing = true } label: {
+            HStack {
+                Image(systemName: state.completed ? "checkmark.seal.fill" : "book.fill")
+                VStack(alignment: .leading) {
+                    Text(story.title).font(.headline)
+                    Text(story.unit.title + " · " + (state.index > story.lines.count ? "Tekrar oku" : state.index > 0 ? "Devam et" : "Hikâyeyi oku")).font(.subheadline)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+            }
+        }.buttonStyle(SecondaryButton())
+        .fullScreenCover(isPresented: $showing) { StoryReader(story: story, saved: $saved) }
+    }
+}
+
+private struct StoryState: Codable {
+    var index = 0
+    var answers: [String] = []
+    var bank: SentenceAssembly?
+    var match: PictureMatch?
+    var completed = false
+    static func load(_ data: Data) -> Self {
+        (try? JSONDecoder().decode(Self.self, from: data)) ?? Self()
+    }
+}
+
+private struct StoryReader: View {
+    let story: ReadingStory
+    @Binding var saved: Data
+    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var store: LearningStore
+    @StateObject private var speech = SpeechService()
+    @State private var state: StoryState
+    @State private var reading = false
+    init(story: ReadingStory, saved: Binding<Data>) {
+        self.story = story
+        _saved = saved
+        _state = State(initialValue: StoryState.load(saved.wrappedValue))
+    }
+    private func persist() {
+        if let data = try? JSONEncoder().encode(state) { saved = data }
+    }
+    private func advance() {
+        speech.stop()
+        state.index += 1
+        persist()
+    }
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    ProgressView(value: Double(min(state.index, story.lines.count + 1)), total: Double(story.lines.count + 1))
+                    if reading {
+                        ForEach(story.lines.indices, id: \.self) { i in
+                            let line = story.lines[i]
+                            if !line[0].hasPrefix("?") {
+                                Text(line[0].replacingOccurrences(of: "!", with: "")).font(.headline)
+                                Text(line[1]).font(.title3)
+                            }
+                        }
+                        Button("Geri dön") { reading = false }.buttonStyle(SecondaryButton())
+                    } else if state.index < story.lines.count {
+                        step(story.lines[state.index]).id(state.index)
+                    } else if state.index == story.lines.count {
+                        matching
+                    } else {
+                        Label("Hikâye tamam!", systemImage: "checkmark.seal.fill").font(.title.bold())
+                        Text("1 anlama sorusu · 1 cümle · \(story.words.count) eşleşme")
+                        Button("Bitir") { dismiss() }.buttonStyle(PrimaryButton())
+                        Button("Metni tekrar oku") { reading = true }.buttonStyle(SecondaryButton())
+                        Button("Yeniden çalış") { state = StoryState(completed: true); persist() }.buttonStyle(SecondaryButton())
+                        ForEach(story.words) { word in
+                            Text(word.word(story.unit.language) + " — " + word.turkish)
+                        }
+                    }
+                }.frame(maxWidth: 720).padding(24)
+            }.frame(maxWidth: .infinity).background(Palette.cream)
+            .navigationTitle(story.title).navigationBarTitleDisplayMode(.inline)
+            .toolbar { Button("Kapat") { dismiss() } }
+        }.onDisappear { speech.stop() }
+    }
+    @ViewBuilder private var matching: some View {
+        if let game = state.match {
+            Text("Kelimeleri Türkçe anlamlarıyla eşleştir.").font(.title2.bold())
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                ForEach(game.tiles) { tile in
+                    if let word = story.words.first(where: { $0.id == tile.concept }) {
+                        let done = game.matched.contains(tile.concept)
+                        let selected = game.selected.contains(tile.id)
+                        Button {
+                            guard var current = state.match else { return }
+                            _ = current.choose(tile.id)
+                            state.match = current
+                            persist()
+                            if !tile.picture { speech.speak(word.word(story.unit.language), language: story.unit.language) }
+                        } label: {
+                            HStack {
+                                if done || selected { Image(systemName: done ? "checkmark" : "hand.tap") }
+                                Text(tile.picture ? word.turkish : word.word(story.unit.language))
+                            }.frame(minHeight: 55)
+                        }.buttonStyle(SecondaryButton(fill: selected ? Palette.peach : nil))
+                            .disabled(done || game.mismatch)
+                    }
+                }
+            }
+            Text("\(game.matched.count) / \(story.words.count) çift")
+            if game.mismatch {
+                Button("Eşleşmedi · Tekrar dene") { state.match?.retry(); persist() }.buttonStyle(PrimaryButton())
+            }
+            if game.complete {
+                Button("Hikâyeyi tamamla") {
+                    guard state.index == story.lines.count else { return }
+                    state.completed = true
+                    advance()
+                    store.recordPracticeDay()
+                }.buttonStyle(PrimaryButton())
+            }
+        } else {
+            ProgressView().onAppear { state.match = PictureMatch(words: story.words); persist() }
+        }
+    }
+    @ViewBuilder private func step(_ line: [String]) -> some View {
+        if line[0].hasPrefix("?") {
+            Text(String(line[0].dropFirst())).font(.title2.bold())
+            let options = line.dropFirst().map { $0.replacingOccurrences(of: " ✓", with: "") }
+            let correct = line.dropFirst().firstIndex { $0.contains("✓") } ?? 1
+            let passed = state.answers.last == options[correct - 1]
+            ForEach(options, id: \.self) { answer in
+                Button(answer) { state.answers.append(answer); persist() }.buttonStyle(SecondaryButton()).disabled(passed)
+            }
+            if passed {
+                Text("Doğru!").font(.headline)
+                Button("Devam et", action: advance).buttonStyle(PrimaryButton())
+            } else if !state.answers.isEmpty { Text("Bir daha düşün. Tekrar deneyebilirsin.") }
+        } else if line[0].hasPrefix("!") {
+            Text(String(line[0].dropFirst())).font(.headline)
+            if let bank = state.bank {
+                SentenceAssemblyExercise(round: Binding(get: { state.bank ?? bank }, set: { state.bank = $0; persist() }), language: story.unit.language, onResult: { _ in persist() }, onContinue: advance)
+            } else {
+                ProgressView().onAppear {
+                    state.bank = SentenceAssembly(phrase: Phrase(target: line[1], turkish: "", tip: "", alternatives: []))
+                    persist()
+                }
+            }
+        } else {
+            Text(line[0]).font(.headline).foregroundStyle(Palette.green)
+            FirstEncounter(text: line[1], words: story.unit.lessons.flatMap { LessonCards.words(for: $0) }, language: story.unit.language, context: "story").font(.title)
+            HStack {
+                Button { speech.speak(line[1], language: story.unit.language) } label: { Label("Dinle", systemImage: "speaker.wave.2") }
+                Button { speech.speak(line[1], language: story.unit.language, slower: true) } label: { Label("Yavaş", systemImage: "tortoise") }
+            }.buttonStyle(SecondaryButton())
+            Button("Devam et", action: advance).buttonStyle(PrimaryButton())
+        }
+    }
+}
+
+struct FirstEncounter: View {
+    let text: String
+    let words: [PictureWord]
+    let language: LearningLanguage
+    let context: String
+    @State private var display: AttributedString?
+    var body: some View {
+        Text(display ?? AttributedString(text)).onAppear {
+            guard display == nil else { return }
+            var value = AttributedString(text)
+            for word in words {
+                let key = "seen.v1." + context + "." + language.rawValue + "." + word.id
+                guard !UserDefaults.standard.bool(forKey: key) else { continue }
+                let term = word.word(language).replacingOccurrences(of: "^(the|het|de|to) ", with: "", options: .regularExpression)
+                let pattern = "(?i)\\b" + NSRegularExpression.escapedPattern(for: term) + "\\b"
+                guard let match = text.range(of: pattern, options: .regularExpression),
+                      let range = value.range(of: String(text[match])) else { continue }
+                value[range].foregroundColor = Color(red: 0.43, green: 0.22, blue: 0.58)
+                value[range].inlinePresentationIntent = .stronglyEmphasized
+                UserDefaults.standard.set(true, forKey: key)
+            }
+            display = value
+        }
     }
 }

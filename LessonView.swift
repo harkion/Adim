@@ -89,7 +89,7 @@ struct LessonView: View {
             Text("Önce bu ifadeyi tanıyalım.").font(.largeTitle.bold())
             Card {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(phrase.target).font(.title.bold())
+                    FirstEncounter(text: phrase.target, words: LessonCards.words(for: lesson), language: lesson.language, context: "lesson").id(phrase.target).font(.title.bold())
                     Text(phrase.turkish).font(.title3).foregroundStyle(Palette.muted)
                     Divider()
                     Text(phrase.tip).font(.body)

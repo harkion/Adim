@@ -49,9 +49,9 @@ struct Card<Content: View>: View {
 }
 struct Sprout: View { var body: some View { Mascot() } }
 private enum MainTab: Int, CaseIterable, Identifiable {
-    case learn, teacher, cards, progress, settings
+    case learn, teacher, cards, stories, progress, settings
     var id: Int { rawValue }
-    var title: String { ["Öğren", "Öğretmenim", "Kartlar", "Gelişimim", "Ayarlar"][rawValue] }
+    var title: String { ["Öğren", "Öğretmenim", "Kartlar", "Hikâyeler", "Gelişimim", "Ayarlar"][rawValue] }
 }
 struct RootView: View {
     @EnvironmentObject private var store: LearningStore
@@ -167,6 +167,7 @@ private struct MainPages: UIViewControllerRepresentable {
         [AnyView(HomeView().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
          AnyView(TutorView(bottomNavigationClearance: navigationHeight, onScrollFocusChange: { teacherScrollFocus = $0 })),
          AnyView(FlashcardsView().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
+         AnyView(StoryLibrary().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
          AnyView(ProgressScreen().contentMargins(.bottom, navigationHeight, for: .scrollContent)),
          AnyView(SettingsView().contentMargins(.bottom, navigationHeight, for: .scrollContent))].map {
             AnyView($0.environmentObject(store).environment(\.lessonColor, store.level.color)
