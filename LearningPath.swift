@@ -29,6 +29,18 @@ struct TopicUnit: Identifiable {
         ("dining", "Restoranda", ["foundation-dining-arrive", "foundation-dining-order", "foundation-dining-end"]),
         ("booking", "Randevu planlama", ["foundation-booking-call", "foundation-booking-change", "foundation-booking-arrival"]),
         ("neighbourhood", "Komşularla sohbet", ["foundation-neighbour-door", "foundation-neighbour-tea", "foundation-neighbour-garden"]),
+        ("lost", "Kayıp eşya", ["foundation-lost-1", "foundation-lost-2", "foundation-lost-3"]),
+        ("returns", "Ürün iadesi", ["foundation-returns-1", "foundation-returns-2", "foundation-returns-3"]),
+        ("municipal", "Belediye ve formlar", ["foundation-municipal-1", "foundation-municipal-2", "foundation-municipal-3"]),
+        ("payment", "Kartla ödeme", ["foundation-payment-1", "foundation-payment-2", "foundation-payment-3"]),
+        ("digital", "Telefonda günlük işler", ["foundation-digital-1", "foundation-digital-2", "foundation-digital-3"]),
+        ("hotel", "Otelde", ["foundation-hotel-1", "foundation-hotel-2", "foundation-hotel-3"]),
+        ("airport", "Havalimanında", ["foundation-airport-1", "foundation-airport-2", "foundation-airport-3"]),
+        ("library", "Kütüphanede", ["foundation-library-1", "foundation-library-2", "foundation-library-3"]),
+        ("recycle", "Atık ayrıştırma", ["foundation-recycle-1", "foundation-recycle-2", "foundation-recycle-3"]),
+        ("haircut", "Kuaförde", ["foundation-haircut-1", "foundation-haircut-2", "foundation-haircut-3"]),
+        ("museum", "Müzede", ["foundation-museum-1", "foundation-museum-2", "foundation-museum-3"]),
+        ("picnic", "Piknik hazırlığı", ["foundation-picnic-1", "foundation-picnic-2", "foundation-picnic-3"]),
     ]
     static func make(_ lessons: [Lesson]) -> [TopicUnit] {
         LearningLanguage.allCases.flatMap { language in

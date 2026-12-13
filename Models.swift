@@ -1176,7 +1176,7 @@ enum A1Foundations {
             Entry(id: "work", tr: "çalışmak", nl: "werken", en: "work", face: "bir iş yapmak", dutch: "Ik werk hier.", english: "I work here.", translation: "Burada çalışıyorum.", tip: "John kafede çalışıyor. Here/hier burada demektir."),
             Entry(id: "sleep", tr: "uyumak", nl: "slapen", en: "sleep", face: "uykuda dinlenmek", dutch: "De kat slaapt.", english: "The cat sleeps.", translation: "Kedi uyuyor.", tip: "Misket uyuyor. İngilizcede he/she/it ile sleeps; Hollandacada de kat ile slaapt kullanılır."),
         ]),
-    ] + gapGroups + continuationGroups
+    ] + gapGroups + continuationGroups + everydayGroups
     static let continuationGroups: [Group] = [
         Group(id: "clothes-pick", title: "Katya bir kazak arıyor", entries: [
             Entry(id: "jumper", tr: "kazak", nl: "de trui", en: "the sweater", face: "Soğukta giyilen örgü üst", dutch: "Ik zoek een trui.", english: "I am looking for a sweater.", translation: "Bir kazak arıyorum.", tip: "Soğukta giyilen örgü üst."),
@@ -1297,6 +1297,188 @@ enum A1Foundations {
             Entry(id: "balcony", tr: "balkon", nl: "het balkon", en: "the balcony", face: "Evin dışarı açılan küçük açık alanı", dutch: "De bloemen staan op het balkon.", english: "The flowers are on the balcony.", translation: "Çiçekler balkonda.", tip: "Evin dışarı açılan küçük açık alanı."),
             Entry(id: "together-social", tr: "birlikte", nl: "samen", en: "together", face: "İki veya daha fazla kişiyle", dutch: "Zullen we samen thee drinken?", english: "Shall we have tea together?", translation: "Birlikte çay içelim mi?", tip: "İki veya daha fazla kişiyle."),
             Entry(id: "see-tomorrow", tr: "yarın görüşürüz", nl: "tot morgen", en: "see you tomorrow", face: "Ertesi gün buluşmak üzere vedalaşırken söylenir", dutch: "Tot morgen, Katya!", english: "See you tomorrow, Katya!", translation: "Yarın görüşürüz, Katya!", tip: "Ertesi gün buluşmak üzere vedalaşırken söylenir."),
+        ]),
+    ]
+    static let everydayGroups: [Group] = [
+        Group(id: "lost-1", title: "Çantam nerede?", entries: [
+            Entry(id: "lost", tr: "çantamı kaybettim", nl: "ik ben mijn tas kwijt", en: "I lost my bag", face: "Artık bulamadığın bir eşyayı anlat", dutch: "Ik ben mijn tas kwijt.", english: "I lost my bag.", translation: "Çantamı kaybettim.", tip: "Artık bulamadığın bir eşyayı anlat."),
+            Entry(id: "backpack", tr: "sırt çantası", nl: "de rugzak", en: "the backpack", face: "Omuzlara takılan çanta", dutch: "Het is een blauwe rugzak.", english: "It is a blue backpack.", translation: "Mavi bir sırt çantası.", tip: "Omuzlara takılan çanta."),
+            Entry(id: "pocket", tr: "cep", nl: "de zak", en: "the pocket", face: "Giyside küçük eşya konan bölüm", dutch: "Mijn sleutel zit in mijn zak.", english: "My key is in my pocket.", translation: "Anahtarım cebimde.", tip: "Giyside küçük eşya konan bölüm."),
+        ]),
+        Group(id: "lost-2", title: "En son nerede gördün?", entries: [
+            Entry(id: "bench", tr: "park bankı", nl: "het parkbankje", en: "the park bench", face: "Parkta oturulan uzun sıra", dutch: "Ik zat op een parkbankje.", english: "I was sitting on a park bench.", translation: "Bir park bankında oturuyordum.", tip: "Parkta oturulan uzun sıra."),
+            Entry(id: "stop-bus", tr: "otobüs durağı", nl: "de bushalte", en: "the bus stop", face: "Otobüs beklenen yer", dutch: "De tas ligt bij de bushalte.", english: "The bag is at the bus stop.", translation: "Çanta otobüs durağında.", tip: "Otobüs beklenen yer."),
+            Entry(id: "left-behind", tr: "geride bırakmak", nl: "laten liggen", en: "to leave behind", face: "Bir eşyayı almayı unutmak", dutch: "Ik heb mijn tas laten liggen.", english: "I left my bag behind.", translation: "Çantamı unuttum.", tip: "Bir eşyayı almayı unutmak."),
+        ]),
+        Group(id: "lost-3", title: "Çantayı tanıyalım", entries: [
+            Entry(id: "zip", tr: "fermuar", nl: "de rits", en: "the zip", face: "Çantayı açıp kapatan dişli şerit", dutch: "De rits is geel.", english: "The zip is yellow.", translation: "Fermuar sarı.", tip: "Çantayı açıp kapatan dişli şerit."),
+            Entry(id: "mine-bag", tr: "benimki", nl: "van mij", en: "mine", face: "Bir eşyanın sana ait olduğunu söyle", dutch: "Die is van mij!", english: "That one is mine!", translation: "O benimki!", tip: "Bir eşyanın sana ait olduğunu söyle."),
+            Entry(id: "found-bag", tr: "buldum", nl: "ik heb het gevonden", en: "I found it", face: "Aradığın şeyi görünce söyle", dutch: "Ik heb het gevonden!", english: "I found it!", translation: "Buldum!", tip: "Aradığın şeyi görünce söyle."),
+        ]),
+        Group(id: "returns-1", title: "Fişi bulalım", entries: [
+            Entry(id: "receipt", tr: "alışveriş fişi", nl: "de kassabon", en: "the receipt", face: "Kasada verilen alışveriş belgesi", dutch: "Hier is de kassabon.", english: "Here is the receipt.", translation: "İşte alışveriş fişi.", tip: "Kasada verilen alışveriş belgesi."),
+            Entry(id: "purchase-date", tr: "satın alma tarihi", nl: "de aankoopdatum", en: "the purchase date", face: "Ürünü aldığın gün", dutch: "Wat is de aankoopdatum?", english: "What is the purchase date?", translation: "Satın alma tarihi nedir?", tip: "Ürünü aldığın gün."),
+            Entry(id: "pair", tr: "bir çift", nl: "een paar", en: "a pair", face: "Birlikte kullanılan iki parça", dutch: "Ik heb een paar schoenen.", english: "I have a pair of shoes.", translation: "Bir çift ayakkabım var.", tip: "Birlikte kullanılan iki parça."),
+        ]),
+        Group(id: "returns-2", title: "Beden uymadı", entries: [
+            Entry(id: "too-small", tr: "çok küçük", nl: "te klein", en: "too small", face: "Daha büyük beden gerektiğinde söyle", dutch: "Deze schoenen zijn te klein.", english: "These shoes are too small.", translation: "Bu ayakkabılar çok küçük.", tip: "Daha büyük beden gerektiğinde söyle."),
+            Entry(id: "exchange", tr: "değiştirmek", nl: "ruilen", en: "to exchange", face: "Ürün yerine başkasını almak", dutch: "Kan ik deze schoenen ruilen?", english: "Can I exchange these shoes?", translation: "Bu ayakkabıları değiştirebilir miyim?", tip: "Ürün yerine başkasını almak."),
+            Entry(id: "another-colour", tr: "başka bir renk", nl: "een andere kleur", en: "another colour", face: "Aynı ürünün farklı rengini sor", dutch: "Heeft u een andere kleur?", english: "Do you have another colour?", translation: "Başka bir renk var mı?", tip: "Aynı ürünün farklı rengini sor."),
+        ]),
+        Group(id: "returns-3", title: "İade ve geri ödeme", entries: [
+            Entry(id: "return-goods", tr: "iade etmek", nl: "terugbrengen", en: "to return an item", face: "Aldığın ürünü mağazaya geri götürmek", dutch: "Ik wil dit terugbrengen.", english: "I want to return this.", translation: "Bunu iade etmek istiyorum.", tip: "Aldığın ürünü mağazaya geri götürmek."),
+            Entry(id: "refund", tr: "para iadesi", nl: "geld terug", en: "a refund", face: "Ödediğin tutarı geri istemek", dutch: "Krijg ik mijn geld terug?", english: "Can I get a refund?", translation: "Paramı geri alabilir miyim?", tip: "Ödediğin tutarı geri istemek."),
+            Entry(id: "box", tr: "kutu", nl: "de doos", en: "the box", face: "Ayakkabıların satıldığı karton kap", dutch: "De schoenen zitten in de doos.", english: "The shoes are in the box.", translation: "Ayakkabılar kutuda.", tip: "Ayakkabıların satıldığı karton kap."),
+        ]),
+        Group(id: "municipal-1", title: "Sıram ne zaman?", entries: [
+            Entry(id: "town-hall", tr: "belediye binası", nl: "het gemeentehuis", en: "the town hall", face: "Belediye işlemleri için gidilen bina", dutch: "Waar is het gemeentehuis?", english: "Where is the town hall?", translation: "Belediye binası nerede?", tip: "Belediye işlemleri için gidilen bina."),
+            Entry(id: "queue-ticket", tr: "sıra numarası", nl: "het volgnummer", en: "the queue number", face: "Sıranı gösteren sayı", dutch: "Mijn volgnummer is twaalf.", english: "My queue number is twelve.", translation: "Sıra numaram on iki.", tip: "Sıranı gösteren sayı."),
+            Entry(id: "turn-now", tr: "sıra sizde", nl: "u bent aan de beurt", en: "it is your turn", face: "Bekleyen kişiyi çağırırken söylenir", dutch: "U bent aan de beurt.", english: "It is your turn.", translation: "Sıra sizde.", tip: "Bekleyen kişiyi çağırırken söylenir."),
+        ]),
+        Group(id: "municipal-2", title: "Adımı harf harf söylüyorum", entries: [
+            Entry(id: "form", tr: "form", nl: "het formulier", en: "the form", face: "Bilgilerini yazdığın belge", dutch: "Hier is het formulier.", english: "Here is the form.", translation: "İşte form.", tip: "Bilgilerini yazdığın belge."),
+            Entry(id: "surname", tr: "soyadı", nl: "de achternaam", en: "the surname", face: "Aile adı", dutch: "Wat is uw achternaam?", english: "What is your surname?", translation: "Soyadınız nedir?", tip: "Aile adı."),
+            Entry(id: "spell-name", tr: "harf harf söylemek", nl: "spellen", en: "to spell", face: "Adın her harfini sırayla söylemek", dutch: "Kunt u dat spellen?", english: "Can you spell that?", translation: "Bunu harf harf söyleyebilir misiniz?", tip: "Adın her harfini sırayla söylemek."),
+        ]),
+        Group(id: "municipal-3", title: "Kimlik ve imza", entries: [
+            Entry(id: "identity-card", tr: "kimlik kartı", nl: "de identiteitskaart", en: "the identity card", face: "Kim olduğunu gösteren kart", dutch: "Mag ik uw identiteitskaart zien?", english: "May I see your identity card?", translation: "Kimlik kartınızı görebilir miyim?", tip: "Kim olduğunu gösteren kart."),
+            Entry(id: "birth-date", tr: "doğum tarihi", nl: "de geboortedatum", en: "the date of birth", face: "Doğduğun gün, ay ve yıl", dutch: "Wat is uw geboortedatum?", english: "What is your date of birth?", translation: "Doğum tarihiniz nedir?", tip: "Doğduğun gün, ay ve yıl."),
+            Entry(id: "signature", tr: "imza", nl: "de handtekening", en: "the signature", face: "Belgeyi onaylayan kişisel işaret", dutch: "Uw handtekening hier, graag.", english: "Your signature here, please.", translation: "İmzanızı buraya lütfen.", tip: "Belgeyi onaylayan kişisel işaret."),
+        ]),
+        Group(id: "payment-1", title: "Nasıl ödeyeceksiniz?", entries: [
+            Entry(id: "cash-pay", tr: "nakit", nl: "contant", en: "in cash", face: "Kâğıt veya madeni parayla ödeme", dutch: "Kan ik contant betalen?", english: "Can I pay in cash?", translation: "Nakit ödeyebilir miyim?", tip: "Kâğıt veya madeni parayla ödeme."),
+            Entry(id: "debit-card", tr: "banka kartı", nl: "de bankpas", en: "the debit card", face: "Hesabına bağlı ödeme kartı", dutch: "Hier is mijn bankpas.", english: "Here is my debit card.", translation: "İşte banka kartım.", tip: "Hesabına bağlı ödeme kartı."),
+            Entry(id: "card-pay", tr: "kartla ödemek", nl: "pinnen", en: "to pay by card", face: "Kasada kart kullanmak", dutch: "Kan ik hier pinnen?", english: "Can I pay by card here?", translation: "Burada kartla ödeyebilir miyim?", tip: "Kasada kart kullanmak."),
+        ]),
+        Group(id: "payment-2", title: "Ödeme cihazı", entries: [
+            Entry(id: "terminal", tr: "ödeme cihazı", nl: "het pinapparaat", en: "the card machine", face: "Kartın okutulduğu cihaz", dutch: "Het pinapparaat is hier.", english: "The card machine is here.", translation: "Ödeme cihazı burada.", tip: "Kartın okutulduğu cihaz."),
+            Entry(id: "contactless", tr: "temassız", nl: "contactloos", en: "contactless", face: "Kartı yaklaştırarak ödeme", dutch: "Kan ik contactloos betalen?", english: "Can I make a contactless payment?", translation: "Temassız ödeyebilir miyim?", tip: "Kartı yaklaştırarak ödeme."),
+            Entry(id: "amount", tr: "tutar", nl: "het bedrag", en: "the amount", face: "Ödenecek toplam para", dutch: "Het bedrag is acht euro.", english: "The amount is eight euros.", translation: "Tutar sekiz avro.", tip: "Ödenecek toplam para."),
+        ]),
+        Group(id: "payment-3", title: "Ödeme oldu mu?", entries: [
+            Entry(id: "failed-pay", tr: "olmadı", nl: "het is niet gelukt", en: "it did not work", face: "İşlem başarısız olduğunda söylenir", dutch: "Het is niet gelukt.", english: "It did not work.", translation: "Olmadı.", tip: "İşlem başarısız olduğunda söylenir."),
+            Entry(id: "again-pay", tr: "bir kez daha", nl: "nog een keer", en: "one more time", face: "Tekrar istemek için kullan", dutch: "Nog een keer, graag.", english: "One more time, please.", translation: "Bir kez daha lütfen.", tip: "Tekrar istemek için kullan."),
+            Entry(id: "paid", tr: "ödendi", nl: "betaald", en: "paid", face: "Ödeme tamamlandı", dutch: "Ik heb al betaald.", english: "I have already paid.", translation: "Zaten ödedim.", tip: "Ödeme tamamlandı."),
+        ]),
+        Group(id: "digital-1", title: "İnternete bağlanalım", entries: [
+            Entry(id: "wifi", tr: "kablosuz internet", nl: "de wifi", en: "the Wi-Fi", face: "Kablo olmadan internete bağlanma", dutch: "Is er hier wifi?", english: "Is there Wi-Fi here?", translation: "Burada kablosuz internet var mı?", tip: "Kablo olmadan internete bağlanma."),
+            Entry(id: "password", tr: "şifre", nl: "het wachtwoord", en: "the password", face: "Bağlantı için gereken gizli sözcük", dutch: "Wat is het wachtwoord?", english: "What is the password?", translation: "Şifre nedir?", tip: "Bağlantı için gereken gizli sözcük."),
+            Entry(id: "connect", tr: "bağlanmak", nl: "verbinding maken", en: "to connect", face: "Bir ağa erişmek", dutch: "Ik kan geen verbinding maken.", english: "I cannot connect.", translation: "Bağlanamıyorum.", tip: "Bir ağa erişmek."),
+        ]),
+        Group(id: "digital-2", title: "Bir fotoğraf gönderelim", entries: [
+            Entry(id: "photo", tr: "fotoğraf", nl: "de foto", en: "the photo", face: "Kamerayla çekilen görüntü", dutch: "Ik maak een foto.", english: "I am taking a photo.", translation: "Fotoğraf çekiyorum.", tip: "Kamerayla çekilen görüntü."),
+            Entry(id: "message", tr: "mesaj", nl: "het bericht", en: "the message", face: "Telefona gelen kısa yazı", dutch: "Ik lees je bericht.", english: "I am reading your message.", translation: "Mesajını okuyorum.", tip: "Telefona gelen kısa yazı."),
+            Entry(id: "screen", tr: "ekran", nl: "het scherm", en: "the screen", face: "Telefonda görüntünün olduğu yüzey", dutch: "Kijk op het scherm.", english: "Look at the screen.", translation: "Ekrana bak.", tip: "Telefonda görüntünün olduğu yüzey."),
+        ]),
+        Group(id: "digital-3", title: "Şarjım bitti", entries: [
+            Entry(id: "battery", tr: "pil", nl: "de batterij", en: "the battery", face: "Telefona enerji veren parça", dutch: "Mijn batterij is leeg.", english: "My battery is flat.", translation: "Şarjım bitti.", tip: "Telefona enerji veren parça."),
+            Entry(id: "charger", tr: "şarj aleti", nl: "de oplader", en: "the charger", face: "Telefonun pilini dolduran araç", dutch: "Heb je een oplader?", english: "Do you have a charger?", translation: "Şarj aletin var mı?", tip: "Telefonun pilini dolduran araç."),
+            Entry(id: "charge", tr: "şarj etmek", nl: "opladen", en: "to charge", face: "Pili yeniden doldurmak", dutch: "Kan ik mijn telefoon hier opladen?", english: "Can I charge my phone here?", translation: "Telefonumu burada şarj edebilir miyim?", tip: "Pili yeniden doldurmak."),
+        ]),
+        Group(id: "hotel-1", title: "Rezervasyonum var", entries: [
+            Entry(id: "hotel", tr: "otel", nl: "het hotel", en: "the hotel", face: "Seyahatte konaklanan yer", dutch: "Ons hotel is hier.", english: "Our hotel is here.", translation: "Otelimiz burada.", tip: "Seyahatte konaklanan yer."),
+            Entry(id: "reservation", tr: "rezervasyon", nl: "de reservering", en: "the reservation", face: "Önceden yer ayırtma", dutch: "Ik heb een reservering.", english: "I have a reservation.", translation: "Rezervasyonum var.", tip: "Önceden yer ayırtma."),
+            Entry(id: "two-nights", tr: "iki gece", nl: "twee nachten", en: "two nights", face: "Konaklama süresini söyle", dutch: "Ik blijf twee nachten.", english: "I am staying for two nights.", translation: "İki gece kalıyorum.", tip: "Konaklama süresini söyle."),
+        ]),
+        Group(id: "hotel-2", title: "Odamı buluyorum", entries: [
+            Entry(id: "room-number", tr: "oda numarası", nl: "het kamernummer", en: "the room number", face: "Kapıdaki sayı", dutch: "Wat is mijn kamernummer?", english: "What is my room number?", translation: "Oda numaram kaç?", tip: "Kapıdaki sayı."),
+            Entry(id: "key-card", tr: "oda kartı", nl: "de kamerpas", en: "the key card", face: "Otel kapısını açan kart", dutch: "Hier is uw kamerpas.", english: "Here is your key card.", translation: "İşte oda kartınız.", tip: "Otel kapısını açan kart."),
+            Entry(id: "lift", tr: "asansör", nl: "de lift", en: "the lift", face: "Katlar arasında taşıyan kabin", dutch: "Waar is de lift?", english: "Where is the lift?", translation: "Asansör nerede?", tip: "Katlar arasında taşıyan kabin."),
+        ]),
+        Group(id: "hotel-3", title: "Kahvaltı ve çıkış", entries: [
+            Entry(id: "included", tr: "dahil", nl: "inbegrepen", en: "included", face: "Ücrete ek ödeme gerektirmeyen", dutch: "Is het ontbijt inbegrepen?", english: "Is breakfast included?", translation: "Kahvaltı dahil mi?", tip: "Ücrete ek ödeme gerektirmeyen."),
+            Entry(id: "downstairs", tr: "alt katta", nl: "beneden", en: "downstairs", face: "Merdivenden aşağıda", dutch: "Het ontbijt is beneden.", english: "Breakfast is downstairs.", translation: "Kahvaltı alt katta.", tip: "Merdivenden aşağıda."),
+            Entry(id: "check-out", tr: "otelden çıkış yapmak", nl: "uitchecken", en: "to check out", face: "Kalma süresini bitirip odayı teslim etmek", dutch: "Hoe laat moet ik uitchecken?", english: "What time do I need to check out?", translation: "Saat kaçta çıkış yapmalıyım?", tip: "Kalma süresini bitirip odayı teslim etmek."),
+        ]),
+        Group(id: "airport-1", title: "Uçuş bilgileri", entries: [
+            Entry(id: "airport", tr: "havalimanı", nl: "de luchthaven", en: "the airport", face: "Uçakların kalktığı yer", dutch: "We zijn op de luchthaven.", english: "We are at the airport.", translation: "Havalimanındayız.", tip: "Uçakların kalktığı yer."),
+            Entry(id: "flight", tr: "uçuş", nl: "de vlucht", en: "the flight", face: "Uçakla yapılan yolculuk", dutch: "Onze vlucht is morgen.", english: "Our flight is tomorrow.", translation: "Uçuşumuz yarın.", tip: "Uçakla yapılan yolculuk."),
+            Entry(id: "passport", tr: "pasaport", nl: "het paspoort", en: "the passport", face: "Yurt dışı seyahat belgesi", dutch: "Hier is mijn paspoort.", english: "Here is my passport.", translation: "İşte pasaportum.", tip: "Yurt dışı seyahat belgesi."),
+        ]),
+        Group(id: "airport-2", title: "Bagajımı teslim ediyorum", entries: [
+            Entry(id: "luggage", tr: "bagaj", nl: "de bagage", en: "the luggage", face: "Yolculuktaki eşyaların tümü", dutch: "Dit is mijn bagage.", english: "This is my luggage.", translation: "Bu benim bagajım.", tip: "Yolculuktaki eşyaların tümü."),
+            Entry(id: "hand-luggage", tr: "el bagajı", nl: "de handbagage", en: "the hand luggage", face: "Kabine aldığın çanta", dutch: "Dit is mijn handbagage.", english: "This is my hand luggage.", translation: "Bu benim el bagajım.", tip: "Kabine aldığın çanta."),
+            Entry(id: "kilo", tr: "kilogram", nl: "de kilo", en: "the kilo", face: "Ağırlık birimi", dutch: "Mijn koffer weegt tien kilo.", english: "My suitcase weighs ten kilos.", translation: "Bavulum on kilo.", tip: "Ağırlık birimi."),
+        ]),
+        Group(id: "airport-3", title: "Uçağa biniyoruz", entries: [
+            Entry(id: "boarding-pass", tr: "biniş kartı", nl: "de instapkaart", en: "the boarding pass", face: "Uçağa giriş belgesi", dutch: "Mag ik uw instapkaart zien?", english: "May I see your boarding pass?", translation: "Biniş kartınızı görebilir miyim?", tip: "Uçağa giriş belgesi."),
+            Entry(id: "gate", tr: "biniş kapısı", nl: "de gate", en: "the boarding gate", face: "Uçağa geçilen kapı", dutch: "Waar is gate vier?", english: "Where is gate four?", translation: "Dört numaralı biniş kapısı nerede?", tip: "Uçağa geçilen kapı."),
+            Entry(id: "board-plane", tr: "uçağa binmek", nl: "instappen", en: "to board", face: "Uçağın içine geçmek", dutch: "We kunnen nu instappen.", english: "We can board now.", translation: "Şimdi uçağa binebiliriz.", tip: "Uçağın içine geçmek."),
+        ]),
+        Group(id: "library-1", title: "Üyelik kartı", entries: [
+            Entry(id: "library", tr: "kütüphane", nl: "de bibliotheek", en: "the library", face: "Kitap ödünç alınan yer", dutch: "De bibliotheek is open.", english: "The library is open.", translation: "Kütüphane açık.", tip: "Kitap ödünç alınan yer."),
+            Entry(id: "member", tr: "üye", nl: "het lid", en: "the member", face: "Bir kuruluşa kayıtlı kişi", dutch: "Ik wil lid worden.", english: "I want to become a member.", translation: "Üye olmak istiyorum.", tip: "Bir kuruluşa kayıtlı kişi."),
+            Entry(id: "library-card", tr: "kütüphane kartı", nl: "de bibliotheekpas", en: "the library card", face: "Kitap alırken gösterilen üyelik kartı", dutch: "Hier is mijn bibliotheekpas.", english: "Here is my library card.", translation: "İşte kütüphane kartım.", tip: "Kitap alırken gösterilen üyelik kartı."),
+        ]),
+        Group(id: "library-2", title: "Okuyacak bir şey bulalım", entries: [
+            Entry(id: "magazine", tr: "dergi", nl: "het tijdschrift", en: "the magazine", face: "Düzenli çıkan resimli yayın", dutch: "Ik lees een tijdschrift.", english: "I am reading a magazine.", translation: "Dergi okuyorum.", tip: "Düzenli çıkan resimli yayın."),
+            Entry(id: "storybook", tr: "çocuk kitabı", nl: "het kinderboek", en: "the children’s book", face: "Küçük okurlar için kitap", dutch: "Ik zoek een kinderboek.", english: "I am looking for a children’s book.", translation: "Çocuk kitabı arıyorum.", tip: "Küçük okurlar için kitap."),
+            Entry(id: "borrow", tr: "ödünç almak", nl: "lenen", en: "to borrow", face: "Sonra geri vermek üzere almak", dutch: "Mag ik dit boek lenen?", english: "Can I borrow this book?", translation: "Bu kitabı ödünç alabilir miyim?", tip: "Sonra geri vermek üzere almak."),
+        ]),
+        Group(id: "library-3", title: "Ne zaman geri vereyim?", entries: [
+            Entry(id: "how-long", tr: "ne kadar süre", nl: "hoe lang", en: "how long", face: "Süreyi sor", dutch: "Hoe lang mag ik het houden?", english: "How long can I keep it?", translation: "Ne kadar süre bende kalabilir?", tip: "Süreyi sor."),
+            Entry(id: "two-weeks", tr: "iki hafta", nl: "twee weken", en: "two weeks", face: "On dört gün", dutch: "U mag het twee weken houden.", english: "You can keep it for two weeks.", translation: "İki hafta sizde kalabilir.", tip: "On dört gün."),
+            Entry(id: "hand-in", tr: "geri vermek", nl: "inleveren", en: "to hand back", face: "Ödünç aldığını teslim etmek", dutch: "Waar kan ik het boek inleveren?", english: "Where can I hand the book back?", translation: "Kitabı nerede geri verebilirim?", tip: "Ödünç aldığını teslim etmek."),
+        ]),
+        Group(id: "recycle-1", title: "Hangi malzeme?", entries: [
+            Entry(id: "paper-trash", tr: "kâğıt", nl: "het papier", en: "the paper", face: "Üzerine yazı yazılan malzeme", dutch: "Dit is papier.", english: "This is paper.", translation: "Bu kâğıt.", tip: "Üzerine yazı yazılan malzeme."),
+            Entry(id: "plastic-trash", tr: "plastik", nl: "het plastic", en: "the plastic", face: "Birçok ambalajda kullanılan malzeme", dutch: "Dit is plastic.", english: "This is plastic.", translation: "Bu plastik.", tip: "Birçok ambalajda kullanılan malzeme."),
+            Entry(id: "glass-trash", tr: "camdan yapılmış", nl: "van glas", en: "made of glass", face: "Kırılabilen saydam malzeme", dutch: "Dit is van glas.", english: "This is made of glass.", translation: "Bu camdan yapılmış.", tip: "Kırılabilen saydam malzeme."),
+        ]),
+        Group(id: "recycle-2", title: "Kutu ve şişeler", entries: [
+            Entry(id: "bottle", tr: "şişe", nl: "de fles", en: "the bottle", face: "Dar ağızlı içecek kabı", dutch: "De fles is leeg.", english: "The bottle is empty.", translation: "Şişe boş.", tip: "Dar ağızlı içecek kabı."),
+            Entry(id: "jar", tr: "kavanoz", nl: "de pot", en: "the jar", face: "Geniş ağızlı kapaklı kap", dutch: "De pot is van glas.", english: "The jar is made of glass.", translation: "Kavanoz camdan yapılmış.", tip: "Geniş ağızlı kapaklı kap."),
+            Entry(id: "cardboard", tr: "karton", nl: "het karton", en: "cardboard", face: "Kalın ve sert kâğıt", dutch: "De doos is van karton.", english: "The box is made of cardboard.", translation: "Kutu kartondan yapılmış.", tip: "Kalın ve sert kâğıt."),
+        ]),
+        Group(id: "recycle-3", title: "Hangi kutuya?", entries: [
+            Entry(id: "waste", tr: "atık", nl: "het afval", en: "waste", face: "Artık kullanılmayan malzemeler", dutch: "We scheiden het afval.", english: "We sort the waste.", translation: "Atıkları ayırıyoruz.", tip: "Artık kullanılmayan malzemeler."),
+            Entry(id: "glass-bin", tr: "cam kumbarası", nl: "de glasbak", en: "the glass recycling bin", face: "Cam ambalajların toplandığı kutu", dutch: "Waar is de glasbak?", english: "Where is the glass recycling bin?", translation: "Cam kumbarası nerede?", tip: "Cam ambalajların toplandığı kutu."),
+            Entry(id: "paper-bin", tr: "kâğıt kutusu", nl: "de papierbak", en: "the paper recycling bin", face: "Kâğıtların toplandığı kutu", dutch: "De krant gaat in de papierbak.", english: "The newspaper goes in the paper recycling bin.", translation: "Gazete kâğıt kutusuna gider.", tip: "Kâğıtların toplandığı kutu."),
+        ]),
+        Group(id: "haircut-1", title: "Saçımı kestireceğim", entries: [
+            Entry(id: "hairdresser", tr: "kuaför", nl: "de kapper", en: "the hairdresser", face: "Saç kesen kişi", dutch: "Ik ga naar de kapper.", english: "I am going to the hairdresser.", translation: "Kuaföre gidiyorum.", tip: "Saç kesen kişi."),
+            Entry(id: "hair-head", tr: "saç", nl: "het haar", en: "hair", face: "Başımızda uzar", dutch: "Mijn haar is lang.", english: "My hair is long.", translation: "Saçım uzun.", tip: "Başımızda uzar."),
+            Entry(id: "shampoo", tr: "şampuan", nl: "de shampoo", en: "the shampoo", face: "Saç yıkamak için kullanılan ürün", dutch: "Deze shampoo ruikt lekker.", english: "This shampoo smells nice.", translation: "Bu şampuan güzel kokuyor.", tip: "Saç yıkamak için kullanılan ürün."),
+        ]),
+        Group(id: "haircut-2", title: "Ne kadar kısa?", entries: [
+            Entry(id: "shorter", tr: "daha kısa", nl: "korter", en: "shorter", face: "Uzunluğu azaltmak için söyle", dutch: "Een beetje korter, graag.", english: "A little shorter, please.", translation: "Biraz daha kısa lütfen.", tip: "Uzunluğu azaltmak için söyle."),
+            Entry(id: "ends-hair", tr: "saç uçları", nl: "de haarpunten", en: "the ends of the hair", face: "Saçın en son kısmı", dutch: "Alleen de punten, graag.", english: "Just the ends, please.", translation: "Sadece uçları lütfen.", tip: "Saçın en son kısmı."),
+            Entry(id: "centimetre", tr: "santimetre", nl: "de centimeter", en: "the centimetre", face: "Küçük uzunluk ölçüsü", dutch: "Twee centimeter, graag.", english: "Two centimetres, please.", translation: "İki santimetre lütfen.", tip: "Küçük uzunluk ölçüsü."),
+        ]),
+        Group(id: "haircut-3", title: "Aynada bakalım", entries: [
+            Entry(id: "mirror-hair", tr: "el aynası", nl: "de handspiegel", en: "the hand mirror", face: "Elde tutulan küçük ayna", dutch: "Mag ik de handspiegel?", english: "Can I have the hand mirror?", translation: "El aynasını alabilir miyim?", tip: "Elde tutulan küçük ayna."),
+            Entry(id: "back-hair", tr: "arka taraf", nl: "de achterkant", en: "the back", face: "Başının arkada kalan kısmı", dutch: "Mag ik de achterkant zien?", english: "Can I see the back?", translation: "Arka tarafı görebilir miyim?", tip: "Başının arkada kalan kısmı."),
+            Entry(id: "just-right", tr: "tam istediğim gibi", nl: "precies goed", en: "just right", face: "Sonucu beğendiğini belirt", dutch: "Zo is het precies goed.", english: "That is just right.", translation: "Böyle tam istediğim gibi.", tip: "Sonucu beğendiğini belirt."),
+        ]),
+        Group(id: "museum-1", title: "Giriş nerede?", entries: [
+            Entry(id: "museum", tr: "müze", nl: "het museum", en: "the museum", face: "Eserlerin sergilendiği yer", dutch: "Het museum is vandaag open.", english: "The museum is open today.", translation: "Müze bugün açık.", tip: "Eserlerin sergilendiği yer."),
+            Entry(id: "entrance", tr: "giriş", nl: "de ingang", en: "the entrance", face: "İçeri girilen yer", dutch: "Waar is de ingang?", english: "Where is the entrance?", translation: "Giriş nerede?", tip: "İçeri girilen yer."),
+            Entry(id: "adult", tr: "yetişkin", nl: "de volwassene", en: "the adult", face: "Çocuk olmayan kişi", dutch: "Twee kaartjes voor volwassenen, graag.", english: "Two adult tickets, please.", translation: "İki yetişkin bileti lütfen.", tip: "Çocuk olmayan kişi."),
+        ]),
+        Group(id: "museum-2", title: "Sergiyi geziyoruz", entries: [
+            Entry(id: "exhibition", tr: "sergi", nl: "de tentoonstelling", en: "the exhibition", face: "Birlikte gösterilen eserler", dutch: "Waar is de tentoonstelling?", english: "Where is the exhibition?", translation: "Sergi nerede?", tip: "Birlikte gösterilen eserler."),
+            Entry(id: "painting", tr: "tablo", nl: "het schilderij", en: "the painting", face: "Boyayla yapılan resim", dutch: "Dit schilderij is mooi.", english: "This painting is beautiful.", translation: "Bu tablo güzel.", tip: "Boyayla yapılan resim."),
+            Entry(id: "hall-art", tr: "salon", nl: "de zaal", en: "the hall", face: "Eserlerin bulunduğu büyük oda", dutch: "De bloemen zijn in zaal drie.", english: "The flowers are in hall three.", translation: "Çiçekler üç numaralı salonda.", tip: "Eserlerin bulunduğu büyük oda."),
+        ]),
+        Group(id: "museum-3", title: "Fotoğraf çekebilir miyim?", entries: [
+            Entry(id: "allowed-photo", tr: "izin var mı", nl: "mag dat", en: "is that allowed", face: "Bir şey yapmadan önce izin iste", dutch: "Mag ik hier een foto maken?", english: "Can I take a photo here?", translation: "Burada fotoğraf çekebilir miyim?", tip: "Bir şey yapmadan önce izin iste."),
+            Entry(id: "flash", tr: "flaş", nl: "de flits", en: "the flash", face: "Fotoğraf çekerken parlayan ışık", dutch: "Zonder flits, graag.", english: "No flash, please.", translation: "Flaşsız lütfen.", tip: "Fotoğraf çekerken parlayan ışık."),
+            Entry(id: "exit", tr: "çıkış", nl: "de uitgang", en: "the exit", face: "Dışarı çıkılan yer", dutch: "De uitgang is daar.", english: "The exit is over there.", translation: "Çıkış şurada.", tip: "Dışarı çıkılan yer."),
+        ]),
+        Group(id: "picnic-1", title: "Nerede buluşalım?", entries: [
+            Entry(id: "picnic", tr: "piknik", nl: "de picknick", en: "the picnic", face: "Açık havada birlikte yemek", dutch: "De picknick is morgen.", english: "The picnic is tomorrow.", translation: "Piknik yarın.", tip: "Açık havada birlikte yemek."),
+            Entry(id: "park-green", tr: "park", nl: "het park", en: "the park", face: "Şehirde yeşil dinlenme alanı", dutch: "We gaan naar het park.", english: "We are going to the park.", translation: "Parka gidiyoruz.", tip: "Şehirde yeşil dinlenme alanı."),
+            Entry(id: "meet-up", tr: "buluşmak", nl: "afspreken", en: "to meet up", face: "Bir yerde bir araya gelmek", dutch: "Waar spreken we af?", english: "Where shall we meet?", translation: "Nerede buluşalım?", tip: "Bir yerde bir araya gelmek."),
+        ]),
+        Group(id: "picnic-2", title: "Kim ne getirecek?", entries: [
+            Entry(id: "bring-food", tr: "yanında getirmek", nl: "meenemen", en: "to bring along", face: "Gelirken bir şeyi de taşımak", dutch: "Wat neem je mee?", english: "What are you bringing?", translation: "Yanında ne getiriyorsun?", tip: "Gelirken bir şeyi de taşımak."),
+            Entry(id: "sandwich", tr: "sandviç", nl: "de sandwich", en: "the sandwich", face: "İki dilim ekmek arasındaki yiyecek", dutch: "Ik neem sandwiches mee.", english: "I am bringing sandwiches.", translation: "Sandviç getiriyorum.", tip: "İki dilim ekmek arasındaki yiyecek."),
+            Entry(id: "juice", tr: "meyve suyu", nl: "het vruchtensap", en: "the fruit juice", face: "Meyveden yapılan içecek", dutch: "Ik neem vruchtensap mee.", english: "I am bringing fruit juice.", translation: "Meyve suyu getiriyorum.", tip: "Meyveden yapılan içecek."),
+        ]),
+        Group(id: "picnic-3", title: "Gölge bir yer bulalım", entries: [
+            Entry(id: "grass", tr: "çimen", nl: "het gras", en: "the grass", face: "Parkta yerde yetişen yeşillik", dutch: "Het gras is droog.", english: "The grass is dry.", translation: "Çimen kuru.", tip: "Parkta yerde yetişen yeşillik."),
+            Entry(id: "shade", tr: "gölge", nl: "de schaduw", en: "the shade", face: "Güneşin doğrudan vurmadığı yer", dutch: "We zitten in de schaduw.", english: "We are sitting in the shade.", translation: "Gölgede oturuyoruz.", tip: "Güneşin doğrudan vurmadığı yer."),
+            Entry(id: "basket", tr: "sepet", nl: "de mand", en: "the basket", face: "Yiyecekleri taşımak için saplı kap", dutch: "De appels zitten in de mand.", english: "The apples are in the basket.", translation: "Elmalar sepette.", tip: "Yiyecekleri taşımak için saplı kap."),
         ]),
     ]
     static let cards: [PictureWord] = groups.flatMap { group in

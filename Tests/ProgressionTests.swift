@@ -13,11 +13,14 @@ import Foundation
             print(course.count, course.flatMap(\.lessons).count)
             var returning = TopicProgress()
             for old in course.prefix(13) { returning.passed[old.id] = Date() }
-            precondition(course.count == 21 && returning.isOpen(course[13], among: units))
+            precondition(course.count == 33 && returning.isOpen(course[13], among: units))
             precondition(!returning.isOpen(course[14], among: units))
-            precondition(course.flatMap(\.lessons).count == 143)
-            for topic in course.suffix(8) {
+            precondition(course.flatMap(\.lessons).count == 179)
+            for topic in course.suffix(20) {
                 precondition(returning.isOpen(topic, among: units))
+                if let index = course.firstIndex(where: { $0.id == topic.id }), index + 1 < course.count {
+                    precondition(!returning.isOpen(course[index + 1], among: units))
+                }
                 returning.passed[topic.id] = Date()
                 precondition(topic.lessons.count == 3)
                 for lesson in topic.lessons {
