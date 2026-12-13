@@ -11,26 +11,40 @@ import Foundation
         precondition((nl + en).allSatisfy { !$0.id.hasPrefix("topic:") }, "Every A1 lesson has an explicit topic")
         for course in [nl, en] {
             print(course.count, course.flatMap(\.lessons).count)
+            let stories = course.compactMap(ReadingStory.init)
+            precondition(stories.count == 33)
+            for story in stories {
+                precondition((3...5).contains(story.words.count), story.title)
+                var game = PictureMatch(words: story.words)
+                for word in story.words {
+                    _ = game.choose(word.id + ":picture")
+                    _ = game.choose(word.id + ":word")
+                    game = try JSONDecoder().decode(PictureMatch.self, from: JSONEncoder().encode(game))
+                }
+                precondition(game.complete)
+                precondition(story.lines.filter { $0[0].hasPrefix("!") }.count == 1)
+                precondition(story.lines.flatMap { $0 }.filter { $0.contains("✓") }.count == 1)
+            }
             var returning = TopicProgress()
             for old in course.prefix(13) { returning.passed[old.id] = Date() }
-            precondition(course.count == 33 && returning.isOpen(course[13], among: units))
+            precondition(course.count == 46 && returning.isOpen(course[13], among: units))
             precondition(!returning.isOpen(course[14], among: units))
-            precondition(course.flatMap(\.lessons).count == 179)
-            for topic in course.suffix(20) {
+            precondition(course.flatMap(\.lessons).count == 220)
+            for topic in course.suffix(33) {
                 precondition(returning.isOpen(topic, among: units))
                 if let index = course.firstIndex(where: { $0.id == topic.id }), index + 1 < course.count {
                     precondition(!returning.isOpen(course[index + 1], among: units))
                 }
                 returning.passed[topic.id] = Date()
-                precondition(topic.lessons.count == 3)
+                precondition(topic.lessons.count == (topic.id.hasSuffix(":patterns") ? 5 : 3))
                 for lesson in topic.lessons {
                     let deck = LessonCards.words(for: lesson)
                     precondition(deck.count == 3 && Set(deck.map(\.turkish)).count == 3)
                     precondition(Set(deck.map(\.english)).count == 3 && Set(deck.map(\.dutch)).count == 3)
                 }
                 let cards = topic.lessons.flatMap { LessonCards.words(for: $0) }
-                precondition(Set(cards.map(\.id)).count == 9)
-                precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == 3)
+                precondition(Set(cards.map(\.id)).count == topic.lessons.count * 3)
+                precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == topic.lessons.count)
             }
         }
         let completed = nl[2].lessons[0].id
