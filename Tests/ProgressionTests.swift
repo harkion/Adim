@@ -9,6 +9,18 @@ import Foundation
         let nl = units.filter { $0.language == .dutch && $0.level == .a1 }
         let en = units.filter { $0.language == .english && $0.level == .a1 }
         precondition((nl + en).allSatisfy { !$0.id.hasPrefix("topic:") }, "Every A1 lesson has an explicit topic")
+        for course in [nl, en] {
+            print(course.count, course.flatMap(\.lessons).count)
+            var returning = TopicProgress()
+            for old in course.prefix(13) { returning.passed[old.id] = Date() }
+            precondition(course.count == 16 && returning.isOpen(course[13], among: units))
+            precondition(!returning.isOpen(course[14], among: units))
+            for topic in course.suffix(3) {
+                let cards = topic.lessons.flatMap { LessonCards.words(for: $0) }
+                precondition(Set(cards.map(\.id)).count == 9)
+                precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == 3)
+            }
+        }
         let completed = nl[2].lessons[0].id
         let progress = ProgressRecord(completed: [completed])
         var path = TopicProgress.migrating(progress: progress, history: PracticeHistory(), units: units)

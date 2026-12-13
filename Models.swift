@@ -1176,7 +1176,54 @@ enum A1Foundations {
             Entry(id: "work", tr: "çalışmak", nl: "werken", en: "work", face: "bir iş yapmak", dutch: "Ik werk hier.", english: "I work here.", translation: "Burada çalışıyorum.", tip: "John kafede çalışıyor. Here/hier burada demektir."),
             Entry(id: "sleep", tr: "uyumak", nl: "slapen", en: "sleep", face: "uykuda dinlenmek", dutch: "De kat slaapt.", english: "The cat sleeps.", translation: "Kedi uyuyor.", tip: "Misket uyuyor. İngilizcede he/she/it ile sleeps; Hollandacada de kat ile slaapt kullanılır."),
         ]),
-    ] + gapGroups
+    ] + gapGroups + continuationGroups
+    static let continuationGroups: [Group] = [
+        Group(id: "clothes-pick", title: "Katya bir kazak arıyor", entries: [
+            Entry(id: "jumper", tr: "kazak", nl: "de trui", en: "the sweater", face: "Soğukta giyilen örgü üst", dutch: "Ik zoek een trui.", english: "I am looking for a sweater.", translation: "Bir kazak arıyorum.", tip: "Soğukta giyilen örgü üst."),
+            Entry(id: "size", tr: "beden", nl: "de maat", en: "the size", face: "Giysinin üzerindeki S, M veya L", dutch: "Welke maat heb je?", english: "What size are you?", translation: "Kaç beden giyiyorsun?", tip: "Giysinin üzerindeki S, M veya L."),
+            Entry(id: "medium", tr: "M beden", nl: "maat M", en: "size M", face: "Küçük ile büyük arasında", dutch: "Ik draag maat M.", english: "I wear size M.", translation: "M beden giyiyorum.", tip: "Küçük ile büyük arasında."),
+        ]),
+        Group(id: "clothes-try", title: "Deneme kabininde", entries: [
+            Entry(id: "fitting-room", tr: "deneme kabini", nl: "de paskamer", en: "the fitting room", face: "Mağazada kıyafet denenen yer", dutch: "Waar is de paskamer?", english: "Where is the fitting room?", translation: "Deneme kabini nerede?", tip: "Mağazada kıyafet denenen yer."),
+            Entry(id: "try-on", tr: "üzerinde denemek", nl: "passen", en: "try on", face: "Satın almadan önce giymek", dutch: "Mag ik deze trui passen?", english: "Can I try on this sweater?", translation: "Bu kazağı deneyebilir miyim?", tip: "Satın almadan önce giymek."),
+            Entry(id: "tight", tr: "dar", nl: "strak", en: "tight", face: "Vücudu sıkan giysi", dutch: "Deze trui is te strak.", english: "This sweater is too tight.", translation: "Bu kazak çok dar.", tip: "Vücudu sıkan giysi."),
+        ]),
+        Group(id: "clothes-decide", title: "Başka bir beden", entries: [
+            Entry(id: "larger", tr: "daha büyük", nl: "groter", en: "larger", face: "M yerine L", dutch: "Heeft u een grotere maat?", english: "Do you have a larger size?", translation: "Daha büyük bir beden var mı?", tip: "M yerine L."),
+            Entry(id: "comfortable", tr: "rahat", nl: "comfortabel", en: "comfortable", face: "Sıkmayan, içinde rahat hissedilen", dutch: "Deze trui is comfortabel.", english: "This sweater is comfortable.", translation: "Bu kazak rahat.", tip: "Sıkmayan, içinde rahat hissedilen."),
+            Entry(id: "take-it", tr: "bunu alıyorum", nl: "ik neem deze", en: "I will take this one", face: "Satın almaya karar verirken söylenir", dutch: "Ik neem deze.", english: "I will take this one.", translation: "Bunu alıyorum.", tip: "Satın almaya karar verirken söylenir."),
+        ]),
+        Group(id: "rail-ticket", title: "Gişede bilet alalım", entries: [
+            Entry(id: "counter", tr: "bilet gişesi", nl: "het loket", en: "the ticket counter", face: "İstasyonda bilet alınan banko", dutch: "Waar is het loket?", english: "Where is the ticket counter?", translation: "Bilet gişesi nerede?", tip: "İstasyonda bilet alınan banko."),
+            Entry(id: "one-way", tr: "tek yön bilet", nl: "het enkeltje", en: "the single ticket", face: "Yalnızca gidiş için", dutch: "Een enkeltje naar Utrecht, alstublieft.", english: "A single ticket to Utrecht, please.", translation: "Utrecht’e tek yön bilet lütfen.", tip: "Yalnızca gidiş için."),
+            Entry(id: "return-ticket", tr: "gidiş dönüş bileti", nl: "het retourtje", en: "the return ticket", face: "Gidiş ve dönüş birlikte", dutch: "Wat kost een retourtje?", english: "How much is a return ticket?", translation: "Gidiş dönüş bileti ne kadar?", tip: "Gidiş ve dönüş birlikte."),
+        ]),
+        Group(id: "rail-board", title: "Doğru treni bulalım", entries: [
+            Entry(id: "track", tr: "hat numarası", nl: "het spoornummer", en: "the track number", face: "Trenin kalkacağı hattın numarası", dutch: "Wat is het spoornummer?", english: "What is the track number?", translation: "Hat numarası kaç?", tip: "Trenin kalkacağı hattın numarası."),
+            Entry(id: "platform", tr: "peron", nl: "het perron", en: "the platform", face: "Trene binmek için beklenen yer", dutch: "John staat op het perron.", english: "John is on the platform.", translation: "John peronda.", tip: "Trene binmek için beklenen yer."),
+            Entry(id: "delay", tr: "gecikme", nl: "de vertraging", en: "the delay", face: "Planlanan saatten sonra gelme", dutch: "De trein heeft tien minuten vertraging.", english: "The train is ten minutes late.", translation: "Tren on dakika gecikti.", tip: "Planlanan saatten sonra gelme."),
+        ]),
+        Group(id: "rail-ride", title: "Trenin içinde", entries: [
+            Entry(id: "seat", tr: "oturma yeri", nl: "de zitplaats", en: "the seat", face: "Trende oturulan yer", dutch: "Is deze zitplaats vrij?", english: "Is this seat free?", translation: "Bu yer boş mu?", tip: "Trende oturulan yer."),
+            Entry(id: "change-trains", tr: "aktarma yapmak", nl: "overstappen", en: "change trains", face: "Bir trenden diğerine geçmek", dutch: "Moet ik overstappen?", english: "Do I need to change trains?", translation: "Aktarma yapmam gerekiyor mu?", tip: "Bir trenden diğerine geçmek."),
+            Entry(id: "get-off", tr: "inmek", nl: "uitstappen", en: "get off", face: "Trenden dışarı çıkmak", dutch: "Ik stap hier uit.", english: "I get off here.", translation: "Burada iniyorum.", tip: "Trenden dışarı çıkmak."),
+        ]),
+        Group(id: "garden-weather", title: "Bugün hava nasıl?", entries: [
+            Entry(id: "cloud", tr: "bulut", nl: "de wolk", en: "the cloud", face: "Gökyüzündeki beyaz veya gri küme", dutch: "Ik zie een wolk.", english: "I see a cloud.", translation: "Bir bulut görüyorum.", tip: "Gökyüzündeki beyaz veya gri küme."),
+            Entry(id: "sunny", tr: "güneşli", nl: "zonnig", en: "sunny", face: "Güneşin parladığı hava", dutch: "Het is vandaag zonnig.", english: "It is sunny today.", translation: "Bugün hava güneşli.", tip: "Güneşin parladığı hava."),
+            Entry(id: "dry", tr: "kuru, yağışsız", nl: "droog", en: "dry", face: "Islak olmayan", dutch: "Het is droog.", english: "It is dry.", translation: "Hava yağışsız.", tip: "Islak olmayan."),
+        ]),
+        Group(id: "garden-pot", title: "Filiz’in orkidesi", entries: [
+            Entry(id: "orchid", tr: "orkide", nl: "de orchidee", en: "the orchid", face: "Adım bahçesinin ana çiçeği", dutch: "Filiz heeft een orchidee.", english: "Filiz has an orchid.", translation: "Filiz’in bir orkidesi var.", tip: "Adım bahçesinin ana çiçeği."),
+            Entry(id: "pot", tr: "saksı", nl: "de bloempot", en: "the flowerpot", face: "Çiçeğin yetiştiği kap", dutch: "De bloempot is klein.", english: "The flowerpot is small.", translation: "Saksı küçük.", tip: "Çiçeğin yetiştiği kap."),
+            Entry(id: "soil", tr: "toprak", nl: "de grond", en: "the soil", face: "Saksıda kökleri saran madde", dutch: "De grond is nat.", english: "The soil is wet.", translation: "Toprak ıslak.", tip: "Saksıda kökleri saran madde."),
+        ]),
+        Group(id: "garden-care", title: "Yeni bir yaprak", entries: [
+            Entry(id: "water-plant", tr: "sulamak", nl: "water geven", en: "to water", face: "Bitkiye su vermek", dutch: "Ik geef de orchidee water.", english: "I water the orchid.", translation: "Orkideyi suluyorum.", tip: "Bitkiye su vermek."),
+            Entry(id: "leaf", tr: "yaprak", nl: "het blad", en: "the leaf", face: "Bitkinin genelde yeşil olan kısmı", dutch: "Ik zie een nieuw blad.", english: "I see a new leaf.", translation: "Yeni bir yaprak görüyorum.", tip: "Bitkinin genelde yeşil olan kısmı."),
+            Entry(id: "bloom", tr: "çiçek açmak", nl: "bloeien", en: "to bloom", face: "Tomurcuğun açılması", dutch: "De orchidee bloeit.", english: "The orchid is blooming.", translation: "Orkide çiçek açıyor.", tip: "Tomurcuğun açılması."),
+        ]),
+    ]
     static let cards: [PictureWord] = groups.flatMap { group in
         group.entries.filter { !["medicine", "appointment"].contains($0.id) }.map { e in PictureWord(id: "foundation-" + e.id, level: .a1, turkish: e.tr, dutch: e.nl, english: e.en, cue: e.tip, topicID: group.id.hasPrefix("family-") ? "family" : "foundations", face: e.face) }
     }

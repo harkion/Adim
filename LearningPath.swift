@@ -20,7 +20,10 @@ struct TopicUnit: Identifiable {
         ("places", "Mahalle ve yolculuk", ["foundation-location", "foundation-location-2", "foundation-location-3", "foundation-grammar-position", "foundation-nouns-1", "foundation-places-basic", "foundation-places-details", "foundation-verbs-6", "foundation-transport-actions", "2", "a1-directions", "a1-everyday-3"]),
         ("health", "Vücut ve sağlık", ["foundation-body-face", "foundation-body-more", "foundation-health-basic", "foundation-health-places", "foundation-health-appointments"]),
         ("school-work", "Okul ve iş", ["foundation-school-basics", "foundation-work-basics", "a1-everyday-4"]),
-        ("sentences", "Cümleleri geliştirelim", ["foundation-grammar-articles", "foundation-grammar-questions", "foundation-questions-more", "foundation-grammar-demonstratives", "foundation-grammar-negative", "foundation-grammar-links", "foundation-links-basic", "foundation-links-time", "foundation-grammar-future", "foundation-grammar-extra-pronouns", "foundation-grammar-final"])
+        ("sentences", "Cümleleri geliştirelim", ["foundation-grammar-articles", "foundation-grammar-questions", "foundation-questions-more", "foundation-grammar-demonstratives", "foundation-grammar-negative", "foundation-grammar-links", "foundation-links-basic", "foundation-links-time", "foundation-grammar-future", "foundation-grammar-extra-pronouns", "foundation-grammar-final"]),
+        ("clothes", "Giyim alışverişi", ["foundation-clothes-pick", "foundation-clothes-try", "foundation-clothes-decide"]),
+        ("rail", "Trenle yolculuk", ["foundation-rail-ticket", "foundation-rail-board", "foundation-rail-ride"]),
+        ("orchids", "Hava ve bahçe", ["foundation-garden-weather", "foundation-garden-pot", "foundation-garden-care"]),
     ]
     static func make(_ lessons: [Lesson]) -> [TopicUnit] {
         LearningLanguage.allCases.flatMap { language in
