@@ -84,13 +84,13 @@ import WidgetKit
     @Published private var ordering: [String] = []
     var lessons: [Lesson] {
         let list = Curriculum.lessons.filter { $0.language == language && $0.level == level }
-        return list.sorted { left, right in
-            let a = progress.completed.contains(left.id), b = progress.completed.contains(right.id)
+        let ranks = Dictionary(uniqueKeysWithValues: ordering.enumerated().map { ($1, $0) })
+        return list.enumerated().sorted { left, right in
+            let a = progress.completed.contains(left.element.id)
+            let b = progress.completed.contains(right.element.id)
             if a != b { return !a }
-            let x = ordering.firstIndex(of: left.id) ?? list.firstIndex(where: { $0.id == left.id }) ?? 0
-            let y = ordering.firstIndex(of: right.id) ?? list.firstIndex(where: { $0.id == right.id }) ?? 0
-            return x < y
-        }
+            return (ranks[left.element.id] ?? left.offset) < (ranks[right.element.id] ?? right.offset)
+        }.map(\.element)
     }
     func sessionLesson(_ lesson: Lesson) -> Lesson {
         let key = "order:" + lesson.id
@@ -103,6 +103,7 @@ import WidgetKit
     var practicedToday: Bool { progress.practiceDays.contains(dayKey(Date())) }
     var streak: Int { StreakSnapshot(days: progress.practiceDays).count(on: Date()) }
     func publishStreak() {
+        guard defaults === UserDefaults.standard else { return }
         UserDefaults(suiteName: StreakSnapshot.group)?.set(Array(progress.practiceDays), forKey: StreakSnapshot.key)
         WidgetCenter.shared.reloadTimelines(ofKind: "AdimStreak")
     }
@@ -153,7 +154,8 @@ import WidgetKit
     /// be completed first. Skill mastery remains separate: a written replacement
     /// for speaking does not grant speaking mastery.
     func finish(_ lesson: Lesson, on now: Date = Date()) {
-        ordering = PracticeOrder.next(lessons.map(\.id), avoiding: lessons.map(\.id))
+        let ids = lessons.map(\.id)
+        ordering = PracticeOrder.next(ids, avoiding: ids)
         progress.completed.insert(lesson.id)
         recordPracticeDay(on: now)
     }

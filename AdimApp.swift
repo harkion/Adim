@@ -249,6 +249,7 @@ struct HomeView: View {
     @AppStorage("animationsEnabled") private var animations = true
     @State private var lessonQuery = ""
     @State private var showCompleted = false
+    @State private var nextStory: ReadingStory?
     @State private var nextRecap: TopicRecapSession?
     private var visibleLessons: [Lesson] {
         store.lessons.filter { lesson in
@@ -300,7 +301,9 @@ struct HomeView: View {
                     }
                     if store.nextLesson == nil, let unit = store.currentUnit {
                         if store.needsStory(unit), let story = ReadingStory(unit) {
-                            StoryLink(story: story)
+                            Button { nextStory = story } label: {
+                                Label("Hikâyeye geç · " + story.title, systemImage: "book.fill")
+                            }.buttonStyle(PrimaryButton())
                         } else {
                             Button { nextRecap = TopicRecapSession(unit: unit) } label: { Label("Devam et · Konu tekrarı", systemImage: "checkmark.seal") }.buttonStyle(PrimaryButton())
                         }
@@ -402,6 +405,7 @@ struct HomeView: View {
                     if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                     else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                 }
+                .fullScreenCover(item: $nextStory) { StoryPresentation(story: $0) }
                 .sheet(item: $nextRecap) { TopicRecapView(session: $0) }
                 .sheet(isPresented: $aiTeacher) { TutorView(startAsTeacher: true, presented: true).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
         }

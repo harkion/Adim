@@ -11,6 +11,7 @@ struct TopicPathView: View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(store.currentUnits) { unit in
                 let open = store.isOpen(unit)
+                let passed = store.topicProgress.passed[unit.id] != nil
                 let completed = unit.lessons.filter { store.progress.completed.contains($0.id) }.count
                 DisclosureGroup(isExpanded: Binding(get: { expanded.contains(unit.id) }, set: { if $0 { expanded.insert(unit.id) } else { expanded.remove(unit.id) } })) {
                     VStack(spacing: 12) {
@@ -45,13 +46,19 @@ struct TopicPathView: View {
                     }.padding(.top, 16)
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: store.topicProgress.passed[unit.id] != nil ? "checkmark.seal.fill" : open ? "leaf" : "lock.fill")
+                        Image(systemName: passed ? "checkmark.seal.fill" : open ? "leaf" : "lock.fill")
+                            .font(passed ? .title : .body).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(unit.title).font(.headline)
-                            Text("\(completed)/\(unit.lessons.count) ders · \(open ? "Açık" : "Kilitli")").font(.subheadline).foregroundStyle(Palette.muted)
+                            Text("\(completed)/\(unit.lessons.count) ders · \(passed ? "Tamamlandı" : open ? "Açık" : "Kilitli")")
+                                .font(.subheadline.weight(passed ? .semibold : .regular))
+                                .foregroundStyle(passed ? Palette.green : Palette.muted)
                         }
                     }.frame(minHeight: 44)
-                }.padding(18).background(.white, in: RoundedRectangle(cornerRadius: 22))
+                    .foregroundStyle(passed ? Palette.green : Palette.ink)
+                }.padding(18)
+                    .background(passed ? Palette.mint : Color.white, in: RoundedRectangle(cornerRadius: 22))
+                    .overlay(RoundedRectangle(cornerRadius: 22).stroke(Palette.green.opacity(passed ? 0.35 : 0)).allowsHitTesting(false))
             }
         }.onAppear { if let current = store.currentUnit { expanded.insert(current.id) } }
         .onChange(of: store.level) { _, _ in expanded = Set(store.currentUnit.map { [$0.id] } ?? []) }
@@ -77,7 +84,7 @@ struct TopicRecapView: View {
                         Label(session.round.passed ? "Konu tekrarı tamam!" : "Biraz daha pekiştirelim.", systemImage: session.round.passed ? "checkmark.seal.fill" : "heart")
                             .font(.title2.bold())
                         Text("6 sorudan \(session.round.independentCount) tanesini ilk denemede yardımsız yanıtladın.")
-                        Text(session.round.passed ? "Sıradaki konuya geçebilirsin." : "Geçmek için 5 yardımsız ilk yanıt gerekiyor. Konunun derslerini yeniden çalışabilir veya tekrar deneyebilirsin.")
+                        Text(session.round.passed ? (store.currentUnit == nil ? "Bu seviyedeki tüm konuları tamamladın." : "Sıradaki konuya geçebilirsin.") : "Geçmek için 5 yardımsız ilk yanıt gerekiyor. Konunun derslerini yeniden çalışabilir veya tekrar deneyebilirsin.")
                         if !session.round.passed {
                             ForEach(unit.lessons.filter { lesson in session.round.questions.enumerated().contains { index, q in q.lesson.id == lesson.id && session.round.scores.indices.contains(index) && !session.round.scores[index] } }) { lesson in
                                 NavigationLink { LessonView(lesson: lesson, teacherMode: false) } label: {
@@ -463,6 +470,17 @@ struct StoryLink: View {
         }.buttonStyle(SecondaryButton())
         .fullScreenCover(isPresented: $showing) { StoryReader(story: story, saved: $saved) }
     }
+}
+
+// Keep the cover attached even when completing the story changes the Home action.
+struct StoryPresentation: View {
+    let story: ReadingStory
+    @AppStorage private var saved: Data
+    init(story: ReadingStory) {
+        self.story = story
+        _saved = AppStorage(wrappedValue: Data(), "story.v1." + story.id)
+    }
+    var body: some View { StoryReader(story: story, saved: $saved) }
 }
 
 private struct StoryReader: View {
