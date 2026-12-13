@@ -24,6 +24,11 @@ struct TopicUnit: Identifiable {
         ("clothes", "Giyim alışverişi", ["foundation-clothes-pick", "foundation-clothes-try", "foundation-clothes-decide"]),
         ("rail", "Trenle yolculuk", ["foundation-rail-ticket", "foundation-rail-board", "foundation-rail-ride"]),
         ("orchids", "Hava ve bahçe", ["foundation-garden-weather", "foundation-garden-pot", "foundation-garden-care"]),
+        ("housing", "Ev ve tamirat", ["foundation-housing-entry", "foundation-housing-leak", "foundation-housing-help"]),
+        ("post", "Postane ve kargo", ["foundation-post-letter", "foundation-post-send", "foundation-post-delivery"]),
+        ("dining", "Restoranda", ["foundation-dining-arrive", "foundation-dining-order", "foundation-dining-end"]),
+        ("booking", "Randevu planlama", ["foundation-booking-call", "foundation-booking-change", "foundation-booking-arrival"]),
+        ("neighbourhood", "Komşularla sohbet", ["foundation-neighbour-door", "foundation-neighbour-tea", "foundation-neighbour-garden"]),
     ]
     static func make(_ lessons: [Lesson]) -> [TopicUnit] {
         LearningLanguage.allCases.flatMap { language in

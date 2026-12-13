@@ -13,9 +13,18 @@ import Foundation
             print(course.count, course.flatMap(\.lessons).count)
             var returning = TopicProgress()
             for old in course.prefix(13) { returning.passed[old.id] = Date() }
-            precondition(course.count == 16 && returning.isOpen(course[13], among: units))
+            precondition(course.count == 21 && returning.isOpen(course[13], among: units))
             precondition(!returning.isOpen(course[14], among: units))
-            for topic in course.suffix(3) {
+            precondition(course.flatMap(\.lessons).count == 143)
+            for topic in course.suffix(8) {
+                precondition(returning.isOpen(topic, among: units))
+                returning.passed[topic.id] = Date()
+                precondition(topic.lessons.count == 3)
+                for lesson in topic.lessons {
+                    let deck = LessonCards.words(for: lesson)
+                    precondition(deck.count == 3 && Set(deck.map(\.turkish)).count == 3)
+                    precondition(Set(deck.map(\.english)).count == 3 && Set(deck.map(\.dutch)).count == 3)
+                }
                 let cards = topic.lessons.flatMap { LessonCards.words(for: $0) }
                 precondition(Set(cards.map(\.id)).count == 9)
                 precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == 3)
