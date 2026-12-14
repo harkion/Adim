@@ -1,0 +1,4588 @@
+START en-GB:A1:introductions
+story en-GB:A1:introductions
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-hello:word
+pair foundation-hello:picture
+pair foundation-name:word
+pair foundation-name:picture
+pair foundation-here:word
+pair foundation-here:picture
+complete
+finish
+recap en-GB:A1:introductions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:introductions
+START en-GB:A1:needs
+story en-GB:A1:needs
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-can:word
+pair foundation-can:picture
+pair foundation-please:word
+pair foundation-please:picture
+pair foundation-question:word
+pair foundation-question:picture
+complete
+finish
+recap en-GB:A1:needs
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:needs
+START en-GB:A1:daily
+story en-GB:A1:daily
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-read:word
+pair foundation-read:picture
+pair foundation-sleep:word
+pair foundation-sleep:picture
+pair foundation-play:word
+pair foundation-play:picture
+complete
+finish
+recap en-GB:A1:daily
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:daily
+START en-GB:A1:family
+story en-GB:A1:family
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 6
+pair foundation-sister:word
+pair foundation-sister:picture
+pair foundation-grandmother:word
+pair foundation-grandmother:picture
+pair foundation-baby:word
+pair foundation-baby:picture
+complete
+finish
+recap en-GB:A1:family
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:family
+START en-GB:A1:home
+story en-GB:A1:home
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-kitchen:word
+pair foundation-kitchen:picture
+pair foundation-garden:word
+pair foundation-garden:picture
+pair table:word
+pair table:picture
+complete
+finish
+recap en-GB:A1:home
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:home
+START en-GB:A1:food
+story en-GB:A1:food
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair tea:word
+pair tea:picture
+pair sugar:word
+pair sugar:picture
+pair foundation-without:word
+pair foundation-without:picture
+complete
+finish
+recap en-GB:A1:food
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:food
+START en-GB:A1:descriptions
+story en-GB:A1:descriptions
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-red:word
+pair foundation-red:picture
+pair foundation-small:word
+pair foundation-small:picture
+pair foundation-blue:word
+pair foundation-blue:picture
+complete
+finish
+recap en-GB:A1:descriptions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:descriptions
+START en-GB:A1:time
+story en-GB:A1:time
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+bank check
+bank done
+line 5
+line 6
+pair foundation-today:word
+pair foundation-today:picture
+pair foundation-birthday:word
+pair foundation-birthday:picture
+pair foundation-morning:word
+pair foundation-morning:picture
+complete
+finish
+recap en-GB:A1:time
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:time
+START en-GB:A1:numbers
+story en-GB:A1:numbers
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair number-1:word
+pair number-1:picture
+pair number-2:word
+pair number-2:picture
+pair number-3:word
+pair number-3:picture
+complete
+finish
+recap en-GB:A1:numbers
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:numbers
+START en-GB:A1:places
+story en-GB:A1:places
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+pair foundation-supermarket:word
+pair foundation-supermarket:picture
+pair foundation-school:word
+pair foundation-school:picture
+pair foundation-street:word
+pair foundation-street:picture
+complete
+finish
+recap en-GB:A1:places
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:places
+START en-GB:A1:health
+story en-GB:A1:health
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-tooth:word
+pair foundation-tooth:picture
+pair foundation-dentist:word
+pair foundation-dentist:picture
+pair appointment:word
+pair appointment:picture
+complete
+finish
+recap en-GB:A1:health
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:health
+START en-GB:A1:school-work
+story en-GB:A1:school-work
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+pair foundation-homework:word
+pair foundation-homework:picture
+pair pen:word
+pair pen:picture
+pair notebook:word
+pair notebook:picture
+complete
+finish
+recap en-GB:A1:school-work
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:school-work
+START en-GB:A1:sentences
+story en-GB:A1:sentences
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+pair foundation-or:word
+pair foundation-or:picture
+pair foundation-with:word
+pair foundation-with:picture
+pair foundation-and:word
+pair foundation-and:picture
+complete
+finish
+recap en-GB:A1:sentences
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:sentences
+START en-GB:A1:clothes
+story en-GB:A1:clothes
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 7
+line 8
+line 9
+pair foundation-jumper:word
+pair foundation-jumper:picture
+pair foundation-fitting-room:word
+pair foundation-fitting-room:picture
+pair foundation-tight:word
+pair foundation-tight:picture
+pair foundation-larger:word
+pair foundation-larger:picture
+complete
+finish
+recap en-GB:A1:clothes
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:clothes
+START en-GB:A1:rail
+story en-GB:A1:rail
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 6
+line 7
+pair foundation-counter:word
+pair foundation-counter:picture
+pair foundation-one-way:word
+pair foundation-one-way:picture
+pair foundation-delay:word
+pair foundation-delay:picture
+pair foundation-change-trains:word
+pair foundation-change-trains:picture
+complete
+finish
+recap en-GB:A1:rail
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:rail
+START en-GB:A1:orchids
+story en-GB:A1:orchids
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+line 7
+pair foundation-orchid:word
+pair foundation-orchid:picture
+pair foundation-soil:word
+pair foundation-soil:picture
+pair foundation-water-plant:word
+pair foundation-water-plant:picture
+pair foundation-leaf:word
+pair foundation-leaf:picture
+pair foundation-bloom:word
+pair foundation-bloom:picture
+complete
+finish
+recap en-GB:A1:orchids
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:orchids
+START en-GB:A1:housing
+story en-GB:A1:housing
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 6
+line 7
+pair foundation-tap:word
+pair foundation-tap:picture
+pair foundation-leak:word
+pair foundation-leak:picture
+pair foundation-landlord:word
+pair foundation-landlord:picture
+pair foundation-plumber:word
+pair foundation-plumber:picture
+complete
+finish
+recap en-GB:A1:housing
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:housing
+START en-GB:A1:post
+story en-GB:A1:post
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 7
+pair foundation-post-office:word
+pair foundation-post-office:picture
+pair foundation-letter-mail:word
+pair foundation-letter-mail:picture
+pair foundation-parcel:word
+pair foundation-parcel:picture
+pair foundation-send:word
+pair foundation-send:picture
+pair foundation-deliver:word
+pair foundation-deliver:picture
+complete
+finish
+recap en-GB:A1:post
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:post
+START en-GB:A1:dining
+story en-GB:A1:dining
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 7
+line 8
+pair foundation-menu:word
+pair foundation-menu:picture
+pair foundation-salad:word
+pair foundation-salad:picture
+pair foundation-meat:word
+pair foundation-meat:picture
+pair foundation-dessert:word
+pair foundation-dessert:picture
+complete
+finish
+recap en-GB:A1:dining
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:dining
+START en-GB:A1:booking
+story en-GB:A1:booking
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+line 7
+pair foundation-book-appointment:word
+pair foundation-book-appointment:picture
+pair foundation-available:word
+pair foundation-available:picture
+pair foundation-later:word
+pair foundation-later:picture
+pair foundation-on-time:word
+pair foundation-on-time:picture
+complete
+finish
+recap en-GB:A1:booking
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:booking
+START en-GB:A1:neighbourhood
+story en-GB:A1:neighbourhood
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 6
+line 7
+line 8
+pair foundation-doorbell:word
+pair foundation-doorbell:picture
+pair foundation-live-next-door:word
+pair foundation-live-next-door:picture
+pair foundation-welcome:word
+pair foundation-welcome:picture
+pair foundation-come-in:word
+pair foundation-come-in:picture
+pair foundation-balcony:word
+pair foundation-balcony:picture
+complete
+finish
+recap en-GB:A1:neighbourhood
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:neighbourhood
+START en-GB:A1:lost
+story en-GB:A1:lost
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-backpack:word
+pair foundation-backpack:picture
+pair foundation-zip:word
+pair foundation-zip:picture
+pair foundation-stop-bus:word
+pair foundation-stop-bus:picture
+pair foundation-bench:word
+pair foundation-bench:picture
+complete
+finish
+recap en-GB:A1:lost
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:lost
+START en-GB:A1:returns
+story en-GB:A1:returns
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+line 7
+pair foundation-too-small:word
+pair foundation-too-small:picture
+pair foundation-exchange:word
+pair foundation-exchange:picture
+pair foundation-receipt:word
+pair foundation-receipt:picture
+pair foundation-box:word
+pair foundation-box:picture
+complete
+finish
+recap en-GB:A1:returns
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:returns
+START en-GB:A1:municipal
+story en-GB:A1:municipal
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-queue-ticket:word
+pair foundation-queue-ticket:picture
+pair foundation-identity-card:word
+pair foundation-identity-card:picture
+pair foundation-form:word
+pair foundation-form:picture
+pair foundation-signature:word
+pair foundation-signature:picture
+complete
+finish
+recap en-GB:A1:municipal
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:municipal
+START en-GB:A1:payment
+story en-GB:A1:payment
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-card-pay:word
+pair foundation-card-pay:picture
+pair foundation-terminal:word
+pair foundation-terminal:picture
+pair foundation-failed-pay:word
+pair foundation-failed-pay:picture
+pair foundation-again-pay:word
+pair foundation-again-pay:picture
+complete
+finish
+recap en-GB:A1:payment
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:payment
+START en-GB:A1:digital
+story en-GB:A1:digital
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-photo:word
+pair foundation-photo:picture
+pair foundation-battery:word
+pair foundation-battery:picture
+pair foundation-charger:word
+pair foundation-charger:picture
+complete
+finish
+recap en-GB:A1:digital
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:digital
+START en-GB:A1:hotel
+story en-GB:A1:hotel
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+bank check
+bank done
+line 6
+line 7
+pair foundation-reservation:word
+pair foundation-reservation:picture
+pair foundation-two-nights:word
+pair foundation-two-nights:picture
+pair foundation-key-card:word
+pair foundation-key-card:picture
+pair foundation-included:word
+pair foundation-included:picture
+pair foundation-downstairs:word
+pair foundation-downstairs:picture
+complete
+finish
+recap en-GB:A1:hotel
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:hotel
+START en-GB:A1:airport
+story en-GB:A1:airport
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+word 6
+bank check
+bank done
+line 5
+line 6
+pair foundation-passport:word
+pair foundation-passport:picture
+pair foundation-boarding-pass:word
+pair foundation-boarding-pass:picture
+pair foundation-hand-luggage:word
+pair foundation-hand-luggage:picture
+pair foundation-gate:word
+pair foundation-gate:picture
+pair foundation-board-plane:word
+pair foundation-board-plane:picture
+complete
+finish
+recap en-GB:A1:airport
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:airport
+START en-GB:A1:library
+story en-GB:A1:library
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+word 6
+bank check
+bank done
+line 5
+line 6
+pair foundation-storybook:word
+pair foundation-storybook:picture
+pair foundation-borrow:word
+pair foundation-borrow:picture
+pair foundation-two-weeks:word
+pair foundation-two-weeks:picture
+pair foundation-library-card:word
+pair foundation-library-card:picture
+complete
+finish
+recap en-GB:A1:library
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:library
+START en-GB:A1:recycle
+story en-GB:A1:recycle
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+word 6
+bank check
+bank done
+line 5
+line 6
+pair foundation-bottle:word
+pair foundation-bottle:picture
+pair foundation-plastic-trash:word
+pair foundation-plastic-trash:picture
+pair foundation-glass-trash:word
+pair foundation-glass-trash:picture
+pair foundation-glass-bin:word
+pair foundation-glass-bin:picture
+pair foundation-paper-bin:word
+pair foundation-paper-bin:picture
+complete
+finish
+recap en-GB:A1:recycle
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:recycle
+START en-GB:A1:haircut
+story en-GB:A1:haircut
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 6
+line 7
+pair foundation-shorter:word
+pair foundation-shorter:picture
+pair foundation-ends-hair:word
+pair foundation-ends-hair:picture
+pair foundation-centimetre:word
+pair foundation-centimetre:picture
+pair foundation-mirror-hair:word
+pair foundation-mirror-hair:picture
+pair foundation-just-right:word
+pair foundation-just-right:picture
+complete
+finish
+recap en-GB:A1:haircut
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:haircut
+START en-GB:A1:museum
+story en-GB:A1:museum
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+line 7
+pair foundation-exhibition:word
+pair foundation-exhibition:picture
+pair foundation-hall-art:word
+pair foundation-hall-art:picture
+pair foundation-painting:word
+pair foundation-painting:picture
+pair foundation-allowed-photo:word
+pair foundation-allowed-photo:picture
+pair foundation-flash:word
+pair foundation-flash:picture
+complete
+finish
+recap en-GB:A1:museum
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:museum
+START en-GB:A1:picnic
+story en-GB:A1:picnic
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-park-green:word
+pair foundation-park-green:picture
+pair foundation-bring-food:word
+pair foundation-bring-food:picture
+pair foundation-sandwich:word
+pair foundation-sandwich:picture
+pair foundation-juice:word
+pair foundation-juice:picture
+pair foundation-basket:word
+pair foundation-basket:picture
+complete
+finish
+recap en-GB:A1:picnic
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:picnic
+START en-GB:A1:cycle
+story en-GB:A1:cycle
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 4
+line 5
+pair foundation-cycle-1-1:word
+pair foundation-cycle-1-1:picture
+pair foundation-cycle-1-2:word
+pair foundation-cycle-1-2:picture
+pair foundation-cycle-2-2:word
+pair foundation-cycle-2-2:picture
+pair foundation-cycle-3-2:word
+pair foundation-cycle-3-2:picture
+complete
+finish
+recap en-GB:A1:cycle
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:cycle
+START en-GB:A1:florist
+story en-GB:A1:florist
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-florist-1-2:word
+pair foundation-florist-1-2:picture
+pair foundation-florist-2-1:word
+pair foundation-florist-2-1:picture
+pair foundation-florist-3-1:word
+pair foundation-florist-3-1:picture
+pair foundation-florist-3-3:word
+pair foundation-florist-3-3:picture
+complete
+finish
+recap en-GB:A1:florist
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:florist
+START en-GB:A1:bakery
+story en-GB:A1:bakery
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-bakery-1-2:word
+pair foundation-bakery-1-2:picture
+pair foundation-bakery-1-3:word
+pair foundation-bakery-1-3:picture
+pair foundation-bakery-2-2:word
+pair foundation-bakery-2-2:picture
+pair foundation-bakery-3-1:word
+pair foundation-bakery-3-1:picture
+complete
+finish
+recap en-GB:A1:bakery
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:bakery
+START en-GB:A1:weigh
+story en-GB:A1:weigh
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 4
+line 5
+pair foundation-weigh-1-2:word
+pair foundation-weigh-1-2:picture
+pair foundation-weigh-1-3:word
+pair foundation-weigh-1-3:picture
+pair foundation-weigh-2-1:word
+pair foundation-weigh-2-1:picture
+pair foundation-weigh-3-1:word
+pair foundation-weigh-3-1:picture
+complete
+finish
+recap en-GB:A1:weigh
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:weigh
+START en-GB:A1:tram
+story en-GB:A1:tram
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-tram-1-1:word
+pair foundation-tram-1-1:picture
+pair foundation-tram-1-2:word
+pair foundation-tram-1-2:picture
+pair foundation-tram-2-1:word
+pair foundation-tram-2-1:picture
+pair foundation-tram-2-2:word
+pair foundation-tram-2-2:picture
+pair foundation-tram-2-3:word
+pair foundation-tram-2-3:picture
+complete
+finish
+recap en-GB:A1:tram
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:tram
+START en-GB:A1:pickup
+story en-GB:A1:pickup
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-pickup-1-1:word
+pair foundation-pickup-1-1:picture
+pair foundation-pickup-1-3:word
+pair foundation-pickup-1-3:picture
+pair foundation-pickup-2-1:word
+pair foundation-pickup-2-1:picture
+pair foundation-pickup-2-3:word
+pair foundation-pickup-2-3:picture
+pair foundation-pickup-3-3:word
+pair foundation-pickup-3-3:picture
+complete
+finish
+recap en-GB:A1:pickup
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:pickup
+START en-GB:A1:optics
+story en-GB:A1:optics
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-optics-1-1:word
+pair foundation-optics-1-1:picture
+pair foundation-optics-1-2:word
+pair foundation-optics-1-2:picture
+pair foundation-optics-2-1:word
+pair foundation-optics-2-1:picture
+pair foundation-optics-3-2:word
+pair foundation-optics-3-2:picture
+pair foundation-optics-3-3:word
+pair foundation-optics-3-3:picture
+complete
+finish
+recap en-GB:A1:optics
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:optics
+START en-GB:A1:laundry
+story en-GB:A1:laundry
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-laundry-1-2:word
+pair foundation-laundry-1-2:picture
+pair foundation-laundry-2-1:word
+pair foundation-laundry-2-1:picture
+pair foundation-laundry-3-1:word
+pair foundation-laundry-3-1:picture
+complete
+finish
+recap en-GB:A1:laundry
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:laundry
+START en-GB:A1:vet
+story en-GB:A1:vet
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+bank check
+bank done
+line 4
+line 5
+pair foundation-vet-1-1:word
+pair foundation-vet-1-1:picture
+pair foundation-vet-1-3:word
+pair foundation-vet-1-3:picture
+pair foundation-vet-2-1:word
+pair foundation-vet-2-1:picture
+pair foundation-vet-3-1:word
+pair foundation-vet-3-1:picture
+pair foundation-vet-3-2:word
+pair foundation-vet-3-2:picture
+complete
+finish
+recap en-GB:A1:vet
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:vet
+START en-GB:A1:cinema
+story en-GB:A1:cinema
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-cinema-1-2:word
+pair foundation-cinema-1-2:picture
+pair foundation-cinema-2-1:word
+pair foundation-cinema-2-1:picture
+pair foundation-cinema-2-2:word
+pair foundation-cinema-2-2:picture
+pair foundation-cinema-3-1:word
+pair foundation-cinema-3-1:picture
+complete
+finish
+recap en-GB:A1:cinema
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:cinema
+START en-GB:A1:party
+story en-GB:A1:party
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-party-1-1:word
+pair foundation-party-1-1:picture
+pair foundation-party-2-1:word
+pair foundation-party-2-1:picture
+pair foundation-party-3-1:word
+pair foundation-party-3-1:picture
+pair foundation-party-3-2:word
+pair foundation-party-3-2:picture
+pair foundation-party-3-3:word
+pair foundation-party-3-3:picture
+complete
+finish
+recap en-GB:A1:party
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:party
+START en-GB:A1:pool
+story en-GB:A1:pool
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-pool-1-1:word
+pair foundation-pool-1-1:picture
+pair foundation-pool-2-2:word
+pair foundation-pool-2-2:picture
+pair foundation-pool-2-3:word
+pair foundation-pool-2-3:picture
+pair foundation-pool-3-1:word
+pair foundation-pool-3-1:picture
+complete
+finish
+recap en-GB:A1:pool
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:pool
+START en-GB:A1:patterns
+story en-GB:A1:patterns
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-patterns-1-1:word
+pair foundation-patterns-1-1:picture
+pair foundation-patterns-1-2:word
+pair foundation-patterns-1-2:picture
+pair foundation-patterns-2-1:word
+pair foundation-patterns-2-1:picture
+pair foundation-patterns-4-1:word
+pair foundation-patterns-4-1:picture
+pair foundation-patterns-4-3:word
+pair foundation-patterns-4-3:picture
+complete
+finish
+recap en-GB:A1:patterns
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:patterns
+START nl-NL:A1:introductions
+story nl-NL:A1:introductions
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-hello:word
+pair foundation-hello:picture
+pair foundation-name:word
+pair foundation-name:picture
+pair foundation-here:word
+pair foundation-here:picture
+complete
+finish
+recap nl-NL:A1:introductions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:introductions
+START nl-NL:A1:needs
+story nl-NL:A1:needs
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-can:word
+pair foundation-can:picture
+pair foundation-please:word
+pair foundation-please:picture
+pair foundation-question:word
+pair foundation-question:picture
+complete
+finish
+recap nl-NL:A1:needs
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:needs
+START nl-NL:A1:daily
+story nl-NL:A1:daily
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+bank check
+bank done
+line 5
+line 6
+pair foundation-read:word
+pair foundation-read:picture
+pair foundation-sleep:word
+pair foundation-sleep:picture
+pair foundation-play:word
+pair foundation-play:picture
+complete
+finish
+recap nl-NL:A1:daily
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:daily
+START nl-NL:A1:family
+story nl-NL:A1:family
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+pair foundation-sister:word
+pair foundation-sister:picture
+pair foundation-grandmother:word
+pair foundation-grandmother:picture
+pair foundation-baby:word
+pair foundation-baby:picture
+complete
+finish
+recap nl-NL:A1:family
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:family
+START nl-NL:A1:home
+story nl-NL:A1:home
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-kitchen:word
+pair foundation-kitchen:picture
+pair foundation-garden:word
+pair foundation-garden:picture
+pair table:word
+pair table:picture
+complete
+finish
+recap nl-NL:A1:home
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:home
+START nl-NL:A1:food
+story nl-NL:A1:food
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair tea:word
+pair tea:picture
+pair sugar:word
+pair sugar:picture
+pair foundation-without:word
+pair foundation-without:picture
+complete
+finish
+recap nl-NL:A1:food
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:food
+START nl-NL:A1:descriptions
+story nl-NL:A1:descriptions
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-red:word
+pair foundation-red:picture
+pair foundation-small:word
+pair foundation-small:picture
+pair foundation-blue:word
+pair foundation-blue:picture
+complete
+finish
+recap nl-NL:A1:descriptions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:descriptions
+START nl-NL:A1:time
+story nl-NL:A1:time
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-today:word
+pair foundation-today:picture
+pair foundation-birthday:word
+pair foundation-birthday:picture
+pair foundation-morning:word
+pair foundation-morning:picture
+complete
+finish
+recap nl-NL:A1:time
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:time
+START nl-NL:A1:numbers
+story nl-NL:A1:numbers
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair number-1:word
+pair number-1:picture
+pair number-2:word
+pair number-2:picture
+pair number-3:word
+pair number-3:picture
+complete
+finish
+recap nl-NL:A1:numbers
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:numbers
+START nl-NL:A1:places
+story nl-NL:A1:places
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+pair foundation-supermarket:word
+pair foundation-supermarket:picture
+pair foundation-school:word
+pair foundation-school:picture
+pair foundation-street:word
+pair foundation-street:picture
+complete
+finish
+recap nl-NL:A1:places
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:places
+START nl-NL:A1:health
+story nl-NL:A1:health
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-tooth:word
+pair foundation-tooth:picture
+pair foundation-dentist:word
+pair foundation-dentist:picture
+pair appointment:word
+pair appointment:picture
+complete
+finish
+recap nl-NL:A1:health
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:health
+START nl-NL:A1:school-work
+story nl-NL:A1:school-work
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+pair foundation-homework:word
+pair foundation-homework:picture
+pair pen:word
+pair pen:picture
+pair notebook:word
+pair notebook:picture
+complete
+finish
+recap nl-NL:A1:school-work
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:school-work
+START nl-NL:A1:sentences
+story nl-NL:A1:sentences
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+pair foundation-or:word
+pair foundation-or:picture
+pair foundation-with:word
+pair foundation-with:picture
+pair foundation-and:word
+pair foundation-and:picture
+complete
+finish
+recap nl-NL:A1:sentences
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:sentences
+START nl-NL:A1:clothes
+story nl-NL:A1:clothes
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 7
+line 8
+line 9
+pair foundation-jumper:word
+pair foundation-jumper:picture
+pair foundation-fitting-room:word
+pair foundation-fitting-room:picture
+pair foundation-tight:word
+pair foundation-tight:picture
+pair foundation-larger:word
+pair foundation-larger:picture
+complete
+finish
+recap nl-NL:A1:clothes
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:clothes
+START nl-NL:A1:rail
+story nl-NL:A1:rail
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 6
+line 7
+pair foundation-counter:word
+pair foundation-counter:picture
+pair foundation-one-way:word
+pair foundation-one-way:picture
+pair foundation-delay:word
+pair foundation-delay:picture
+pair foundation-change-trains:word
+pair foundation-change-trains:picture
+complete
+finish
+recap nl-NL:A1:rail
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:rail
+START nl-NL:A1:orchids
+story nl-NL:A1:orchids
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 6
+line 7
+pair foundation-orchid:word
+pair foundation-orchid:picture
+pair foundation-soil:word
+pair foundation-soil:picture
+pair foundation-water-plant:word
+pair foundation-water-plant:picture
+pair foundation-leaf:word
+pair foundation-leaf:picture
+pair foundation-bloom:word
+pair foundation-bloom:picture
+complete
+finish
+recap nl-NL:A1:orchids
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:orchids
+START nl-NL:A1:housing
+story nl-NL:A1:housing
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+line 7
+pair foundation-tap:word
+pair foundation-tap:picture
+pair foundation-leak:word
+pair foundation-leak:picture
+pair foundation-landlord:word
+pair foundation-landlord:picture
+pair foundation-plumber:word
+pair foundation-plumber:picture
+complete
+finish
+recap nl-NL:A1:housing
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:housing
+START nl-NL:A1:post
+story nl-NL:A1:post
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 7
+pair foundation-post-office:word
+pair foundation-post-office:picture
+pair foundation-letter-mail:word
+pair foundation-letter-mail:picture
+pair foundation-parcel:word
+pair foundation-parcel:picture
+pair foundation-send:word
+pair foundation-send:picture
+pair foundation-deliver:word
+pair foundation-deliver:picture
+complete
+finish
+recap nl-NL:A1:post
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:post
+START nl-NL:A1:dining
+story nl-NL:A1:dining
+line 0
+line 1
+line 2
+line 3
+line 4
+answer
+line 5
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 7
+line 8
+pair foundation-menu:word
+pair foundation-menu:picture
+pair foundation-salad:word
+pair foundation-salad:picture
+pair foundation-meat:word
+pair foundation-meat:picture
+pair foundation-dessert:word
+pair foundation-dessert:picture
+complete
+finish
+recap nl-NL:A1:dining
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:dining
+START nl-NL:A1:booking
+story nl-NL:A1:booking
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+line 7
+pair foundation-book-appointment:word
+pair foundation-book-appointment:picture
+pair foundation-available:word
+pair foundation-available:picture
+pair foundation-later:word
+pair foundation-later:picture
+pair foundation-on-time:word
+pair foundation-on-time:picture
+complete
+finish
+recap nl-NL:A1:booking
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:booking
+START nl-NL:A1:neighbourhood
+story nl-NL:A1:neighbourhood
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 6
+line 7
+line 8
+pair foundation-doorbell:word
+pair foundation-doorbell:picture
+pair foundation-live-next-door:word
+pair foundation-live-next-door:picture
+pair foundation-welcome:word
+pair foundation-welcome:picture
+pair foundation-come-in:word
+pair foundation-come-in:picture
+pair foundation-balcony:word
+pair foundation-balcony:picture
+complete
+finish
+recap nl-NL:A1:neighbourhood
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:neighbourhood
+START nl-NL:A1:lost
+story nl-NL:A1:lost
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-backpack:word
+pair foundation-backpack:picture
+pair foundation-zip:word
+pair foundation-zip:picture
+pair foundation-stop-bus:word
+pair foundation-stop-bus:picture
+pair foundation-bench:word
+pair foundation-bench:picture
+complete
+finish
+recap nl-NL:A1:lost
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:lost
+START nl-NL:A1:returns
+story nl-NL:A1:returns
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+line 7
+pair foundation-too-small:word
+pair foundation-too-small:picture
+pair foundation-exchange:word
+pair foundation-exchange:picture
+pair foundation-receipt:word
+pair foundation-receipt:picture
+pair foundation-box:word
+pair foundation-box:picture
+complete
+finish
+recap nl-NL:A1:returns
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:returns
+START nl-NL:A1:municipal
+story nl-NL:A1:municipal
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-queue-ticket:word
+pair foundation-queue-ticket:picture
+pair foundation-identity-card:word
+pair foundation-identity-card:picture
+pair foundation-form:word
+pair foundation-form:picture
+pair foundation-signature:word
+pair foundation-signature:picture
+complete
+finish
+recap nl-NL:A1:municipal
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:municipal
+START nl-NL:A1:payment
+story nl-NL:A1:payment
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-card-pay:word
+pair foundation-card-pay:picture
+pair foundation-terminal:word
+pair foundation-terminal:picture
+pair foundation-failed-pay:word
+pair foundation-failed-pay:picture
+pair foundation-again-pay:word
+pair foundation-again-pay:picture
+complete
+finish
+recap nl-NL:A1:payment
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:payment
+START nl-NL:A1:digital
+story nl-NL:A1:digital
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-photo:word
+pair foundation-photo:picture
+pair foundation-battery:word
+pair foundation-battery:picture
+pair foundation-charger:word
+pair foundation-charger:picture
+complete
+finish
+recap nl-NL:A1:digital
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:digital
+START nl-NL:A1:hotel
+story nl-NL:A1:hotel
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+line 7
+pair foundation-reservation:word
+pair foundation-reservation:picture
+pair foundation-two-nights:word
+pair foundation-two-nights:picture
+pair foundation-key-card:word
+pair foundation-key-card:picture
+pair foundation-included:word
+pair foundation-included:picture
+pair foundation-downstairs:word
+pair foundation-downstairs:picture
+complete
+finish
+recap nl-NL:A1:hotel
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:hotel
+START nl-NL:A1:airport
+story nl-NL:A1:airport
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-passport:word
+pair foundation-passport:picture
+pair foundation-boarding-pass:word
+pair foundation-boarding-pass:picture
+pair foundation-hand-luggage:word
+pair foundation-hand-luggage:picture
+pair foundation-gate:word
+pair foundation-gate:picture
+pair foundation-board-plane:word
+pair foundation-board-plane:picture
+complete
+finish
+recap nl-NL:A1:airport
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:airport
+START nl-NL:A1:library
+story nl-NL:A1:library
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-storybook:word
+pair foundation-storybook:picture
+pair foundation-borrow:word
+pair foundation-borrow:picture
+pair foundation-two-weeks:word
+pair foundation-two-weeks:picture
+pair foundation-library-card:word
+pair foundation-library-card:picture
+complete
+finish
+recap nl-NL:A1:library
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:library
+START nl-NL:A1:recycle
+story nl-NL:A1:recycle
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-bottle:word
+pair foundation-bottle:picture
+pair foundation-plastic-trash:word
+pair foundation-plastic-trash:picture
+pair foundation-glass-trash:word
+pair foundation-glass-trash:picture
+pair foundation-glass-bin:word
+pair foundation-glass-bin:picture
+pair foundation-paper-bin:word
+pair foundation-paper-bin:picture
+complete
+finish
+recap nl-NL:A1:recycle
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:recycle
+START nl-NL:A1:haircut
+story nl-NL:A1:haircut
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 6
+line 7
+pair foundation-shorter:word
+pair foundation-shorter:picture
+pair foundation-ends-hair:word
+pair foundation-ends-hair:picture
+pair foundation-centimetre:word
+pair foundation-centimetre:picture
+pair foundation-mirror-hair:word
+pair foundation-mirror-hair:picture
+pair foundation-just-right:word
+pair foundation-just-right:picture
+complete
+finish
+recap nl-NL:A1:haircut
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:haircut
+START nl-NL:A1:museum
+story nl-NL:A1:museum
+line 0
+line 1
+line 2
+line 3
+answer
+line 4
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 6
+line 7
+pair foundation-exhibition:word
+pair foundation-exhibition:picture
+pair foundation-hall-art:word
+pair foundation-hall-art:picture
+pair foundation-painting:word
+pair foundation-painting:picture
+pair foundation-allowed-photo:word
+pair foundation-allowed-photo:picture
+pair foundation-flash:word
+pair foundation-flash:picture
+complete
+finish
+recap nl-NL:A1:museum
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:museum
+START nl-NL:A1:picnic
+story nl-NL:A1:picnic
+line 0
+line 1
+line 2
+answer
+line 3
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 5
+line 6
+pair foundation-park-green:word
+pair foundation-park-green:picture
+pair foundation-bring-food:word
+pair foundation-bring-food:picture
+pair foundation-sandwich:word
+pair foundation-sandwich:picture
+pair foundation-juice:word
+pair foundation-juice:picture
+pair foundation-basket:word
+pair foundation-basket:picture
+complete
+finish
+recap nl-NL:A1:picnic
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:picnic
+START nl-NL:A1:cycle
+story nl-NL:A1:cycle
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+word 5
+bank check
+bank done
+line 4
+line 5
+pair foundation-cycle-1-1:word
+pair foundation-cycle-1-1:picture
+pair foundation-cycle-1-2:word
+pair foundation-cycle-1-2:picture
+pair foundation-cycle-2-2:word
+pair foundation-cycle-2-2:picture
+pair foundation-cycle-3-2:word
+pair foundation-cycle-3-2:picture
+complete
+finish
+recap nl-NL:A1:cycle
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:cycle
+START nl-NL:A1:florist
+story nl-NL:A1:florist
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-florist-1-2:word
+pair foundation-florist-1-2:picture
+pair foundation-florist-2-1:word
+pair foundation-florist-2-1:picture
+pair foundation-florist-3-1:word
+pair foundation-florist-3-1:picture
+pair foundation-florist-3-3:word
+pair foundation-florist-3-3:picture
+complete
+finish
+recap nl-NL:A1:florist
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:florist
+START nl-NL:A1:bakery
+story nl-NL:A1:bakery
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-bakery-1-2:word
+pair foundation-bakery-1-2:picture
+pair foundation-bakery-1-3:word
+pair foundation-bakery-1-3:picture
+pair foundation-bakery-2-2:word
+pair foundation-bakery-2-2:picture
+pair foundation-bakery-3-1:word
+pair foundation-bakery-3-1:picture
+complete
+finish
+recap nl-NL:A1:bakery
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:bakery
+START nl-NL:A1:weigh
+story nl-NL:A1:weigh
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-weigh-1-2:word
+pair foundation-weigh-1-2:picture
+pair foundation-weigh-1-3:word
+pair foundation-weigh-1-3:picture
+pair foundation-weigh-2-1:word
+pair foundation-weigh-2-1:picture
+pair foundation-weigh-3-1:word
+pair foundation-weigh-3-1:picture
+complete
+finish
+recap nl-NL:A1:weigh
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:weigh
+START nl-NL:A1:tram
+story nl-NL:A1:tram
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-tram-1-1:word
+pair foundation-tram-1-1:picture
+pair foundation-tram-1-2:word
+pair foundation-tram-1-2:picture
+pair foundation-tram-2-1:word
+pair foundation-tram-2-1:picture
+pair foundation-tram-2-2:word
+pair foundation-tram-2-2:picture
+pair foundation-tram-2-3:word
+pair foundation-tram-2-3:picture
+complete
+finish
+recap nl-NL:A1:tram
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:tram
+START nl-NL:A1:pickup
+story nl-NL:A1:pickup
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-pickup-1-1:word
+pair foundation-pickup-1-1:picture
+pair foundation-pickup-1-3:word
+pair foundation-pickup-1-3:picture
+pair foundation-pickup-2-1:word
+pair foundation-pickup-2-1:picture
+pair foundation-pickup-2-3:word
+pair foundation-pickup-2-3:picture
+pair foundation-pickup-3-3:word
+pair foundation-pickup-3-3:picture
+complete
+finish
+recap nl-NL:A1:pickup
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:pickup
+START nl-NL:A1:optics
+story nl-NL:A1:optics
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-optics-1-1:word
+pair foundation-optics-1-1:picture
+pair foundation-optics-1-2:word
+pair foundation-optics-1-2:picture
+pair foundation-optics-2-1:word
+pair foundation-optics-2-1:picture
+pair foundation-optics-3-2:word
+pair foundation-optics-3-2:picture
+pair foundation-optics-3-3:word
+pair foundation-optics-3-3:picture
+complete
+finish
+recap nl-NL:A1:optics
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:optics
+START nl-NL:A1:laundry
+story nl-NL:A1:laundry
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-laundry-1-2:word
+pair foundation-laundry-1-2:picture
+pair foundation-laundry-2-1:word
+pair foundation-laundry-2-1:picture
+pair foundation-laundry-3-1:word
+pair foundation-laundry-3-1:picture
+complete
+finish
+recap nl-NL:A1:laundry
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:laundry
+START nl-NL:A1:vet
+story nl-NL:A1:vet
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-vet-1-1:word
+pair foundation-vet-1-1:picture
+pair foundation-vet-1-3:word
+pair foundation-vet-1-3:picture
+pair foundation-vet-2-1:word
+pair foundation-vet-2-1:picture
+pair foundation-vet-3-1:word
+pair foundation-vet-3-1:picture
+pair foundation-vet-3-2:word
+pair foundation-vet-3-2:picture
+complete
+finish
+recap nl-NL:A1:vet
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:vet
+START nl-NL:A1:cinema
+story nl-NL:A1:cinema
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-cinema-1-2:word
+pair foundation-cinema-1-2:picture
+pair foundation-cinema-2-1:word
+pair foundation-cinema-2-1:picture
+pair foundation-cinema-2-2:word
+pair foundation-cinema-2-2:picture
+pair foundation-cinema-3-1:word
+pair foundation-cinema-3-1:picture
+complete
+finish
+recap nl-NL:A1:cinema
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:cinema
+START nl-NL:A1:party
+story nl-NL:A1:party
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 4
+line 5
+pair foundation-party-1-1:word
+pair foundation-party-1-1:picture
+pair foundation-party-2-1:word
+pair foundation-party-2-1:picture
+pair foundation-party-3-1:word
+pair foundation-party-3-1:picture
+pair foundation-party-3-2:word
+pair foundation-party-3-2:picture
+pair foundation-party-3-3:word
+pair foundation-party-3-3:picture
+complete
+finish
+recap nl-NL:A1:party
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:party
+START nl-NL:A1:pool
+story nl-NL:A1:pool
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-pool-1-1:word
+pair foundation-pool-1-1:picture
+pair foundation-pool-2-2:word
+pair foundation-pool-2-2:picture
+pair foundation-pool-2-3:word
+pair foundation-pool-2-3:picture
+pair foundation-pool-3-1:word
+pair foundation-pool-3-1:picture
+complete
+finish
+recap nl-NL:A1:pool
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:pool
+START nl-NL:A1:patterns
+story nl-NL:A1:patterns
+line 0
+line 1
+answer
+line 2
+read
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 4
+line 5
+pair foundation-patterns-1-1:word
+pair foundation-patterns-1-1:picture
+pair foundation-patterns-1-2:word
+pair foundation-patterns-1-2:picture
+pair foundation-patterns-2-1:word
+pair foundation-patterns-2-1:picture
+pair foundation-patterns-4-1:word
+pair foundation-patterns-4-1:picture
+pair foundation-patterns-4-3:word
+pair foundation-patterns-4-3:picture
+complete
+finish
+recap nl-NL:A1:patterns
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:patterns
+DONE

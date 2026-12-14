@@ -1,0 +1,59 @@
+
+@MainActor enum Probe {
+    static let defaults = UserDefaults(suiteName: "ui92." + UUID().uuidString)!
+    static var target = ""
+    static var last = ""
+    static var url: URL { URL.documentsDirectory.appendingPathComponent("ui92.log") }
+    static func log(_ message: String) {
+        last = message
+        let handle = try! FileHandle(forWritingTo: url)
+        handle.seekToEndOfFile()
+        handle.write(Data((message + "\n").utf8))
+        try! handle.close()
+    }
+    static func run(_ store: LearningStore) async {
+        try! Data().write(to: url)
+        UIView.setAnimationsEnabled(false)
+        for language in [LearningLanguage.english, .dutch] {
+            store.language = language
+            let course = store.currentUnits
+            precondition(course.count == 46)
+            for (i,u) in course.enumerated() {
+                target = u.id
+                log("START " + target)
+                let next = course.dropFirst(i+1).first
+                precondition(store.currentUnit?.id == target && next.map { !store.isOpen($0) } != false)
+                for lesson in u.lessons { store.finish(lesson) }
+                for _ in 0..<400 {
+                    try? await Task.sleep(for: .milliseconds(50))
+                    if last == "return" { break }
+                }
+                guard last == "return", store.topicProgress.passed[target] != nil,
+                    store.currentUnit?.id == next?.id, !store.needsStory(u) else {
+                    log("FAIL " + target); return
+                }
+                log("PASS " + target)
+                try? await Task.sleep(for: .milliseconds(120))
+            }
+        }
+        log("DONE")
+    }
+}
+struct Drive<S: ButtonStyle>: PrimitiveButtonStyle {
+    let style: S
+    let name: String
+    let ready: Bool
+    @Environment(\.isEnabled) var enabled
+    init(_ style:S, _ name:String, _ ready:Bool) {
+        self.style = style; self.name = name; self.ready = ready
+    }
+    func makeBody(configuration: Configuration) -> some View {
+        Button(configuration).buttonStyle(style).task(id: enabled && ready ? name : "") {
+            guard enabled && ready else { return }
+            do { try await Task.sleep(for: .milliseconds(30)) } catch { return }
+            guard !Task.isCancelled, Probe.last != name else { return }
+            Probe.log(name)
+            configuration.trigger()
+        }
+    }
+}
