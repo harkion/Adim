@@ -34,4 +34,6 @@ for locale in ("en-GB", "nl-NL"):
     assert len(set(units)) == 46
     courses.append(units)
 assert courses[0] == courses[1] and not trace
+baseline = Path(__file__).with_name("A1Topics.txt").read_text().splitlines()
+assert courses[0] == baseline, "Review A1 topic identity and order"
 print("92 story routes, 552 ordered recap advances, both course endings passed")

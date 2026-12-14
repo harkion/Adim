@@ -17,7 +17,7 @@
         for language in [LearningLanguage.english, .dutch] {
             store.language = language
             let course = store.currentUnits
-            precondition(course.count == 46)
+            precondition(course.count == 46 && course.flatMap { $0.lessons }.count == 353)
             for (i,u) in course.enumerated() {
                 target = u.id
                 log("START " + target)

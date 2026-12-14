@@ -29,6 +29,6 @@ python3 Tests/PrepareSessionTwo.py "$audit"
 open "$audit/Adim.xcodeproj"
 ```
 
-The two-session baseline had 46 topics and 220 lessons per course. When intentionally expanding it, review Tests/ProgressionTests.swift, Tests/StoryTranslations.py, Tests/StoryUI.swift.fixture and Tests/ValidateStoryUI.py together. Update the expected IDs and counts from the planned curriculum. Keep assertions that catch missing, reordered or duplicate topics. Check generator source substitutions after SwiftUI refactors.
+The [expanded A1 curriculum](A1_DEPTH.md) has 46 topics and 353 lessons per course. Tests/A1Topics.txt pins the pre-expansion topic order. When intentionally expanding it, review Tests/ProgressionTests.swift, Tests/StoryTranslations.py, Tests/StoryUI.swift.fixture and Tests/ValidateStoryUI.py together. Update the expected IDs and counts from the planned curriculum. Keep assertions that catch missing, reordered or duplicate topics. Check generator source substitutions after SwiftUI refactors.
 
 For each run, record the build, simulator or device, language, steps, result and unresolved risks. Save representative screenshots for UI changes, short recordings for motion and measured durations with samples for pacing. Keep personal data and secrets out of evidence.
