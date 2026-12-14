@@ -164,9 +164,10 @@ private struct VocabularyFace: View {
                     if word.topicID == "calendar" {
                         Image(systemName: "calendar").font(.title2).foregroundStyle(Palette.green)
                     }
-                    Text(face).font(.system(size: word.topicID == "calendar" ? 26 : 56, weight: .bold, design: .rounded))
-                        .minimumScaleFactor(0.55).lineLimit(1).foregroundStyle(Palette.ink)
-                }.padding(12).frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+                    Text(face).font(.system(size: word.topicID == "calendar" || face.count > 9 ? 26 : 56, weight: .bold, design: .rounded))
+                        .multilineTextAlignment(.center).minimumScaleFactor(0.65)
+                        .fixedSize(horizontal: false, vertical: true).foregroundStyle(Palette.ink)
+                }.padding(12).frame(maxWidth: .infinity, minHeight: height)
                     .background(Palette.cream, in: RoundedRectangle(cornerRadius: 16))
             } else if let image = CardArtwork.image(word) {
                 Image(uiImage: image).resizable().scaledToFit().frame(height: height).frame(maxWidth: .infinity)

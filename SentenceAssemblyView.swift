@@ -6,6 +6,7 @@ struct SentenceAssemblyExercise: View {
     let language: LearningLanguage
     let onResult: (SentenceAssembly.Result) -> Void
     let onContinue: () -> Void
+    @State private var reordering = false
     @StateObject private var speech = SpeechService()
     @Environment(\.scenePhase) private var scenePhase
     private var passed: Bool { round.lastCorrect == true }
@@ -24,7 +25,14 @@ struct SentenceAssemblyExercise: View {
             if round.readingAlternative { Text("Bu kez okuyarak cümle kuruyorsun. Dinleme başarısı olarak kaydedilmez.") }
             if round.assisted { Text(round.phrase.target).font(.title3.bold()) }
             VStack(alignment: .leading, spacing: 12) {
-                Text("Cümlen").font(.headline)
+                HStack {
+                    Text("Cümlen").font(.headline)
+                    Spacer()
+                    if round.selected.count > 1 && !passed {
+                        Button(reordering ? "Bitti" : "Sırayı değiştir") { reordering.toggle() }
+                            .frame(minHeight: 44).font(.subheadline.bold())
+                    }
+                }
                 if round.selected.isEmpty { Text("Kelimeleri aşağıdan seç.").foregroundStyle(Palette.muted) }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
                     ForEach(round.selected, id: \.self) { id in
@@ -36,17 +44,24 @@ struct SentenceAssemblyExercise: View {
                                 .dropDestination(for: String.self) { items, _ in drop(items, before: id) }
                                 .accessibilityAction(named: "Öne taşı") { round.move(id, offset: -1) }
                                 .accessibilityAction(named: "Arkaya taşı") { round.move(id, offset: 1) }
-                            HStack {
-                                Button { round.move(id, offset: -1) } label: { Image(systemName: "arrow.left").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel("\(word): öne taşı").disabled(round.selected.first == id)
-                                Button { round.move(id, offset: 1) } label: { Image(systemName: "arrow.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel("\(word): arkaya taşı").disabled(round.selected.last == id)
-                            }.buttonStyle(.bordered)
+                            if reordering {
+                                HStack {
+                                    Button { round.move(id, offset: -1) } label: { Image(systemName: "arrow.left").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel("\(word): öne taşı").disabled(round.selected.first == id)
+                                    Button { round.move(id, offset: 1) } label: { Image(systemName: "arrow.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel("\(word): arkaya taşı").disabled(round.selected.last == id)
+                                }.buttonStyle(.bordered)
+                            }
                         }.disabled(passed)
                     }
                 }
-                Text("Sona bırak").font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
-                    .contentShape(Rectangle()).dropDestination(for: String.self) { items, _ in drop(items, before: nil) }
+                if reordering {
+                    Text("Sona bırak").font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle()).dropDestination(for: String.self) { items, _ in drop(items, before: nil) }
+                }
             }.padding(16).background(Palette.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 18))
             Text("Kelimeler").font(.headline)
+                .onChange(of: round.selected.count) { _, count in
+                    if count < 2 { reordering = false }
+                }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
                 ForEach(round.bank, id: \.self) { id in
                     Button(round.tokens[id].text) { round.place(id); round.clearFeedback() }
