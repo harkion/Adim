@@ -75,7 +75,7 @@ class HandlerTests(unittest.TestCase):
         handler.send_response=lambda code:result.update(code=code)
         handler.send_header=lambda *_:None
         handler.end_headers=lambda:None
-        with patch.dict(gateway.os.environ, {'ADIM_APP_TOKEN':'test-token','GROQ_API_KEY':'secret','GROQ_MODEL':model}), patch.object(gateway.urllib.request,'urlopen') as mocked:
+        with patch.dict(gateway.os.environ, {'ADIM_APP_TOKEN':'test-token','GROQ_API_KEY':'secret','GROQ_MODEL':model}), patch.object(gateway,'open_provider') as mocked:
             mocked.return_value=io.BytesIO(json.dumps({'choices':[{'message':{'content':reply}}]}).encode())
             if upstream: mocked.side_effect=upstream
             handler.do_POST()
@@ -104,6 +104,27 @@ class HandlerTests(unittest.TestCase):
         self.assertEqual(result['upstream_calls'],0)
     def test_unknown_route(self): self.assertEqual(self.call(path='/other')['code'],404)
     def test_content_type(self): self.assertEqual(self.call(content_type='text/plain')['code'],415)
+    def test_large_provider_response_is_rejected(self):
+        result = self.call(reply="x" * 262145)
+        self.assertEqual(result["code"], 502)
+        self.assertEqual(result["body"], {"error": "upstream_unavailable"})
+
+    def test_provider_redirect_is_rejected(self):
+        result = self.call(upstream=urllib.error.HTTPError(
+            "https://example.test", 302, "redirect", {}, None))
+        self.assertEqual(result["code"], 502)
+        self.assertEqual(result["body"], {"error": "upstream_unavailable"})
+
+    def test_no_follow_for_provider_requests(self):
+        with patch.object(gateway.urllib.request, "build_opener") as build:
+            gateway.open_provider("test-request", timeout=25)
+            handler = build.call_args.args[0]
+            self.assertIsInstance(handler, gateway.NoProviderRedirect)
+            build.return_value.open.assert_called_once_with("test-request", timeout=25)
+        for status in (301, 302, 303, 307, 308):
+            self.assertIsNone(handler.redirect_request(
+                None, None, status, "", {}, "https://example.test/"))
+
     def test_upstream_rate_limit(self):
         error=urllib.error.HTTPError('https://example.test',429,'limit',{},None)
         self.assertEqual(self.call(upstream=error)['code'],429)
