@@ -1,0 +1,10 @@
+PASS stop invalidates completion
+PASS no immediate credit
+PASS en-GB slow=false seconds=2.5766069889068604
+PASS no immediate credit
+PASS en-GB slow=true seconds=2.898102045059204
+PASS no immediate credit
+PASS nl-NL slow=false seconds=1.8780009746551514
+PASS no immediate credit
+PASS nl-NL slow=true seconds=2.2986440658569336
+PASS Turkish guidance

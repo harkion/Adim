@@ -1,0 +1,46 @@
+"""Generate an isolated simulator project for Session 2. Run from repository root."""
+from pathlib import Path
+import subprocess, sys
+d=Path(sys.argv[1])
+subprocess.run([sys.executable,'Tests/PrepareTapAudit.py',str(d)], check=True)
+def patch(file, changes):
+    path=d/file
+    s=path.read_text()
+    for before,after in changes:
+        assert s.count(before)==1, before
+        s=s.replace(before,after)
+    path.write_text(s)
+def append(file,fixture):
+    with (d/file).open('a') as out:
+        out.write('\n'+Path('Tests/'+fixture+'.swift.fixture').read_text())
+append('SpeechService.swift','DeviceSpeechProbe')
+append('SpeechService.swift','SessionTwo')
+append('TapAudit.swift','SessionTwoTests')
+patch('AdimApp.swift',[('.task { await StudyReminderSchedule.restore() }','.task { await SessionTwo.run(store) }')])
+# Answer keys are only exposed to XCTest in this disposable copy.
+patch('LearningPathViews.swift',[
+('.onSubmit(submit)', '.onSubmit(submit).accessibilityIdentifier(q.phrase.target)'),
+('.accessibilityAddTraits(session.answer',r'.accessibilityIdentifier(choice == q.phrase.turkish ? "answer-\(session.round.index + 1)" : "wrong").accessibilityAddTraits(session.answer')])
+patch('TapAudit.swift',[
+('        tap("Kediler")','''        tap("Trenler")
+        XCTAssertTrue(app.staticTexts["Bir daha düşün. Tekrar deneyebilirsin."].waitForExistence(timeout: 4))
+        shot("wrong")
+        tap("Kapat")
+        tap("story-en-GB:A1:library")
+        XCTAssertTrue(app.staticTexts["Bir daha düşün. Tekrar deneyebilirsin."].waitForExistence(timeout: 4))
+        tap("Kediler")'''),
+('        tap("You: öne taşı")','''        tap("Bitti")
+        tap("Kontrol et")
+        XCTAssertTrue(app.staticTexts["Birlikte bakalım. Kelimelerin sırasını değiştirip yeniden deneyebilirsin."].waitForExistence(timeout: 5))
+        shot("reorder")
+        app.swipeDown(velocity: .slow)
+        tap("Sırayı değiştir")
+        tap("You: öne taşı")''')])
+# The project does not define DEBUG for all simulator builds.
+patch('SpeechService.swift',[('#if DEBUG\n/// Explicit developer-only','#if targetEnvironment(simulator)\n/// Explicit developer-only')])
+patch('LessonView.swift',[('private var steps: [LessonPracticeStep] { lesson.practiceSteps + replacements }','''private var steps: [LessonPracticeStep] {
+        if ProcessInfo.processInfo.arguments.contains("--speaking-only") {
+            return [LessonPracticeStep(phraseIndex: 0, skill: .speaking)]
+        }
+        return lesson.practiceSteps + replacements
+    }''')])

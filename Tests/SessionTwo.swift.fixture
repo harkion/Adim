@@ -1,0 +1,41 @@
+
+// Append only to the disposable simulator copy of SpeechService.swift.
+@MainActor enum SessionTwo {
+    static func run(_ store: LearningStore) async {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--retry-recap") {
+            let unit = store.currentUnits[0]
+            for lesson in unit.lessons { store.finish(lesson) }
+            UserDefaults.standard.set(try! JSONEncoder().encode(StoryState(completed: true)), forKey: "story.v1." + unit.id)
+            store.objectWillChange.send()
+        }
+        guard args.contains("--audio-check") else { return }
+        let speech = SpeechService()
+        let url = URL.documentsDirectory.appendingPathComponent("audio-check.txt")
+        var events = ""
+        func check(_ ok: Bool, _ name: String) {
+            events += (ok ? "PASS " : "FAIL ") + name + "\n"
+            try! events.write(to: url, atomically: true, encoding: .utf8)
+        }
+        speech.speak("This should be interrupted.", language: .english)
+        try? await Task.sleep(for: .milliseconds(260))
+        speech.stop()
+        try? await Task.sleep(for: .milliseconds(400))
+        check(!speech.playbackCompleted && !speech.isPlaying, "stop invalidates completion")
+        for (language, text) in [(LearningLanguage.english,"Hello, my name is Katya."), (.dutch,"Hallo, ik ben John.")] {
+            for slow in [false,true] {
+                speech.speak("This should be replaced.", language: .english)
+                speech.speak(text, language: language, slower: slow)
+                check(!speech.playbackCompleted, "no immediate credit")
+                let start = Date()
+                for _ in 0..<300 where speech.isPlaying { try? await Task.sleep(for: .milliseconds(50)) }
+                check(speech.playbackCompleted && speech.message == nil, "\(language.rawValue) slow=\(slow) seconds=\(Date().timeIntervalSince(start)) \(speech.message ?? "")")
+            }
+        }
+        speech.speakTurkish("Merhaba, bugün nasılsın?")
+        for _ in 0..<200 where speech.isPlaying { try? await Task.sleep(for: .milliseconds(50)) }
+        check(speech.playbackCompleted, "Turkish guidance")
+        speech.stop()
+        DeviceSpeechProbe.startIfRequested()
+    }
+}
