@@ -1,0 +1,75 @@
+award_id	scope	art_key	ribbon	title	criteria
+nl-NL:first	nl-NL	lessons	1	İlk adım	Bir ders tamamla.
+nl-NL:ten	nl-NL	lessons	10	On farklı ders	10 farklı ders tamamla.
+nl-NL:lessons-25	nl-NL	lessons	25	Öğrenme yolculuğu · 25	25 farklı ders tamamla.
+nl-NL:lessons-50	nl-NL	lessons	50	Öğrenme yolculuğu · 50	50 farklı ders tamamla.
+nl-NL:lessons-100	nl-NL	lessons	100	Öğrenme yolculuğu · 100	100 farklı ders tamamla.
+nl-NL:lessons-200	nl-NL	lessons	200	Öğrenme yolculuğu · 200	200 farklı ders tamamla.
+en-GB:first	en-GB	lessons	1	İlk adım	Bir ders tamamla.
+en-GB:ten	en-GB	lessons	10	On farklı ders	10 farklı ders tamamla.
+en-GB:lessons-25	en-GB	lessons	25	Öğrenme yolculuğu · 25	25 farklı ders tamamla.
+en-GB:lessons-50	en-GB	lessons	50	Öğrenme yolculuğu · 50	50 farklı ders tamamla.
+en-GB:lessons-100	en-GB	lessons	100	Öğrenme yolculuğu · 100	100 farklı ders tamamla.
+en-GB:lessons-200	en-GB	lessons	200	Öğrenme yolculuğu · 200	200 farklı ders tamamla.
+nl-NL:stories-1	nl-NL	stories	1	Hikâye tutkunu · 1	Bir A1 hikâyesi tamamla.
+nl-NL:stories-5	nl-NL	stories	5	Hikâye tutkunu · 5	5 farklı A1 hikâyesi tamamla.
+nl-NL:stories-10	nl-NL	stories	10	Hikâye tutkunu · 10	10 farklı A1 hikâyesi tamamla.
+nl-NL:stories-25	nl-NL	stories	25	Hikâye tutkunu · 25	25 farklı A1 hikâyesi tamamla.
+nl-NL:stories-46	nl-NL	stories	46	Hikâye tutkunu · 46	46 farklı A1 hikâyesi tamamla.
+en-GB:stories-1	en-GB	stories	1	Hikâye tutkunu · 1	Bir A1 hikâyesi tamamla.
+en-GB:stories-5	en-GB	stories	5	Hikâye tutkunu · 5	5 farklı A1 hikâyesi tamamla.
+en-GB:stories-10	en-GB	stories	10	Hikâye tutkunu · 10	10 farklı A1 hikâyesi tamamla.
+en-GB:stories-25	en-GB	stories	25	Hikâye tutkunu · 25	25 farklı A1 hikâyesi tamamla.
+en-GB:stories-46	en-GB	stories	46	Hikâye tutkunu · 46	46 farklı A1 hikâyesi tamamla.
+nl-NL:cards-10	nl-NL	cards	10	Kelime koleksiyoncusu · 10	Eşleştirmede 10 farklı kelime kartıyla çalış.
+nl-NL:cards-25	nl-NL	cards	25	Kelime koleksiyoncusu · 25	Eşleştirmede 25 farklı kelime kartıyla çalış.
+nl-NL:cards-50	nl-NL	cards	50	Kelime koleksiyoncusu · 50	Eşleştirmede 50 farklı kelime kartıyla çalış.
+nl-NL:cards-100	nl-NL	cards	100	Kelime koleksiyoncusu · 100	Eşleştirmede 100 farklı kelime kartıyla çalış.
+nl-NL:cards-250	nl-NL	cards	250	Kelime koleksiyoncusu · 250	Eşleştirmede 250 farklı kelime kartıyla çalış.
+en-GB:cards-10	en-GB	cards	10	Kelime koleksiyoncusu · 10	Eşleştirmede 10 farklı kelime kartıyla çalış.
+en-GB:cards-25	en-GB	cards	25	Kelime koleksiyoncusu · 25	Eşleştirmede 25 farklı kelime kartıyla çalış.
+en-GB:cards-50	en-GB	cards	50	Kelime koleksiyoncusu · 50	Eşleştirmede 50 farklı kelime kartıyla çalış.
+en-GB:cards-100	en-GB	cards	100	Kelime koleksiyoncusu · 100	Eşleştirmede 100 farklı kelime kartıyla çalış.
+en-GB:cards-250	en-GB	cards	250	Kelime koleksiyoncusu · 250	Eşleştirmede 250 farklı kelime kartıyla çalış.
+nl-NL:spoken-10	nl-NL	speech	10	Sesli pratik · 10	Mikrofonla kabul edilen yanıtlarda toplam 10 kelime söyle.
+nl-NL:spoken-50	nl-NL	speech	50	Sesli pratik · 50	Mikrofonla kabul edilen yanıtlarda toplam 50 kelime söyle.
+nl-NL:spoken-100	nl-NL	speech	100	Sesli pratik · 100	Mikrofonla kabul edilen yanıtlarda toplam 100 kelime söyle.
+nl-NL:spoken-500	nl-NL	speech	500	Sesli pratik · 500	Mikrofonla kabul edilen yanıtlarda toplam 500 kelime söyle.
+nl-NL:spoken-1000	nl-NL	speech	1000	Sesli pratik · 1000	Mikrofonla kabul edilen yanıtlarda toplam 1000 kelime söyle.
+en-GB:spoken-10	en-GB	speech	10	Sesli pratik · 10	Mikrofonla kabul edilen yanıtlarda toplam 10 kelime söyle.
+en-GB:spoken-50	en-GB	speech	50	Sesli pratik · 50	Mikrofonla kabul edilen yanıtlarda toplam 50 kelime söyle.
+en-GB:spoken-100	en-GB	speech	100	Sesli pratik · 100	Mikrofonla kabul edilen yanıtlarda toplam 100 kelime söyle.
+en-GB:spoken-500	en-GB	speech	500	Sesli pratik · 500	Mikrofonla kabul edilen yanıtlarda toplam 500 kelime söyle.
+en-GB:spoken-1000	en-GB	speech	1000	Sesli pratik · 1000	Mikrofonla kabul edilen yanıtlarda toplam 1000 kelime söyle.
+nl-NL:recap	nl-NL	recaps	1	İlk konu tekrarı	Bir konu tekrarını geç.
+nl-NL:recaps-5	nl-NL	recaps	5	Konu kaşifi · 5	5 farklı konu tekrarını geç.
+nl-NL:recaps-10	nl-NL	recaps	10	Konu kaşifi · 10	10 farklı konu tekrarını geç.
+nl-NL:recaps-25	nl-NL	recaps	25	Konu kaşifi · 25	25 farklı konu tekrarını geç.
+nl-NL:recaps-46	nl-NL	recaps	46	Konu kaşifi · 46	46 farklı konu tekrarını geç.
+en-GB:recap	en-GB	recaps	1	İlk konu tekrarı	Bir konu tekrarını geç.
+en-GB:recaps-5	en-GB	recaps	5	Konu kaşifi · 5	5 farklı konu tekrarını geç.
+en-GB:recaps-10	en-GB	recaps	10	Konu kaşifi · 10	10 farklı konu tekrarını geç.
+en-GB:recaps-25	en-GB	recaps	25	Konu kaşifi · 25	25 farklı konu tekrarını geç.
+en-GB:recaps-46	en-GB	recaps	46	Konu kaşifi · 46	46 farklı konu tekrarını geç.
+nl-NL:level-A1	nl-NL	levels	A1	A1 · İlk konu tekrarı	A1 düzeyinde bir konu tekrarını geç.
+nl-NL:level-A2	nl-NL	levels	A2	A2 · İlk konu tekrarı	A2 düzeyinde bir konu tekrarını geç.
+nl-NL:level-B1	nl-NL	levels	B1	B1 · İlk konu tekrarı	B1 düzeyinde bir konu tekrarını geç.
+nl-NL:level-B2	nl-NL	levels	B2	B2 · İlk konu tekrarı	B2 düzeyinde bir konu tekrarını geç.
+nl-NL:level-C1	nl-NL	levels	C1	C1 · İlk konu tekrarı	C1 düzeyinde bir konu tekrarını geç.
+nl-NL:level-C2	nl-NL	levels	C2	C2 · İlk konu tekrarı	C2 düzeyinde bir konu tekrarını geç.
+en-GB:level-A1	en-GB	levels	A1	A1 · İlk konu tekrarı	A1 düzeyinde bir konu tekrarını geç.
+en-GB:level-A2	en-GB	levels	A2	A2 · İlk konu tekrarı	A2 düzeyinde bir konu tekrarını geç.
+en-GB:level-B1	en-GB	levels	B1	B1 · İlk konu tekrarı	B1 düzeyinde bir konu tekrarını geç.
+en-GB:level-B2	en-GB	levels	B2	B2 · İlk konu tekrarı	B2 düzeyinde bir konu tekrarını geç.
+en-GB:level-C1	en-GB	levels	C1	C1 · İlk konu tekrarı	C1 düzeyinde bir konu tekrarını geç.
+en-GB:level-C2	en-GB	levels	C2	C2 · İlk konu tekrarı	C2 düzeyinde bir konu tekrarını geç.
+shared:three-days	shared	streak	3	Üç gün birlikte	Art arda 3 gün bir ders veya hikâye tamamla.
+shared:streak-7	shared	streak	7	Düzenli çalışma · 7	Art arda 7 gün bir ders veya hikâye tamamla.
+shared:streak-14	shared	streak	14	Düzenli çalışma · 14	Art arda 14 gün bir ders veya hikâye tamamla.
+shared:streak-30	shared	streak	30	Düzenli çalışma · 30	Art arda 30 gün bir ders veya hikâye tamamla.
+shared:orchids-1	shared	orchids	1	Orkide yetiştiricisi · 1	30 farklı günde çalışarak 1 orkide yetiştir.
+shared:orchids-3	shared	orchids	3	Orkide yetiştiricisi · 3	90 farklı günde çalışarak 3 orkide yetiştir.
+shared:orchids-5	shared	orchids	5	Orkide yetiştiricisi · 5	150 farklı günde çalışarak 5 orkide yetiştir.
+shared:orchids-10	shared	orchids	10	Orkide yetiştiricisi · 10	300 farklı günde çalışarak 10 orkide yetiştir.
+shared:morning	shared	morning	Sabah	Sabah kuşu	05.00–09.59 arasında bir ders veya hikâye tamamla.
+shared:night	shared	night	Gece	Gece kuşu	21.00–00.59 arasında bir ders veya hikâye tamamla.
