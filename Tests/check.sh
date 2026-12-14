@@ -17,7 +17,7 @@ run_suite CoreTests Models.swift OfflineTeacher.swift Tests/ChallengeChecks.swif
 run_suite ProgressionTests Models.swift LearningPath.swift
 run_suite SentenceAssemblyTests Models.swift SentenceAssembly.swift
 run_suite StreakTests StreakSnapshot.swift
-for suite in ChallengeStoreTests RedesignStoreTests ReconstructionStoreTests GardenTests GardenStoreTests CharacterRenameTests; do
+for suite in ChallengeStoreTests RedesignStoreTests ReconstructionStoreTests GardenTests GardenStoreTests ExtraPracticeTests CharacterRenameTests; do
     run_suite "$suite" "${shared[@]}"
 done
 python3 -B -m unittest discover -s Tests -p 'test_server.py'

@@ -11,9 +11,17 @@ import WidgetKit
     @Published private(set) var topicProgress = TopicProgress()
     let topicUnits = TopicUnit.make(Curriculum.lessons)
     @Published var level: CEFR = .a1
+    @Published private var extraRecords: [String: ExtraRecord] = [:] {
+        didSet {
+            if let data = try? JSONEncoder().encode(extraRecords) { defaults.set(data, forKey: "extraPractice.v1") }
+        }
+    }
     private let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        extraRecords = defaults.data(forKey: "extraPractice.v1").flatMap {
+            try? JSONDecoder().decode([String: ExtraRecord].self, from: $0)
+        } ?? [:]
         language = LearningLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .dutch
         progress = defaults.data(forKey: "progress").flatMap { try? JSONDecoder().decode(ProgressRecord.self, from: $0) } ?? ProgressRecord()
         practiceHistory = defaults.data(forKey: "practiceHistory.v1").flatMap { try? JSONDecoder().decode(PracticeHistory.self, from: $0) } ?? PracticeHistory()
@@ -158,6 +166,7 @@ import WidgetKit
         ordering = PracticeOrder.next(ids, avoiding: ids)
         progress.completed.insert(lesson.id)
         recordPracticeDay(on: now)
+        rememberLesson(lesson, on: now)
     }
     func recordPracticeDay(on now: Date = Date()) {
         progress.practiceDays.insert(dayKey(now))
@@ -218,5 +227,69 @@ struct StoryState: Codable {
     var completed = false
     static func load(_ data: Data) -> Self {
         (try? JSONDecoder().decode(Self.self, from: data)) ?? Self()
+    }
+}
+
+enum ExtraActivity: String, Codable, Identifiable {
+    case cards, sentence
+    var id: String { rawValue }
+}
+
+struct ExtraPractice {
+    let day: String
+    let lesson: Lesson
+    let words: [PictureWord]
+    let phrase: Phrase?
+    let remaining: [ExtraActivity]
+}
+
+private struct ExtraRecord: Codable {
+    let day: String
+    var lessonID: String
+    var finished: Set<ExtraActivity> = []
+    var hidden = false
+}
+
+extension LearningStore {
+    private func extraKey(_ language: LearningLanguage, _ level: CEFR) -> String {
+        "extraPractice.v1." + language.rawValue + "." + level.rawValue
+    }
+
+    private func rememberLesson(_ lesson: Lesson, on date: Date) {
+        let key = extraKey(lesson.language, lesson.level)
+        let day = dayKey(date)
+        var record = extraRecords[key]
+        if record?.day != day { record = ExtraRecord(day: day, lessonID: lesson.id) }
+        record?.lessonID = lesson.id
+        extraRecords[key] = record
+    }
+
+    func extras(on date: Date) -> ExtraPractice? {
+        let day = dayKey(date)
+        guard let record = extraRecords[extraKey(language, level)], record.day == day,
+              !record.hidden, progress.practiceDays.contains(day),
+              progress.completed.contains(record.lessonID),
+              let lesson = Curriculum.lessons.first(where: {
+                  $0.id == record.lessonID && $0.language == language && $0.level == level
+              }) else { return nil }
+        var targets = Set<String>(), meanings = Set<String>()
+        let words = Array(LessonCards.words(for: lesson).filter {
+            targets.insert($0.word(language).lowercased()).inserted && meanings.insert($0.turkish.lowercased()).inserted
+        }.prefix(3))
+        let phrase = lesson.phrases.first { (2...10).contains($0.target.split(whereSeparator: \.isWhitespace).count) }
+        var options: [ExtraActivity] = []
+        if words.count >= 2 { options.append(.cards) }
+        if phrase != nil { options.append(.sentence) }
+        options.removeAll { record.finished.contains($0) }
+        guard !options.isEmpty else { return nil }
+        return ExtraPractice(day: day, lesson: lesson, words: words, phrase: phrase, remaining: options)
+    }
+
+    func endExtra(_ plan: ExtraPractice, activity: ExtraActivity?, on date: Date = Date()) {
+        let key = extraKey(plan.lesson.language, plan.lesson.level)
+        guard var record = extraRecords[key], record.day == plan.day,
+              record.day == dayKey(date), record.lessonID == plan.lesson.id else { return }
+        if let activity { record.finished.insert(activity) } else { record.hidden = true }
+        extraRecords[key] = record
     }
 }
