@@ -510,7 +510,9 @@ struct LessonMatchingStep: View {
     @State private var game: PictureMatch
     @StateObject private var speech = SpeechService()
     @Environment(\.lessonColor) private var accent
-    init(words: [PictureWord], language: LearningLanguage, onContinue: @escaping () -> Void) {
+    let finishTitle: String
+    init(words: [PictureWord], language: LearningLanguage, finishTitle: String = "Derse devam et", onContinue: @escaping () -> Void) {
+        self.finishTitle = finishTitle
         self.words = words; self.language = language; self.onContinue = onContinue
         _game = State(initialValue: PictureMatch(words: LessonCards.rounds(for: words).first ?? []))
     }
@@ -564,7 +566,7 @@ struct LessonMatchingStep: View {
                 }
                 if game.complete {
                     Label("Hepsini eşleştirdin!", systemImage: "checkmark.circle.fill").foregroundStyle(accent)
-                    Button(roundIndex + 1 < rounds.count ? "Sonraki kelimeler" : "Derse devam et") {
+                    Button(roundIndex + 1 < rounds.count ? "Sonraki kelimeler" : finishTitle) {
                         speech.stop()
                         if roundIndex + 1 < rounds.count {
                             roundIndex += 1

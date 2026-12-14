@@ -327,6 +327,7 @@ struct HomeView: View {
                         Spacer()
                         Image(systemName: "leaf").font(.title).foregroundStyle(accent)
                     }
+                    ExtraPracticeInvitation()
                     TopicPathView(openLesson: { selectedLesson = store.sessionLesson($0) }, openChallenge: { challengeLesson = $0 })
                     DisclosureGroup("Tüm dersler · ara ve gözden geçir") {
                     VStack(alignment: .leading, spacing: 12) {
@@ -515,6 +516,89 @@ struct ProgressScreen: View {
                     Text("Bu sürümde seviyelere göre örnek alıştırmalar bulunur. Ders sayısı ve çalışılan ifadeler, CEFR yeterlilik ölçümü veya sertifika değildir. Tam bir seviye değerlendirmesi daha geniş okuma, dinleme, yazma ve karşılıklı konuşma görevleri gerektirir.").font(.footnote).foregroundStyle(Palette.muted)
                 }.padding(24).learningWidth()
             }.frame(maxWidth: .infinity).background(Palette.cream).navigationTitle("Gelişimim").navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+private struct ExtraPracticeInvitation: View {
+    @EnvironmentObject private var store: LearningStore
+    @State private var selection: Selection?
+    private struct Selection: Identifiable {
+        let id = UUID()
+        let plan: ExtraPractice
+        let activity: ExtraActivity
+    }
+
+    var body: some View {
+        TimelineView(.everyMinute) { context in
+            if let plan = store.extras(on: context.date) {
+                Card {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label("İstersen biraz daha çalış", systemImage: "leaf").font(.headline)
+                        Text("Bugünkü hedefin tamam. İstersen “\(plan.lesson.title)” dersini pekiştirebilirsin.")
+                            .foregroundStyle(Palette.muted)
+                        ForEach(plan.remaining) { activity in
+                            Button {
+                                selection = Selection(plan: plan, activity: activity)
+                            } label: {
+                                if activity == .cards {
+                                    Label("\(plan.words.count) kelimeyi eşleştir", systemImage: "rectangle.on.rectangle")
+                                } else {
+                                    Label("Bir cümle kur", systemImage: "text.word.spacing")
+                                }
+                            }.buttonStyle(SecondaryButton())
+                        }
+                        Button("Bugünlük bu kadar") {
+                            store.endExtra(plan, activity: nil)
+                        }.frame(minHeight: 44)
+                    }
+                }
+            }
+        }
+        .sheet(item: $selection) { item in
+            ExtraPracticeSheet(plan: item.plan, activity: item.activity)
+        }
+    }
+}
+
+private struct ExtraPracticeSheet: View {
+    let plan: ExtraPractice
+    let activity: ExtraActivity
+    @EnvironmentObject private var store: LearningStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var round: SentenceAssembly?
+
+    init(plan: ExtraPractice, activity: ExtraActivity) {
+        self.plan = plan
+        self.activity = activity
+        _round = State(initialValue: plan.phrase.map { SentenceAssembly(phrase: $0) })
+    }
+
+    private func finish() {
+        store.endExtra(plan, activity: activity)
+        dismiss()
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if activity == .cards {
+                        LessonMatchingStep(words: plan.words, language: plan.lesson.language,
+                                           finishTitle: "Bitir", onContinue: finish)
+                    } else if let binding = Binding($round) {
+                        SentenceAssemblyExercise(round: binding, language: plan.lesson.language, onResult: { result in
+                            if result.firstAttempt {
+                                store.recordReconstruction(lesson: plan.lesson, phrase: binding.wrappedValue.phrase,
+                                                           result: result, session: binding.wrappedValue.session)
+                            }
+                        }, onContinue: finish)
+                    }
+                }.padding(20).learningWidth()
+            }
+            .background(Palette.cream)
+            .navigationTitle(plan.lesson.title).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Kapat") { dismiss() } } }
         }
     }
 }

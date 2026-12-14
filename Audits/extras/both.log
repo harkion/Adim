@@ -1,0 +1,39 @@
+START en-GB
+cards
+begin
+pair foundation-i:word
+pair foundation-i:picture
+pair foundation-you:word
+pair foundation-you:picture
+pair foundation-come:word
+pair foundation-come:picture
+matched
+sentence
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+PASS en-GB
+START nl-NL
+cards
+begin
+pair foundation-i:word
+pair foundation-i:picture
+pair foundation-you:word
+pair foundation-you:picture
+pair foundation-come:word
+pair foundation-come:picture
+matched
+sentence
+read
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+PASS nl-NL
+DONE
