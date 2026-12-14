@@ -237,7 +237,35 @@ struct MotivationView: View {
     }
 }
 
+struct AchievementMedal: View {
+    let badge: Achievement
+    let size: CGFloat
+    var body: some View {
+        let violet = ["stories", "speech", "levels", "orchids", "night"].contains(badge.artKey)
+        let tone = violet ? Color(red: 0.39, green: 0.29, blue: 0.61) : Palette.green
+        ZStack {
+            Circle().fill(tone.opacity(0.10))
+            Circle().strokeBorder(tone, lineWidth: 1.5)
+            if badge.family == .hours {
+                Image(systemName: badge.target == 1 ? "sun.max.fill" : "moon.stars.fill")
+                    .font(.system(size: size * 0.19)).foregroundStyle(tone)
+                    .offset(x: size * (badge.target == 1 ? 0.32 : -0.32), y: -size * 0.31)
+            }
+            Image("badge-" + badge.artKey).resizable().scaledToFit()
+                .frame(width: size * 0.91, height: size * 0.91).offset(y: -size * 0.045)
+            if size >= 72 {
+                Text(badge.ribbon).font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white).padding(.horizontal, 10).frame(minWidth: 38, minHeight: 25)
+                    .background(tone, in: Capsule()).overlay(Capsule().stroke(.white, lineWidth: 2))
+                    .offset(y: size * 0.49)
+            }
+        }.frame(width: size, height: size).padding(.bottom, size >= 72 ? 12 : 0)
+            .accessibilityHidden(true)
+    }
+}
+
 struct AchievementList: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @EnvironmentObject private var store: LearningStore
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -278,9 +306,14 @@ struct AchievementList: View {
                     row(badge)
                 }
             } label: {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(family.rawValue).font(.headline)
-                    Text("\(earned) / \(badges.count) rozet").font(.subheadline)
+                HStack(spacing: 14) {
+                    if let first = badges.first {
+                        AchievementMedal(badge: first, size: 44)
+                    }
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(family.rawValue).font(.headline)
+                        Text("\(earned) / \(badges.count) rozet").font(.subheadline)
+                    }
                 }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
         }
@@ -288,21 +321,26 @@ struct AchievementList: View {
     private func row(_ badge: Achievement) -> some View {
         let award = store.motivation.awards[badge.id]
         let count = store.achievementCounts[badge.id] ?? 0
-        return VStack(alignment: .leading, spacing: 5) {
-            Label(badge.title, systemImage: award != nil ? "seal.fill" : count > 0 ? "leaf" : "lock.circle").font(.headline)
-            Text(badge.criteria).font(.subheadline)
-            if badge.family == .levels {
-                let total = store.topicUnits.filter { $0.language == store.language && $0.level == badge.level }.count
-                Text("\(count) / \(total) konu tekrarı geçildi")
-            }
-            if let award {
-                if let date = award.date {
-                    Text("Kazanıldı · " + date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))))
-                } else { Text("Kazanıldı · önceki çalışmalarından") }
-            } else if badge.family != .levels {
-                Text("\(count) / \(badge.goal) · " + (count > 0 ? "Devam ediyor" : "Henüz kazanılmadı"))
-            }
-        }.font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 16))
+        return layout {
+            AchievementMedal(badge: badge, size: 86)
+                .saturation(award == nil && count == 0 ? 0.25 : 1)
+            VStack(alignment: .leading, spacing: 5) {
+                Label(badge.title, systemImage: award != nil ? "seal.fill" : count > 0 ? "leaf" : "lock.circle").font(.headline)
+                Text(badge.criteria).font(.subheadline)
+                if badge.family == .levels {
+                    let total = store.topicUnits.filter { $0.language == store.language && $0.level == badge.level }.count
+                    Text("\(count) / \(total) konu tekrarı geçildi")
+                }
+                if let award {
+                    if let date = award.date {
+                        Text("Kazanıldı · " + date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))))
+                    } else { Text("Kazanıldı · önceki çalışmalarından") }
+                } else if badge.family != .levels {
+                    Text("\(count) / \(badge.goal) · " + (count > 0 ? "Devam ediyor" : "Henüz kazanılmadı"))
+                }
+            }.font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+        }
             .padding(.vertical, 8).accessibilityElement(children: .combine)
     }
 }

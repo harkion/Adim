@@ -659,3 +659,27 @@ struct Achievement: Identifiable {
         }
     }
 }
+
+extension Achievement {
+    var artKey: String {
+        switch family {
+        case .lessons: return "lessons"
+        case .stories: return "stories"
+        case .recaps: return "recaps"
+        case .cards: return "cards"
+        case .streak: return "streak"
+        case .orchids: return "orchids"
+        case .hours: return target == 1 ? "morning" : "night"
+        case .levels: return "levels"
+        case .speech: return "speech"
+        }
+    }
+
+    var ribbon: String {
+        switch family {
+        case .levels: return level.rawValue
+        case .hours: return target == 1 ? "Sabah" : "Gece"
+        default: return String(target)
+        }
+    }
+}

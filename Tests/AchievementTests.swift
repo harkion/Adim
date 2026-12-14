@@ -7,6 +7,15 @@ import Foundation
         let store = LearningStore(defaults: defaults)
         let nl = store.currentUnits
         let en = store.topicUnits.filter { $0.language == .english && $0.level == .a1 }
+        let lines = try String(contentsOfFile: "Audits/badges/mapping.tsv", encoding: .utf8).split(separator: "\n").dropFirst()
+        let expected = Dictionary(uniqueKeysWithValues: lines.map { line in
+            let fields = line.split(separator: "\t")
+            return (String(fields[0]), [String(fields[2]), String(fields[3])])
+        })
+        for badge in Achievement.catalogue {
+            precondition(expected[badge.id] == [badge.artKey, badge.ribbon], badge.id)
+            precondition(FileManager.default.fileExists(atPath: "Assets.xcassets/badge-\(badge.artKey).imageset/art.png"))
+        }
         let ids = Achievement.catalogue.map(\.id)
         precondition(ids.count == 74 && Set(ids).count == 74)
         precondition(store.motivation.awards.isEmpty)

@@ -26,3 +26,9 @@ swiftc Models.swift LearningPath.swift Audits/badges/Board.swift -o /tmp/adimBoa
 ```
 
 The renderer checks complete ID coverage against the live catalogue. It is outside app targets. No new asset downloads.
+
+## Integrated collection · 14 December 2026
+
+All ten badge subjects are bundled under Assets.xcassets/badge-*.imageset. Four are the pilot originals. Katya, John, the laurel, compass, sprout and robin were generated with OpenAI imagegen using board.png and pilot/preview.png as references. Subjects are flat transparent PNGs. SwiftUI draws the frame, sun or moon and milestone label separately. No third-party assets or runtime downloads.
+
+[Size comparison](collection.jpg) shows all ten at 108 and 44 points. [Collapsed list](list.jpg) and [expanded lesson group](expanded.jpg) show the actual components with four seeded completions on an isolated iPad Air simulator. The expanded group was forced open in the test copy. Production rows use 86 points. Both simulator builds and Tests/check.sh passed including all 74 ID, key and ribbon mappings. Physical device, VoiceOver and accessibility text size checks remain open. Motion is deferred.
