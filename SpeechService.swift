@@ -18,7 +18,9 @@ import SwiftUI
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         let id = ObjectIdentifier(utterance)
         Task { @MainActor [weak self] in
-            if self?.pendingUtterances.remove(id) != nil { self?.playbackCompleted = false; self?.isPlaying = false }
+            guard let self, self.pendingUtterances.contains(id) else { return }
+            // One cancelled part invalidates the entire prompt.
+            self.stop()
         }
     }
     @Published var transcript = ""
@@ -78,6 +80,11 @@ import SwiftUI
         }
     }
     private func enqueueSpeech(_ parts: [SpokenPart], rateMultiplier: Float) {
+        guard !parts.isEmpty else {
+            isPlaying = false
+            message = "Okunacak metin yok."
+            return
+        }
         let voices = parts.map { bestVoice($0.locale) }
         guard voices.allSatisfy({ $0 != nil }) else {
             isPlaying = false
@@ -115,6 +122,7 @@ import SwiftUI
         }
         return nil
     }
+    @Published private(set) var permissionDenied = false
     @Published var requestingPermissions = false
     func requestPermissions() async -> Bool {
         guard !requestingPermissions else { return false }
@@ -123,14 +131,20 @@ import SwiftUI
         let microphoneAllowed = await withCheckedContinuation { continuation in
             AVAudioApplication.requestRecordPermission { continuation.resume(returning: $0) }
         }
+        permissionDenied = !microphoneAllowed
+        guard microphoneAllowed else {
+            message = "Mikrofon izni gerekiyor. Ayarlar’dan mikrofon iznini açabilir veya yazarak devam edebilirsin."
+            return false
+        }
         let speechAllowed = await withCheckedContinuation { continuation in
             SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0 == .authorized) }
         }
-        if microphoneAllowed && speechAllowed {
+        permissionDenied = !speechAllowed
+        if speechAllowed {
             message = "Mikrofon ve konuşma tanıma izinleri açık. Konuşma alıştırmasına başlayabilirsin."
             return true
         }
-        message = "İzin gerekiyor: " + [microphoneAllowed ? nil : "Mikrofon", speechAllowed ? nil : "Konuşma Tanıma"].compactMap { $0 }.joined(separator: ", ") + ". Daha önce reddettiysen Cihaz izinlerini aç düğmesini kullan. Kısıtlama varsa Ekran Süresi ayarlarını kontrol et."
+        message = "Konuşma tanıma izni gerekiyor. Ayarlar’dan izni açabilir veya yazarak devam edebilirsin."
         return false
     }
     func start(language: LearningLanguage, expectedText: String = "") async {

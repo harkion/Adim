@@ -167,8 +167,8 @@ struct LessonView: View {
                 }
             }
             if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
-            if kind == .speaking && speakingAttempts >= 2 && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && !(checked && correct) {
-                Button("Ses tanıma zorlanıyor · yazarak tamamla") {
+            if kind == .speaking && (speech.permissionDenied || speakingAttempts >= 2) && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && !(checked && correct) {
+                Button(speech.permissionDenied ? "Yazarak tamamla" : "Ses tanıma zorlanıyor · yazarak tamamla") {
                     speech.stop(); speech.message = nil
                     writingFallback = true; answer = ""; checked = false; correct = false
                     inputFocused = true
