@@ -1,5 +1,7 @@
 # Adım
 
+See [development rules](AGENTS.md) and [verification steps](docs/VERIFICATION.md). Run `./Tests/check.sh` for local regression checks on macOS.
+
 A Turkish-first iPhone and iPad language-learning app for an adult beginner. Built in native SwiftUI, with a warm cream and forest-green interface, large buttons, no lives, no ads, and no penalties for mistakes.
 
 See **RELEASE_NOTES.md** for the feedback update, illustrated teacher, female voices and new teaching modes.
