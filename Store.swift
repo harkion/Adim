@@ -91,6 +91,12 @@ import WidgetKit
             let units = topicUnits.filter { $0.language == course }
             let lessons = Curriculum.lessons.filter { $0.language == course && progress.completed.contains($0.id) }
             apply(.lessons, course, Set(lessons.map(\.id)).count) { _ in date }
+            for badge in Achievement.catalogue where badge.family == .levels && badge.language == course {
+                let dates = units.filter { $0.level == badge.level }.compactMap { topicProgress.passed[$0.id] }
+                counts[badge.id] = dates.count
+                if let first = dates.min() { updated.award(badge.id, date: first) }
+            }
+            apply(.speech, course, motivation.spokenWords?[course.rawValue] ?? 0) { _ in date }
             let passes = units.compactMap { topicProgress.passed[$0.id] }.sorted()
             apply(.recaps, course, passes.count) { passes[$0 - 1] }
             let stories = units.filter { unit in
@@ -209,7 +215,38 @@ import WidgetKit
         recordPracticeDay(on: now)
         rememberLesson(lesson, on: now)
     }
+    func creditSpeech(_ candidates: [String], phrase: Phrase, language: LearningLanguage, event: String) {
+        let key = language.rawValue
+        guard motivation.lastSpeechEvent?[key] != event,
+              let accepted = candidates.prefix(5).first(where: {
+                  AnswerChecker.acceptsSpoken($0, phrase: phrase, language: language)
+              }) else { return }
+        var words = accepted.split(whereSeparator: \.isWhitespace).filter { $0.contains { $0.isLetter || $0.isNumber } }
+        if words.count >= 4, words[0].lowercased() == words[1].lowercased(),
+           ["i", "we", "you", "ik", "wij", "jij"].contains(words[0].lowercased()) { words.removeFirst() }
+        var updated = motivation
+        var totals = updated.spokenWords ?? [:]
+        totals[key, default: 0] += words.count
+        updated.spokenWords = totals
+        var events = updated.lastSpeechEvent ?? [:]
+        events[key] = event
+        updated.lastSpeechEvent = events
+        let now = Date()
+        for badge in Achievement.catalogue where badge.family == .speech && badge.language == language {
+            achievementCounts[badge.id] = totals[key]
+            if totals[key, default: 0] >= badge.target { updated.award(badge.id, date: now) }
+        }
+        motivation = updated
+        if let data = try? JSONEncoder().encode(updated) { defaults.set(data, forKey: "motivation.v1") }
+    }
+
     func recordPracticeDay(on now: Date = Date()) {
+        let hour = Calendar.current.component(.hour, from: now)
+        let key = (5..<10).contains(hour) ? "shared:morning" : (hour >= 21 || hour == 0 ? "shared:night" : nil)
+        if let key, motivation.awards[key] == nil {
+            motivation.award(key, date: now)
+            if let data = try? JSONEncoder().encode(motivation) { defaults.set(data, forKey: "motivation.v1") }
+        }
         progress.practiceDays.insert(dayKey(now))
         garden.reconcile(totalDays: progress.practiceDays.count, earnedAt: now)
         garden.recordPractice(on: now)

@@ -16,8 +16,8 @@ import Foundation
         precondition(store.motivation.awards["nl-NL:first"]?.date == nil)
         precondition(store.motivation.awards["shared:three-days"] != nil)
         precondition(store.orchidStage == 1)
-        let count = store.motivation.awards.count
         store.finish(started); let days = store.progress.practiceDays
+        let count = store.motivation.awards.count
         store.finish(started)
         precondition(store.progress.practiceDays == days)
         precondition(store.motivation.awards.count == count)

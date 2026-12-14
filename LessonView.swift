@@ -263,13 +263,18 @@ struct LessonView: View {
                     inputFocused = false
                     speech.stop()
                     if kind == .speaking {
-                        let assessment = AnswerChecker.assessSpoken([speech.transcript] + speech.alternatives.filter { $0 != speech.transcript }, phrase: phrase, language: lesson.language)
+                        let candidates = [speech.transcript] + speech.alternatives.filter { $0 != speech.transcript }
+                        let assessment = AnswerChecker.assessSpoken(candidates, phrase: phrase, language: lesson.language)
                         if assessment == .uncertainName {
                             checked = false; correct = false
                             speech.message = "Cümlenin diğer kelimeleri eşleşiyor, ancak kişi adını net duyamadım. Bu deneme hata olarak kaydedilmedi. İsmi belirgin söyleyerek cümleyi tekrar dene."
                             return
                         }
                         correct = assessment == .accepted
+                        if correct {
+                            store.creditSpeech(candidates, phrase: phrase, language: lesson.language,
+                                               event: practiceSession + "-" + String(step))
+                        }
                     } else {
                         correct = kind == .reading || kind == .listening ? answer == phrase.turkish : AnswerChecker.accepts(answer, phrase: phrase)
                     }
@@ -313,7 +318,7 @@ struct LessonView: View {
             DisclosureGroup("İstersen biraz daha çalış") {
                 VStack(spacing: 12) {
                     Button("Bir ifadeyi hafızandan yaz") { challenge = true }.buttonStyle(SecondaryButton())
-                    Button("Karışık tekrar yap") { lesson = lesson.reordered(); replacements = []; reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.buttonStyle(SecondaryButton())
+                    Button("Karışık tekrar yap") { practiceSession = UUID().uuidString; lesson = lesson.reordered(); replacements = []; reshuffleChoices(); step = 0; skipped = 0; finished = false; introduced = false }.buttonStyle(SecondaryButton())
                 }.padding(.top, 12)
             }
 

@@ -258,6 +258,12 @@ struct AchievementList: View {
         let earned = badges.filter { store.motivation.awards[$0.id] != nil }.count
         return Card {
             DisclosureGroup {
+                if family == .levels {
+                    Text("Geçtiğin konu tekrarlarını gösterir. Dil yeterlilik belgesi değildir.").font(.subheadline)
+                }
+                if family == .speech {
+                    Text("Bu özellik açıldıktan sonra kabul edilen sesli yanıtlar sayılır. Yazılı yanıtlar sayılmaz.").font(.subheadline)
+                }
                 if family == .cards {
                     Text("Doğru ya da yanlış, eşleştirmeyi denediğin her farklı kart bir kez sayılır.").font(.subheadline)
                 }
@@ -285,12 +291,16 @@ struct AchievementList: View {
         return VStack(alignment: .leading, spacing: 5) {
             Label(badge.title, systemImage: award != nil ? "seal.fill" : count > 0 ? "leaf" : "lock.circle").font(.headline)
             Text(badge.criteria).font(.subheadline)
+            if badge.family == .levels {
+                let total = store.topicUnits.filter { $0.language == store.language && $0.level == badge.level }.count
+                Text("\(count) / \(total) konu tekrarı geçildi")
+            }
             if let award {
                 if let date = award.date {
                     Text("Kazanıldı · " + date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))))
                 } else { Text("Kazanıldı · önceki çalışmalarından") }
-            } else {
-                Text("\(count) / \(badge.target) · " + (count > 0 ? "Devam ediyor" : "Henüz kazanılmadı"))
+            } else if badge.family != .levels {
+                Text("\(count) / \(badge.goal) · " + (count > 0 ? "Devam ediyor" : "Henüz kazanılmadı"))
             }
         }.font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8).accessibilityElement(children: .combine)

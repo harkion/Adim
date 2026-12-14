@@ -141,6 +141,8 @@ enum OrchidStage {
 struct AchievementAward: Codable { let date: Date? }
 struct MotivationRecord: Codable {
     var awards: [String: AchievementAward] = [:]
+    var spokenWords: [String: Int]?
+    var lastSpeechEvent: [String: String]?
     /// Nil dates represent supported historical milestones with no known event time.
     mutating func award(_ id: String, date: Date?) {
         guard awards[id] == nil else { return }
@@ -585,6 +587,9 @@ struct Achievement: Identifiable {
         case cards = "Kelime koleksiyoncusu"
         case streak = "Düzenli çalışma"
         case orchids = "Orkide yetiştiricisi"
+        case hours = "Çalışma saatleri"
+        case levels = "Seviye adımları"
+        case speech = "Sesli pratik"
 
         var targets: [Int] {
             switch self {
@@ -593,9 +598,12 @@ struct Achievement: Identifiable {
             case .cards: return [10, 25, 50, 100, 250]
             case .streak: return [3, 7, 14, 30]
             case .orchids: return [1, 3, 5, 10]
+            case .hours: return [1, 2]
+            case .levels: return Array(1...CEFR.allCases.count)
+            case .speech: return [10, 50, 100, 500, 1000]
             }
         }
-        var shared: Bool { self == .streak || self == .orchids }
+        var shared: Bool { self == .streak || self == .orchids || self == .hours }
     }
     let family: Family
     let language: LearningLanguage?
@@ -603,6 +611,9 @@ struct Achievement: Identifiable {
     var id: String {
         let prefix = (language?.rawValue ?? "shared") + ":"
         switch (family, target) {
+        case (.hours, _): return prefix + (target == 1 ? "morning" : "night")
+        case (.levels, _): return prefix + "level-" + level.rawValue
+        case (.speech, _): return prefix + "spoken-\(target)"
         case (.lessons, 1): return prefix + "first"
         case (.lessons, 10): return prefix + "ten"
         case (.recaps, 1): return prefix + "recap"
@@ -615,8 +626,12 @@ struct Achievement: Identifiable {
         case (.orchids, _): return prefix + "orchids-\(target)"
         }
     }
+    var level: CEFR { CEFR.allCases[target - 1] }
+    var goal: Int { family == .levels || family == .hours ? 1 : target }
     var title: String {
         switch (family, target) {
+        case (.levels, _): return level.rawValue + " · İlk konu tekrarı"
+        case (.hours, _): return target == 1 ? "Sabah kuşu" : "Gece kuşu"
         case (.lessons, 1): return "İlk adım"
         case (.lessons, 10): return "On farklı ders"
         case (.recaps, 1): return "İlk konu tekrarı"
@@ -626,6 +641,9 @@ struct Achievement: Identifiable {
     }
     var criteria: String {
         switch family {
+        case .levels: return "\(level.rawValue) düzeyinde bir konu tekrarını geç."
+        case .hours: return (target == 1 ? "05.00–09.59" : "21.00–00.59") + " arasında bir ders veya hikâye tamamla."
+        case .speech: return "Mikrofonla kabul edilen yanıtlarda toplam \(target) kelime söyle."
         case .lessons: return target == 1 ? "Bir ders tamamla." : "\(target) farklı ders tamamla."
         case .stories: return target == 1 ? "Bir A1 hikâyesi tamamla." : "\(target) farklı A1 hikâyesi tamamla."
         case .recaps: return target == 1 ? "Bir konu tekrarını geç." : "\(target) farklı konu tekrarını geç."

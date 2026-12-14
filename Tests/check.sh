@@ -9,6 +9,7 @@ run_suite() {
     shift
     echo "Running $suite"
     swiftc -module-cache-path "$work/cache" "$@" "Tests/$suite.swift" -o "$work/$suite"
+    if [[ "$suite" == AchievementTests ]]; then cp curriculum.json "$work/"; fi
     "$work/$suite" curriculum.json
 }
 shared=(Models.swift LearningPath.swift SentenceAssembly.swift Store.swift StreakSnapshot.swift)
