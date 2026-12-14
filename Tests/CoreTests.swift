@@ -189,10 +189,10 @@ import Foundation
         let review = ReviewResult(planID: "nl-NL:mini:0", date: Date(), correct: 4, total: 6, missedLessonIDs: ["nl-NL-0"])
         let decodedReview = try JSONDecoder().decode(ReviewResult.self, from: JSONEncoder().encode(review))
         precondition(decodedReview.correct == 4 && decodedReview.missedLessonIDs == review.missedLessonIDs)
-        precondition(PictureWords.all.count == 866)
-        precondition(Set(PictureWords.all.map(\.id)).count == 866)
+        precondition(PictureWords.all.count == 1265)
+        precondition(Set(PictureWords.all.map(\.id)).count == 1265)
         for level in CEFR.allCases {
-            let expected = level == .a1 ? 820 : (level == .a2 ? 6 : 10)
+            let expected = level == .a1 ? 1219 : (level == .a2 ? 6 : 10)
             precondition(PictureWords.deck(level).count == expected)
             for language in LearningLanguage.allCases {
                 precondition(Set(PictureWords.deck(level).map { $0.word(language) }).count == expected)
@@ -221,7 +221,7 @@ import Foundation
             precondition(numbers.first?.face == String((group - 1) * 10 + 1))
             precondition(numbers.last?.face == String(group * 10))
         }
-        precondition(A1Vocabulary.deck(topic: "all").count == 820)
+        precondition(A1Vocabulary.deck(topic: "all").count == 1219)
         precondition(A1Vocabulary.deck(topic: "calendar").count == 23)
         for topic in A1Vocabulary.topics where topic.id != "all" {
             let deck = PictureWords.deck(.a1).filter { A1Vocabulary.topic(of: $0) == topic.id }
@@ -408,7 +408,7 @@ import Foundation
             precondition(batch.allSatisfy { $0.practiceSteps.first?.skill == nil })
         }
         precondition(PictureWords.all.first { $0.id == "foundation-travel" }?.dutch == "reizen")
-        precondition(A1Foundations.lessons.count == 374)
+        precondition(A1Foundations.lessons.count == 640)
         for foundation in A1Foundations.lessons {
             precondition(foundation.practiceSteps.first?.skill == nil)
             precondition(LessonCards.words(for: foundation).count == foundation.phrases.count)
@@ -419,13 +419,13 @@ import Foundation
         for character in StoryCharacter.allCases where character != .filiz {
             precondition(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().appendingPathComponent("Assets.xcassets/character-\(character.rawValue).imageset/avatar.png").path))
         }
-        precondition(A1Foundations.cards.count == 563)
-        precondition(A1Vocabulary.deck(topic: "foundations").count == 550)
+        precondition(A1Foundations.cards.count == 962)
+        precondition(A1Vocabulary.deck(topic: "foundations").count == 949)
         precondition(A1Vocabulary.deck(topic: "family").count == 16)
         precondition(Set(FamilyVocabulary.cards.map(\.id)) == ["lesson-family", "lesson-mother", "lesson-brother"])
         for language in LearningLanguage.allCases {
             let lessonsForLanguage = A1Foundations.lessons.filter { $0.language == language }
-            precondition(Set(lessonsForLanguage.map(\.id)).count == 187)
+            precondition(Set(lessonsForLanguage.map(\.id)).count == 320)
             for lesson in lessonsForLanguage {
                 precondition(LessonCards.topic(for: lesson) != nil)
                 precondition(Set(lesson.phrases.map(\.target)).count == lesson.phrases.count, "Duplicate target: \(lesson.id)")

@@ -17,6 +17,7 @@ import WidgetKit
         }
     }
     private let defaults: UserDefaults
+    private var legacyStoryAccess = Set<String>()
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         extraRecords = defaults.data(forKey: "extraPractice.v1").flatMap {
@@ -28,6 +29,21 @@ import WidgetKit
         practiceHistory.refreshCharacterNames()
         topicProgress = defaults.data(forKey: "topicProgress.v1").flatMap { try? JSONDecoder().decode(TopicProgress.self, from: $0) }
             ?? TopicProgress.migrating(progress: progress, history: practiceHistory, units: topicUnits)
+        // Snapshot only once. Reading ahead in the library after upgrading cannot bypass lessons.
+        let accessKey = "a1.storyAccessBeforeDepth.v1"
+        if let saved = defaults.stringArray(forKey: accessKey) {
+            legacyStoryAccess = Set(saved)
+        } else {
+            for unit in topicUnits where unit.level == .a1 {
+                let original = unit.lessons.filter { !$0.id.contains("-foundation-extra-") }
+                guard original.count < unit.lessons.count,
+                      original.allSatisfy({ progress.completed.contains($0.id) }),
+                      let data = defaults.data(forKey: "story.v1." + unit.id) else { continue }
+                let state = StoryState.load(data)
+                if state.completed || state.index > 0 { legacyStoryAccess.insert(unit.id) }
+            }
+            defaults.set(Array(legacyStoryAccess), forKey: accessKey)
+        }
         motivation = defaults.data(forKey: "motivation.v1").flatMap { try? JSONDecoder().decode(MotivationRecord.self, from: $0) } ?? MotivationRecord()
         garden = defaults.data(forKey: "garden.v1").flatMap { try? JSONDecoder().decode(GardenRecord.self, from: $0) } ?? GardenRecord()
         garden.reconcile(totalDays: progress.practiceDays.count)
@@ -38,7 +54,14 @@ import WidgetKit
     }
     var currentUnits: [TopicUnit] { topicUnits.filter { $0.language == language && $0.level == level } }
     var currentUnit: TopicUnit? { currentUnits.first { isOpen($0) && topicProgress.passed[$0.id] == nil } }
-    var nextLesson: Lesson? { currentUnit?.lessons.first { !progress.completed.contains($0.id) } }
+    var nextLesson: Lesson? {
+        guard let unit = currentUnit, !readyForStory(unit) else { return nil }
+        return unit.lessons.first { !progress.completed.contains($0.id) }
+    }
+    func readyForStory(_ unit: TopicUnit) -> Bool {
+        topicProgress.passed[unit.id] != nil || legacyStoryAccess.contains(unit.id) ||
+            unit.lessons.allSatisfy { progress.completed.contains($0.id) }
+    }
     func isOpen(_ unit: TopicUnit) -> Bool { topicProgress.isOpen(unit, among: topicUnits) }
     func canOpen(_ lesson: Lesson) -> Bool {
         progress.completed.contains(lesson.id) || topicUnits.first(where: { $0.lessons.contains { $0.id == lesson.id } }).map(isOpen) == true
@@ -49,7 +72,7 @@ import WidgetKit
         return !StoryState.load(data).completed && ReadingStory(unit) != nil
     }
     func finishRecap(_ recap: TopicRecap, unit: TopicUnit) {
-        guard !needsStory(unit), recap.passed, recap.unitID == unit.id, isOpen(unit), unit.lessons.allSatisfy({ progress.completed.contains($0.id) }) else { return }
+        guard !needsStory(unit), recap.passed, recap.unitID == unit.id, isOpen(unit), readyForStory(unit) else { return }
         if topicProgress.passed[unit.id] == nil { topicProgress.passed[unit.id] = Date(); saveTopics(); updateAwards(date: Date()) }
     }
     /// The first answer is recorded once; help and non-audio replacements retain their actual evidence type.

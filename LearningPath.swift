@@ -63,7 +63,8 @@ struct TopicUnit: Identifiable {
                 var result: [TopicUnit] = []
                 if level == .a1 {
                     for (key, title, suffixes) in groups {
-                        let members = suffixes.compactMap { suffix in pool.first { $0.id == language.rawValue + "-" + suffix } }
+                        let practice = A1Foundations.practiceGroups.filter { $0.id.hasPrefix("extra-" + key + "-") }
+                        let members = (suffixes + practice.map { "foundation-" + $0.id }).compactMap { suffix in pool.first { $0.id == language.rawValue + "-" + suffix } }
                         guard !members.isEmpty else { continue }
                         used.formUnion(members.map(\.id))
                         result.append(TopicUnit(id: "\(language.rawValue):\(level.rawValue):\(key)", title: title, language: language, level: level, lessons: members))
@@ -116,9 +117,15 @@ struct TopicRecap {
         self.session = session
         self.unitID = unit.id
         let pool = unit.lessons.flatMap { lesson in lesson.phrases.map { (lesson, $0) } }
-        // Spread across the entire unit rather than sampling only its opening lesson.
+        // Rotate within one stable session. Six spaced lessons give every lesson a turn across attempts.
+        let rotation = session.utf8.reduce(0) { ($0 * 31 + Int($1)) % 1000003 }
+        let lessons = unit.lessons.filter { !$0.phrases.isEmpty }
         questions = pool.isEmpty ? [] : (0..<6).map { n in
-            let pair = pool[(n * pool.count / 6) % pool.count]
+            var pair = pool[n * pool.count / 6]
+            if lessons.count >= 6 {
+                let lesson = lessons[(rotation + n * lessons.count / 6) % lessons.count]
+                pair = (lesson, lesson.phrases[(rotation / lessons.count + n) % lesson.phrases.count])
+            }
             return Question(lesson: pair.0, phrase: pair.1, skill: [.reading, .listening, .writing][n % 3])
         }
     }
@@ -561,8 +568,8 @@ enum PathAction {
 }
 
 extension TopicUnit {
-    func continuation(completed: Set<String>, needsStory: Bool) -> PathAction {
-        if let lesson = lessons.first(where: { !completed.contains($0.id) }) { return .lesson(lesson) }
+    func continuation(completed: Set<String>, needsStory: Bool, readyForStory: Bool = false) -> PathAction {
+        if !readyForStory, let lesson = lessons.first(where: { !completed.contains($0.id) }) { return .lesson(lesson) }
         if needsStory, let story = ReadingStory(self) { return .story(story) }
         return .recap(self)
     }

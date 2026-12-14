@@ -35,13 +35,13 @@ struct TopicPathView: View {
                                 Button("Dinle ve cümleyi kur") { constructionSession = ListeningConstructionSession(lesson: lesson) }.buttonStyle(SecondaryButton())
                             }
                         }
-                        if open, completed == unit.lessons.count, let story = ReadingStory(unit) {
+                        if open, store.readyForStory(unit), let story = ReadingStory(unit) {
                             StoryLink(story: story)
                         }
                         Button { recapSession = TopicRecapSession(unit: unit) } label: {
                             Label("Konu tekrarı", systemImage: "checkmark.seal")
-                        }.buttonStyle(PrimaryButton()).disabled(!open || completed != unit.lessons.count || store.needsStory(unit))
-                        Text(store.topicProgress.passed[unit.id] != nil ? "Konu tekrarı geçildi." : completed == unit.lessons.count ? (store.needsStory(unit) ? "Konu tekrarından önce hikâyeyi tamamla." : "Dersler tamam. Konu tekrarına hazırsın.") : "Konu tekrarı için bu konunun derslerini tamamla.")
+                        }.buttonStyle(PrimaryButton()).disabled(!open || !store.readyForStory(unit) || store.needsStory(unit))
+                        Text(store.topicProgress.passed[unit.id] != nil ? "Konu tekrarı geçildi." : store.readyForStory(unit) ? (store.needsStory(unit) ? "Konu tekrarından önce hikâyeyi tamamla." : "Dersler tamam. Konu tekrarına hazırsın.") : "Konu tekrarı için bu konunun derslerini tamamla.")
                             .font(.footnote).foregroundStyle(Palette.muted)
                     }.padding(.top, 16)
                 } label: {
@@ -50,7 +50,7 @@ struct TopicPathView: View {
                             .font(passed ? .title : .body).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(unit.title).font(.headline)
-                            Text("\(completed)/\(unit.lessons.count) ders · \(passed ? "Tamamlandı" : open ? "Açık" : "Kilitli")")
+                            Text("\(completed)/\(unit.lessons.count) ders · \(passed ? (completed == unit.lessons.count ? "Tamamlandı" : "Konu geçildi · Yeni dersler var") : open ? "Açık" : "Kilitli")")
                                 .font(.subheadline.weight(passed ? .semibold : .regular))
                                 .foregroundStyle(passed ? Palette.green : Palette.muted)
                         }
@@ -624,12 +624,22 @@ private struct StoryReader: View {
                         Label("Hikâye tamam!", systemImage: "checkmark.seal.fill").font(.title.bold())
                         Text("1 anlama sorusu · 1 cümle · \(story.words.count) eşleşme")
                         if store.isOpen(story.unit), store.topicProgress.passed[story.id] == nil,
-                           story.unit.lessons.allSatisfy({ store.progress.completed.contains($0.id) }) {
+                           store.readyForStory(story.unit) {
                             Text("Sıradaki adım · Konu tekrarı").font(.headline)
                         }
                         Button("Bitir") { dismiss() }.buttonStyle(PrimaryButton())
                         Button("Metni tekrar oku") { reading = true }.buttonStyle(SecondaryButton())
                         Button("Yeniden çalış") { state = StoryState(completed: true); persist() }.buttonStyle(SecondaryButton())
+                        if let exchange = story.unit.lessons.last, exchange.id.contains("-foundation-extra-") {
+                            DisclosureGroup("Bir konuşma daha · " + exchange.title) {
+                                ForEach(exchange.phrases, id: \.target) { phrase in
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(phrase.target).font(.headline)
+                                        Text(phrase.turkish).foregroundStyle(Palette.muted)
+                                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
+                                }
+                            }
+                        }
                         ForEach(story.words) { word in
                             Text(word.word(story.unit.language) + " — " + word.turkish)
                         }
@@ -817,7 +827,7 @@ struct LessonContinuation: View {
         if let proceed, let unit = store.currentUnits.first(where: { unit in
             unit.lessons.contains { $0.id == lesson.id }
         }), store.isOpen(unit), store.topicProgress.passed[unit.id] == nil {
-            let action = unit.continuation(completed: store.progress.completed, needsStory: store.needsStory(unit))
+            let action = unit.continuation(completed: store.progress.completed, needsStory: store.needsStory(unit), readyForStory: store.readyForStory(unit))
             if case .story(let story) = action, let preview = story.preview {
                 Text(preview).foregroundStyle(Palette.ink)
             }

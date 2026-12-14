@@ -87,6 +87,18 @@ import Foundation
         store.language = .english
         precondition(store.topicProgress.passed.keys.allSatisfy { !$0.hasPrefix("en-GB") })
         precondition(store.motivation.awards["en-GB:first"] == nil)
+        let dining = nl.first { $0.id.hasSuffix(":dining") }!
+        let original = dining.lessons.prefix(3)
+        for lesson in original { store.finish(lesson) }
+        precondition(!store.readyForStory(dining))
+        defaults.set(try JSONEncoder().encode(StoryState(index: 2)), forKey: "story.v1." + dining.id)
+        precondition(!LearningStore(defaults: defaults).readyForStory(dining))
+        defaults.removeObject(forKey: "a1.storyAccessBeforeDepth.v1") // Simulate the pre-expansion store.
+        let resumed = LearningStore(defaults: defaults)
+        precondition(resumed.readyForStory(dining) && resumed.needsStory(dining))
+        precondition(!resumed.progress.completed.contains(dining.lessons.last!.id))
+        defaults.set(try JSONEncoder().encode(StoryState(completed: true)), forKey: "story.v1." + dining.id)
+        precondition(resumed.readyForStory(dining) && !resumed.needsStory(dining))
         print("Redesign store checks passed: migration preserves old data; same-day repeats, recap dates and awards deduplicate; relaunch persists; languages isolated.")
     }
 }

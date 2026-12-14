@@ -11,6 +11,15 @@ import Foundation
         precondition((nl + en).allSatisfy { !$0.id.hasPrefix("topic:") }, "Every A1 lesson has an explicit topic")
         for course in [nl, en] {
             print(course.count, course.flatMap(\.lessons).count)
+            let extra = course.flatMap(\.lessons).filter { $0.id.contains("-foundation-extra-") }
+            precondition(extra.count == 133)
+            for lesson in extra {
+                precondition(lesson.practiceSteps.count == 13 && lesson.practiceSteps.first?.skill == nil)
+                for skill in [ExerciseKind.reading, .listening, .speaking, .writing] {
+                    precondition(lesson.practiceSteps.filter { $0.skill == skill }.count == 3)
+                }
+                precondition(LessonCards.words(for: lesson).map { $0.word(lesson.language) } == lesson.phrases.map(\.target))
+            }
             let stories = course.compactMap(ReadingStory.init)
             precondition(stories.count == course.count)
             precondition(stories.prefix(3).map(\.title) == ["İlk merhaba", "Küçük bir rica", "Sessiz bir sabah"])
@@ -39,14 +48,14 @@ import Foundation
             for old in course.prefix(13) { returning.passed[old.id] = Date() }
             precondition(course.count == 46 && returning.isOpen(course[13], among: units))
             precondition(!returning.isOpen(course[14], among: units))
-            precondition(course.flatMap(\.lessons).count == 220)
+            precondition(course.flatMap(\.lessons).count == 353)
             for topic in course.suffix(33) {
                 precondition(returning.isOpen(topic, among: units))
                 if let index = course.firstIndex(where: { $0.id == topic.id }), index + 1 < course.count {
                     precondition(!returning.isOpen(course[index + 1], among: units))
                 }
                 returning.passed[topic.id] = Date()
-                precondition(topic.lessons.count == (topic.id.hasSuffix(":patterns") ? 5 : 3))
+                precondition(topic.lessons.count == (topic.id.hasSuffix(":patterns") ? 5 : topic.id.hasSuffix(":dining") ? 8 : 7))
                 for lesson in topic.lessons {
                     let deck = LessonCards.words(for: lesson)
                     precondition(deck.count == 3 && Set(deck.map(\.turkish)).count == 3)
@@ -54,7 +63,9 @@ import Foundation
                 }
                 let cards = topic.lessons.flatMap { LessonCards.words(for: $0) }
                 precondition(Set(cards.map(\.id)).count == topic.lessons.count * 3)
-                precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == topic.lessons.count)
+                precondition(Set(TopicRecap(unit: topic).questions.map { $0.lesson.id }).count == min(6, topic.lessons.count))
+                let sampled = (0..<40).flatMap { TopicRecap(unit: topic, session: String($0)).questions.map { $0.lesson.id } }
+                precondition(Set(sampled) == Set(topic.lessons.map(\.id)))
             }
         }
         let completed = nl[2].lessons[0].id

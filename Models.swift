@@ -1716,6 +1716,683 @@ enum A1Foundations {
             Entry(id: "patterns-5-2", tr: "yarın geliyorum", nl: "morgen kom ik", en: "tomorrow I am coming", face: "yarın geliyorum", dutch: "Morgen kom ik terug.", english: "Tomorrow I am coming back.", translation: "Yarın geri geliyorum.", tip: "Hollandacada morgen sonrasında kom, ardından ik gelir."),
             Entry(id: "patterns-5-3", tr: "şimdi gidiyoruz", nl: "nu gaan we", en: "now we are going", face: "şimdi gidiyoruz", dutch: "Nu gaan we naar huis.", english: "Now we are going home.", translation: "Şimdi eve gidiyoruz.", tip: "İki dilde özne ile fiilin sırasını karşılaştır."),
         ]),
+    ] + practiceGroups
+
+    // Stable lesson and card IDs are saved in learner progress.
+    private static func exchange(_ id: String, _ title: String, _ lines: [(String, String, String)]) -> Group {
+        Group(id: id, title: title, entries: lines.enumerated().map { index, line in
+            let (nl, en, tr) = line
+            return Entry(id: id + "-" + String(index + 1), tr: tr, nl: nl, en: en, face: tr,
+                         dutch: nl, english: en, translation: tr, tip: title + " · Bu ifadeyi konuşmadaki yeriyle hatırla.")
+        })
+    }
+
+    static let practiceGroups: [Group] = [
+        exchange("extra-school-work-1", "Sınıfı bulma", [
+            ("Waar is lokaal drie?", "Where is classroom three?", "Üç numaralı sınıf nerede?"),
+            ("Boven, naast de trap.", "Upstairs, next to the stairs.", "Üst katta, merdivenin yanında."),
+            ("De les begint zo.", "Class starts soon.", "Ders birazdan başlıyor."),
+        ]),
+        exchange("extra-school-work-2", "Kalem isteme", [
+            ("Mijn pen is leeg.", "My pen has run out.", "Kalemimin mürekkebi bitti."),
+            ("Mag ik je potlood lenen?", "Can I borrow your pencil?", "Kurşun kalemini ödünç alabilir miyim?"),
+            ("Hier is je potlood terug.", "Here's your pencil back.", "İşte kalemin, geri veriyorum."),
+        ]),
+        exchange("extra-school-work-3", "İş saatleri", [
+            ("Ik werk op maandag.", "I work on Mondays.", "Pazartesileri çalışıyorum."),
+            ("Hoe laat begin je?", "What time do you start?", "Saat kaçta başlıyorsun?"),
+            ("Mijn dienst begint om acht uur.", "My shift starts at eight.", "Vardiyam sekizde başlıyor."),
+        ]),
+        exchange("extra-school-work-4", "Molada", [
+            ("Het is pauze.", "It's break time.", "Mola zamanı."),
+            ("Ga je mee naar de kantine?", "Are you coming to the canteen?", "Kantine geliyor musun?"),
+            ("Ik ben zo terug.", "I'll be right back.", "Hemen döneceğim."),
+        ]),
+        exchange("extra-clothes-1", "Renk seçimi", [
+            ("Heeft u deze in het blauw?", "Do you have this in blue?", "Bunun mavisi var mı?"),
+            ("Ik draag graag groen.", "I like wearing green.", "Yeşil giymeyi seviyorum."),
+            ("Die kleur staat je goed.", "That colour suits you.", "O renk sana yakışıyor."),
+        ]),
+        exchange("extra-clothes-2", "Kumaşlar", [
+            ("Is dit katoen?", "Is this cotton?", "Bu pamuk mu?"),
+            ("De trui is van wol.", "The jumper is made of wool.", "Kazak yünden yapılmış."),
+            ("De stof is zacht.", "The fabric is soft.", "Kumaş yumuşak."),
+        ]),
+        exchange("extra-clothes-3", "Kalıp ve boy", [
+            ("De mouwen zijn te lang.", "The sleeves are too long.", "Kolları çok uzun."),
+            ("Deze broek zit strak.", "These trousers are tight.", "Bu pantolon dar geliyor."),
+            ("De rok past goed.", "The skirt fits well.", "Etek tam oluyor."),
+        ]),
+        exchange("extra-clothes-4", "İndirimde", [
+            ("Is deze jas in de aanbieding?", "Is this coat on sale?", "Bu mont indirimde mi?"),
+            ("Hij kost nu minder.", "It costs less now.", "Şimdi daha ucuz."),
+            ("Ik neem alleen de jas.", "I'll just take the coat.", "Yalnızca montu alacağım."),
+        ]),
+        exchange("extra-rail-1", "Bilet türleri", [
+            ("Een enkeltje naar Delft, graag.", "A single to Delft, please.", "Delft'e tek yön lütfen."),
+            ("Wilt u een retourtje?", "Would you like a return ticket?", "Gidiş dönüş bileti ister misiniz?"),
+            ("Ik kom vanavond terug.", "I'm coming back tonight.", "Bu akşam dönüyorum."),
+        ]),
+        exchange("extra-rail-2", "Aktarma", [
+            ("Rijdt deze trein direct naar Utrecht?", "Does this train go straight to Utrecht?", "Bu tren doğrudan Utrecht'e mi gidiyor?"),
+            ("U moet overstappen.", "You need to change trains.", "Aktarma yapmanız gerekiyor."),
+            ("Waar stap ik over?", "Where do I change trains?", "Nerede aktarma yapacağım?"),
+        ]),
+        exchange("extra-rail-3", "Gecikme", [
+            ("De trein is te laat.", "The train is late.", "Tren gecikti."),
+            ("Hoeveel minuten vertraging?", "How many minutes late?", "Kaç dakika gecikme var?"),
+            ("We wachten nog even.", "We'll wait a little longer.", "Biraz daha bekleyeceğiz."),
+        ]),
+        exchange("extra-rail-4", "Trende yer bulma", [
+            ("Is deze plaats vrij?", "Is this seat free?", "Bu koltuk boş mu?"),
+            ("Hier zit al iemand.", "Someone is sitting here.", "Burada biri oturuyor."),
+            ("Daar is nog plek.", "There's still room over there.", "Şurada hâlâ yer var."),
+        ]),
+        exchange("extra-orchids-1", "Hava tahmini", [
+            ("Morgen wordt het warm.", "It'll be warm tomorrow.", "Yarın hava sıcak olacak."),
+            ("Komt er regen?", "Is it going to rain?", "Yağmur yağacak mı?"),
+            ("Het blijft droog.", "It'll stay dry.", "Hava yağışsız kalacak."),
+        ]),
+        exchange("extra-orchids-2", "Işık ve gölge", [
+            ("De zon schijnt fel.", "The sun is shining brightly.", "Güneş parlak parlıyor."),
+            ("Zet de pot in de schaduw.", "Put the pot in the shade.", "Saksıyı gölgeye koy."),
+            ("Hier is genoeg licht.", "There's enough light here.", "Burada yeterince ışık var."),
+        ]),
+        exchange("extra-orchids-3", "Sulama", [
+            ("De aarde is droog.", "The soil is dry.", "Toprak kuru."),
+            ("Waar is de gieter?", "Where's the watering can?", "Sulama kabı nerede?"),
+            ("Ik geef de planten water.", "I'm watering the plants.", "Bitkileri suluyorum."),
+        ]),
+        exchange("extra-orchids-4", "Yeni çiçekler", [
+            ("Ik zie een knop.", "I can see a bud.", "Bir tomurcuk görüyorum."),
+            ("Mijn orchidee bloeit.", "My orchid is blooming.", "Orkidem çiçek açıyor."),
+            ("Wat een mooie bloem!", "What a beautiful flower!", "Ne güzel bir çiçek!"),
+        ]),
+        exchange("extra-housing-1", "Arızayı anlatma", [
+            ("De kraan lekt.", "The tap is leaking.", "Musluk sızdırıyor."),
+            ("De vloer is nat.", "The floor is wet.", "Zemin ıslak."),
+            ("Ik bel de verhuurder.", "I'll call the landlord.", "Ev sahibini arayacağım."),
+        ]),
+        exchange("extra-housing-2", "Isınma", [
+            ("De verwarming werkt niet.", "The heating isn't working.", "Kalorifer çalışmıyor."),
+            ("Het is koud binnen.", "It's cold inside.", "İçerisi soğuk."),
+            ("Heeft u een extra deken?", "Do you have a spare blanket?", "Fazladan battaniyeniz var mı?"),
+        ]),
+        exchange("extra-housing-3", "Usta bekleme", [
+            ("Wanneer komt de monteur?", "When is the repair person coming?", "Tamirci ne zaman geliyor?"),
+            ("Ik ben thuis tot twaalf uur.", "I'm home until twelve.", "On ikiye kadar evdeyim."),
+            ("Bel eerst even.", "Call me first, please.", "Önce beni ara lütfen."),
+        ]),
+        exchange("extra-housing-4", "Tamirden sonra", [
+            ("Is alles nu klaar?", "Is everything ready now?", "Şimdi her şey hazır mı?"),
+            ("De deur gaat weer dicht.", "The door closes again.", "Kapı yine kapanıyor."),
+            ("Bedankt voor de reparatie.", "Thanks for the repair.", "Tamir için teşekkürler."),
+        ]),
+        exchange("extra-post-1", "Zarf hazırlama", [
+            ("Ik heb een envelop nodig.", "I need an envelope.", "Bir zarfa ihtiyacım var."),
+            ("Schrijf het adres hier.", "Write the address here.", "Adresi buraya yaz."),
+            ("Vergeet de postcode niet.", "Don't forget the postcode.", "Posta kodunu unutma."),
+        ]),
+        exchange("extra-post-2", "Yurt dışına gönderme", [
+            ("Deze brief gaat naar Turkije.", "This letter is going to Turkey.", "Bu mektup Türkiye'ye gidiyor."),
+            ("Hoeveel postzegels heb ik nodig?", "How many stamps do I need?", "Kaç pula ihtiyacım var?"),
+            ("Eén postzegel is genoeg.", "One stamp is enough.", "Bir pul yeterli."),
+        ]),
+        exchange("extra-post-3", "Teslimat zamanı", [
+            ("Wanneer komt mijn pakket?", "When will my parcel arrive?", "Paketim ne zaman gelecek?"),
+            ("De bezorger komt vanmiddag.", "The courier is coming this afternoon.", "Kurye bugün öğleden sonra geliyor."),
+            ("Ik ben dan niet thuis.", "I won't be home then.", "O sırada evde olmayacağım."),
+        ]),
+        exchange("extra-post-4", "Paketi alma", [
+            ("Ik kom een pakket ophalen.", "I'm here to collect a parcel.", "Paket almaya geldim."),
+            ("Heeft u de code bij u?", "Do you have the code with you?", "Kod yanınızda mı?"),
+            ("De code staat op mijn telefoon.", "The code is on my phone.", "Kod telefonumda."),
+        ]),
+        exchange("extra-dining-1", "Masa ayırtma", [
+            ("Ik wil graag reserveren.", "I'd like to book a table.", "Masa ayırtmak istiyorum."),
+            ("Voor welke avond?", "For which evening?", "Hangi akşam için?"),
+            ("Voor vrijdag om zeven uur.", "For Friday at seven.", "Cuma saat yedi için."),
+        ]),
+        exchange("extra-dining-2", "Menüyü anlama", [
+            ("Wat is de soep van de dag?", "What's the soup of the day?", "Günün çorbası ne?"),
+            ("Vandaag hebben we tomatensoep.", "We have tomato soup today.", "Bugün domates çorbamız var."),
+            ("Zit er brood bij?", "Does it come with bread?", "Yanında ekmek var mı?"),
+        ]),
+        exchange("extra-dining-3", "İçecek seçimi", [
+            ("Wilt u iets drinken?", "Would you like something to drink?", "Bir şey içmek ister misiniz?"),
+            ("Water zonder prik, graag.", "Still water, please.", "Gazsız su lütfen."),
+            ("Mag ik nog een glas?", "Can I have another glass?", "Bir bardak daha alabilir miyim?"),
+        ]),
+        exchange("extra-dining-4", "Özel istekler", [
+            ("Ik eet geen vlees.", "I don't eat meat.", "Et yemiyorum."),
+            ("Kan het zonder ui?", "Can I have it without onion?", "Soğansız olabilir mi?"),
+            ("De saus apart, graag.", "The sauce on the side, please.", "Sos ayrı olsun lütfen."),
+        ]),
+        exchange("extra-dining-5", "Siparişte sorun", [
+            ("Ik heb vis besteld.", "I ordered fish.", "Balık sipariş ettim."),
+            ("Dit is niet mijn gerecht.", "This isn't my dish.", "Bu benim yemeğim değil."),
+            ("Ik breng u de vis.", "I'll bring you the fish.", "Size balığı getireceğim."),
+        ]),
+        exchange("extra-booking-1", "Uygun saat", [
+            ("Heeft u morgen tijd?", "Do you have time tomorrow?", "Yarın vaktiniz var mı?"),
+            ("De ochtend is vol.", "The morning is fully booked.", "Sabah saatleri dolu."),
+            ("Na de lunch kan ik.", "I'm free after lunch.", "Öğle yemeğinden sonra müsaitim."),
+        ]),
+        exchange("extra-booking-2", "Gün değiştirme", [
+            ("Maandag lukt niet.", "Monday doesn't work for me.", "Pazartesi bana uymuyor."),
+            ("Kan het op dinsdag?", "Can we do Tuesday?", "Salı olabilir mi?"),
+            ("Dinsdag is prima.", "Tuesday is fine.", "Salı uygun."),
+        ]),
+        exchange("extra-booking-3", "Gecikeceğini söyleme", [
+            ("Ik sta in de file.", "I'm stuck in traffic.", "Trafikte kaldım."),
+            ("Ik kom tien minuten later.", "I'll be ten minutes late.", "On dakika geç geleceğim."),
+            ("Dat is geen probleem.", "That's no problem.", "Sorun değil."),
+        ]),
+        exchange("extra-booking-4", "Randevuyu doğrulama", [
+            ("Klopt de datum?", "Is the date correct?", "Tarih doğru mu?"),
+            ("Ik stuur u een bericht.", "I'll send you a message.", "Size bir mesaj göndereceğim."),
+            ("Tot morgenmiddag!", "See you tomorrow afternoon!", "Yarın öğleden sonra görüşürüz!"),
+        ]),
+        exchange("extra-neighbourhood-1", "Yeni komşu", [
+            ("Wij zijn hier nieuw.", "We're new here.", "Burada yeniyiz."),
+            ("Wij wonen boven.", "We live upstairs.", "Üst katta oturuyoruz."),
+            ("Welkom in de straat!", "Welcome to the neighbourhood!", "Mahalleye hoş geldiniz!"),
+        ]),
+        exchange("extra-neighbourhood-2", "Yakındaki yerler", [
+            ("Is er een park in de buurt?", "Is there a park nearby?", "Yakında park var mı?"),
+            ("Achter de school.", "Behind the school.", "Okulun arkasında."),
+            ("Ik wandel daar vaak.", "I often walk there.", "Orada sık sık yürürüm."),
+        ]),
+        exchange("extra-neighbourhood-3", "Komşuya rica", [
+            ("Wij gaan op vakantie.", "We're going on holiday.", "Tatile çıkıyoruz."),
+            ("Kun je de planten water geven?", "Can you water the plants?", "Bitkileri sulayabilir misin?"),
+            ("Ik geef je de sleutel.", "I'll give you the key.", "Anahtarı sana vereceğim."),
+        ]),
+        exchange("extra-neighbourhood-4", "Kahveye davet", [
+            ("Kom je koffie drinken?", "Would you like to come over for coffee?", "Kahve içmeye gelir misin?"),
+            ("Vanavond ben ik vrij.", "I'm free this evening.", "Bu akşam boşum."),
+            ("Ik neem koekjes mee.", "I'll bring biscuits.", "Kurabiye getireceğim."),
+        ]),
+        exchange("extra-lost-1", "Eşyayı tarif etme", [
+            ("Mijn tas is donkerblauw.", "My bag is dark blue.", "Çantam lacivert."),
+            ("Er zit een ster op.", "There's a star on it.", "Üzerinde bir yıldız var."),
+            ("Hij heeft twee vakken.", "It has two pockets.", "İki gözü var."),
+        ]),
+        exchange("extra-lost-2", "En son nerede?", [
+            ("Waar was je net?", "Where were you just now?", "Az önce neredeydin?"),
+            ("Ik zat op een bankje.", "I was sitting on a bench.", "Bir bankta oturuyordum."),
+            ("Mijn tas lag naast me.", "My bag was next to me.", "Çantam yanımdaydı."),
+        ]),
+        exchange("extra-lost-3", "Kayıp eşya bürosu", [
+            ("Heeft iemand een tas gevonden?", "Has anyone found a bag?", "Bir çanta bulan oldu mu?"),
+            ("Kijk bij de balie.", "Check at the desk.", "Danışmaya bak."),
+            ("Laat uw nummer achter.", "Leave your number.", "Numaranızı bırakın."),
+        ]),
+        exchange("extra-lost-4", "Eşyayı tanıma", [
+            ("Is deze tas van u?", "Is this your bag?", "Bu çanta sizin mi?"),
+            ("Mijn naam staat erin.", "My name is inside.", "İçinde adım yazıyor."),
+            ("Gelukkig, dat is mijn tas!", "What a relief, that's my bag!", "Neyse ki bu benim çantam!"),
+        ]),
+        exchange("extra-returns-1", "İade nedeni", [
+            ("Deze jurk is te klein.", "This dress is too small.", "Bu elbise çok küçük."),
+            ("Ik wil hem terugbrengen.", "I'd like to return it.", "Onu iade etmek istiyorum."),
+            ("Heeft u de bon nog?", "Do you still have the receipt?", "Fiş hâlâ sizde mi?"),
+        ]),
+        exchange("extra-returns-2", "Kusurlu ürün", [
+            ("Er zit een gat in.", "There's a hole in it.", "Üzerinde bir delik var."),
+            ("De rits is kapot.", "The zip is broken.", "Fermuar bozuk."),
+            ("Kijk, hier aan de zijkant.", "Look, here on the side.", "Bakın, burada yanda."),
+        ]),
+        exchange("extra-returns-3", "Başka beden", [
+            ("Mag ik een maat groter?", "Can I try the next size up?", "Bir büyük beden deneyebilir miyim?"),
+            ("Die maat is er niet meer.", "That size is sold out.", "O beden kalmadı."),
+            ("En in een andere kleur?", "What about another colour?", "Peki başka bir renkte?"),
+        ]),
+        exchange("extra-returns-4", "Para iadesi", [
+            ("Krijg ik mijn geld terug?", "Can I get a refund?", "Paramı geri alabilir miyim?"),
+            ("Hoe heeft u betaald?", "How did you pay?", "Nasıl ödediniz?"),
+            ("Met mijn bankpas.", "With my debit card.", "Banka kartımla."),
+        ]),
+        exchange("extra-municipal-1", "Sıra alma", [
+            ("Ik heb een afspraak bij de gemeente.", "I have an appointment at the town hall.", "Belediyede randevum var."),
+            ("Neem een nummer.", "Take a number.", "Sıra numarası alın."),
+            ("U bent aan de beurt.", "It's your turn.", "Sıra sizde."),
+        ]),
+        exchange("extra-municipal-2", "Kişisel bilgiler", [
+            ("Wat is uw achternaam?", "What's your surname?", "Soyadınız nedir?"),
+            ("Kunt u dat spellen?", "Can you spell that?", "Harf harf söyler misiniz?"),
+            ("Hier is mijn paspoort.", "Here's my passport.", "İşte pasaportum."),
+        ]),
+        exchange("extra-municipal-3", "Adres değişikliği", [
+            ("Ik ben verhuisd.", "I've moved house.", "Taşındım."),
+            ("Dit is mijn nieuwe adres.", "This is my new address.", "Bu benim yeni adresim."),
+            ("Mijn huisnummer is acht.", "My house number is eight.", "Kapı numaram sekiz."),
+        ]),
+        exchange("extra-municipal-4", "Formu bitirme", [
+            ("Moet ik hier tekenen?", "Do I need to sign here?", "Burayı imzalamam gerekiyor mu?"),
+            ("Zet de datum erbij.", "Add the date.", "Tarihi de ekleyin."),
+            ("Mag ik een kopie?", "May I have a copy?", "Bir kopya alabilir miyim?"),
+        ]),
+        exchange("extra-payment-1", "Kasada tutar", [
+            ("Hoeveel is het samen?", "How much is it altogether?", "Hepsi ne kadar?"),
+            ("Dat is twaalf euro.", "That's twelve euros.", "On iki avro tutuyor."),
+            ("De prijs klopt niet.", "The price is wrong.", "Fiyat yanlış."),
+        ]),
+        exchange("extra-payment-2", "Kartla işlem", [
+            ("Kan ik contactloos betalen?", "Can I pay contactless?", "Temassız ödeyebilir miyim?"),
+            ("Houd de pas hier.", "Hold your card here.", "Kartınızı burada tutun."),
+            ("Wacht op de piep.", "Wait for the beep.", "Bip sesini bekleyin."),
+        ]),
+        exchange("extra-payment-3", "Ödeme olmadığında", [
+            ("De betaling is mislukt.", "The payment failed.", "Ödeme başarısız oldu."),
+            ("Mag ik het nog eens proberen?", "Can I try again?", "Tekrar deneyebilir miyim?"),
+            ("Ik heb een andere pas.", "I have another card.", "Başka bir kartım var."),
+        ]),
+        exchange("extra-payment-4", "Fiş ve para üstü", [
+            ("Wilt u de bon?", "Would you like the receipt?", "Fiş ister misiniz?"),
+            ("Ik betaal liever contant.", "I'd rather pay in cash.", "Nakit ödemeyi tercih ederim."),
+            ("Hier is uw wisselgeld.", "Here's your change.", "İşte para üstünüz."),
+        ]),
+        exchange("extra-digital-1", "Telefon görüşmesi", [
+            ("Kun je me horen?", "Can you hear me?", "Beni duyabiliyor musun?"),
+            ("De verbinding is slecht.", "The connection is bad.", "Bağlantı kötü."),
+            ("Ik bel je straks terug.", "I'll call you back later.", "Seni birazdan geri arayacağım."),
+        ]),
+        exchange("extra-digital-2", "Mesaj ve fotoğraf", [
+            ("Stuur je me een foto?", "Can you send me a photo?", "Bana bir fotoğraf gönderir misin?"),
+            ("Ik zie je bericht.", "I can see your message.", "Mesajını görüyorum."),
+            ("De foto is mooi.", "The photo is lovely.", "Fotoğraf güzel."),
+        ]),
+        exchange("extra-digital-3", "Şarj ve pil", [
+            ("Mijn batterij is bijna leeg.", "My battery is nearly flat.", "Şarjım bitmek üzere."),
+            ("Heb je een oplader?", "Do you have a charger?", "Şarj aletin var mı?"),
+            ("Daar is een stopcontact.", "There's a socket over there.", "Şurada priz var."),
+        ]),
+        exchange("extra-digital-4", "Ekranda gezinme", [
+            ("Open de app.", "Open the app.", "Uygulamayı aç."),
+            ("Tik op de foto.", "Tap the photo.", "Fotoğrafa dokun."),
+            ("Ga terug naar het menu.", "Go back to the menu.", "Menüye geri dön."),
+        ]),
+        exchange("extra-hotel-1", "Oda tercihi", [
+            ("Ik zoek een rustige kamer.", "I'd like a quiet room.", "Sessiz bir oda istiyorum."),
+            ("Met twee bedden, graag.", "With two beds, please.", "İki yataklı olsun lütfen."),
+            ("Is er een balkon?", "Is there a balcony?", "Balkon var mı?"),
+        ]),
+        exchange("extra-hotel-2", "Odaya çıkma", [
+            ("Uw kamer is boven.", "Your room is upstairs.", "Odanız üst katta."),
+            ("Waar is de lift?", "Where's the lift?", "Asansör nerede?"),
+            ("Aan het eind van de gang.", "At the end of the corridor.", "Koridorun sonunda."),
+        ]),
+        exchange("extra-hotel-3", "Kahvaltı", [
+            ("Is het ontbijt inbegrepen?", "Is breakfast included?", "Kahvaltı dahil mi?"),
+            ("Vanaf zeven uur.", "From seven o'clock.", "Saat yediden itibaren."),
+            ("We eten beneden.", "We eat downstairs.", "Alt katta yemek yiyoruz."),
+        ]),
+        exchange("extra-hotel-4", "Çıkış günü", [
+            ("Hoe laat moet ik uitchecken?", "What time do I need to check out?", "Saat kaçta çıkış yapmam gerekiyor?"),
+            ("Mag mijn koffer hier blijven?", "Can I leave my suitcase here?", "Bavulumu burada bırakabilir miyim?"),
+            ("Ik haal hem later op.", "I'll pick it up later.", "Onu daha sonra alacağım."),
+        ]),
+        exchange("extra-airport-1", "Uçuş bilgisi", [
+            ("Waar is het vertrekbord?", "Where's the departures board?", "Gidiş panosu nerede?"),
+            ("Ik vlieg naar Londen.", "I'm flying to London.", "Londra'ya uçuyorum."),
+            ("Onze vlucht is op tijd.", "Our flight is on time.", "Uçağımız zamanında."),
+        ]),
+        exchange("extra-airport-2", "Bagaj teslimi", [
+            ("Ik heb één koffer.", "I have one suitcase.", "Bir bavulum var."),
+            ("Zet hem op de band.", "Put it on the belt.", "Onu banda koyun."),
+            ("Dit is mijn handbagage.", "This is my hand luggage.", "Bu benim el bagajım."),
+        ]),
+        exchange("extra-airport-3", "Kapıyı bulma", [
+            ("Welke gate hebben we?", "Which gate do we need?", "Hangi kapıya gitmeliyiz?"),
+            ("De gate is veranderd.", "The gate has changed.", "Kapı değişti."),
+            ("Volg de borden.", "Follow the signs.", "Tabelaları takip edin."),
+        ]),
+        exchange("extra-airport-4", "Varışta", [
+            ("Waar zijn de koffers?", "Where are the suitcases?", "Bavullar nerede?"),
+            ("Bij band vijf.", "At carousel five.", "Beş numaralı bantta."),
+            ("Daar komt mijn koffer.", "Here comes my suitcase.", "İşte bavulum geliyor."),
+        ]),
+        exchange("extra-library-1", "Üyelik", [
+            ("Ik wil lid worden.", "I'd like to join.", "Üye olmak istiyorum."),
+            ("Wat kost een pas?", "How much is a library card?", "Kütüphane kartı ne kadar?"),
+            ("Dit is mijn eerste bezoek.", "This is my first visit.", "Bu ilk ziyaretim."),
+        ]),
+        exchange("extra-library-2", "Kitap arama", [
+            ("Ik zoek een makkelijk boek.", "I'm looking for an easy book.", "Kolay bir kitap arıyorum."),
+            ("Waar staan de woordenboeken?", "Where are the dictionaries?", "Sözlükler nerede?"),
+            ("Op de onderste plank.", "On the bottom shelf.", "En alt rafta."),
+        ]),
+        exchange("extra-library-3", "Sessiz alan", [
+            ("Mag ik hier lezen?", "Can I read here?", "Burada okuyabilir miyim?"),
+            ("Hier is het stil.", "It's quiet here.", "Burası sessiz."),
+            ("Mijn telefoon staat uit.", "My phone is off.", "Telefonum kapalı."),
+        ]),
+        exchange("extra-library-4", "Süre uzatma", [
+            ("Wanneer moet het boek terug?", "When is the book due back?", "Kitabı ne zaman geri vermeliyim?"),
+            ("Kan ik het langer houden?", "Can I keep it longer?", "Daha uzun süre tutabilir miyim?"),
+            ("Nog een week mag.", "One more week is fine.", "Bir hafta daha olabilir."),
+        ]),
+        exchange("extra-recycle-1", "Kâğıt ve karton", [
+            ("Deze doos is van karton.", "This box is made of cardboard.", "Bu kutu kartondan yapılmış."),
+            ("Maak de doos plat.", "Flatten the box.", "Kutuyu düzleştir."),
+            ("Waar kan het papier in?", "Where does the paper go?", "Kâğıt nereye atılır?"),
+        ]),
+        exchange("extra-recycle-2", "Cam şişeler", [
+            ("De fles is leeg.", "The bottle is empty.", "Şişe boş."),
+            ("Waar is de glasbak?", "Where's the glass recycling bin?", "Cam kumbarası nerede?"),
+            ("Ik neem de potten ook mee.", "I'll take the jars too.", "Kavanozları da götüreceğim."),
+        ]),
+        exchange("extra-recycle-3", "Şişe iadesi", [
+            ("Zit er statiegeld op?", "Is there a deposit on it?", "Bunda depozito var mı?"),
+            ("De automaat is vol.", "The machine is full.", "Makine dolu."),
+            ("Ik krijg een bonnetje.", "I get a voucher.", "Bir fiş alıyorum."),
+        ]),
+        exchange("extra-recycle-4", "Çöp toplama günü", [
+            ("Wanneer komt de vuilniswagen?", "When does the bin lorry come?", "Çöp kamyonu ne zaman geliyor?"),
+            ("Morgen is het donderdag.", "Tomorrow is Thursday.", "Yarın perşembe."),
+            ("Zet de bak buiten.", "Put the bin outside.", "Çöp kutusunu dışarı çıkar."),
+        ]),
+        exchange("extra-haircut-1", "Salona giriş", [
+            ("Heeft u vandaag nog plek?", "Do you have a slot today?", "Bugün boş yeriniz var mı?"),
+            ("Ik kan even wachten.", "I can wait a bit.", "Biraz bekleyebilirim."),
+            ("Gaat u maar zitten.", "Please take a seat.", "Buyurun oturun."),
+        ]),
+        exchange("extra-haircut-2", "Uzunluğu anlatma", [
+            ("Alleen de puntjes, graag.", "Just a trim, please.", "Sadece uçlarından lütfen."),
+            ("Niet te kort.", "Not too short.", "Çok kısa olmasın."),
+            ("Zo is het lang genoeg.", "That's long enough.", "Bu uzunluk yeterli."),
+        ]),
+        exchange("extra-haircut-3", "Yıkama ve kurutma", [
+            ("Wilt u uw haar laten wassen?", "Would you like a hair wash?", "Saçınızı yıkatalım mı?"),
+            ("Het water is te warm.", "The water is too warm.", "Su çok sıcak."),
+            ("Kunt u mijn haar föhnen?", "Can you blow-dry my hair?", "Saçıma fön çekebilir misiniz?"),
+        ]),
+        exchange("extra-haircut-4", "Aynada kontrol", [
+            ("Mag ik de achterkant zien?", "Can I see the back?", "Arkayı görebilir miyim?"),
+            ("Links iets korter, graag.", "A little shorter on the left, please.", "Sol taraf biraz daha kısa olsun lütfen."),
+            ("Ik vind het mooi zo.", "I like it like this.", "Böyle beğendim."),
+        ]),
+        exchange("extra-museum-1", "Giriş saatleri", [
+            ("Is het museum vandaag open?", "Is the museum open today?", "Müze bugün açık mı?"),
+            ("We sluiten om vijf uur.", "We close at five.", "Saat beşte kapatıyoruz."),
+            ("We hebben nog een uur.", "We've got an hour left.", "Bir saatimiz kaldı."),
+        ]),
+        exchange("extra-museum-2", "Sergi bulma", [
+            ("Waar is de tentoonstelling?", "Where's the exhibition?", "Sergi nerede?"),
+            ("In de grote zaal.", "In the main hall.", "Büyük salonda."),
+            ("De ingang is links.", "The entrance is on the left.", "Giriş solda."),
+        ]),
+        exchange("extra-museum-3", "Eser hakkında", [
+            ("Wie is de schilder?", "Who is the painter?", "Ressam kim?"),
+            ("Ik zie een boot.", "I can see a boat.", "Bir tekne görüyorum."),
+            ("De kleuren zijn prachtig.", "The colours are beautiful.", "Renkler harika."),
+        ]),
+        exchange("extra-museum-4", "Ziyaret kuralları", [
+            ("Mag ik foto's maken?", "Can I take photos?", "Fotoğraf çekebilir miyim?"),
+            ("Zonder flits, graag.", "No flash, please.", "Flaşsız lütfen."),
+            ("Laat uw tas hier.", "Leave your bag here.", "Çantanızı burada bırakın."),
+        ]),
+        exchange("extra-picnic-1", "Yer seçimi", [
+            ("Zullen we bij het meer zitten?", "Shall we sit by the lake?", "Göl kenarında oturalım mı?"),
+            ("Het gras is nog nat.", "The grass is still wet.", "Çimenler hâlâ ıslak."),
+            ("Daar staat een picknicktafel.", "There's a picnic table over there.", "Şurada piknik masası var."),
+        ]),
+        exchange("extra-picnic-2", "Sepeti hazırlama", [
+            ("Ik pak de mand.", "I'll get the basket.", "Sepeti alacağım."),
+            ("Hebben we genoeg bekers?", "Do we have enough cups?", "Yeterince bardağımız var mı?"),
+            ("Neem ook servetten mee.", "Bring napkins too.", "Peçete de getir."),
+        ]),
+        exchange("extra-picnic-3", "Yiyecek paylaşma", [
+            ("Wil je een stukje kaas?", "Would you like some cheese?", "Bir parça peynir ister misin?"),
+            ("Ik deel de appel.", "I'll split the apple.", "Elmayı böleceğim."),
+            ("Er is nog brood over.", "There's some bread left.", "Biraz ekmek kaldı."),
+        ]),
+        exchange("extra-picnic-4", "Toparlanma", [
+            ("Het begint te regenen.", "It's starting to rain.", "Yağmur yağmaya başlıyor."),
+            ("Vouw de deken op.", "Fold the blanket.", "Örtüyü katla."),
+            ("We nemen alles mee naar huis.", "We'll take everything home.", "Her şeyi eve götüreceğiz."),
+        ]),
+        exchange("extra-cycle-1", "Fren kontrolü", [
+            ("Mijn rem piept.", "My brake squeaks.", "Frenim ötüyor."),
+            ("Welke rem?", "Which brake?", "Hangi fren?"),
+            ("De voorrem.", "The front brake.", "Ön fren."),
+        ]),
+        exchange("extra-cycle-2", "Işıklar", [
+            ("Het is al donker.", "It's already dark.", "Hava karardı bile."),
+            ("Mijn achterlicht is kapot.", "My rear light is broken.", "Arka lambam bozuk."),
+            ("Heeft u batterijen?", "Do you have batteries?", "Piliniz var mı?"),
+        ]),
+        exchange("extra-cycle-3", "Sele ayarı", [
+            ("Het zadel is te hoog.", "The saddle is too high.", "Sele çok yüksek."),
+            ("Kan het lager?", "Can it go lower?", "Daha aşağı inebilir mi?"),
+            ("Zo zit ik goed.", "I'm comfortable like this.", "Böyle rahat oturuyorum."),
+        ]),
+        exchange("extra-cycle-4", "Tamir süresi", [
+            ("Wanneer is mijn fiets klaar?", "When will my bike be ready?", "Bisikletim ne zaman hazır olur?"),
+            ("Na de lunch.", "After lunch.", "Öğle yemeğinden sonra."),
+            ("Ik kom om twee uur terug.", "I'll come back at two.", "Saat ikide dönerim."),
+        ]),
+        exchange("extra-florist-1", "Kime alıyoruz?", [
+            ("Voor wie zijn de bloemen?", "Who are the flowers for?", "Çiçekler kimin için?"),
+            ("Voor mijn tante.", "For my aunt.", "Teyzem için."),
+            ("Ze houdt van tulpen.", "She likes tulips.", "Laleleri sever."),
+        ]),
+        exchange("extra-florist-2", "Renk seçimi", [
+            ("Heeft u witte rozen?", "Do you have white roses?", "Beyaz gülünüz var mı?"),
+            ("Alleen roze rozen.", "Only pink roses.", "Sadece pembe gül var."),
+            ("Dan neem ik er vijf.", "Then I'll take five.", "O zaman beş tane alayım."),
+        ]),
+        exchange("extra-florist-3", "Saksı", [
+            ("Deze pot is klein.", "This pot is small.", "Bu saksı küçük."),
+            ("Past de orchidee erin?", "Does the orchid fit in it?", "Orkide buna sığar mı?"),
+            ("Neem de blauwe pot.", "Take the blue pot.", "Mavi saksıyı al."),
+        ]),
+        exchange("extra-florist-4", "Çiçek kartı", [
+            ("Wilt u een kaartje erbij?", "Would you like a card with it?", "Yanına bir kart ister misiniz?"),
+            ("Schrijf maar lieve oma.", "Just write dear Grandma.", "Sevgili büyükanne yazın yeter."),
+            ("Hier is een pen.", "Here's a pen.", "İşte bir kalem."),
+        ]),
+        exchange("extra-bakery-1", "Taze ekmek", [
+            ("Ruik je het brood?", "Can you smell the bread?", "Ekmeğin kokusunu alıyor musun?"),
+            ("Het komt uit de oven.", "It's fresh from the oven.", "Fırından yeni çıktı."),
+            ("Het is nog warm.", "It's still warm.", "Hâlâ sıcak."),
+        ]),
+        exchange("extra-bakery-2", "Dilimler", [
+            ("Wilt u het gesneden?", "Would you like it sliced?", "Dilimlenmiş ister misiniz?"),
+            ("Graag dunne sneetjes.", "Thin slices, please.", "İnce dilimler lütfen."),
+            ("De helft is genoeg.", "Half is enough.", "Yarısı yeter."),
+        ]),
+        exchange("extra-bakery-3", "Tatlı seçimi", [
+            ("Wat zit hierin?", "What's in this?", "Bunun içinde ne var?"),
+            ("Appel en kaneel.", "Apple and cinnamon.", "Elma ve tarçın."),
+            ("Dat ruikt lekker.", "That smells good.", "Nefis kokuyor."),
+        ]),
+        exchange("extra-bakery-4", "Pazar sabahı", [
+            ("Bent u zondag open?", "Are you open on Sunday?", "Pazar günü açık mısınız?"),
+            ("Tot twaalf uur.", "Until twelve.", "Saat on ikiye kadar."),
+            ("Bewaar twee broodjes voor mij.", "Save two rolls for me.", "Bana iki küçük ekmek ayırın."),
+        ]),
+        exchange("extra-weigh-1", "Meyve seçimi", [
+            ("Zijn deze peren rijp?", "Are these pears ripe?", "Bu armutlar olgun mu?"),
+            ("De gele zijn zacht.", "The yellow ones are soft.", "Sarı olanlar yumuşak."),
+            ("Ik neem de groene.", "I'll take the green ones.", "Yeşil olanları alayım."),
+        ]),
+        exchange("extra-weigh-2", "Biraz daha", [
+            ("Mag het iets meer zijn?", "Is a little more OK?", "Biraz fazla olabilir mi?"),
+            ("Nog één tomaat graag.", "One more tomato, please.", "Bir domates daha lütfen."),
+            ("Zo is het precies een kilo.", "That's exactly one kilo.", "Böyle tam bir kilo oldu."),
+        ]),
+        exchange("extra-weigh-3", "Pazar çantası", [
+            ("Ik heb zelf een tas.", "I have my own bag.", "Kendi çantam var."),
+            ("De aardappels onderin graag.", "Potatoes at the bottom, please.", "Patatesler en alta lütfen."),
+            ("Leg de aardbeien bovenop.", "Put the strawberries on top.", "Çilekleri üste koy."),
+        ]),
+        exchange("extra-weigh-4", "Fiyat karşılaştırma", [
+            ("Hoeveel kost een kilo kersen?", "How much is a kilo of cherries?", "Kirazın kilosu ne kadar?"),
+            ("Vandaag vier euro.", "Four euros today.", "Bugün dört avro."),
+            ("Dan graag een halve kilo.", "Then half a kilo, please.", "O zaman yarım kilo lütfen."),
+        ]),
+        exchange("extra-tram-1", "Doğru yön", [
+            ("Gaat deze bus naar het park?", "Does this bus go to the park?", "Bu otobüs parka gidiyor mu?"),
+            ("Nee, de andere kant op.", "No, the other way.", "Hayır, ters yöne gidiyor."),
+            ("Neem lijn acht.", "Take line eight.", "Sekiz numaralı hatta bin."),
+        ]),
+        exchange("extra-tram-2", "Durak sayma", [
+            ("Hoeveel haltes nog?", "How many more stops?", "Kaç durak kaldı?"),
+            ("Nog drie haltes.", "Three more stops.", "Üç durak daha."),
+            ("Ik druk op de knop.", "I'll press the button.", "Düğmeye basacağım."),
+        ]),
+        exchange("extra-tram-3", "Yer verme", [
+            ("Wilt u hier zitten?", "Would you like to sit here?", "Buraya oturmak ister misiniz?"),
+            ("Ik stap zo uit.", "I'm getting off soon.", "Birazdan iniyorum."),
+            ("Wat aardig van u!", "That's very kind of you!", "Çok naziksiniz!"),
+        ]),
+        exchange("extra-tram-4", "Aktarma", [
+            ("Waar moet ik overstappen?", "Where do I change?", "Nerede aktarma yapmalıyım?"),
+            ("Bij de markt.", "At the market.", "Pazarın orada."),
+            ("Daar neem ik de tram.", "I'll take the tram there.", "Oradan tramvaya bineceğim."),
+        ]),
+        exchange("extra-pickup-1", "Sıra alma", [
+            ("Trek hier een nummer.", "Take a number here.", "Buradan sıra numarası al."),
+            ("Ik heb nummer twintig.", "I've got number twenty.", "Numaram yirmi."),
+            ("Kijk op het scherm.", "Look at the screen.", "Ekrana bak."),
+        ]),
+        exchange("extra-pickup-2", "Kimlik gösterme", [
+            ("Heeft u uw pasje bij u?", "Do you have your card with you?", "Kartınız yanınızda mı?"),
+            ("Het zit in mijn jas.", "It's in my coat.", "Montumun içinde."),
+            ("Hier is mijn pasje.", "Here's my card.", "İşte kartım."),
+        ]),
+        exchange("extra-pickup-3", "Hazır bildirimi", [
+            ("Ik heb een bericht gekregen.", "I got a message.", "Bir mesaj aldım."),
+            ("Uw bestelling is binnen.", "Your order has arrived.", "Siparişiniz geldi."),
+            ("Kan ik die nu ophalen?", "Can I collect it now?", "Şimdi teslim alabilir miyim?"),
+        ]),
+        exchange("extra-pickup-4", "Teslim yeri", [
+            ("Waar is de afhaalbalie?", "Where is the collection desk?", "Teslim bankosu nerede?"),
+            ("Achter de glazen deur.", "Behind the glass door.", "Cam kapının arkasında."),
+            ("Ik zie de balie nu.", "I can see the desk now.", "Şimdi bankoyu görüyorum."),
+        ]),
+        exchange("extra-optics-1", "Çerçeve biçimi", [
+            ("Ik zoek een ronde bril.", "I'm looking for round glasses.", "Yuvarlak gözlük arıyorum."),
+            ("Probeer dit montuur.", "Try this frame.", "Bu çerçeveyi dene."),
+            ("Het is heel licht.", "It's very light.", "Çok hafif."),
+        ]),
+        exchange("extra-optics-2", "Ayna", [
+            ("Mag ik in de spiegel kijken?", "Can I look in the mirror?", "Aynaya bakabilir miyim?"),
+            ("De spiegel hangt links.", "The mirror is on the left.", "Ayna solda asılı."),
+            ("Deze kleur staat me goed.", "This colour suits me.", "Bu renk bana yakışıyor."),
+        ]),
+        exchange("extra-optics-3", "Gözlük ayarı", [
+            ("Mijn bril zakt af.", "My glasses slip down.", "Gözlüğüm kayıyor."),
+            ("Ik maak hem wat strakker.", "I'll tighten it a little.", "Biraz sıkılaştırayım."),
+            ("Nu blijft hij zitten.", "Now it stays in place.", "Şimdi yerinde duruyor."),
+        ]),
+        exchange("extra-optics-4", "Kılıf seçimi", [
+            ("Heeft u een brillenkoker?", "Do you have a glasses case?", "Gözlük kılıfınız var mı?"),
+            ("Er zit een doekje in.", "There's a cloth inside.", "İçinde bir bez var."),
+            ("De koker past in mijn tas.", "The case fits in my bag.", "Kılıf çantama sığıyor."),
+        ]),
+        exchange("extra-laundry-1", "Renkleri ayırma", [
+            ("Waar is de witte was?", "Where's the white laundry?", "Beyaz çamaşırlar nerede?"),
+            ("In de grote mand.", "In the big basket.", "Büyük sepette."),
+            ("Die sok is rood!", "That sock is red!", "O çorap kırmızı!"),
+        ]),
+        exchange("extra-laundry-2", "Makine seçimi", [
+            ("Is deze machine vrij?", "Is this machine free?", "Bu makine boş mu?"),
+            ("Er zit nog was in.", "There's still laundry inside.", "İçinde hâlâ çamaşır var."),
+            ("Nummer zes is vrij.", "Number six is available.", "Altı numara boş."),
+        ]),
+        exchange("extra-laundry-3", "Kalan süre", [
+            ("Hoe lang duurt het programma?", "How long is the cycle?", "Program ne kadar sürüyor?"),
+            ("Nog tien minuten.", "Ten minutes left.", "On dakika kaldı."),
+            ("Ik wacht op de bank.", "I'll wait on the sofa.", "Kanepede bekleyeceğim."),
+        ]),
+        exchange("extra-laundry-4", "Katlama", [
+            ("Zijn de handdoeken droog?", "Are the towels dry?", "Havlular kuru mu?"),
+            ("Deze is nog nat.", "This one is still wet.", "Bu hâlâ ıslak."),
+            ("Ik vouw de andere op.", "I'll fold the others.", "Diğerlerini katlayacağım."),
+        ]),
+        exchange("extra-vet-1", "Taşıma çantası", [
+            ("Waar is Misket?", "Where's Misket?", "Misket nerede?"),
+            ("Ze zit onder het bed.", "She's under the bed.", "Yatağın altında."),
+            ("De reismand staat klaar.", "The carrier is ready.", "Taşıma çantası hazır."),
+        ]),
+        exchange("extra-vet-2", "Kayıt", [
+            ("Hoe oud is uw kat?", "How old is your cat?", "Kediniz kaç yaşında?"),
+            ("Ze is drie jaar oud.", "She's three years old.", "Üç yaşında."),
+            ("Ze heet Misket.", "Her name is Misket.", "Adı Misket."),
+        ]),
+        exchange("extra-vet-3", "Bekleme odası", [
+            ("Er is hier een hond.", "There's a dog here.", "Burada bir köpek var."),
+            ("Misket is een beetje bang.", "Misket is a little scared.", "Misket biraz korkuyor."),
+            ("We wachten buiten.", "We'll wait outside.", "Dışarıda bekleyeceğiz."),
+        ]),
+        exchange("extra-vet-4", "Tartıda", [
+            ("Misket staat op de weegschaal.", "Misket is on the scales.", "Misket tartının üzerinde."),
+            ("Hoeveel weegt ze?", "How much does she weigh?", "Kaç kilo geliyor?"),
+            ("Bijna vier kilo.", "Almost four kilos.", "Neredeyse dört kilo."),
+        ]),
+        exchange("extra-cinema-1", "Film seçimi", [
+            ("Welke film wil je zien?", "Which film do you want to see?", "Hangi filmi görmek istiyorsun?"),
+            ("Ik wil graag lachen.", "I want to laugh.", "Gülmek istiyorum."),
+            ("Dan kiezen we een komedie.", "Then let's choose a comedy.", "O zaman komedi seçelim."),
+        ]),
+        exchange("extra-cinema-2", "Altyazı", [
+            ("In welke taal is de film?", "What language is the film in?", "Film hangi dilde?"),
+            ("De film is in het Frans.", "The film is in French.", "Film Fransızca."),
+            ("Er is Turkse ondertiteling.", "There are Turkish subtitles.", "Türkçe altyazı var."),
+        ]),
+        exchange("extra-cinema-3", "Koltuk arama", [
+            ("Op welke rij zitten we?", "Which row are we in?", "Hangi sıradayız?"),
+            ("Rij vijf, in het midden.", "Row five, in the middle.", "Beşinci sıra, ortada."),
+            ("Mag ik er even langs?", "Can I get past, please?", "Geçebilir miyim?"),
+        ]),
+        exchange("extra-cinema-4", "Film çıkışı", [
+            ("Vond je de film leuk?", "Did you like the film?", "Filmi beğendin mi?"),
+            ("Het einde was grappig.", "The ending was funny.", "Sonu komikti."),
+            ("Ik wil hem nog eens zien.", "I want to see it again.", "Tekrar izlemek istiyorum."),
+        ]),
+        exchange("extra-party-1", "Davet yanıtı", [
+            ("Kom je op mijn feest?", "Are you coming to my party?", "Partime geliyor musun?"),
+            ("Ik kom graag!", "I'd love to come!", "Seve seve gelirim!"),
+            ("Mag mijn zus ook mee?", "Can my sister come too?", "Kız kardeşim de gelebilir mi?"),
+        ]),
+        exchange("extra-party-2", "Hediye fikri", [
+            ("Wat geven we John?", "What shall we give John?", "John’a ne verelim?"),
+            ("Hij leest graag.", "He likes reading.", "Okumayı seviyor."),
+            ("We kopen samen een boek.", "We'll buy a book together.", "Birlikte kitap alacağız."),
+        ]),
+        exchange("extra-party-3", "Masayı kurma", [
+            ("Hoeveel gasten komen er?", "How many guests are coming?", "Kaç misafir geliyor?"),
+            ("We hebben acht borden nodig.", "We need eight plates.", "Sekiz tabak lazım."),
+            ("Ik pak de glazen.", "I'll get the glasses.", "Bardakları getireyim."),
+        ]),
+        exchange("extra-party-4", "Mumlar", [
+            ("Waar zijn de kaarsjes?", "Where are the candles?", "Mumlar nerede?"),
+            ("Ze liggen naast de taart.", "They're next to the cake.", "Pastanın yanındalar."),
+            ("Doe het licht uit!", "Turn off the light!", "Işığı kapat!"),
+        ]),
+        exchange("extra-pool-1", "Giriş ücreti", [
+            ("Wat kost een zwemkaartje?", "How much is a swimming ticket?", "Havuz bileti ne kadar?"),
+            ("Voor volwassenen zes euro.", "Six euros for adults.", "Yetişkinler için altı avro."),
+            ("Is er korting voor kinderen?", "Is there a discount for children?", "Çocuklara indirim var mı?"),
+        ]),
+        exchange("extra-pool-2", "Dolap", [
+            ("Mijn kluisje gaat niet open.", "My locker won't open.", "Dolabım açılmıyor."),
+            ("Welk nummer heeft u?", "What number do you have?", "Numaranız kaç?"),
+            ("Dit is de verkeerde sleutel.", "This is the wrong key.", "Bu yanlış anahtar."),
+        ]),
+        exchange("extra-pool-3", "Kulvar seçimi", [
+            ("Ik zwem langzaam.", "I swim slowly.", "Yavaş yüzüyorum."),
+            ("Welke baan is voor beginners?", "Which lane is for beginners?", "Yeni başlayanlar için hangi kulvar?"),
+            ("De baan aan de linkerkant.", "The lane on the left.", "Sol taraftaki kulvar."),
+        ]),
+        exchange("extra-pool-4", "Yüzme sonrası", [
+            ("Ben je klaar met zwemmen?", "Have you finished swimming?", "Yüzmeyi bitirdin mi?"),
+            ("Ik ga even douchen.", "I'm going to take a quick shower.", "Hemen bir duş alacağım."),
+            ("We zien elkaar bij de uitgang.", "See you at the exit.", "Çıkışta görüşürüz."),
+        ]),
     ]
     static let cards: [PictureWord] = groups.flatMap { group in
         group.entries.filter { !["medicine", "appointment"].contains($0.id) }.map { e in PictureWord(id: "foundation-" + e.id, level: .a1, turkish: e.tr, dutch: e.nl, english: e.en, cue: e.tip, topicID: group.id.hasPrefix("family-") ? "family" : "foundations", face: e.face) }
