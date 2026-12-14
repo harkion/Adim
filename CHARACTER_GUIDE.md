@@ -4,6 +4,17 @@
 
 Filiz is the main teacher and guide. Her friends Katya and John live in the same neighbourhood. John works at a café; Katya enjoys books, swimming and exploring the neighbourhood. Katya’s curious cat Misket supplies everyday examples at home. They learn and practise through small, ordinary scenes, not a story that users must memorise.
 
+## Learner-selected Supertonic 3 voices
+
+The learner chose these casts after comparing the bilingual café recordings. Keep the same speaker IDs for normal and slow playback within each course.
+
+| Course | Cast | Filiz | Katya | John |
+|---|---|---|---|---|
+| English | A | F1 | F4 | M1 |
+| Dutch | B | F3 | F2 | M2 |
+
+The [media export](docs/STORY_MEDIA.md) records these choices for upcoming narration. The app still uses Apple speech. The Dutch preset does not guarantee a Netherlands accent.
+
 ## Identity and visual continuity
 
 | Character | Appearance | Role and recurring contexts |

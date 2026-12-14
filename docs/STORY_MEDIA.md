@@ -2,7 +2,7 @@
 
 Run `bash Audits/media.sh /tmp/adim-media` from the Git root after a curriculum edit. It exports only bundled lesson and story material. It never reads learner data or calls a provider.
 
-- story-voices.tsv contains speaker, locale, turn, text and assessment kind for 552 clips across both courses. Reuse an approved recording only when text, speaker, locale, model, voice and generation settings still match. Keep hidden lines in the listening player with its completion gate.
+- story-voices.tsv contains speaker, locale, turn, text and assessment kind for 552 clips across both courses. The supertonic3_voice column follows the [selected casts](../CHARACTER_GUIDE.md). Blank cells indicate unassigned guest roles. Reuse an approved recording only when text, speaker, locale, model, voice and generation settings still match. Keep hidden lines in the listening player with its completion gate.
 - lesson-visuals.tsv contains the current cue for each A1 phrase. Of 2,126 rows, 136 reference illustrations and 1,990 use text. The 133 newest lessons per language account for 798 text rows. These numbers count phrase uses across languages, not unique pictures or matching card assets.
 - Review concrete objects and situations first. Retain explicit text when a picture would suggest a different meaning. Review each new illustration at lesson and card sizes, record source, usage rights and Turkish description, then bundle or publish an approved version. Never retrieve arbitrary image search results during a lesson.
 

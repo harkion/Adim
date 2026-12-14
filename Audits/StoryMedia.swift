@@ -7,14 +7,21 @@ import Foundation
         try FileManager.default.createDirectory(at: path, withIntermediateDirectories: true)
         let base = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: URL(fileURLWithPath: "curriculum.json")))
         let units = TopicUnit.make(A1Foundations.lessons + base + A1Expansion.lessons)
-        var lines = [["topic", "turn", "speaker", "language", "text", "kind"]]
+        // See CHARACTER_GUIDE.md for the learner's bilingual audition selections.
+        let cast: [LearningLanguage: [String: String]] = [
+            .english: ["Filiz": "F1", "Katya": "F4", "John": "M1"],
+            .dutch: ["Filiz": "F3", "Katya": "F2", "John": "M2"]
+        ]
+        var lines = [["topic", "turn", "speaker", "language", "text", "kind", "supertonic3_voice"]]
         var art = [["lesson", "phrase", "target", "turkish", "cue", "asset"]]
         for unit in units where unit.level == .a1 {
             guard let story = ReadingStory(unit) else { fatalError(unit.id) }
             for (index, row) in story.lines.enumerated() where !row[0].hasPrefix("?") {
                 let hidden = row[0].hasPrefix("!")
-                lines.append([unit.id, String(index), hidden ? String(row[0].dropFirst()) : row[0],
-                              unit.language.rawValue, row[1], hidden ? "listening" : "dialogue"])
+                let speaker = hidden ? String(row[0].dropFirst()) : row[0]
+                lines.append([unit.id, String(index), speaker,
+                              unit.language.rawValue, row[1], hidden ? "listening" : "dialogue",
+                              cast[unit.language]?[speaker] ?? ""])
             }
             for lesson in unit.lessons {
                 for (i, phrase) in lesson.phrases.enumerated() {
