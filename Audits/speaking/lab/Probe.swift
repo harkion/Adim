@@ -7,6 +7,23 @@ struct Probe {
     static func main() async throws {
         let mode = CommandLine.arguments.dropFirst().first ?? "control"
         precondition(["control", "apple", "local"].contains(mode))
+        if mode == "apple" {
+            if CommandLine.arguments.contains("--authorize"),
+               Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") != nil,
+               SFSpeechRecognizer.authorizationStatus() == .notDetermined {
+                _ = await withCheckedContinuation { continuation in
+                    SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+                }
+            }
+            switch SFSpeechRecognizer.authorizationStatus() {
+            case .authorized: print("Speech permission granted")
+            case .notDetermined: print("Speech permission not requested")
+            case .denied: print("Speech permission denied")
+            case .restricted: print("Speech permission restricted")
+            @unknown default: print("Unknown speech permission")
+            }
+        }
+        var measured = 0, rejected = 0, changedMeaning = 0
         for language in LearningLanguage.allCases {
             let english = language == .english
             let reference = english ? "I would like a cup of tea without sugar, please." : "Ik wil graag een kopje thee zonder suiker, alstublieft."
@@ -24,10 +41,20 @@ struct Probe {
                 let text: String
                 switch mode {
                 case "apple":
-                    guard SFSpeechRecognizer.authorizationStatus() == .authorized,
-                          let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language.rawValue)),
-                          recognizer.supportsOnDeviceRecognition, recognizer.isAvailable else {
-                        print(name, "offline Apple recognition unavailable or unauthorized")
+                    guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language.rawValue)) else {
+                        print(name, "unsupported locale")
+                        continue
+                    }
+                    guard recognizer.supportsOnDeviceRecognition else {
+                        print(name, "offline recognition unsupported")
+                        continue
+                    }
+                    guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
+                        print(name, "skipped for permission")
+                        continue
+                    }
+                    guard recognizer.isAvailable else {
+                        print(name, "recognizer unavailable")
                         continue
                     }
                     let request = SFSpeechURLRecognitionRequest(url: url)
@@ -62,9 +89,13 @@ struct Probe {
                     precondition(!matches(opposite, reference) && !matches(reference, opposite))
                 }
                 let elapsed = ProcessInfo.processInfo.systemUptime - start
+                measured += 1
+                if !matches(text, reference) { rejected += 1 }
+                if matches(text, opposite) { changedMeaning += 1 }
                 print(mode, name, "audioSeconds", seconds, "accepted", matches(text, reference),
                       "falseAccept", matches(text, opposite), mode == "apple" ? "seconds \(elapsed)" : "")
             }
         }
+        print(mode, "scored", measured, "missing", 4 - measured, "rejected", rejected, "oppositeAccepted", changedMeaning)
     }
 }
