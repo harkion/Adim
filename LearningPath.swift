@@ -576,3 +576,68 @@ extension ReadingStory {
         }
     }
 }
+
+struct Achievement: Identifiable {
+    enum Family: String, CaseIterable {
+        case lessons = "Öğrenme yolculuğu"
+        case stories = "Hikâye tutkunu"
+        case recaps = "Konu kaşifi"
+        case cards = "Kelime koleksiyoncusu"
+        case streak = "Düzenli çalışma"
+        case orchids = "Orkide yetiştiricisi"
+
+        var targets: [Int] {
+            switch self {
+            case .lessons: return [1, 10, 25, 50, 100, 200]
+            case .stories, .recaps: return [1, 5, 10, 25, 46]
+            case .cards: return [10, 25, 50, 100, 250]
+            case .streak: return [3, 7, 14, 30]
+            case .orchids: return [1, 3, 5, 10]
+            }
+        }
+        var shared: Bool { self == .streak || self == .orchids }
+    }
+    let family: Family
+    let language: LearningLanguage?
+    let target: Int
+    var id: String {
+        let prefix = (language?.rawValue ?? "shared") + ":"
+        switch (family, target) {
+        case (.lessons, 1): return prefix + "first"
+        case (.lessons, 10): return prefix + "ten"
+        case (.recaps, 1): return prefix + "recap"
+        case (.streak, 3): return prefix + "three-days"
+        case (.lessons, _): return prefix + "lessons-\(target)"
+        case (.stories, _): return prefix + "stories-\(target)"
+        case (.recaps, _): return prefix + "recaps-\(target)"
+        case (.cards, _): return prefix + "cards-\(target)"
+        case (.streak, _): return prefix + "streak-\(target)"
+        case (.orchids, _): return prefix + "orchids-\(target)"
+        }
+    }
+    var title: String {
+        switch (family, target) {
+        case (.lessons, 1): return "İlk adım"
+        case (.lessons, 10): return "On farklı ders"
+        case (.recaps, 1): return "İlk konu tekrarı"
+        case (.streak, 3): return "Üç gün birlikte"
+        default: return family.rawValue + " · \(target)"
+        }
+    }
+    var criteria: String {
+        switch family {
+        case .lessons: return target == 1 ? "Bir ders tamamla." : "\(target) farklı ders tamamla."
+        case .stories: return target == 1 ? "Bir A1 hikâyesi tamamla." : "\(target) farklı A1 hikâyesi tamamla."
+        case .recaps: return target == 1 ? "Bir konu tekrarını geç." : "\(target) farklı konu tekrarını geç."
+        case .cards: return "Eşleştirmede \(target) farklı kelime kartıyla çalış."
+        case .streak: return "Art arda \(target) gün bir ders veya hikâye tamamla."
+        case .orchids: return "\(target * 30) farklı günde çalışarak \(target) orkide yetiştir."
+        }
+    }
+    static let catalogue = Family.allCases.flatMap { family -> [Achievement] in
+        let scopes: [LearningLanguage?] = family.shared ? [nil] : LearningLanguage.allCases.map { $0 }
+        return scopes.flatMap { language in
+            family.targets.map { Achievement(family: family, language: language, target: $0) }
+        }
+    }
+}

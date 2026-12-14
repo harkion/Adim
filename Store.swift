@@ -69,22 +69,61 @@ import WidgetKit
     private func saveGarden() {
         if let data = try? JSONEncoder().encode(garden) { defaults.set(data, forKey: "garden.v1") }
     }
-    private func updateAwards(date: Date?) {
+    @Published private(set) var achievementCounts: [String: Int] = [:]
+    private func updateAwards(date: Date?, cardsOnly: Bool = false) {
+        var counts = achievementCounts
+        var updated = motivation
+        func apply(_ family: Achievement.Family, _ language: LearningLanguage?, _ count: Int,
+                   earned: (Int) -> Date?) {
+            for badge in Achievement.catalogue where badge.family == family && badge.language == language {
+                counts[badge.id] = count
+                if count >= badge.target && updated.awards[badge.id] == nil {
+                    updated.award(badge.id, date: earned(badge.target))
+                }
+            }
+        }
         for course in LearningLanguage.allCases {
-            let count = Curriculum.lessons.filter { $0.language == course && progress.completed.contains($0.id) }.count
-            if count >= 1 { motivation.award(course.rawValue + ":first", date: date) }
-            if count >= 10 { motivation.award(course.rawValue + ":ten", date: date) }
-            let passes = topicUnits.filter { $0.language == course }.compactMap { topicProgress.passed[$0.id] }
-            if let first = passes.min() { motivation.award(course.rawValue + ":recap", date: first) }
+            let cards = Set(practiceHistory.items.values.compactMap { entry in
+                entry.language == course && !entry.attempts.isEmpty ? entry.wordID : nil
+            })
+            apply(.cards, course, cards.count) { _ in date }
+            if cardsOnly { continue }
+            let units = topicUnits.filter { $0.language == course }
+            let lessons = Curriculum.lessons.filter { $0.language == course && progress.completed.contains($0.id) }
+            apply(.lessons, course, Set(lessons.map(\.id)).count) { _ in date }
+            let passes = units.compactMap { topicProgress.passed[$0.id] }.sorted()
+            apply(.recaps, course, passes.count) { passes[$0 - 1] }
+            let stories = units.filter { unit in
+                guard unit.level == .a1, let data = defaults.data(forKey: "story.v1." + unit.id) else { return false }
+                return StoryState.load(data).completed
+            }
+            apply(.stories, course, stories.count) { _ in date }
         }
-        let calendar = Calendar.current
-        let hadThreeDays = progress.practiceDays.contains { key in
-            let parts = key.split(separator: "-").compactMap { Int($0) }
-            guard parts.count == 3, let day = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return false }
-            return StreakSnapshot(days: progress.practiceDays).count(on: day) >= 3
+        if !cardsOnly {
+            let calendar = Calendar.current
+            let days = progress.practiceDays.compactMap { key -> Date? in
+                let parts = key.split(separator: "-").compactMap { Int($0) }
+                guard parts.count == 3,
+                      let day = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+                      dayKey(day) == key else { return nil }
+                return day
+            }.sorted()
+            var best = 0, run = 0
+            var previous: Date?
+            for day in days {
+                let consecutive = previous.flatMap { calendar.date(byAdding: .day, value: 1, to: $0) } == day
+                run = consecutive ? run + 1 : 1
+                best = max(best, run)
+                previous = day
+            }
+            apply(.streak, nil, best) { _ in date }
+            apply(.orchids, nil, gardenProgress.completedPlants) { garden.collection["orchid:\($0)"]?.date }
         }
-        if hadThreeDays { motivation.award("shared:three-days", date: date) }
-        if let data = try? JSONEncoder().encode(motivation) { defaults.set(data, forKey: "motivation.v1") }
+        if counts != achievementCounts { achievementCounts = counts }
+        if updated.awards.count != motivation.awards.count {
+            motivation = updated
+            if let data = try? JSONEncoder().encode(updated) { defaults.set(data, forKey: "motivation.v1") }
+        }
     }
     private func saveTopics() {
         if let data = try? JSONEncoder().encode(topicProgress) { defaults.set(data, forKey: "topicProgress.v1") }
@@ -145,8 +184,10 @@ import WidgetKit
         record(entry, correct: correct, independent: independent, session: session)
     }
     private func record(_ entry: PracticeEvidence, correct: Bool, independent: Bool, session: String) {
+        let newCard = entry.wordID != nil && practiceHistory.items[entry.id]?.attempts.first == nil
         practiceHistory.record(entry, correct: correct, independent: independent, session: session)
         if let data = try? JSONEncoder().encode(practiceHistory) { defaults.set(data, forKey: "practiceHistory.v1") }
+        if newCard { updateAwards(date: Date(), cardsOnly: true) }
     }
     func recordMatch(_ game: PictureMatch, match: String?, words: [PictureWord], language: LearningLanguage, independent: Bool, session: String) {
         let ids = match.map { [$0] } ?? (game.mismatch ? game.selected.compactMap { id in game.tiles.first { $0.id == id }?.concept } : [])
@@ -173,8 +214,8 @@ import WidgetKit
         garden.reconcile(totalDays: progress.practiceDays.count, earnedAt: now)
         garden.recordPractice(on: now)
         saveGarden()
-        updateAwards(date: Date())
         save()
+        updateAwards(date: now)
         publishStreak()
     }
     func complete(_ lesson: Lesson) { finish(lesson) }

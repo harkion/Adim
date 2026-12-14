@@ -196,7 +196,6 @@ struct CompletionGrowthView: View {
 
 struct MotivationView: View {
     @EnvironmentObject private var store: LearningStore
-    private let milestones = [("first", "İlk adım", "Bu dilde bir ders tamamla."), ("ten", "On farklı ders", "Bu dilde 10 farklı ders tamamla."), ("recap", "İlk konu tekrarı", "Bu dilde bir konu tekrarını geç.")]
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Card {
@@ -233,27 +232,68 @@ struct MotivationView: View {
                     }
                 }
             }.buttonStyle(.plain).foregroundStyle(Palette.green)
-            Text("Başarıların").font(.title2.bold())
-            ForEach(milestones, id: \.0) { key, title, criteria in
-                awardRow(id: store.language.rawValue + ":" + key, title: title, criteria: criteria)
-            }
-            awardRow(id: "shared:three-days", title: "Üç gün birlikte", criteria: "Herhangi bir dilde art arda 3 gün bir ders tamamla.")
+            AchievementList()
         }
     }
-    private func awardRow(id: String, title: String, criteria: String) -> some View {
-        let award = store.motivation.awards[id]
-        return Card {
-            HStack(spacing: 12) {
-                Image(systemName: award == nil ? "lock.circle" : "seal.fill").font(.title2).foregroundStyle(Palette.green)
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(title).font(.headline); Text(criteria).font(.subheadline)
-                    if let award {
-                        if let date = award.date { Text("Kazanıldı · \(date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))))").font(.caption) }
-                        else { Text("Kazanıldı · önceki çalışmalarından").font(.caption) }
-                    } else { Text("Henüz kazanılmadı").font(.caption).foregroundStyle(Palette.muted) }
-                }
+}
+
+struct AchievementList: View {
+    @EnvironmentObject private var store: LearningStore
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Başarılarım").font(.title2.bold())
+            Text(store.language.title).font(.headline)
+            ForEach(Achievement.Family.allCases.filter { !$0.shared }, id: \.self) { family in
+                group(family)
+            }
+            Text("İki dil birlikte").font(.headline)
+            Text("Aynı gün içinde tamamladığın dersler, ders tekrarları ve hikâyeler bir gün sayılır.").font(.subheadline)
+            ForEach(Achievement.Family.allCases.filter { $0.shared }, id: \.self) { family in
+                group(family)
             }
         }
+    }
+    private func group(_ family: Achievement.Family) -> some View {
+        let badges = Achievement.catalogue.filter { $0.family == family && ($0.language == nil || $0.language == store.language) }
+        let earned = badges.filter { store.motivation.awards[$0.id] != nil }.count
+        return Card {
+            DisclosureGroup {
+                if family == .cards {
+                    Text("Doğru ya da yanlış, eşleştirmeyi denediğin her farklı kart bir kez sayılır.").font(.subheadline)
+                }
+                if family == .recaps {
+                    Text("6 sorudan en az 5’ini ilk denemede yardımsız doğru yanıtla.").font(.subheadline)
+                }
+                if family == .streak {
+                    Text("En uzun serin sayılır. Ara verdiğinde kazandığın rozetler sende kalır.").font(.subheadline)
+                }
+                ForEach(badges) { badge in
+                    Divider()
+                    row(badge)
+                }
+            } label: {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(family.rawValue).font(.headline)
+                    Text("\(earned) / \(badges.count) rozet").font(.subheadline)
+                }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+        }
+    }
+    private func row(_ badge: Achievement) -> some View {
+        let award = store.motivation.awards[badge.id]
+        let count = store.achievementCounts[badge.id] ?? 0
+        return VStack(alignment: .leading, spacing: 5) {
+            Label(badge.title, systemImage: award != nil ? "seal.fill" : count > 0 ? "leaf" : "lock.circle").font(.headline)
+            Text(badge.criteria).font(.subheadline)
+            if let award {
+                if let date = award.date {
+                    Text("Kazanıldı · " + date.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "tr_TR"))))
+                } else { Text("Kazanıldı · önceki çalışmalarından") }
+            } else {
+                Text("\(count) / \(badge.target) · " + (count > 0 ? "Devam ediyor" : "Henüz kazanılmadı"))
+            }
+        }.font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 8).accessibilityElement(children: .combine)
     }
 }
 
