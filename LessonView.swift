@@ -4,6 +4,7 @@ import SwiftUI
 struct LessonView: View {
     @State var lesson: Lesson
     let teacherMode: Bool
+    var proceed: ((PathAction) -> Void)? = nil
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
@@ -308,7 +309,7 @@ struct LessonView: View {
             Text("\(store.streak) günlük seri").font(.subheadline).foregroundStyle(Palette.muted)
             if let growthFrom { CompletionGrowthView(previousStage: growthFrom, stage: store.orchidStage, newAwards: newAwards) }
             else if newAwards > 0 { Text("\(newAwards) yeni başarı kazandın. Gelişimim’de görebilirsin.") }
-            Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
+            LessonContinuation(lesson: lesson, proceed: proceed)
             DisclosureGroup("İstersen biraz daha çalış") {
                 VStack(spacing: 12) {
                     Button("Bir ifadeyi hafızandan yaz") { challenge = true }.buttonStyle(SecondaryButton())

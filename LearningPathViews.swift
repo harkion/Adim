@@ -85,6 +85,12 @@ struct TopicRecapView: View {
                             .font(.title2.bold())
                         Text("6 sorudan \(session.round.independentCount) tanesini ilk denemede yardımsız yanıtladın.")
                         Text(session.round.passed ? (store.currentUnit == nil ? "Bu seviyedeki tüm konuları tamamladın." : "Sıradaki konuya geçebilirsin.") : "Geçmek için 5 yardımsız ilk yanıt gerekiyor. Konunun derslerini yeniden çalışabilir veya tekrar deneyebilirsin.")
+                        if session.round.passed, let next = store.currentUnit {
+                            Text(next.title).font(.headline)
+                            if store.needsStory(next), let preview = ReadingStory(next)?.preview {
+                                Text(preview).foregroundStyle(Palette.muted)
+                            }
+                        }
                         if !session.round.passed {
                             ForEach(unit.lessons.filter { lesson in session.round.questions.enumerated().contains { index, q in q.lesson.id == lesson.id && session.round.scores.indices.contains(index) && !session.round.scores[index] } }) { lesson in
                                 NavigationLink { LessonView(lesson: lesson, teacherMode: false) } label: {
@@ -529,6 +535,10 @@ private struct StoryReader: View {
                     } else {
                         Label("Hikâye tamam!", systemImage: "checkmark.seal.fill").font(.title.bold())
                         Text("1 anlama sorusu · 1 cümle · \(story.words.count) eşleşme")
+                        if store.isOpen(story.unit), store.topicProgress.passed[story.id] == nil,
+                           story.unit.lessons.allSatisfy({ store.progress.completed.contains($0.id) }) {
+                            Text("Sıradaki adım · Konu tekrarı").font(.headline)
+                        }
                         Button("Bitir") { dismiss() }.buttonStyle(PrimaryButton())
                         Button("Metni tekrar oku") { reading = true }.buttonStyle(SecondaryButton())
                         Button("Yeniden çalış") { state = StoryState(completed: true); persist() }.buttonStyle(SecondaryButton())
@@ -705,6 +715,31 @@ struct FirstEncounter: View {
                 UserDefaults.standard.set(true, forKey: key)
             }
             display = value
+        }
+    }
+}
+
+struct LessonContinuation: View {
+    let lesson: Lesson
+    let proceed: ((PathAction) -> Void)?
+    @EnvironmentObject private var store: LearningStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        if let proceed, let unit = store.currentUnits.first(where: { unit in
+            unit.lessons.contains { $0.id == lesson.id }
+        }), store.isOpen(unit), store.topicProgress.passed[unit.id] == nil {
+            let action = unit.continuation(completed: store.progress.completed, needsStory: store.needsStory(unit))
+            if case .story(let story) = action, let preview = story.preview {
+                Text(preview).foregroundStyle(Palette.ink)
+            }
+            Button(action.title) {
+                proceed(action)
+                dismiss()
+            }.buttonStyle(PrimaryButton())
+            Button("Derslere dön") { dismiss() }.buttonStyle(SecondaryButton())
+        } else {
+            Button("Derslere dön", action: { dismiss() }).buttonStyle(PrimaryButton())
         }
     }
 }

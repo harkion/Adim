@@ -13,7 +13,17 @@ import Foundation
             print(course.count, course.flatMap(\.lessons).count)
             let stories = course.compactMap(ReadingStory.init)
             precondition(stories.count == course.count)
+            precondition(stories.prefix(3).map(\.title) == ["İlk merhaba", "Küçük bir rica", "Sessiz bir sabah"])
+            precondition(stories.compactMap(\.preview).count == 3)
             for story in stories {
+                let unit = story.unit
+                let all = Set(unit.lessons.map(\.id))
+                guard case .lesson(let first) = unit.continuation(completed: [], needsStory: true),
+                      first.id == unit.lessons.first?.id,
+                      case .story(let next) = unit.continuation(completed: all, needsStory: true),
+                      next.id == story.id,
+                      case .recap(let recap) = unit.continuation(completed: all, needsStory: false),
+                      recap.id == unit.id else { fatalError(unit.id) }
                 precondition((3...5).contains(story.words.count), story.title)
                 var game = PictureMatch(words: story.words)
                 for word in story.words {

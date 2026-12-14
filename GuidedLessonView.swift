@@ -2,6 +2,7 @@ import SwiftUI
 
 struct GuidedLessonView: View {
     @State var lesson: Lesson
+    var proceed: ((PathAction) -> Void)? = nil
     @EnvironmentObject private var store: LearningStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
@@ -41,7 +42,7 @@ struct GuidedLessonView: View {
                         if let growthFrom { CompletionGrowthView(previousStage: growthFrom, stage: store.orchidStage, newAwards: newAwards) }
                         Text("Birlikte başardık!").font(.largeTitle.bold())
                         Text("Bu derste anlam, cümle kurma ve yazma çalıştın. Konuşma pratiğine alıştırma modunda devam edebilirsin.").foregroundStyle(Palette.muted)
-                        Button("Derslere dön") { dismiss() }.buttonStyle(PrimaryButton())
+                        LessonContinuation(lesson: lesson, proceed: proceed)
                     } else {
                         HStack(spacing: 16) { VStack(alignment: .leading, spacing: 8) { Text("Filiz’le ders").font(.title2.bold()); Text("\(lesson.level.rawValue) · \(phase)").foregroundStyle(color); Text("İfade \(index + 1) / \(lesson.phrases.count)").font(.subheadline) } }
                         ProgressView(value: Double(index * 3 + stage + (matchingDone ? 1 : 0)), total: Double(lesson.phrases.count * 3 + (lessonWords.isEmpty ? 0 : 1)))

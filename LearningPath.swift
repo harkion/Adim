@@ -543,3 +543,36 @@ struct ReadingStory: Identifiable {
         }
     }
 }
+
+enum PathAction {
+    case lesson(Lesson)
+    case story(ReadingStory)
+    case recap(TopicUnit)
+
+    var title: String {
+        switch self {
+        case .lesson(let lesson): return "Sıradaki ders · " + lesson.title
+        case .story(let story): return "Hikâyeye geç · " + story.title
+        case .recap: return "Konu tekrarına geç"
+        }
+    }
+}
+
+extension TopicUnit {
+    func continuation(completed: Set<String>, needsStory: Bool) -> PathAction {
+        if let lesson = lessons.first(where: { !completed.contains($0.id) }) { return .lesson(lesson) }
+        if needsStory, let story = ReadingStory(self) { return .story(story) }
+        return .recap(self)
+    }
+}
+
+extension ReadingStory {
+    var preview: String? {
+        switch id.split(separator: ":").last {
+        case "introductions": return "Katya ve John ilk kez karşılaşıyor. Acaba komşular mı?"
+        case "needs": return "John, Filiz’den yardım istiyor. Çantasında ne var?"
+        case "daily": return "John kitap okumak istiyor. Peki Misket nerede?"
+        default: return nil
+        }
+    }
+}

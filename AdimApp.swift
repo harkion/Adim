@@ -241,6 +241,16 @@ struct WelcomeView: View {
 }
 struct HomeView: View {
     @EnvironmentObject private var store: LearningStore
+    @State private var pendingAction: PathAction?
+    private func continueAfterDismissal() {
+        guard let action = pendingAction else { return }
+        pendingAction = nil
+        switch action {
+        case .lesson(let next): selectedLesson = store.sessionLesson(next)
+        case .story(let story): nextStory = story
+        case .recap(let unit): nextRecap = TopicRecapSession(unit: unit)
+        }
+    }
     @State private var selectedLesson: Lesson?
     @State private var challengeLesson: Lesson?
     @State private var teacherMode = false
@@ -301,6 +311,7 @@ struct HomeView: View {
                     }
                     if store.nextLesson == nil, let unit = store.currentUnit {
                         if store.needsStory(unit), let story = ReadingStory(unit) {
+                            if let preview = story.preview { Text(preview).foregroundStyle(Palette.ink) }
                             Button { nextStory = story } label: {
                                 Label("Hikâyeye geç · " + story.title, systemImage: "book.fill")
                             }.buttonStyle(PrimaryButton())
@@ -401,9 +412,9 @@ struct HomeView: View {
                 .fullScreenCover(item: $challengeLesson) { lesson in
                     LessonChallengeView(lesson: lesson).environmentObject(store)
                 }
-                .fullScreenCover(item: $selectedLesson) { lesson in
-                    if teacherMode { GuidedLessonView(lesson: lesson).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
-                    else { LessonView(lesson: lesson, teacherMode: false).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
+                .fullScreenCover(item: $selectedLesson, onDismiss: continueAfterDismissal) { lesson in
+                    if teacherMode { GuidedLessonView(lesson: lesson, proceed: { pendingAction = $0 }).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
+                    else { LessonView(lesson: lesson, teacherMode: false, proceed: { pendingAction = $0 }).environmentObject(store).contentMargins(.bottom, 0, for: .scrollContent) }
                 }
                 .fullScreenCover(item: $nextStory) { StoryPresentation(story: $0) }
                 .sheet(item: $nextRecap) { TopicRecapView(session: $0) }
