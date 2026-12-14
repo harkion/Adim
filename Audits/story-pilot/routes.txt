@@ -1,0 +1,187 @@
+START en-GB:A1:introductions
+story en-GB:A1:introductions
+line 0
+line 1
+line 2
+answer
+line 3
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-hello:word
+pair foundation-hello:picture
+pair foundation-name:word
+pair foundation-name:picture
+pair foundation-here:word
+pair foundation-here:picture
+complete
+finish
+recap en-GB:A1:introductions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:introductions
+START en-GB:A1:needs
+story en-GB:A1:needs
+line 0
+line 1
+line 2
+answer
+line 3
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-can:word
+pair foundation-can:picture
+pair foundation-please:word
+pair foundation-please:picture
+pair foundation-question:word
+pair foundation-question:picture
+complete
+finish
+recap en-GB:A1:needs
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS en-GB:A1:needs
+START nl-NL:A1:introductions
+story nl-NL:A1:introductions
+line 0
+line 1
+line 2
+answer
+line 3
+word 0
+word 1
+word 2
+word 3
+bank check
+bank done
+line 5
+line 6
+pair foundation-hello:word
+pair foundation-hello:picture
+pair foundation-name:word
+pair foundation-name:picture
+pair foundation-here:word
+pair foundation-here:picture
+complete
+finish
+recap nl-NL:A1:introductions
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:introductions
+START nl-NL:A1:needs
+story nl-NL:A1:needs
+line 0
+line 1
+line 2
+answer
+line 3
+word 0
+word 1
+word 2
+word 3
+word 4
+bank check
+bank done
+line 5
+line 6
+pair foundation-can:word
+pair foundation-can:picture
+pair foundation-please:word
+pair foundation-please:picture
+pair foundation-question:word
+pair foundation-question:picture
+complete
+finish
+recap nl-NL:A1:needs
+choose 0
+check 0
+advance 0
+sub 1
+type 1
+check 1
+advance 1
+type 2
+check 2
+advance 2
+choose 3
+check 3
+advance 3
+sub 4
+type 4
+check 4
+advance 4
+type 5
+check 5
+advance 5
+return
+PASS nl-NL:A1:needs
+DONE

@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Shared by optional lesson practice and stories. Supplied words remain distinct from spelling evidence.
 struct SentenceAssemblyExercise: View {
+    var storyTopic: String? = nil
+    var storyTurn: Int? = nil
     var storySpeaker: String? = nil
     @AppStorage("storyAutoplay") private var autoplay = true
     @Binding var round: SentenceAssembly
@@ -89,7 +91,7 @@ struct SentenceAssemblyExercise: View {
     }
     private func listen(slower: Bool = false) {
         if let storySpeaker {
-            speech.speakStory(round.phrase.target, speaker: storySpeaker, language: language, slower: slower)
+            speech.speakStory(round.phrase.target, speaker: storySpeaker, language: language, slower: slower, topic: storyTopic, turn: storyTurn)
         } else { speech.speak(round.phrase.target, language: language, slower: slower) }
     }
     private var playbackButtons: some View {

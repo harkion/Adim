@@ -1,0 +1,242 @@
+[
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Hallo! Mijn naam is Katya.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-introductions-0"
+  },
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Hallo, Katya. Ik ben John. Woon je hier?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-introductions-1"
+  },
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja. En jij?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-introductions-2"
+  },
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik woon hier ook.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-introductions-4"
+  },
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Kijk, daar is Filiz!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-introductions-5"
+  },
+  {
+    "topic": "nl-NL:A1:introductions",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Goedemorgen, buren!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-introductions-6"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Filiz, mag ik iets vragen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-needs-0"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ja, natuurlijk. Wat heb je nodig?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-needs-1"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Mijn tas is zwaar. Kun je me helpen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-needs-2"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Geef me de tas, alsjeblieft.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-needs-4"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Wat zit erin?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-needs-5"
+  },
+  {
+    "topic": "nl-NL:A1:needs",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Mijn boeken. En Misket!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-needs-6"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Hello! My name is Katya.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-introductions-0"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Hello, Katya. I am John. Do you live here?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-introductions-1"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes. And you?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-introductions-2"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I live here too.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-introductions-4"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Look, there is Filiz!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-introductions-5"
+  },
+  {
+    "topic": "en-GB:A1:introductions",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Good morning, neighbours!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-introductions-6"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Filiz, may I ask a question?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-needs-0"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Yes, of course. What do you need?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-needs-1"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "My bag is heavy. Can you help me?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-needs-2"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Give me the bag, please.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-needs-4"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "What is inside?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-needs-5"
+  },
+  {
+    "topic": "en-GB:A1:needs",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "My books. And Misket!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-needs-6"
+  }
+]

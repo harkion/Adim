@@ -610,6 +610,10 @@ private struct StoryReader: View {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    if SpeechService.pilotEnabled && SpeechService.hasPilot(story.id) {
+                        Label("Yapay zekâ ile seslendirildi · Supertonic", systemImage: "waveform")
+                            .font(.footnote).foregroundStyle(Palette.muted)
+                    }
                     if reading || state.index < story.lines.count {
                         ForEach(story.lines.indices, id: \.self) { i in
                             let line = story.lines[i]
@@ -653,7 +657,7 @@ private struct StoryReader: View {
             }.frame(maxWidth: .infinity).background(Palette.cream)
             .onChange(of: state.index, initial: true) { _, index in
                 if autoplay, !reading, storyPhase == .active, let turn = story.dialogue(at: index) {
-                    speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language)
+                    speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language, topic: story.id, turn: state.index)
                 }
                 if index < story.lines.count {
                     if story.lines[index][0].hasPrefix("!") {
@@ -675,7 +679,7 @@ private struct StoryReader: View {
                         autoplay.toggle()
                         if !autoplay { speech.stop() }
                         else if !reading, let turn = story.dialogue(at: state.index) {
-                            speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language)
+                            speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language, topic: story.id, turn: state.index)
                         }
                     } label: { Image(systemName: autoplay ? "speaker.wave.2.fill" : "speaker.slash") }
                     .accessibilityLabel(autoplay ? "Otomatik okumayı kapat" : "Otomatik okumayı aç")
@@ -742,10 +746,10 @@ private struct StoryReader: View {
                     Text(name).font(.headline)
                     Spacer()
                     if reading || story.lines.indices.contains(state.index) && !story.lines[state.index][0].hasPrefix("!") {
-                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language) } label: {
+                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language, topic: story.id, turn: index) } label: {
                         Image(systemName: "speaker.wave.2.fill").frame(width: 44, height: 44)
                     }.accessibilityLabel("Dinle · " + name)
-                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language, slower: true) } label: {
+                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language, slower: true, topic: story.id, turn: index) } label: {
                         Image(systemName: "tortoise.fill").frame(width: 44, height: 44)
                     }.accessibilityLabel("Yavaş dinle · " + name)
                     }
@@ -800,7 +804,7 @@ private struct StoryReader: View {
         } else if line[0].hasPrefix("!") {
             Text(String(line[0].dropFirst())).font(.headline)
             if let bank = state.bank {
-                SentenceAssemblyExercise(storySpeaker: String(line[0].dropFirst()), round: Binding(get: { state.bank ?? bank }, set: { state.bank = $0; persist() }), language: story.unit.language, onResult: { _ in persist() }, onContinue: advance)
+                SentenceAssemblyExercise(storyTopic: story.id, storyTurn: state.index, storySpeaker: String(line[0].dropFirst()), round: Binding(get: { state.bank ?? bank }, set: { state.bank = $0; persist() }), language: story.unit.language, onResult: { _ in persist() }, onContinue: advance)
             } else {
                 ProgressView().onAppear {
                     state.bank = SentenceAssembly(phrase: Phrase(target: line[1], turkish: "", tip: "", alternatives: []))

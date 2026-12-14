@@ -2,13 +2,14 @@ import AVFoundation
 import Speech
 import NaturalLanguage
 import SwiftUI
+import UIKit
 
 // Publish level changes separately so text highlighting does not rerun per audio buffer.
 @MainActor final class InputMeter: ObservableObject {
     @Published var value = 0.0
 }
 
-@MainActor final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
+@MainActor final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     @Published private(set) var playbackCompleted = false
     @Published private(set) var isPlaying = false
     private var pendingUtterances = Set<ObjectIdentifier>()
@@ -76,7 +77,49 @@ import SwiftUI
     }
     private func speak(_ text: String, locale: String) { play(SpeechText.parts(text, locale: locale)) }
     private var storyVoices: [AVSpeechSynthesisVoice]?
-    func speakStory(_ text: String, speaker: String, language: LearningLanguage, slower: Bool = false) {
+    private var clipPlayer: AVAudioPlayer?
+    private var clipFallback: (() -> Void)?
+
+    private struct Clip: Decodable {
+        let topic, turn, speaker, language, text, asset: String
+    }
+    private static let clips: [Clip] = {
+        guard let data = NSDataAsset(name: "story-pilot")?.data else { return [] }
+        return (try? JSONDecoder().decode([Clip].self, from: data)) ?? []
+    }()
+    static func hasPilot(_ topic: String) -> Bool { clips.contains { $0.topic == topic } }
+    static var pilotEnabled: Bool {
+        (UserDefaults.standard.object(forKey: "storyPilot") as? Bool ?? true) &&
+        (UserDefaults.standard.object(forKey: "storyCast") as? Bool ?? true)
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        let id = ObjectIdentifier(player)
+        Task { @MainActor [weak self] in
+            guard let self, let active = self.clipPlayer, ObjectIdentifier(active) == id else { return }
+            self.clipPlayer = nil
+            let fallback = self.clipFallback
+            self.clipFallback = nil
+            if flag {
+                self.playbackCompleted = true
+                self.isPlaying = false
+            } else { fallback?() }
+        }
+    }
+    nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        audioPlayerDidFinishPlaying(player, successfully: false)
+    }
+    func speakStory(_ text: String, speaker: String, language: LearningLanguage, slower: Bool = false,
+                    topic: String? = nil, turn: Int? = nil) {
+        if Self.pilotEnabled, let topic, let turn,
+           let clip = Self.clips.first(where: { $0.topic == topic && $0.turn == String(turn) &&
+               $0.language == language.rawValue && $0.speaker == speaker && $0.text == text }),
+           let data = NSDataAsset(name: clip.asset)?.data,
+           let player = try? AVAudioPlayer(data: data) {
+            play(SpeechText.parts(text, locale: language.rawValue), rateMultiplier: slower ? 0.40 : 1,
+                 speaker: speaker, player: player)
+            return
+        }
         play(SpeechText.parts(text, locale: language.rawValue), rateMultiplier: slower ? 0.40 : 1, speaker: speaker)
     }
 
@@ -100,7 +143,7 @@ import SwiftUI
         return women.first ?? bestVoice(locale)
     }
 
-    private func play(_ parts: [SpokenPart], rateMultiplier: Float = 1, speaker: String? = nil) {
+    private func play(_ parts: [SpokenPart], rateMultiplier: Float = 1, speaker: String? = nil, player: AVAudioPlayer? = nil) {
         if speaker != nil && !isRecording && !isProcessing {
             cancelNarration()
         } else { stop() }
@@ -111,6 +154,19 @@ import SwiftUI
         AudioSessionControl.activate(owner: audioOwner, category: .playback, mode: .spokenAudio) { [weak self] result in
             guard let self, currentID == self.sessionID else { return }
             guard case .success = result else { self.isPlaying = false; self.message = "Ses çalınamadı. Lütfen tekrar dene."; return }
+            if let player {
+                player.delegate = self
+                player.enableRate = true
+                let speed = UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.42
+                player.rate = Float(speed / 0.42) * (rateMultiplier < 1 ? 0.85 : 1)
+                self.clipPlayer = player
+                self.clipFallback = { [weak self] in
+                    self?.enqueueSpeech(parts, rateMultiplier: rateMultiplier, speaker: speaker)
+                }
+                if player.play() { return }
+                self.clipPlayer = nil
+                self.clipFallback = nil
+            }
             self.enqueueSpeech(parts, rateMultiplier: rateMultiplier, speaker: speaker)
         }
     }
@@ -318,6 +374,10 @@ import SwiftUI
         AudioSessionControl.deactivate(owner: audioOwner)
     }
     func cancelNarration() {
+        clipPlayer?.delegate = nil
+        clipPlayer?.stop()
+        clipPlayer = nil
+        clipFallback = nil
         sessionID = UUID()
         pendingUtterances.removeAll()
         playbackCompleted = false

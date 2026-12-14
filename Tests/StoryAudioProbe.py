@@ -10,6 +10,7 @@ def patch(file, changes):
         source = source.replace(before, after)
     (dest / file).write_text(source)
 patch("AdimApp.swift", [
+    ("@main struct AdimApp: App {", '@main struct AdimApp: App {\n    init() { UserDefaults.standard.set(false, forKey: "storyPilot") }'),
     ("RootView().environmentObject(store)", "AudioSample().environmentObject(store)"),
     (".task { await StudyReminderSchedule.restore() }", ""),
     ("enum Palette {", """

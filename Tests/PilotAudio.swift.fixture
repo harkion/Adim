@@ -1,0 +1,57 @@
+
+#if targetEnvironment(simulator)
+extension SpeechService {
+    @MainActor static func auditPilot() async {
+        let url = URL.documentsDirectory.appendingPathComponent("pilot.log")
+        func log(_ msg: String) {
+            let old = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+            try! (old + msg + "\n").write(to: url, atomically: true, encoding: .utf8)
+        }
+        try! Data().write(to: url)
+        let service = SpeechService()
+        let units = TopicUnit.make(Curriculum.lessons)
+        precondition(clips.count == 24)
+        for clip in clips {
+            let unit = units.first { $0.id == clip.topic }!
+            let i = Int(clip.turn)!
+            let line = ReadingStory(unit)!.lines[i]
+            precondition(line[1] == clip.text && line[0].replacingOccurrences(of: "!", with: "") == clip.speaker)
+            func play(_ slow: Bool, _ topic: String) {
+                service.speakStory(line[1], speaker: clip.speaker, language: unit.language,
+                                   slower: slow, topic: topic, turn: i)
+            }
+            if clip.asset == clips.first?.asset {
+                play(false, "unknown")
+                precondition(service.clipPlayer == nil)
+                for _ in 0..<120 {
+                    if service.playbackCompleted { break }
+                    try? await Task.sleep(for: .milliseconds(50))
+                }
+                log("Apple fallback finished \(service.playbackCompleted)")
+                play(false, unit.id)
+                try? await Task.sleep(for: .milliseconds(140))
+                precondition(service.clipPlayer != nil)
+                service.stop()
+                precondition(!service.playbackCompleted && service.clipPlayer == nil)
+                log("Cancellation passed")
+            }
+            for slow in (i == 4 ? [false,true] : [false]) {
+                let start = ProcessInfo.processInfo.systemUptime
+                play(slow, unit.id)
+                precondition(!service.playbackCompleted)
+                var bundled = false
+                for _ in 0..<250 {
+                    if service.clipPlayer != nil { bundled = true }
+                    if service.playbackCompleted { break }
+                    try? await Task.sleep(for: .milliseconds(30))
+                }
+                let duration = ProcessInfo.processInfo.systemUptime - start
+                log("\(clip.asset) \(slow) \(bundled && service.playbackCompleted) \(duration)")
+                precondition(bundled && service.playbackCompleted)
+            }
+        }
+        service.stop()
+        log("DONE")
+    }
+}
+#endif
