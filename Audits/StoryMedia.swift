@@ -12,6 +12,10 @@ import Foundation
             .english: ["Filiz": "F1", "Katya": "F4", "John": "M1"],
             .dutch: ["Filiz": "F3", "Katya": "F2", "John": "M2"]
         ]
+        // Guest presets are distinct from the three leads in each course.
+        let guests = ["Görevli": "F5", "Eczacı": "F5", "Kuaför": "F5",
+                      "Gözlükçü": "F5", "Çiçekçi": "F5", "Veteriner": "F5",
+                      "Fırıncı": "M3", "Garson": "M3", "Satıcı": "M3", "Tamirci": "M3"]
         var lines = [["topic", "turn", "speaker", "language", "text", "kind", "supertonic3_voice"]]
         var art = [["lesson", "phrase", "target", "turkish", "cue", "asset"]]
         for unit in units where unit.level == .a1 {
@@ -21,7 +25,7 @@ import Foundation
                 let speaker = hidden ? String(row[0].dropFirst()) : row[0]
                 lines.append([unit.id, String(index), speaker,
                               unit.language.rawValue, row[1], hidden ? "listening" : "dialogue",
-                              cast[unit.language]?[speaker] ?? ""])
+                              cast[unit.language]?[speaker] ?? guests[speaker] ?? ""])
             }
             for lesson in unit.lessons {
                 for (i, phrase) in lesson.phrases.enumerated() {

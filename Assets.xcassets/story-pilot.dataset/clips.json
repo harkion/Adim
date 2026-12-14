@@ -120,6 +120,2646 @@
     "asset": "story-nl-needs-6"
   },
   {
+    "topic": "nl-NL:A1:daily",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Wil je spelen, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-daily-0"
+  },
+  {
+    "topic": "nl-NL:A1:daily",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Straks. Ik lees nu een boek.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-daily-1"
+  },
+  {
+    "topic": "nl-NL:A1:daily",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "En Misket?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-daily-2"
+  },
+  {
+    "topic": "nl-NL:A1:daily",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Misket slaapt nog.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-daily-4"
+  },
+  {
+    "topic": "nl-NL:A1:daily",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Waar dan?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-daily-5"
+  },
+  {
+    "topic": "nl-NL:A1:daily",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Op mijn boek!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-daily-6"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Wie is dat op de foto?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-family-0"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Mijn oma. En dit is mijn zus.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-family-1"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Is die baby je broer?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-family-2"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Nee, dat ben ik!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-family-3"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Je hebt dezelfde ogen.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-family-5"
+  },
+  {
+    "topic": "nl-NL:A1:family",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "En dezelfde glimlach!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-family-6"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Is het ontbijt in de keuken?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-home-0"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nee, vandaag eten we in de tuin.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-home-1"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Waar is de tafel?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-home-2"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "De tafel staat bij de deur.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-home-4"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik zie maar één stoel.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-home-5"
+  },
+  {
+    "topic": "nl-NL:A1:home",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "En Misket zit erop!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-home-6"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Wil je thee, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-food-0"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, zonder suiker, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-food-1"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "En jij, Filiz?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-food-2"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Voor mij ook zonder suiker.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-food-4"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Twee kopjes thee. En de suiker?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-food-5"
+  },
+  {
+    "topic": "nl-NL:A1:food",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Voor de taart!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-food-6"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Mijn cadeau zit in een kleine doos.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-descriptions-0"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "In de rode doos?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-descriptions-1"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nee, in de blauwe.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-descriptions-2"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "De rode doos is leeg.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-descriptions-4"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Kijk nog eens!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-descriptions-5"
+  },
+  {
+    "topic": "nl-NL:A1:descriptions",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "O, een klein kaartje!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-descriptions-6"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Gefeliciteerd, Katya!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-time-0"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Vandaag? Mijn verjaardag is morgen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-time-1"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "O, ik ben te vroeg.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-time-2"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Kom morgen in de ochtend.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-time-4"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "En de taart?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-time-5"
+  },
+  {
+    "topic": "nl-NL:A1:time",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Die eten we vandaag!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-time-6"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik heb drie appels.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-numbers-0"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Eén voor jou en één voor mij.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-numbers-1"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dat zijn er twee.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-numbers-2"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Voor wie is de derde appel?",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-numbers-4"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Voor mij, hoop ik!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-numbers-5"
+  },
+  {
+    "topic": "nl-NL:A1:numbers",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Precies!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-numbers-6"
+  },
+  {
+    "topic": "nl-NL:A1:places",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Waar is de supermarkt?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-places-0"
+  },
+  {
+    "topic": "nl-NL:A1:places",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "In deze straat, naast de school.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-places-1"
+  },
+  {
+    "topic": "nl-NL:A1:places",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Is het die winkel daar?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-places-2"
+  },
+  {
+    "topic": "nl-NL:A1:places",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nee, dat is de bakker.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-places-4"
+  },
+  {
+    "topic": "nl-NL:A1:places",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Dan koop ik eerst brood!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-places-5"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Heb je pijn, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-health-0"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, mijn tand doet pijn.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-health-1"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Heb je al een afspraak?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-health-2"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik ga naar de tandarts.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-health-4"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Wanneer?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-health-5"
+  },
+  {
+    "topic": "nl-NL:A1:health",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Om tien uur. Dat is over vijf minuten!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-health-6"
+  },
+  {
+    "topic": "nl-NL:A1:school-work",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik wil mijn huiswerk maken.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-school-work-0"
+  },
+  {
+    "topic": "nl-NL:A1:school-work",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Hier is je schrift.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-school-work-1"
+  },
+  {
+    "topic": "nl-NL:A1:school-work",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dank je. Waar is mijn pen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-school-work-2"
+  },
+  {
+    "topic": "nl-NL:A1:school-work",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Kijk achter je oor.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-school-work-4"
+  },
+  {
+    "topic": "nl-NL:A1:school-work",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "O! Daar is hij!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-school-work-5"
+  },
+  {
+    "topic": "nl-NL:A1:sentences",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Thee of koffie, Katya?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-sentences-0"
+  },
+  {
+    "topic": "nl-NL:A1:sentences",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Koffie met melk, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-sentences-1"
+  },
+  {
+    "topic": "nl-NL:A1:sentences",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "En jij, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-sentences-2"
+  },
+  {
+    "topic": "nl-NL:A1:sentences",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik wil thee en een koekje.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-sentences-4"
+  },
+  {
+    "topic": "nl-NL:A1:sentences",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "En ik wil ook een koekje!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-sentences-5"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik zoek een trui.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-0"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Welke maat heb je?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-clothes-1"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik draag maat M.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-2"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Mag ik deze trui passen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-3"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ja, de paskamer is hier.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-clothes-4"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Deze trui is te strak.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-6"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Heeft u een grotere maat?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-7"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "8",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ja, hier is maat L.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-clothes-8"
+  },
+  {
+    "topic": "nl-NL:A1:clothes",
+    "turn": "9",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Deze trui is comfortabel. Ik neem deze.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-clothes-9"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Waar is het loket?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-rail-0"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Daar, naast de winkel.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-rail-1"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Een enkeltje naar Utrecht, alstublieft.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-rail-2"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik ga ook naar Utrecht.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-rail-3"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "De trein heeft tien minuten vertraging.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-rail-5"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Moet ik overstappen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-rail-6"
+  },
+  {
+    "topic": "nl-NL:A1:rail",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Nee, deze trein gaat naar Utrecht.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-rail-7"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Het is vandaag zonnig.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-orchids-0"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Kom naar de tuin!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-orchids-1"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Wat een mooie orchidee!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-orchids-2"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Kijk! De grond is droog.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-orchids-3"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik geef de orchidee water.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-orchids-5"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik zie een nieuw blad!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-orchids-6"
+  },
+  {
+    "topic": "nl-NL:A1:orchids",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "En de orchidee bloeit!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-orchids-7"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "John, hoor je dat? Tik, tik, tik…",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-housing-0"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Is de wasmachine kapot?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-housing-1"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Nee, kijk! De kraan lekt.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-housing-2"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "3",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik bel de verhuurder.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-housing-3"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "De loodgieter komt morgen.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-housing-5"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Hoor je nog iets?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-housing-6"
+  },
+  {
+    "topic": "nl-NL:A1:housing",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja. De klok!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-housing-7"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik ga naar het postkantoor.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-post-0"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Wil je een brief versturen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-post-1"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nee, dit pakket is voor Katya.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-post-2"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "3",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Wat zit erin?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-post-3"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Een boek over orchideeën!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-post-4"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Wij bezorgen het pakket morgen",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-post-6"
+  },
+  {
+    "topic": "nl-NL:A1:post",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dank je, Filiz! Nu heb ik een orchidee én een boek!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-post-7"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Een tafel voor twee personen, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-dining-0"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Mag ik de menukaart?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-dining-1"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "2",
+    "speaker": "Garson",
+    "language": "nl-NL",
+    "text": "Natuurlijk. De soep is vandaag zonder vlees.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-dining-2"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dan neem ik de soep.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-dining-3"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik wil graag een salade.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-dining-4"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "6",
+    "speaker": "Garson",
+    "language": "nl-NL",
+    "text": "Wilt u een nagerecht?",
+    "kind": "listening",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-dining-6"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Eén nagerecht, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-dining-7"
+  },
+  {
+    "topic": "nl-NL:A1:dining",
+    "turn": "8",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "En twee lepels!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-dining-8"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Goedemorgen. Ik wil graag een afspraak maken.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-booking-0"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Bent u morgen om tien uur beschikbaar?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-booking-1"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Om tien uur werk ik. Kan het later?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-booking-2"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Kan het om twee uur?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-booking-4"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, dank u. Tot morgen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-booking-5"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ben ik op tijd?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-booking-6"
+  },
+  {
+    "topic": "nl-NL:A1:booking",
+    "turn": "7",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, u hebt nog vijf minuten.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-booking-7"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik hoor de deurbel.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-neighbourhood-0"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Hallo, ik ben Katya. Ik woon hiernaast.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-neighbourhood-1"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Welkom! Kom binnen. Wil je thee?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-neighbourhood-2"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja, graag. Wat een mooie bloemen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-neighbourhood-3"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "De bloemen staan op het balkon.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-neighbourhood-5"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik heb ook een balkon. Maar ik heb geen bloemen.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-neighbourhood-6"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik heb twee orchideeën. Eén is voor jou!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-neighbourhood-7"
+  },
+  {
+    "topic": "nl-NL:A1:neighbourhood",
+    "turn": "8",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dank je! Morgen drinken we thee op mijn balkon.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-neighbourhood-8"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik ben mijn rugzak kwijt!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-lost-0"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Welke kleur heeft hij?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-lost-1"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Blauw, met een gele rits.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-lost-2"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Kijk bij de bushalte.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-lost-4"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Daar, op het parkbankje! Die is van mij!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-lost-5"
+  },
+  {
+    "topic": "nl-NL:A1:lost",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "En je bus is er ook!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-lost-6"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Deze schoenen zijn te klein. Kan ik ze ruilen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-returns-0"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Heeft u de kassabon?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-returns-1"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, hier in de doos.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-returns-2"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "We hebben een grotere maat.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-returns-4"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ook in het zwart?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-returns-5"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja. Hier, probeer deze eens.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-returns-6"
+  },
+  {
+    "topic": "nl-NL:A1:returns",
+    "turn": "7",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ze passen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-returns-7"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Mijn volgnummer is twaalf. Welk nummer is nu aan de beurt?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-municipal-0"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Elf. Jij bent de volgende!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-municipal-1"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "2",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Nummer twaalf, alstublieft!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-municipal-2"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Mag ik uw identiteitskaart zien?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-municipal-4"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Hier is mijn kaart. Is dit mijn formulier?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-municipal-5"
+  },
+  {
+    "topic": "nl-NL:A1:municipal",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, uw handtekening hier, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-municipal-6"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "0",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Dat is acht euro, alstublieft.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-payment-0"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Kan ik pinnen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-payment-1"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "2",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, het pinapparaat staat hier.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-payment-2"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Het is niet gelukt.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-payment-4"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Nog een keer?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-payment-5"
+  },
+  {
+    "topic": "nl-NL:A1:payment",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja… Nu is het gelukt! Hier is uw kassabon.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-payment-6"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Kijk, Misket slaapt in mijn tas!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-digital-0"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Maak een foto voor Filiz!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-digital-1"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "O nee, mijn batterij is leeg.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-digital-2"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik heb een oplader.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-digital-4"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Dank je. Waar is Misket nu?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-digital-5"
+  },
+  {
+    "topic": "nl-NL:A1:digital",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "In mijn tas!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-digital-6"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik heb een reservering voor twee nachten.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-hotel-0"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Welkom! Hier is uw kamerpas.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-hotel-1"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Is het ontbijt inbegrepen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-hotel-2"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "3",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, vanaf zeven uur.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-hotel-3"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "5",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Het ontbijt is beneden.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-hotel-5"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "En waar is de lift?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-hotel-6"
+  },
+  {
+    "topic": "nl-NL:A1:hotel",
+    "turn": "7",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Hier, naast de receptie.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-hotel-7"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik heb mijn paspoort. Waar is mijn instapkaart?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-airport-0"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Kijk in je handbagage.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-airport-1"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Gevonden! Bij welke gate moeten we zijn?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-airport-2"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "We moeten naar gate vier.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-airport-4"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Maar dit is gate vijf!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-airport-5"
+  },
+  {
+    "topic": "nl-NL:A1:airport",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Kijk, vier is hiernaast. We kunnen nu instappen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-airport-6"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik zoek een kinderboek over katten.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-library-0"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Hier is een boek over een kleine kat.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-library-1"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Die kat lijkt op Misket! Mag ik dit boek lenen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-library-2"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "U mag het twee weken houden.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-library-4"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Hier is mijn bibliotheekpas.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-library-5"
+  },
+  {
+    "topic": "nl-NL:A1:library",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Veel leesplezier!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-library-6"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik heb een lege fles en een krant.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-recycle-0"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Is de fles van plastic?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-recycle-1"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "2",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Nee, van glas. Waar is de glasbak?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-recycle-2"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "De glasbak staat daar.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-recycle-4"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "En de krant?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-recycle-5"
+  },
+  {
+    "topic": "nl-NL:A1:recycle",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Die gaat in de papierbak ernaast.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-recycle-6"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "0",
+    "speaker": "Kuaför",
+    "language": "nl-NL",
+    "text": "Hoe wilt u uw haar?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-haircut-0"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Een beetje korter. Alleen de punten, graag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-haircut-1"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "2",
+    "speaker": "Kuaför",
+    "language": "nl-NL",
+    "text": "Drie centimeter?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-haircut-2"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nee, twee centimeter.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-haircut-3"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Mag ik de achterkant zien?",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-haircut-5"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "6",
+    "speaker": "Kuaför",
+    "language": "nl-NL",
+    "text": "Natuurlijk. Hier is de handspiegel.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-haircut-6"
+  },
+  {
+    "topic": "nl-NL:A1:haircut",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Zo is het precies goed!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-haircut-7"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Waar is de tentoonstelling met bloemen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-museum-0"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "In zaal drie.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-museum-1"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Kijk, een schilderij met witte orchideeën!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-museum-2"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Mag ik hier een foto maken?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-museum-3"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "5",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, zonder flits graag.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-museum-5"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Filiz, ga eens naast het schilderij staan.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-museum-6"
+  },
+  {
+    "topic": "nl-NL:A1:museum",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Nu staan we samen op de foto, de orchideeën en ik!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-museum-7"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Morgen gaan we naar het park. Wat neem je mee?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-picnic-0"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik neem sandwiches mee. En jij?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-picnic-1"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Vruchtensap en appels. Waar spreken we af?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-picnic-2"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Bij de ingang van het park.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-picnic-4"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Mijn mand is zo zwaar!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-picnic-5"
+  },
+  {
+    "topic": "nl-NL:A1:picnic",
+    "turn": "6",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Kijk eens in de mand. Misket wil ook mee!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-picnic-6"
+  },
+  {
+    "topic": "nl-NL:A1:cycle",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Mijn band is lek. Heeft u een pomp?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-cycle-0"
+  },
+  {
+    "topic": "nl-NL:A1:cycle",
+    "turn": "1",
+    "speaker": "Tamirci",
+    "language": "nl-NL",
+    "text": "Kijk, hier zit een klein gat.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-cycle-1"
+  },
+  {
+    "topic": "nl-NL:A1:cycle",
+    "turn": "3",
+    "speaker": "Tamirci",
+    "language": "nl-NL",
+    "text": "U hebt een nieuwe binnenband nodig.",
+    "kind": "listening",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-cycle-3"
+  },
+  {
+    "topic": "nl-NL:A1:cycle",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Wanneer is mijn fiets klaar?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-cycle-4"
+  },
+  {
+    "topic": "nl-NL:A1:cycle",
+    "turn": "5",
+    "speaker": "Tamirci",
+    "language": "nl-NL",
+    "text": "Om twaalf uur. En de rem werkt goed!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-cycle-5"
+  },
+  {
+    "topic": "nl-NL:A1:florist",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik zoek een cadeau voor Filiz.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-florist-0"
+  },
+  {
+    "topic": "nl-NL:A1:florist",
+    "turn": "1",
+    "speaker": "Çiçekçi",
+    "language": "nl-NL",
+    "text": "Een plant of een boeket?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-florist-1"
+  },
+  {
+    "topic": "nl-NL:A1:florist",
+    "turn": "3",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ik wil graag een boeket.",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-florist-3"
+  },
+  {
+    "topic": "nl-NL:A1:florist",
+    "turn": "4",
+    "speaker": "Çiçekçi",
+    "language": "nl-NL",
+    "text": "Deze tulpen zijn mooi. Zal ik ze inpakken?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-florist-4"
+  },
+  {
+    "topic": "nl-NL:A1:florist",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, met een groen lint, graag!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-florist-5"
+  },
+  {
+    "topic": "nl-NL:A1:bakery",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Heeft u volkorenbrood?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-bakery-0"
+  },
+  {
+    "topic": "nl-NL:A1:bakery",
+    "turn": "1",
+    "speaker": "Fırıncı",
+    "language": "nl-NL",
+    "text": "We hebben alleen witbrood.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-bakery-1"
+  },
+  {
+    "topic": "nl-NL:A1:bakery",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Een half brood, graag.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-bakery-3"
+  },
+  {
+    "topic": "nl-NL:A1:bakery",
+    "turn": "4",
+    "speaker": "Fırıncı",
+    "language": "nl-NL",
+    "text": "Gesneden?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-bakery-4"
+  },
+  {
+    "topic": "nl-NL:A1:bakery",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ja, en een croissant voor Katya!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-bakery-5"
+  },
+  {
+    "topic": "nl-NL:A1:weigh",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Zijn deze peren rijp?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-weigh-0"
+  },
+  {
+    "topic": "nl-NL:A1:weigh",
+    "turn": "1",
+    "speaker": "Satıcı",
+    "language": "nl-NL",
+    "text": "Ja, twee euro per kilo.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-weigh-1"
+  },
+  {
+    "topic": "nl-NL:A1:weigh",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Een halve kilo peren, graag.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-weigh-3"
+  },
+  {
+    "topic": "nl-NL:A1:weigh",
+    "turn": "4",
+    "speaker": "Satıcı",
+    "language": "nl-NL",
+    "text": "En hoeveel appels?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-nl-weigh-4"
+  },
+  {
+    "topic": "nl-NL:A1:weigh",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Twee. Nee, nog eentje voor John!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-weigh-5"
+  },
+  {
+    "topic": "nl-NL:A1:tram",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Welke tram gaat naar het strand?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-tram-0"
+  },
+  {
+    "topic": "nl-NL:A1:tram",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Neem lijn drie. Heb je je ov-chipkaart?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-tram-1"
+  },
+  {
+    "topic": "nl-NL:A1:tram",
+    "turn": "3",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Waar kan ik inchecken?",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-tram-3"
+  },
+  {
+    "topic": "nl-NL:A1:tram",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "De kaartlezer is hier.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-tram-4"
+  },
+  {
+    "topic": "nl-NL:A1:tram",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Kijk, de zee! We zijn er!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-tram-5"
+  },
+  {
+    "topic": "nl-NL:A1:pickup",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik heb een recept.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pickup-0"
+  },
+  {
+    "topic": "nl-NL:A1:pickup",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Het recept staat op mijn naam.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pickup-1"
+  },
+  {
+    "topic": "nl-NL:A1:pickup",
+    "turn": "3",
+    "speaker": "Eczacı",
+    "language": "nl-NL",
+    "text": "Wat is uw voornaam?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-pickup-3"
+  },
+  {
+    "topic": "nl-NL:A1:pickup",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Filiz. Mijn zus en ik hebben dezelfde achternaam.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pickup-4"
+  },
+  {
+    "topic": "nl-NL:A1:pickup",
+    "turn": "5",
+    "speaker": "Eczacı",
+    "language": "nl-NL",
+    "text": "Dank u, Filiz. Hier is uw gesloten zak.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-pickup-5"
+  },
+  {
+    "topic": "nl-NL:A1:optics",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ik zoek een ronde bril.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-optics-0"
+  },
+  {
+    "topic": "nl-NL:A1:optics",
+    "turn": "1",
+    "speaker": "Gözlükçü",
+    "language": "nl-NL",
+    "text": "Dit montuur is blauw.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-optics-1"
+  },
+  {
+    "topic": "nl-NL:A1:optics",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Deze bril is licht.",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-optics-3"
+  },
+  {
+    "topic": "nl-NL:A1:optics",
+    "turn": "4",
+    "speaker": "Gözlükçü",
+    "language": "nl-NL",
+    "text": "Uw bril is volgende week klaar.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-optics-4"
+  },
+  {
+    "topic": "nl-NL:A1:optics",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Dan kom ik op vrijdag!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-optics-5"
+  },
+  {
+    "topic": "nl-NL:A1:laundry",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Is er een machine vrij?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-laundry-0"
+  },
+  {
+    "topic": "nl-NL:A1:laundry",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja, machine drie is vrij.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-laundry-1"
+  },
+  {
+    "topic": "nl-NL:A1:laundry",
+    "turn": "3",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Waar is het wasmiddel?",
+    "kind": "listening",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-laundry-3"
+  },
+  {
+    "topic": "nl-NL:A1:laundry",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Naast de droger. Is die rode sok van jou?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-laundry-4"
+  },
+  {
+    "topic": "nl-NL:A1:laundry",
+    "turn": "5",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja! Nu heb ik weer twee sokken!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-laundry-5"
+  },
+  {
+    "topic": "nl-NL:A1:vet",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Mijn kat loopt mank.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-vet-0"
+  },
+  {
+    "topic": "nl-NL:A1:vet",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Misket is drie jaar oud.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-vet-1"
+  },
+  {
+    "topic": "nl-NL:A1:vet",
+    "turn": "3",
+    "speaker": "Veteriner",
+    "language": "nl-NL",
+    "text": "Welke poot doet pijn?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-vet-3"
+  },
+  {
+    "topic": "nl-NL:A1:vet",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Deze. Wanneer is de controle?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-vet-4"
+  },
+  {
+    "topic": "nl-NL:A1:vet",
+    "turn": "5",
+    "speaker": "Veteriner",
+    "language": "nl-NL",
+    "text": "Kom maandag terug. Dag, Misket!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-vet-5"
+  },
+  {
+    "topic": "nl-NL:A1:cinema",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Hoe laat begint de film?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-cinema-0"
+  },
+  {
+    "topic": "nl-NL:A1:cinema",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "De film begint om acht uur.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-cinema-1"
+  },
+  {
+    "topic": "nl-NL:A1:cinema",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Heeft de film ondertiteling?",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-cinema-3"
+  },
+  {
+    "topic": "nl-NL:A1:cinema",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Ja, in het Turks. We zitten op rij vier.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-cinema-4"
+  },
+  {
+    "topic": "nl-NL:A1:cinema",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "En we zitten naast elkaar!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-cinema-5"
+  },
+  {
+    "topic": "nl-NL:A1:party",
+    "turn": "0",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Mijn feest is op zaterdag. Kom je ook?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-party-0"
+  },
+  {
+    "topic": "nl-NL:A1:party",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja, met plezier!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-party-1"
+  },
+  {
+    "topic": "nl-NL:A1:party",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Ik maak een taart.",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-party-3"
+  },
+  {
+    "topic": "nl-NL:A1:party",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Hier zijn de kaarsen!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-party-4"
+  },
+  {
+    "topic": "nl-NL:A1:party",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Gefeliciteerd met je verjaardag, John!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-party-5"
+  },
+  {
+    "topic": "nl-NL:A1:pool",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Hoe laat gaat het zwembad open?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pool-0"
+  },
+  {
+    "topic": "nl-NL:A1:pool",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "We gaan om negen uur open.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-pool-1"
+  },
+  {
+    "topic": "nl-NL:A1:pool",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Kan ik een handdoek huren?",
+    "kind": "listening",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pool-3"
+  },
+  {
+    "topic": "nl-NL:A1:pool",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "nl-NL",
+    "text": "Ja, hier is uw handdoek. En uw polsbandje.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-nl-pool-4"
+  },
+  {
+    "topic": "nl-NL:A1:pool",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "nl-NL",
+    "text": "Dank u! Waar is de kleedkamer?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F3",
+    "asset": "story-nl-pool-5"
+  },
+  {
+    "topic": "nl-NL:A1:patterns",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Waar is mijn tas?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-patterns-0"
+  },
+  {
+    "topic": "nl-NL:A1:patterns",
+    "turn": "1",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Hier, onder de tafel.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-patterns-1"
+  },
+  {
+    "topic": "nl-NL:A1:patterns",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Ja, dit is mijn tas!",
+    "kind": "listening",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-patterns-3"
+  },
+  {
+    "topic": "nl-NL:A1:patterns",
+    "turn": "4",
+    "speaker": "John",
+    "language": "nl-NL",
+    "text": "Is dit jouw sleutel?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M2",
+    "asset": "story-nl-patterns-4"
+  },
+  {
+    "topic": "nl-NL:A1:patterns",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "nl-NL",
+    "text": "Nee, mijn sleutel zit in de tas.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F2",
+    "asset": "story-nl-patterns-5"
+  },
+  {
     "topic": "en-GB:A1:introductions",
     "turn": "0",
     "speaker": "Katya",
@@ -238,5 +2878,2645 @@
     "kind": "dialogue",
     "supertonic3_voice": "M1",
     "asset": "story-en-needs-6"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Do you want to play, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-daily-0"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Later. I am reading a book now.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-daily-1"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "And Misket?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-daily-2"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Misket is still sleeping.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-daily-4"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Where?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-daily-5"
+  },
+  {
+    "topic": "en-GB:A1:daily",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "On my book!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-daily-6"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Who is that in the photo?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-family-0"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "My grandmother. And this is my sister.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-family-1"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Is that baby your brother?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-family-2"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "No, that is me!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-family-3"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "You have the same eyes.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-family-5"
+  },
+  {
+    "topic": "en-GB:A1:family",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "And the same smile!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-family-6"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Is breakfast in the kitchen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-home-0"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No, today we are eating in the garden.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-home-1"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Where is the table?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-home-2"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "The table is by the door.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-home-4"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I can only see one chair.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-home-5"
+  },
+  {
+    "topic": "en-GB:A1:home",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "And Misket is sitting on it!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-home-6"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Would you like tea, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-food-0"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, without sugar, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-food-1"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "And you, Filiz?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-food-2"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No sugar for me either.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-food-4"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Two cups of tea. And the sugar?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-food-5"
+  },
+  {
+    "topic": "en-GB:A1:food",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "For the cake!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-food-6"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "My present is in a small box.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-descriptions-0"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "In the red box?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-descriptions-1"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No, in the blue one.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-descriptions-2"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "The red box is empty.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-descriptions-4"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Look again!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-descriptions-5"
+  },
+  {
+    "topic": "en-GB:A1:descriptions",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Oh, a little card!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-descriptions-6"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Happy birthday, Katya!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-time-0"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Today? My birthday is tomorrow!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-time-1"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Oh, I am early.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-time-2"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Come tomorrow morning.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-time-4"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "And the cake?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-time-5"
+  },
+  {
+    "topic": "en-GB:A1:time",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "We can eat that today!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-time-6"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I have three apples.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-numbers-0"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "One for you and one for me.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-numbers-1"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "That makes two.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-numbers-2"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Who is the third apple for?",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-numbers-4"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "For me, I hope!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-numbers-5"
+  },
+  {
+    "topic": "en-GB:A1:numbers",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Exactly!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-numbers-6"
+  },
+  {
+    "topic": "en-GB:A1:places",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Where is the supermarket?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-places-0"
+  },
+  {
+    "topic": "en-GB:A1:places",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "In this street, next to the school.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-places-1"
+  },
+  {
+    "topic": "en-GB:A1:places",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Is it that shop over there?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-places-2"
+  },
+  {
+    "topic": "en-GB:A1:places",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No, that is the bakery.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-places-4"
+  },
+  {
+    "topic": "en-GB:A1:places",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Then I will buy bread first!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-places-5"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Are you in pain, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-health-0"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, my tooth hurts.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-health-1"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Do you have an appointment yet?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-health-2"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I am going to the dentist.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-health-4"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "When?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-health-5"
+  },
+  {
+    "topic": "en-GB:A1:health",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "At ten. That is in five minutes!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-health-6"
+  },
+  {
+    "topic": "en-GB:A1:school-work",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I want to do my homework.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-school-work-0"
+  },
+  {
+    "topic": "en-GB:A1:school-work",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Here is your notebook.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-school-work-1"
+  },
+  {
+    "topic": "en-GB:A1:school-work",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Thank you. Where is my pen?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-school-work-2"
+  },
+  {
+    "topic": "en-GB:A1:school-work",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Look behind your ear.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-school-work-4"
+  },
+  {
+    "topic": "en-GB:A1:school-work",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Oh! There it is!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-school-work-5"
+  },
+  {
+    "topic": "en-GB:A1:sentences",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Tea or coffee, Katya?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-sentences-0"
+  },
+  {
+    "topic": "en-GB:A1:sentences",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Coffee with milk, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-sentences-1"
+  },
+  {
+    "topic": "en-GB:A1:sentences",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "And you, John?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-sentences-2"
+  },
+  {
+    "topic": "en-GB:A1:sentences",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I want tea and a biscuit.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-sentences-4"
+  },
+  {
+    "topic": "en-GB:A1:sentences",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "And I want a biscuit too!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-sentences-5"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I am looking for a sweater.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-0"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "What size are you?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-clothes-1"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I wear size M.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-2"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Can I try on this sweater?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-3"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Yes, the fitting room is here.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-clothes-4"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "This sweater is too tight.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-6"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Do you have a larger size?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-7"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "8",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Yes, here is size L.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-clothes-8"
+  },
+  {
+    "topic": "en-GB:A1:clothes",
+    "turn": "9",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "This sweater is comfortable. I will take this one.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-clothes-9"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Where is the ticket counter?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-rail-0"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "There, next to the shop.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-rail-1"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "A single ticket to Utrecht, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-rail-2"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I am going to Utrecht too.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-rail-3"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "The train is ten minutes late.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-rail-5"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Do I need to change trains?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-rail-6"
+  },
+  {
+    "topic": "en-GB:A1:rail",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "No, this train goes to Utrecht.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-rail-7"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "It is sunny today.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-orchids-0"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Come to the garden!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-orchids-1"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "What a beautiful orchid!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-orchids-2"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Look! The soil is dry.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-orchids-3"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I water the orchid.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-orchids-5"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I see a new leaf!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-orchids-6"
+  },
+  {
+    "topic": "en-GB:A1:orchids",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "And the orchid is blooming!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-orchids-7"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "John, can you hear that? Drip, drip, drip…",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-housing-0"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Is the washing machine broken?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-housing-1"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "No, look! The tap is leaking.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-housing-2"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "3",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I am calling the landlord.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-housing-3"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "The plumber is coming tomorrow.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-housing-5"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Can you hear anything now?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-housing-6"
+  },
+  {
+    "topic": "en-GB:A1:housing",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes. The clock!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-housing-7"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I am going to the post office.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-post-0"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Do you want to send a letter?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-post-1"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No, this parcel is for Katya.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-post-2"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "3",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "What is inside?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-post-3"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "A book about orchids!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-post-4"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "We will deliver the parcel tomorrow",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-post-6"
+  },
+  {
+    "topic": "en-GB:A1:post",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Thank you, Filiz! Now I have an orchid and a book!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-post-7"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "A table for two, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-dining-0"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "May I see the menu?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-dining-1"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "2",
+    "speaker": "Garson",
+    "language": "en-GB",
+    "text": "Of course. Today’s soup is made without meat.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-dining-2"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I will have the soup then.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-dining-3"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I would like a salad.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-dining-4"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "6",
+    "speaker": "Garson",
+    "language": "en-GB",
+    "text": "Would you like a dessert?",
+    "kind": "listening",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-dining-6"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "7",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "One dessert, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-dining-7"
+  },
+  {
+    "topic": "en-GB:A1:dining",
+    "turn": "8",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "And two spoons!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-dining-8"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Good morning. I would like to make an appointment.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-booking-0"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Are you available tomorrow at ten?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-booking-1"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I work at ten. Can we do it later?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-booking-2"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Is two o’clock possible?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-booking-4"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, thank you. See you tomorrow!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-booking-5"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Am I on time?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-booking-6"
+  },
+  {
+    "topic": "en-GB:A1:booking",
+    "turn": "7",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, you have five minutes.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-booking-7"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I hear the doorbell.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-neighbourhood-0"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Hello, I am Katya. I live next door.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-neighbourhood-1"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Welcome! Come in. Would you like some tea?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-neighbourhood-2"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes, please. What lovely flowers!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-neighbourhood-3"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "The flowers are on the balcony.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-neighbourhood-5"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I have a balcony too. But I have no flowers.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-neighbourhood-6"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I have two orchids. One is for you!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-neighbourhood-7"
+  },
+  {
+    "topic": "en-GB:A1:neighbourhood",
+    "turn": "8",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Thank you! Tomorrow we can have tea on my balcony.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-neighbourhood-8"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I lost my backpack!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-lost-0"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "What colour is it?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-lost-1"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Blue, with a yellow zip.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-lost-2"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Look at the bus stop.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-lost-4"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "There, on the park bench! That one is mine!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-lost-5"
+  },
+  {
+    "topic": "en-GB:A1:lost",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "And your bus is here too!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-lost-6"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "These shoes are too small. Can I exchange them?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-returns-0"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Do you have the receipt?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-returns-1"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, here in the box.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-returns-2"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "We have a larger size.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-returns-4"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "In black too?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-returns-5"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes. Here, try these on.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-returns-6"
+  },
+  {
+    "topic": "en-GB:A1:returns",
+    "turn": "7",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "They fit!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-returns-7"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "My queue number is twelve. Whose turn is it now?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-municipal-0"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Eleven. You are next!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-municipal-1"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "2",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Number twelve, please!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-municipal-2"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "May I see your identity card?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-municipal-4"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Here is my card. Is this my form?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-municipal-5"
+  },
+  {
+    "topic": "en-GB:A1:municipal",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, your signature here, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-municipal-6"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "0",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "That is eight euros, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-payment-0"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Can I pay by card?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-payment-1"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "2",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, the card machine is here.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-payment-2"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "It did not work.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-payment-4"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "One more time?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-payment-5"
+  },
+  {
+    "topic": "en-GB:A1:payment",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes… It worked this time! Here is your receipt.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-payment-6"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Look, Misket is asleep in my bag!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-digital-0"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Take a photo for Filiz!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-digital-1"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Oh no, my battery is flat.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-digital-2"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I have a charger.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-digital-4"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Thank you. Where is Misket now?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-digital-5"
+  },
+  {
+    "topic": "en-GB:A1:digital",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "In my bag!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-digital-6"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I have a reservation for two nights.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-hotel-0"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Welcome! Here is your key card.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-hotel-1"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Is breakfast included?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-hotel-2"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "3",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, from seven.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-hotel-3"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "5",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Breakfast is downstairs.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-hotel-5"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "And where is the lift?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-hotel-6"
+  },
+  {
+    "topic": "en-GB:A1:hotel",
+    "turn": "7",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Here, next to reception.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-hotel-7"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I have my passport. Where is my boarding pass?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-airport-0"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Look in your hand luggage.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-airport-1"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Found it! Which gate do we need?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-airport-2"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "We need to go to gate four.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-airport-4"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "But this is gate five!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-airport-5"
+  },
+  {
+    "topic": "en-GB:A1:airport",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Look, four is next door. We can board now!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-airport-6"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I am looking for a children’s book about cats.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-library-0"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Here is a book about a little cat.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-library-1"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "2",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "That cat looks like Misket! Can I borrow this book?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-library-2"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "You can keep it for two weeks.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-library-4"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Here is my library card.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-library-5"
+  },
+  {
+    "topic": "en-GB:A1:library",
+    "turn": "6",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Enjoy the book!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-library-6"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I have an empty bottle and a newspaper.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-recycle-0"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Is the bottle made of plastic?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-recycle-1"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "2",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "No, it is made of glass. Where is the glass recycling bin?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-recycle-2"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "The glass recycling bin is over there.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-recycle-4"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "And the newspaper?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-recycle-5"
+  },
+  {
+    "topic": "en-GB:A1:recycle",
+    "turn": "6",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "That goes in the paper recycling bin next to it.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-recycle-6"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "0",
+    "speaker": "Kuaför",
+    "language": "en-GB",
+    "text": "How would you like your hair?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-haircut-0"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "A little shorter. Just the ends, please.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-haircut-1"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "2",
+    "speaker": "Kuaför",
+    "language": "en-GB",
+    "text": "Three centimetres?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-haircut-2"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "No, two centimetres.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-haircut-3"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Can I see the back?",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-haircut-5"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "6",
+    "speaker": "Kuaför",
+    "language": "en-GB",
+    "text": "Of course. Here is the hand mirror.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-haircut-6"
+  },
+  {
+    "topic": "en-GB:A1:haircut",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "That is just right!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-haircut-7"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Where is the flower exhibition?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-museum-0"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "In hall three.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-museum-1"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Look, a painting of white orchids!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-museum-2"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Can I take a photo here?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-museum-3"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "5",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, no flash please.",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-museum-5"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "6",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Filiz, stand next to the painting.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-museum-6"
+  },
+  {
+    "topic": "en-GB:A1:museum",
+    "turn": "7",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Now we are in the photo together, the orchids and me!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-museum-7"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "We are going to the park tomorrow. What are you bringing?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-picnic-0"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I am bringing sandwiches. And you?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-picnic-1"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "2",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Fruit juice and apples. Where shall we meet?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-picnic-2"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "At the entrance to the park.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-picnic-4"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "My basket is so heavy!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-picnic-5"
+  },
+  {
+    "topic": "en-GB:A1:picnic",
+    "turn": "6",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Look in the basket. Misket wants to come too!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-picnic-6"
+  },
+  {
+    "topic": "en-GB:A1:cycle",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "My tyre is flat. Do you have a pump?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-cycle-0"
+  },
+  {
+    "topic": "en-GB:A1:cycle",
+    "turn": "1",
+    "speaker": "Tamirci",
+    "language": "en-GB",
+    "text": "Look, there is a small hole here.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-cycle-1"
+  },
+  {
+    "topic": "en-GB:A1:cycle",
+    "turn": "3",
+    "speaker": "Tamirci",
+    "language": "en-GB",
+    "text": "You need a new inner tube.",
+    "kind": "listening",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-cycle-3"
+  },
+  {
+    "topic": "en-GB:A1:cycle",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "When will my bike be ready?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-cycle-4"
+  },
+  {
+    "topic": "en-GB:A1:cycle",
+    "turn": "5",
+    "speaker": "Tamirci",
+    "language": "en-GB",
+    "text": "At noon. And the brake works well!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-cycle-5"
+  },
+  {
+    "topic": "en-GB:A1:florist",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I am looking for a gift for Filiz.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-florist-0"
+  },
+  {
+    "topic": "en-GB:A1:florist",
+    "turn": "1",
+    "speaker": "Çiçekçi",
+    "language": "en-GB",
+    "text": "A plant or a bouquet?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-florist-1"
+  },
+  {
+    "topic": "en-GB:A1:florist",
+    "turn": "3",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "I would like a bouquet.",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-florist-3"
+  },
+  {
+    "topic": "en-GB:A1:florist",
+    "turn": "4",
+    "speaker": "Çiçekçi",
+    "language": "en-GB",
+    "text": "These tulips are beautiful. Shall I wrap them?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-florist-4"
+  },
+  {
+    "topic": "en-GB:A1:florist",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, with a green ribbon, please!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-florist-5"
+  },
+  {
+    "topic": "en-GB:A1:bakery",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Do you have wholemeal bread?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-bakery-0"
+  },
+  {
+    "topic": "en-GB:A1:bakery",
+    "turn": "1",
+    "speaker": "Fırıncı",
+    "language": "en-GB",
+    "text": "We only have white bread.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-bakery-1"
+  },
+  {
+    "topic": "en-GB:A1:bakery",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Half a loaf, please.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-bakery-3"
+  },
+  {
+    "topic": "en-GB:A1:bakery",
+    "turn": "4",
+    "speaker": "Fırıncı",
+    "language": "en-GB",
+    "text": "Sliced?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-bakery-4"
+  },
+  {
+    "topic": "en-GB:A1:bakery",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Yes, and a croissant for Katya!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-bakery-5"
+  },
+  {
+    "topic": "en-GB:A1:weigh",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Are these pears ripe?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-weigh-0"
+  },
+  {
+    "topic": "en-GB:A1:weigh",
+    "turn": "1",
+    "speaker": "Satıcı",
+    "language": "en-GB",
+    "text": "Yes, two euros per kilo.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-weigh-1"
+  },
+  {
+    "topic": "en-GB:A1:weigh",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Half a kilo of pears, please.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-weigh-3"
+  },
+  {
+    "topic": "en-GB:A1:weigh",
+    "turn": "4",
+    "speaker": "Satıcı",
+    "language": "en-GB",
+    "text": "And how many apples?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M3",
+    "asset": "story-en-weigh-4"
+  },
+  {
+    "topic": "en-GB:A1:weigh",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Two. No, one more for John!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-weigh-5"
+  },
+  {
+    "topic": "en-GB:A1:tram",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Which tram goes to the beach?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-tram-0"
+  },
+  {
+    "topic": "en-GB:A1:tram",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Take line three. Do you have your travel card?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-tram-1"
+  },
+  {
+    "topic": "en-GB:A1:tram",
+    "turn": "3",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Where can I tap in?",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-tram-3"
+  },
+  {
+    "topic": "en-GB:A1:tram",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "The card reader is here.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-tram-4"
+  },
+  {
+    "topic": "en-GB:A1:tram",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Look, the sea! We are here!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-tram-5"
+  },
+  {
+    "topic": "en-GB:A1:pickup",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I have a prescription.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pickup-0"
+  },
+  {
+    "topic": "en-GB:A1:pickup",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "The prescription is in my name.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pickup-1"
+  },
+  {
+    "topic": "en-GB:A1:pickup",
+    "turn": "3",
+    "speaker": "Eczacı",
+    "language": "en-GB",
+    "text": "What is your first name?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-pickup-3"
+  },
+  {
+    "topic": "en-GB:A1:pickup",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Filiz. My sister and I have the same surname.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pickup-4"
+  },
+  {
+    "topic": "en-GB:A1:pickup",
+    "turn": "5",
+    "speaker": "Eczacı",
+    "language": "en-GB",
+    "text": "Thank you, Filiz. Here is your sealed bag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-pickup-5"
+  },
+  {
+    "topic": "en-GB:A1:optics",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "I am looking for round glasses.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-optics-0"
+  },
+  {
+    "topic": "en-GB:A1:optics",
+    "turn": "1",
+    "speaker": "Gözlükçü",
+    "language": "en-GB",
+    "text": "This frame is blue.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-optics-1"
+  },
+  {
+    "topic": "en-GB:A1:optics",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "These glasses are light.",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-optics-3"
+  },
+  {
+    "topic": "en-GB:A1:optics",
+    "turn": "4",
+    "speaker": "Gözlükçü",
+    "language": "en-GB",
+    "text": "Your glasses will be ready next week.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-optics-4"
+  },
+  {
+    "topic": "en-GB:A1:optics",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Then I will come on Friday!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-optics-5"
+  },
+  {
+    "topic": "en-GB:A1:laundry",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Is there a machine free?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-laundry-0"
+  },
+  {
+    "topic": "en-GB:A1:laundry",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes, machine three is free.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-laundry-1"
+  },
+  {
+    "topic": "en-GB:A1:laundry",
+    "turn": "3",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Where is the detergent?",
+    "kind": "listening",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-laundry-3"
+  },
+  {
+    "topic": "en-GB:A1:laundry",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Next to the dryer. Is that red sock yours?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-laundry-4"
+  },
+  {
+    "topic": "en-GB:A1:laundry",
+    "turn": "5",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes! Now I have two socks again!",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-laundry-5"
+  },
+  {
+    "topic": "en-GB:A1:vet",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "My cat is limping.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-vet-0"
+  },
+  {
+    "topic": "en-GB:A1:vet",
+    "turn": "1",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Misket is three years old.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-vet-1"
+  },
+  {
+    "topic": "en-GB:A1:vet",
+    "turn": "3",
+    "speaker": "Veteriner",
+    "language": "en-GB",
+    "text": "Which paw hurts?",
+    "kind": "listening",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-vet-3"
+  },
+  {
+    "topic": "en-GB:A1:vet",
+    "turn": "4",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "This one. When is the check-up?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-vet-4"
+  },
+  {
+    "topic": "en-GB:A1:vet",
+    "turn": "5",
+    "speaker": "Veteriner",
+    "language": "en-GB",
+    "text": "Come back on Monday. Bye, Misket!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-vet-5"
+  },
+  {
+    "topic": "en-GB:A1:cinema",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "What time does the film start?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-cinema-0"
+  },
+  {
+    "topic": "en-GB:A1:cinema",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "The film starts at eight.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-cinema-1"
+  },
+  {
+    "topic": "en-GB:A1:cinema",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Does the film have subtitles?",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-cinema-3"
+  },
+  {
+    "topic": "en-GB:A1:cinema",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Yes, in Turkish. We are in row four.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-cinema-4"
+  },
+  {
+    "topic": "en-GB:A1:cinema",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "And we are sitting side by side!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-cinema-5"
+  },
+  {
+    "topic": "en-GB:A1:party",
+    "turn": "0",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "My party is on Saturday. Will you come too?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-party-0"
+  },
+  {
+    "topic": "en-GB:A1:party",
+    "turn": "1",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes, with pleasure!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-party-1"
+  },
+  {
+    "topic": "en-GB:A1:party",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "I am making a cake.",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-party-3"
+  },
+  {
+    "topic": "en-GB:A1:party",
+    "turn": "4",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Here are the candles!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-party-4"
+  },
+  {
+    "topic": "en-GB:A1:party",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Happy birthday, John!",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-party-5"
+  },
+  {
+    "topic": "en-GB:A1:pool",
+    "turn": "0",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "What time does the swimming pool open?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pool-0"
+  },
+  {
+    "topic": "en-GB:A1:pool",
+    "turn": "1",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "We open at nine.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-pool-1"
+  },
+  {
+    "topic": "en-GB:A1:pool",
+    "turn": "3",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Can I rent a towel?",
+    "kind": "listening",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pool-3"
+  },
+  {
+    "topic": "en-GB:A1:pool",
+    "turn": "4",
+    "speaker": "Görevli",
+    "language": "en-GB",
+    "text": "Yes, here is your towel. And your wristband.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F5",
+    "asset": "story-en-pool-4"
+  },
+  {
+    "topic": "en-GB:A1:pool",
+    "turn": "5",
+    "speaker": "Filiz",
+    "language": "en-GB",
+    "text": "Thank you! Where is the changing room?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F1",
+    "asset": "story-en-pool-5"
+  },
+  {
+    "topic": "en-GB:A1:patterns",
+    "turn": "0",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Where is my bag?",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-patterns-0"
+  },
+  {
+    "topic": "en-GB:A1:patterns",
+    "turn": "1",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Here, under the table.",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-patterns-1"
+  },
+  {
+    "topic": "en-GB:A1:patterns",
+    "turn": "3",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "Yes, this is my bag!",
+    "kind": "listening",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-patterns-3"
+  },
+  {
+    "topic": "en-GB:A1:patterns",
+    "turn": "4",
+    "speaker": "John",
+    "language": "en-GB",
+    "text": "Is this your key?",
+    "kind": "dialogue",
+    "supertonic3_voice": "M1",
+    "asset": "story-en-patterns-4"
+  },
+  {
+    "topic": "en-GB:A1:patterns",
+    "turn": "5",
+    "speaker": "Katya",
+    "language": "en-GB",
+    "text": "No, my key is in the bag.",
+    "kind": "dialogue",
+    "supertonic3_voice": "F4",
+    "asset": "story-en-patterns-5"
   }
 ]

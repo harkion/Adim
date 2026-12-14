@@ -336,7 +336,7 @@ struct SettingsView: View {
     @State private var testTask: Task<Void, Never>?
     @State private var voiceList: [String: [AVSpeechSynthesisVoice]] = [:]
     @AppStorage("storyAutoplay") private var storyAutoplay = true
-    @AppStorage("storyPilot") private var storyPilot = true
+    @AppStorage("storyPilot") private var useStoryAudio = true
     @AppStorage("storyCast") private var storyCast = true
     @AppStorage("allowAnyVoiceFallback") private var allowAnyVoice = false
     @Environment(\.scenePhase) private var scenePhase
@@ -374,8 +374,8 @@ struct SettingsView: View {
                     }
                     Toggle("Hikâyeleri otomatik oku", isOn: $storyAutoplay)
                     Toggle("Hikâyelerde farklı karakter sesleri kullan", isOn: $storyCast)
-                    Toggle("İlk iki hikâyede Supertonic seslerini kullan", isOn: $storyPilot).disabled(!storyCast)
-                    Text("İlk merhaba ve Küçük bir rica için yapay zekâ ile üretilen sesler cihazda saklanır. Apple sesleriyle karşılaştırmak için bu seçeneği kapat.").font(.footnote)
+                    Toggle("Hikâyelerde Supertonic seslerini kullan", isOn: $useStoryAudio).disabled(!storyCast)
+                    Text("Tüm A1 hikâyeleri için yapay zekâ ile üretilen sesler cihazda saklanır. Apple sesleriyle karşılaştırmak için bu seçeneği kapat.").font(.footnote)
                     Text("Cihazda varsa John için erkek sesi, Katya için farklı bir kadın sesi kullanılır.").font(.footnote)
                     Toggle("Kadın sesi yoksa mevcut sesle devam et", isOn: $allowAnyVoice)
                     Text("Bu seçenek kapalıyken karakter sesleri dışında yalnızca kadın sesleri kullanılır. Açarsan cihazın mevcut sesi kullanılabilir; kadın sesi olduğu garanti edilmez.").font(.footnote)

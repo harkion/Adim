@@ -10,12 +10,17 @@ extension SpeechService {
         try! Data().write(to: url)
         let service = SpeechService()
         let units = TopicUnit.make(Curriculum.lessons)
-        precondition(clips.count == 24)
+        precondition(clips.count == 552)
         for clip in clips {
             let unit = units.first { $0.id == clip.topic }!
             let i = Int(clip.turn)!
             let line = ReadingStory(unit)!.lines[i]
             precondition(line[1] == clip.text && line[0].replacingOccurrences(of: "!", with: "") == clip.speaker)
+            let bytes = NSDataAsset(name: clip.asset)!.data
+            let decoder = try! AVAudioPlayer(data: bytes)
+            precondition(decoder.duration > 0.35 && decoder.prepareToPlay())
+            decoder.stop()
+            if !["story-en-sentences-0", "story-nl-booking-2", "story-nl-haircut-3", "story-nl-housing-7", "story-nl-rail-5"].contains(clip.asset) && !["introductions", "needs", "patterns"].contains(String(unit.id.split(separator: ":").last!)) { continue }
             func play(_ slow: Bool, _ topic: String) {
                 service.speakStory(line[1], speaker: clip.speaker, language: unit.language,
                                    slower: slow, topic: topic, turn: i)

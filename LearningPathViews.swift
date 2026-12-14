@@ -610,7 +610,7 @@ private struct StoryReader: View {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    if SpeechService.pilotEnabled && SpeechService.hasPilot(story.id) {
+                    if SpeechService.narrationEnabled && SpeechService.hasNarration(story.id) {
                         Label("Yapay zekâ ile seslendirildi · Supertonic", systemImage: "waveform")
                             .font(.footnote).foregroundStyle(Palette.muted)
                     }

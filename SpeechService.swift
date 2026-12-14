@@ -87,8 +87,8 @@ import UIKit
         guard let data = NSDataAsset(name: "story-pilot")?.data else { return [] }
         return (try? JSONDecoder().decode([Clip].self, from: data)) ?? []
     }()
-    static func hasPilot(_ topic: String) -> Bool { clips.contains { $0.topic == topic } }
-    static var pilotEnabled: Bool {
+    static func hasNarration(_ topic: String) -> Bool { clips.contains { $0.topic == topic } }
+    static var narrationEnabled: Bool {
         (UserDefaults.standard.object(forKey: "storyPilot") as? Bool ?? true) &&
         (UserDefaults.standard.object(forKey: "storyCast") as? Bool ?? true)
     }
@@ -111,7 +111,7 @@ import UIKit
     }
     func speakStory(_ text: String, speaker: String, language: LearningLanguage, slower: Bool = false,
                     topic: String? = nil, turn: Int? = nil) {
-        if Self.pilotEnabled, let topic, let turn,
+        if Self.narrationEnabled, let topic, let turn,
            let clip = Self.clips.first(where: { $0.topic == topic && $0.turn == String(turn) &&
                $0.language == language.rawValue && $0.speaker == speaker && $0.text == text }),
            let data = NSDataAsset(name: clip.asset)?.data,

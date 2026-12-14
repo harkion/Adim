@@ -16,7 +16,8 @@ for locale in ("en-GB", "nl-NL"):
         assert trace.pop(0) == "story " + unit
         steps = trace[:trace.index("complete")]
         del trace[:len(steps)]
-        for action in ["answer", "read", "bank check", "bank done"]:
+        assert steps.count("read") == (0 if "--listening" in sys.argv else 1), unit
+        for action in ["answer", "bank check", "bank done"]:
             assert steps.count(action) == 1, (unit, action)
         words = [x for x in steps if x.startswith("word ")]
         assert words and words == [f"word {i}" for i in range(len(words))]
