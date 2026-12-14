@@ -150,373 +150,373 @@ struct MotivationRecord: Codable {
 
 private let storyScripts = """
 #introductions|İlk merhaba|hello,name,here
-Katya|Hallo! Mijn naam is Katya.|Hello! My name is Katya.
-John|Hallo, Katya. Ik ben John. Woon je hier?|Hello, Katya. I am John. Do you live here?
-Katya|Ja. En jij?|Yes. And you?
+Katya|Hallo! Mijn naam is Katya.|Hello! My name is Katya.|Merhaba! Benim adım Katya.
+John|Hallo, Katya. Ik ben John. Woon je hier?|Hello, Katya. I am John. Do you live here?|Merhaba Katya. Ben John. Burada mı oturuyorsun?
+Katya|Ja. En jij?|Yes. And you?|Evet. Ya sen?
 ?Katya burada mı oturuyor?|Evet ✓|Hayır
-!John|Ik woon hier ook.|I live here too.
-Katya|Kijk, daar is Filiz!|Look, there is Filiz!
-Filiz|Goedemorgen, buren!|Good morning, neighbours!
+!John|Ik woon hier ook.|I live here too.|Ben de burada oturuyorum.
+Katya|Kijk, daar is Filiz!|Look, there is Filiz!|Bak, Filiz orada!
+Filiz|Goedemorgen, buren!|Good morning, neighbours!|Günaydın komşular!
 #needs|Küçük bir rica|can,please,question
-John|Filiz, mag ik iets vragen?|Filiz, may I ask a question?
-Filiz|Ja, natuurlijk. Wat heb je nodig?|Yes, of course. What do you need?
-John|Mijn tas is zwaar. Kun je me helpen?|My bag is heavy. Can you help me?
+John|Filiz, mag ik iets vragen?|Filiz, may I ask a question?|Filiz, bir şey sorabilir miyim?
+Filiz|Ja, natuurlijk. Wat heb je nodig?|Yes, of course. What do you need?|Tabii. Neye ihtiyacın var?
+John|Mijn tas is zwaar. Kun je me helpen?|My bag is heavy. Can you help me?|Çantam ağır. Bana yardım eder misin?
 ?John neden yardım istiyor?|Yolu bilmiyor|Çantası ağır ✓|Anahtarı yok
-!Filiz|Geef me de tas, alsjeblieft.|Give me the bag, please.
-Filiz|Wat zit erin?|What is inside?
-John|Mijn boeken. En Misket!|My books. And Misket!
+!Filiz|Geef me de tas, alsjeblieft.|Give me the bag, please.|Çantayı bana verir misin lütfen?
+Filiz|Wat zit erin?|What is inside?|İçinde ne var?
+John|Mijn boeken. En Misket!|My books. And Misket!|Kitaplarım. Bir de Misket!
 #daily|Sessiz bir sabah|read,sleep,play
-Katya|Wil je spelen, John?|Do you want to play, John?
-John|Straks. Ik lees nu een boek.|Later. I am reading a book now.
-Katya|En Misket?|And Misket?
+Katya|Wil je spelen, John?|Do you want to play, John?|Oyun oynamak ister misin John?
+John|Straks. Ik lees nu een boek.|Later. I am reading a book now.|Sonra. Şimdi kitap okuyorum.
+Katya|En Misket?|And Misket?|Peki ya Misket?
 ?John şu an ne yapıyor?|Yüzüyor|Uyuyor|Kitap okuyor ✓
-!John|Misket slaapt nog.|Misket is still sleeping.
-Katya|Waar dan?|Where?
-John|Op mijn boek!|On my book!
+!John|Misket slaapt nog.|Misket is still sleeping.|Misket hâlâ uyuyor.
+Katya|Waar dan?|Where?|Nerede?
+John|Op mijn boek!|On my book!|Kitabımın üstünde!
 #family|Fotoğraftaki bebek|sister,grandmother,baby
-Filiz|Wie is dat op de foto?|Who is that in the photo?
-Katya|Mijn oma. En dit is mijn zus.|My grandmother. And this is my sister.
-Filiz|Is die baby je broer?|Is that baby your brother?
-Katya|Nee, dat ben ik!|No, that is me!
+Filiz|Wie is dat op de foto?|Who is that in the photo?|Fotoğraftaki kim?
+Katya|Mijn oma. En dit is mijn zus.|My grandmother. And this is my sister.|Büyükannem. Bu da kız kardeşim.
+Filiz|Is die baby je broer?|Is that baby your brother?|Şu bebek erkek kardeşin mi?
+Katya|Nee, dat ben ik!|No, that is me!|Hayır, o benim!
 ?Fotoğraftaki bebek kim?|Katya ✓|Katya’nın kardeşi|Filiz
-!Filiz|Je hebt dezelfde ogen.|You have the same eyes.
-Katya|En dezelfde glimlach!|And the same smile!
+!Filiz|Je hebt dezelfde ogen.|You have the same eyes.|Gözleriniz aynı.
+Katya|En dezelfde glimlach!|And the same smile!|Gülüşümüz de!
 #home|Bahçede kahvaltı|kitchen,garden,table
-John|Is het ontbijt in de keuken?|Is breakfast in the kitchen?
-Filiz|Nee, vandaag eten we in de tuin.|No, today we are eating in the garden.
-John|Waar is de tafel?|Where is the table?
+John|Is het ontbijt in de keuken?|Is breakfast in the kitchen?|Kahvaltı mutfakta mı?
+Filiz|Nee, vandaag eten we in de tuin.|No, today we are eating in the garden.|Hayır, bugün bahçede yiyoruz.
+John|Waar is de tafel?|Where is the table?|Masa nerede?
 ?Bugün kahvaltı nerede?|Mutfakta|Bahçede ✓|Yatak odasında
-!Filiz|De tafel staat bij de deur.|The table is by the door.
-John|Ik zie maar één stoel.|I can only see one chair.
-Filiz|En Misket zit erop!|And Misket is sitting on it!
+!Filiz|De tafel staat bij de deur.|The table is by the door.|Masa kapının yanında.
+John|Ik zie maar één stoel.|I can only see one chair.|Sadece bir sandalye görüyorum.
+Filiz|En Misket zit erop!|And Misket is sitting on it!|Onda da Misket oturuyor!
 #food|İki fincan|tea,sugar,without
-Katya|Wil je thee, John?|Would you like tea, John?
-John|Ja, zonder suiker, graag.|Yes, without sugar, please.
-Katya|En jij, Filiz?|And you, Filiz?
+Katya|Wil je thee, John?|Would you like tea, John?|Çay ister misin John?
+John|Ja, zonder suiker, graag.|Yes, without sugar, please.|Evet, şekersiz lütfen.
+Katya|En jij, Filiz?|And you, Filiz?|Ya sen Filiz?
 ?John çayını nasıl istiyor?|Şekerli|Sütsüz|Şekersiz ✓
-!Filiz|Voor mij ook zonder suiker.|No sugar for me either.
-Katya|Twee kopjes thee. En de suiker?|Two cups of tea. And the sugar?
-Filiz|Voor de taart!|For the cake!
+!Filiz|Voor mij ook zonder suiker.|No sugar for me either.|Benimki de şekersiz olsun.
+Katya|Twee kopjes thee. En de suiker?|Two cups of tea. And the sugar?|İki fincan çay. Peki ya şeker?
+Filiz|Voor de taart!|For the cake!|Kek için!
 #descriptions|Hangi kutu?|red,small,blue
-Filiz|Mijn cadeau zit in een kleine doos.|My present is in a small box.
-John|In de rode doos?|In the red box?
-Filiz|Nee, in de blauwe.|No, in the blue one.
+Filiz|Mijn cadeau zit in een kleine doos.|My present is in a small box.|Hediyem küçük bir kutuda.
+John|In de rode doos?|In the red box?|Kırmızı kutuda mı?
+Filiz|Nee, in de blauwe.|No, in the blue one.|Hayır, mavi olanda.
 ?Hediye hangi kutuda?|Küçük mavi kutuda ✓|Büyük kırmızı kutuda|Küçük kırmızı kutuda
-!John|De rode doos is leeg.|The red box is empty.
-Filiz|Kijk nog eens!|Look again!
-John|O, een klein kaartje!|Oh, a little card!
+!John|De rode doos is leeg.|The red box is empty.|Kırmızı kutu boş.
+Filiz|Kijk nog eens!|Look again!|Bir daha bak!
+John|O, een klein kaartje!|Oh, a little card!|Aa, küçük bir kart!
 #time|Bugün mü, yarın mı?|today,birthday,morning
-John|Gefeliciteerd, Katya!|Happy birthday, Katya!
-Katya|Vandaag? Mijn verjaardag is morgen!|Today? My birthday is tomorrow!
-John|O, ik ben te vroeg.|Oh, I am early.
+John|Gefeliciteerd, Katya!|Happy birthday, Katya!|Doğum günün kutlu olsun Katya!
+Katya|Vandaag? Mijn verjaardag is morgen!|Today? My birthday is tomorrow!|Bugün mü? Doğum günüm yarın!
+John|O, ik ben te vroeg.|Oh, I am early.|Aa, erken gelmişim.
 ?Katya’nın doğum günü ne zaman?|Bugün|Yarın ✓|Dün
-!Katya|Kom morgen in de ochtend.|Come tomorrow morning.
-John|En de taart?|And the cake?
-Katya|Die eten we vandaag!|We can eat that today!
+!Katya|Kom morgen in de ochtend.|Come tomorrow morning.|Yarın sabah gel.
+John|En de taart?|And the cake?|Peki ya pasta?
+Katya|Die eten we vandaag!|We can eat that today!|Onu bugün yiyebiliriz!
 #numbers|Üç elma|number-1,number-2,number-3
-Katya|Ik heb drie appels.|I have three apples.
-John|Eén voor jou en één voor mij.|One for you and one for me.
-Katya|Dat zijn er twee.|That makes two.
+Katya|Ik heb drie appels.|I have three apples.|Üç elmam var.
+John|Eén voor jou en één voor mij.|One for you and one for me.|Biri sana, biri bana.
+Katya|Dat zijn er twee.|That makes two.|İki etti.
 ?Başlangıçta kaç elma var?|Bir|İki|Üç ✓
-!John|Voor wie is de derde appel?|Who is the third apple for?
-Filiz|Voor mij, hoop ik!|For me, I hope!
-Katya|Precies!|Exactly!
+!John|Voor wie is de derde appel?|Who is the third apple for?|Üçüncü elma kimin için?
+Filiz|Voor mij, hoop ik!|For me, I hope!|Umarım benim içindir!
+Katya|Precies!|Exactly!|Aynen öyle!
 #places|Yanlış dükkân|supermarket,school,street
-John|Waar is de supermarkt?|Where is the supermarket?
-Filiz|In deze straat, naast de school.|In this street, next to the school.
-John|Is het die winkel daar?|Is it that shop over there?
+John|Waar is de supermarkt?|Where is the supermarket?|Süpermarket nerede?
+Filiz|In deze straat, naast de school.|In this street, next to the school.|Bu sokakta, okulun yanında.
+John|Is het die winkel daar?|Is it that shop over there?|Şuradaki dükkân mı?
 ?Market neyin yanında?|Okulun ✓|Evin|Hastanenin
-!Filiz|Nee, dat is de bakker.|No, that is the bakery.
-John|Dan koop ik eerst brood!|Then I will buy bread first!
+!Filiz|Nee, dat is de bakker.|No, that is the bakery.|Hayır, orası fırın.
+John|Dan koop ik eerst brood!|Then I will buy bread first!|O zaman önce ekmek alayım!
 #health|Doğru randevu|tooth,dentist,appointment
-Filiz|Heb je pijn, John?|Are you in pain, John?
-John|Ja, mijn tand doet pijn.|Yes, my tooth hurts.
-Filiz|Heb je al een afspraak?|Do you have an appointment yet?
+Filiz|Heb je pijn, John?|Are you in pain, John?|Bir yerin mi ağrıyor John?
+John|Ja, mijn tand doet pijn.|Yes, my tooth hurts.|Evet, dişim ağrıyor.
+Filiz|Heb je al een afspraak?|Do you have an appointment yet?|Randevu aldın mı?
 ?John’un neresi ağrıyor?|Kulağı|Dişi ✓|Ayağı
-!John|Ik ga naar de tandarts.|I am going to the dentist.
-Filiz|Wanneer?|When?
-John|Om tien uur. Dat is over vijf minuten!|At ten. That is in five minutes!
+!John|Ik ga naar de tandarts.|I am going to the dentist.|Dişçiye gidiyorum.
+Filiz|Wanneer?|When?|Ne zaman?
+John|Om tien uur. Dat is over vijf minuten!|At ten. That is in five minutes!|Saat onda. Yani beş dakika sonra!
 #school-work|Kalem nerede?|homework,pen,notebook
-Katya|Ik wil mijn huiswerk maken.|I want to do my homework.
-John|Hier is je schrift.|Here is your notebook.
-Katya|Dank je. Waar is mijn pen?|Thank you. Where is my pen?
+Katya|Ik wil mijn huiswerk maken.|I want to do my homework.|Ödevimi yapmak istiyorum.
+John|Hier is je schrift.|Here is your notebook.|İşte defterin.
+Katya|Dank je. Waar is mijn pen?|Thank you. Where is my pen?|Teşekkürler. Kalemim nerede?
 ?Katya ne arıyor?|Bilgisayarını|Defterini|Kalemini ✓
-!John|Kijk achter je oor.|Look behind your ear.
-Katya|O! Daar is hij!|Oh! There it is!
+!John|Kijk achter je oor.|Look behind your ear.|Kulağının arkasına bak.
+Katya|O! Daar is hij!|Oh! There it is!|Aa! İşte burada!
 #sentences|Çay mı kahve mi?|or,with,and
-Filiz|Thee of koffie, Katya?|Tea or coffee, Katya?
-Katya|Koffie met melk, graag.|Coffee with milk, please.
-Filiz|En jij, John?|And you, John?
+Filiz|Thee of koffie, Katya?|Tea or coffee, Katya?|Çay mı, kahve mi Katya?
+Katya|Koffie met melk, graag.|Coffee with milk, please.|Sütlü kahve lütfen.
+Filiz|En jij, John?|And you, John?|Ya sen John?
 ?Katya ne istedi?|Sütlü kahve ✓|Sade kahve|Çay
-!John|Ik wil thee en een koekje.|I want tea and a biscuit.
-Katya|En ik wil ook een koekje!|And I want a biscuit too!
+!John|Ik wil thee en een koekje.|I want tea and a biscuit.|Çay ve bir bisküvi istiyorum.
+Katya|En ik wil ook een koekje!|And I want a biscuit too!|Ben de bir bisküvi istiyorum!
 #clothes|Katya’nın kazağı|jumper,fitting-room,tight,larger
-Katya|Ik zoek een trui.|I am looking for a sweater.
-Filiz|Welke maat heb je?|What size are you?
-Katya|Ik draag maat M.|I wear size M.
-Katya|Mag ik deze trui passen?|Can I try on this sweater?
-Filiz|Ja, de paskamer is hier.|Yes, the fitting room is here.
+Katya|Ik zoek een trui.|I am looking for a sweater.|Bir kazak arıyorum.
+Filiz|Welke maat heb je?|What size are you?|Kaç beden giyiyorsunuz?
+Katya|Ik draag maat M.|I wear size M.|M beden giyiyorum.
+Katya|Mag ik deze trui passen?|Can I try on this sweater?|Bu kazağı deneyebilir miyim?
+Filiz|Ja, de paskamer is hier.|Yes, the fitting room is here.|Evet, deneme kabini burada.
 ?Katya ne denemek istiyor?|Kazak ✓|Elbise|Gömlek
-!Katya|Deze trui is te strak.|This sweater is too tight.
-Katya|Heeft u een grotere maat?|Do you have a larger size?
-Filiz|Ja, hier is maat L.|Yes, here is size L.
-Katya|Deze trui is comfortabel. Ik neem deze.|This sweater is comfortable. I will take this one.
+!Katya|Deze trui is te strak.|This sweater is too tight.|Bu kazak çok dar.
+Katya|Heeft u een grotere maat?|Do you have a larger size?|Daha büyük bedeni var mı?
+Filiz|Ja, hier is maat L.|Yes, here is size L.|Evet, işte L beden.
+Katya|Deze trui is comfortabel. Ik neem deze.|This sweater is comfortable. I will take this one.|Bu kazak rahat. Bunu alacağım.
 #rail|John’un treni|counter,one-way,delay,change-trains
-John|Waar is het loket?|Where is the ticket counter?
-Katya|Daar, naast de winkel.|There, next to the shop.
-John|Een enkeltje naar Utrecht, alstublieft.|A single ticket to Utrecht, please.
-Katya|Ik ga ook naar Utrecht.|I am going to Utrecht too.
+John|Waar is het loket?|Where is the ticket counter?|Bilet gişesi nerede?
+Katya|Daar, naast de winkel.|There, next to the shop.|Şurada, dükkânın yanında.
+John|Een enkeltje naar Utrecht, alstublieft.|A single ticket to Utrecht, please.|Utrecht’e tek yön bilet lütfen.
+Katya|Ik ga ook naar Utrecht.|I am going to Utrecht too.|Ben de Utrecht’e gidiyorum.
 ?John gidiş dönüş bileti istiyor.|Yanlış ✓|Doğru
-!Katya|De trein heeft tien minuten vertraging.|The train is ten minutes late.
-John|Moet ik overstappen?|Do I need to change trains?
-Katya|Nee, deze trein gaat naar Utrecht.|No, this train goes to Utrecht.
+!Katya|De trein heeft tien minuten vertraging.|The train is ten minutes late.|Tren on dakika gecikti.
+John|Moet ik overstappen?|Do I need to change trains?|Aktarma yapmam gerekiyor mu?
+Katya|Nee, deze trein gaat naar Utrecht.|No, this train goes to Utrecht.|Hayır, bu tren Utrecht’e gidiyor.
 #orchids|Filiz’in yeni yaprağı|orchid,soil,water-plant,leaf,bloom
-Katya|Het is vandaag zonnig.|It is sunny today.
-Filiz|Kom naar de tuin!|Come to the garden!
-Katya|Wat een mooie orchidee!|What a beautiful orchid!
-Filiz|Kijk! De grond is droog.|Look! The soil is dry.
+Katya|Het is vandaag zonnig.|It is sunny today.|Bugün hava güneşli.
+Filiz|Kom naar de tuin!|Come to the garden!|Bahçeye gel!
+Katya|Wat een mooie orchidee!|What a beautiful orchid!|Ne güzel bir orkide!
+Filiz|Kijk! De grond is droog.|Look! The soil is dry.|Bak! Toprak kuru.
 ?Toprak nasıl?|Kuru ✓|Islak|Soğuk
-!Filiz|Ik geef de orchidee water.|I water the orchid.
-Katya|Ik zie een nieuw blad!|I see a new leaf!
-Filiz|En de orchidee bloeit!|And the orchid is blooming!
+!Filiz|Ik geef de orchidee water.|I water the orchid.|Orkideyi suluyorum.
+Katya|Ik zie een nieuw blad!|I see a new leaf!|Yeni bir yaprak görüyorum!
+Filiz|En de orchidee bloeit!|And the orchid is blooming!|Orkide de çiçek açıyor!
 #housing|Mutfaktan gelen ses|tap,leak,landlord,plumber
-Katya|John, hoor je dat? Tik, tik, tik…|John, can you hear that? Drip, drip, drip…
-John|Is de wasmachine kapot?|Is the washing machine broken?
-Katya|Nee, kijk! De kraan lekt.|No, look! The tap is leaking.
-John|Ik bel de verhuurder.|I am calling the landlord.
+Katya|John, hoor je dat? Tik, tik, tik…|John, can you hear that? Drip, drip, drip…|John, duyuyor musun? Şıp, şıp, şıp…
+John|Is de wasmachine kapot?|Is the washing machine broken?|Çamaşır makinesi mi bozuk?
+Katya|Nee, kijk! De kraan lekt.|No, look! The tap is leaking.|Hayır, bak! Musluk damlatıyor.
+John|Ik bel de verhuurder.|I am calling the landlord.|Ev sahibini arıyorum.
 ?Mutfakta ne oluyor?|Musluk su sızdırıyor ✓|Çamaşır makinesi çalışmıyor|Kapı zili çalıyor
-!John|De loodgieter komt morgen.|The plumber is coming tomorrow.
-John|Hoor je nog iets?|Can you hear anything now?
-Katya|Ja. De klok!|Yes. The clock!
+!John|De loodgieter komt morgen.|The plumber is coming tomorrow.|Tesisatçı yarın geliyor.
+John|Hoor je nog iets?|Can you hear anything now?|Şimdi bir şey duyuyor musun?
+Katya|Ja. De klok!|Yes. The clock!|Evet. Saati!
 #post|Kutuda ne var?|post-office,letter-mail,parcel,send,deliver
-Filiz|Ik ga naar het postkantoor.|I am going to the post office.
-John|Wil je een brief versturen?|Do you want to send a letter?
-Filiz|Nee, dit pakket is voor Katya.|No, this parcel is for Katya.
-John|Wat zit erin?|What is inside?
-Filiz|Een boek over orchideeën!|A book about orchids!
+Filiz|Ik ga naar het postkantoor.|I am going to the post office.|Postaneye gidiyorum.
+John|Wil je een brief versturen?|Do you want to send a letter?|Mektup mu göndermek istiyorsun?
+Filiz|Nee, dit pakket is voor Katya.|No, this parcel is for Katya.|Hayır, bu paket Katya için.
+John|Wat zit erin?|What is inside?|İçinde ne var?
+Filiz|Een boek over orchideeën!|A book about orchids!|Orkideler hakkında bir kitap!
 ?Filiz, Katya’ya bir çiçek gönderiyor.|Yanlış ✓|Doğru
-!Görevli|Wij bezorgen het pakket morgen|We will deliver the parcel tomorrow
-Katya|Dank je, Filiz! Nu heb ik een orchidee én een boek!|Thank you, Filiz! Now I have an orchid and a book!
+!Görevli|Wij bezorgen het pakket morgen|We will deliver the parcel tomorrow|Paketi yarın teslim edeceğiz.
+Katya|Dank je, Filiz! Nu heb ik een orchidee én een boek!|Thank you, Filiz! Now I have an orchid and a book!|Teşekkürler Filiz! Artık hem bir orkidem hem de bir kitabım var!
 #dining|Tatlıya yer var mı?|menu,salad,meat,dessert
-Katya|Een tafel voor twee personen, graag.|A table for two, please.
-John|Mag ik de menukaart?|May I see the menu?
-Garson|Natuurlijk. De soep is vandaag zonder vlees.|Of course. Today’s soup is made without meat.
-Katya|Dan neem ik de soep.|I will have the soup then.
-John|Ik wil graag een salade.|I would like a salad.
+Katya|Een tafel voor twee personen, graag.|A table for two, please.|İki kişilik bir masa lütfen.
+John|Mag ik de menukaart?|May I see the menu?|Menüyü görebilir miyim?
+Garson|Natuurlijk. De soep is vandaag zonder vlees.|Of course. Today’s soup is made without meat.|Tabii. Bugünkü çorba etsiz.
+Katya|Dan neem ik de soep.|I will have the soup then.|O zaman çorba alayım.
+John|Ik wil graag een salade.|I would like a salad.|Ben salata istiyorum.
 ?John ne sipariş ediyor?|Salata ✓|Çorba|Tatlı
-!Garson|Wilt u een nagerecht?|Would you like a dessert?
-Katya|Eén nagerecht, graag.|One dessert, please.
-John|En twee lepels!|And two spoons!
+!Garson|Wilt u een nagerecht?|Would you like a dessert?|Tatlı ister misiniz?
+Katya|Eén nagerecht, graag.|One dessert, please.|Bir tatlı lütfen.
+John|En twee lepels!|And two spoons!|Bir de iki kaşık!
 #booking|Saat on olmaz|book-appointment,available,later,on-time
-John|Goedemorgen. Ik wil graag een afspraak maken.|Good morning. I would like to make an appointment.
-Görevli|Bent u morgen om tien uur beschikbaar?|Are you available tomorrow at ten?
-John|Om tien uur werk ik. Kan het later?|I work at ten. Can we do it later?
+John|Goedemorgen. Ik wil graag een afspraak maken.|Good morning. I would like to make an appointment.|Günaydın. Randevu almak istiyorum.
+Görevli|Bent u morgen om tien uur beschikbaar?|Are you available tomorrow at ten?|Yarın saat onda müsait misiniz?
+John|Om tien uur werk ik. Kan het later?|I work at ten. Can we do it later?|Saat onda çalışıyorum. Daha geç olabilir mi?
 ?John saat onda neden gelemiyor?|Çalışıyor ✓|Trende olacak|Doktora gidecek
-!Görevli|Kan het om twee uur?|Is two o’clock possible?
-John|Ja, dank u. Tot morgen!|Yes, thank you. See you tomorrow!
-John|Ben ik op tijd?|Am I on time?
-Görevli|Ja, u hebt nog vijf minuten.|Yes, you have five minutes.
+!Görevli|Kan het om twee uur?|Is two o’clock possible?|Saat iki olur mu?
+John|Ja, dank u. Tot morgen!|Yes, thank you. See you tomorrow!|Evet, teşekkürler. Yarın görüşürüz!
+John|Ben ik op tijd?|Am I on time?|Zamanında geldim mi?
+Görevli|Ja, u hebt nog vijf minuten.|Yes, you have five minutes.|Evet, beş dakikanız var.
 #neighbourhood|İki balkon|doorbell,live-next-door,welcome,come-in,balcony
-Filiz|Ik hoor de deurbel.|I hear the doorbell.
-Katya|Hallo, ik ben Katya. Ik woon hiernaast.|Hello, I am Katya. I live next door.
-Filiz|Welkom! Kom binnen. Wil je thee?|Welcome! Come in. Would you like some tea?
-Katya|Ja, graag. Wat een mooie bloemen!|Yes, please. What lovely flowers!
+Filiz|Ik hoor de deurbel.|I hear the doorbell.|Kapı zili çalıyor.
+Katya|Hallo, ik ben Katya. Ik woon hiernaast.|Hello, I am Katya. I live next door.|Merhaba, ben Katya. Yan dairede oturuyorum.
+Filiz|Welkom! Kom binnen. Wil je thee?|Welcome! Come in. Would you like some tea?|Hoş geldin! İçeri gel. Çay ister misin?
+Katya|Ja, graag. Wat een mooie bloemen!|Yes, please. What lovely flowers!|Evet, lütfen. Ne güzel çiçekler!
 ?Katya yan dairede oturuyor.|Doğru ✓|Yanlış
-!Filiz|De bloemen staan op het balkon.|The flowers are on the balcony.
-Katya|Ik heb ook een balkon. Maar ik heb geen bloemen.|I have a balcony too. But I have no flowers.
-Filiz|Ik heb twee orchideeën. Eén is voor jou!|I have two orchids. One is for you!
-Katya|Dank je! Morgen drinken we thee op mijn balkon.|Thank you! Tomorrow we can have tea on my balcony.
+!Filiz|De bloemen staan op het balkon.|The flowers are on the balcony.|Çiçekler balkonda.
+Katya|Ik heb ook een balkon. Maar ik heb geen bloemen.|I have a balcony too. But I have no flowers.|Benim de balkonum var. Ama çiçeğim yok.
+Filiz|Ik heb twee orchideeën. Eén is voor jou!|I have two orchids. One is for you!|İki orkidem var. Biri senin!
+Katya|Dank je! Morgen drinken we thee op mijn balkon.|Thank you! Tomorrow we can have tea on my balcony.|Teşekkürler! Yarın benim balkonumda çay içebiliriz.
 #lost|Sarı fermuar|backpack,zip,stop-bus,bench
-Katya|Ik ben mijn rugzak kwijt!|I lost my backpack!
-John|Welke kleur heeft hij?|What colour is it?
-Katya|Blauw, met een gele rits.|Blue, with a yellow zip.
+Katya|Ik ben mijn rugzak kwijt!|I lost my backpack!|Sırt çantamı kaybettim!
+John|Welke kleur heeft hij?|What colour is it?|Ne renk?
+Katya|Blauw, met een gele rits.|Blue, with a yellow zip.|Mavi, sarı fermuarlı.
 ?Çantanın fermuarı ne renk?|Mavi|Siyah|Sarı ✓
-!John|Kijk bij de bushalte.|Look at the bus stop.
-Katya|Daar, op het parkbankje! Die is van mij!|There, on the park bench! That one is mine!
-John|En je bus is er ook!|And your bus is here too!
+!John|Kijk bij de bushalte.|Look at the bus stop.|Otobüs durağına bak.
+Katya|Daar, op het parkbankje! Die is van mij!|There, on the park bench! That one is mine!|Şurada, parktaki bankın üstünde! O benimki!
+John|En je bus is er ook!|And your bus is here too!|Otobüsün de geldi!
 #returns|Bir numara büyük|too-small,exchange,receipt,box
-John|Deze schoenen zijn te klein. Kan ik ze ruilen?|These shoes are too small. Can I exchange them?
-Görevli|Heeft u de kassabon?|Do you have the receipt?
-John|Ja, hier in de doos.|Yes, here in the box.
+John|Deze schoenen zijn te klein. Kan ik ze ruilen?|These shoes are too small. Can I exchange them?|Bu ayakkabılar çok küçük. Değiştirebilir miyim?
+Görevli|Heeft u de kassabon?|Do you have the receipt?|Fişiniz var mı?
+John|Ja, hier in de doos.|Yes, here in the box.|Evet, burada, kutunun içinde.
 ?John fişi evde bıraktı.|Yanlış ✓|Doğru
-!Görevli|We hebben een grotere maat.|We have a larger size.
-John|Ook in het zwart?|In black too?
-Görevli|Ja. Hier, probeer deze eens.|Yes. Here, try these on.
-John|Ze passen!|They fit!
+!Görevli|We hebben een grotere maat.|We have a larger size.|Daha büyük numarası var.
+John|Ook in het zwart?|In black too?|Siyahı da var mı?
+Görevli|Ja. Hier, probeer deze eens.|Yes. Here, try these on.|Evet. Buyurun, bunları deneyin.
+John|Ze passen!|They fit!|Tam oldu!
 #municipal|On iki numara|queue-ticket,identity-card,form,signature
-Filiz|Mijn volgnummer is twaalf. Welk nummer is nu aan de beurt?|My queue number is twelve. Whose turn is it now?
-Katya|Elf. Jij bent de volgende!|Eleven. You are next!
-Görevli|Nummer twaalf, alstublieft!|Number twelve, please!
+Filiz|Mijn volgnummer is twaalf. Welk nummer is nu aan de beurt?|My queue number is twelve. Whose turn is it now?|Sıra numaram on iki. Şimdi sıra kimde?
+Katya|Elf. Jij bent de volgende!|Eleven. You are next!|On birde. Sıradaki sizsiniz!
+Görevli|Nummer twaalf, alstublieft!|Number twelve, please!|On iki numara lütfen!
 ?Şimdi kimin sırası?|Filiz’in ✓|Katya’nın|On bir numaranın
-!Görevli|Mag ik uw identiteitskaart zien?|May I see your identity card?
-Filiz|Hier is mijn kaart. Is dit mijn formulier?|Here is my card. Is this my form?
-Görevli|Ja, uw handtekening hier, graag.|Yes, your signature here, please.
+!Görevli|Mag ik uw identiteitskaart zien?|May I see your identity card?|Kimliğinizi görebilir miyim?
+Filiz|Hier is mijn kaart. Is dit mijn formulier?|Here is my card. Is this my form?|Buyurun, kimliğim. Bu benim formum mu?
+Görevli|Ja, uw handtekening hier, graag.|Yes, your signature here, please.|Evet, lütfen burayı imzalayın.
 #payment|Bir kez daha|card-pay,terminal,failed-pay,again-pay
-Görevli|Dat is acht euro, alstublieft.|That is eight euros, please.
-Katya|Kan ik pinnen?|Can I pay by card?
-Görevli|Ja, het pinapparaat staat hier.|Yes, the card machine is here.
+Görevli|Dat is acht euro, alstublieft.|That is eight euros, please.|Sekiz avro tuttu.
+Katya|Kan ik pinnen?|Can I pay by card?|Kartla ödeyebilir miyim?
+Görevli|Ja, het pinapparaat staat hier.|Yes, the card machine is here.|Evet, kart cihazı burada.
 ?Katya ne kadarlık alışveriş yaptı?|On avro|Altı avro|Sekiz avro ✓
-!Görevli|Het is niet gelukt.|It did not work.
-Katya|Nog een keer?|One more time?
-Görevli|Ja… Nu is het gelukt! Hier is uw kassabon.|Yes… It worked this time! Here is your receipt.
+!Görevli|Het is niet gelukt.|It did not work.|Olmadı.
+Katya|Nog een keer?|One more time?|Bir daha mı?
+Görevli|Ja… Nu is het gelukt! Hier is uw kassabon.|Yes… It worked this time! Here is your receipt.|Evet… Bu sefer oldu! İşte fişiniz.
 #digital|Misket’in fotoğrafı|photo,battery,charger
-John|Kijk, Misket slaapt in mijn tas!|Look, Misket is asleep in my bag!
-Katya|Maak een foto voor Filiz!|Take a photo for Filiz!
-John|O nee, mijn batterij is leeg.|Oh no, my battery is flat.
+John|Kijk, Misket slaapt in mijn tas!|Look, Misket is asleep in my bag!|Bak, Misket çantamda uyuyor!
+Katya|Maak een foto voor Filiz!|Take a photo for Filiz!|Filiz için bir fotoğraf çek!
+John|O nee, mijn batterij is leeg.|Oh no, my battery is flat.|Eyvah, şarjım bitmiş.
 ?John’un telefonu neden çalışmıyor?|Ekran kırıldı|Şarjı bitti ✓|Şifreyi unuttu
-!Katya|Ik heb een oplader.|I have a charger.
-John|Dank je. Waar is Misket nu?|Thank you. Where is Misket now?
-Katya|In mijn tas!|In my bag!
+!Katya|Ik heb een oplader.|I have a charger.|Bende şarj aleti var.
+John|Dank je. Waar is Misket nu?|Thank you. Where is Misket now?|Teşekkürler. Misket şimdi nerede?
+Katya|In mijn tas!|In my bag!|Benim çantamda!
 #hotel|İki gece, iki kahvaltı|reservation,two-nights,key-card,included,downstairs
-Filiz|Ik heb een reservering voor twee nachten.|I have a reservation for two nights.
-Görevli|Welkom! Hier is uw kamerpas.|Welcome! Here is your key card.
-Filiz|Is het ontbijt inbegrepen?|Is breakfast included?
-Görevli|Ja, vanaf zeven uur.|Yes, from seven.
+Filiz|Ik heb een reservering voor twee nachten.|I have a reservation for two nights.|İki gecelik rezervasyonum var.
+Görevli|Welkom! Hier is uw kamerpas.|Welcome! Here is your key card.|Hoş geldiniz! İşte oda kartınız.
+Filiz|Is het ontbijt inbegrepen?|Is breakfast included?|Kahvaltı dahil mi?
+Görevli|Ja, vanaf zeven uur.|Yes, from seven.|Evet, saat yediden itibaren.
 ?Filiz otelde yalnızca bir gece kalacak.|Yanlış ✓|Doğru
-!Görevli|Het ontbijt is beneden.|Breakfast is downstairs.
-Filiz|En waar is de lift?|And where is the lift?
-Görevli|Hier, naast de receptie.|Here, next to reception.
+!Görevli|Het ontbijt is beneden.|Breakfast is downstairs.|Kahvaltı alt katta.
+Filiz|En waar is de lift?|And where is the lift?|Peki asansör nerede?
+Görevli|Hier, naast de receptie.|Here, next to reception.|Burada, resepsiyonun yanında.
 #airport|Doğru kapı|passport,boarding-pass,hand-luggage,gate,board-plane
-John|Ik heb mijn paspoort. Waar is mijn instapkaart?|I have my passport. Where is my boarding pass?
-Katya|Kijk in je handbagage.|Look in your hand luggage.
-John|Gevonden! Bij welke gate moeten we zijn?|Found it! Which gate do we need?
+John|Ik heb mijn paspoort. Waar is mijn instapkaart?|I have my passport. Where is my boarding pass?|Pasaportum yanımda. Biniş kartım nerede?
+Katya|Kijk in je handbagage.|Look in your hand luggage.|El bagajına bak.
+John|Gevonden! Bij welke gate moeten we zijn?|Found it! Which gate do we need?|Buldum! Hangi kapıya gitmeliyiz?
 ?John neyi arıyordu?|Pasaportunu|Bavulunu|Biniş kartını ✓
-!Katya|We moeten naar gate vier.|We need to go to gate four.
-John|Maar dit is gate vijf!|But this is gate five!
-Katya|Kijk, vier is hiernaast. We kunnen nu instappen!|Look, four is next door. We can board now!
+!Katya|We moeten naar gate vier.|We need to go to gate four.|Dört numaralı kapıya gitmeliyiz.
+John|Maar dit is gate vijf!|But this is gate five!|Ama burası beş numaralı kapı!
+Katya|Kijk, vier is hiernaast. We kunnen nu instappen!|Look, four is next door. We can board now!|Bak, dört hemen yanda. Artık uçağa binebiliriz!
 #library|Küçük okur|storybook,borrow,two-weeks,library-card
-Katya|Ik zoek een kinderboek over katten.|I am looking for a children’s book about cats.
-Görevli|Hier is een boek over een kleine kat.|Here is a book about a little cat.
-Katya|Die kat lijkt op Misket! Mag ik dit boek lenen?|That cat looks like Misket! Can I borrow this book?
+Katya|Ik zoek een kinderboek over katten.|I am looking for a children’s book about cats.|Kedilerle ilgili bir çocuk kitabı arıyorum.
+Görevli|Hier is een boek over een kleine kat.|Here is a book about a little cat.|İşte küçük bir kedi hakkında bir kitap.
+Katya|Die kat lijkt op Misket! Mag ik dit boek lenen?|That cat looks like Misket! Can I borrow this book?|Bu kedi Misket’e benziyor! Bu kitabı ödünç alabilir miyim?
 ?Katya hangi konuda kitap istiyor?|Trenler|Kediler ✓|Çiçekler
-!Görevli|U mag het twee weken houden.|You can keep it for two weeks.
-Katya|Hier is mijn bibliotheekpas.|Here is my library card.
-Görevli|Veel leesplezier!|Enjoy the book!
+!Görevli|U mag het twee weken houden.|You can keep it for two weeks.|Kitap iki hafta sizde kalabilir.
+Katya|Hier is mijn bibliotheekpas.|Here is my library card.|İşte kütüphane kartım.
+Görevli|Veel leesplezier!|Enjoy the book!|İyi okumalar!
 #recycle|İki ayrı kutu|bottle,plastic-trash,glass-trash,glass-bin,paper-bin
-John|Ik heb een lege fles en een krant.|I have an empty bottle and a newspaper.
-Filiz|Is de fles van plastic?|Is the bottle made of plastic?
-John|Nee, van glas. Waar is de glasbak?|No, it is made of glass. Where is the glass recycling bin?
+John|Ik heb een lege fles en een krant.|I have an empty bottle and a newspaper.|Boş bir şişem ve bir gazetem var.
+Filiz|Is de fles van plastic?|Is the bottle made of plastic?|Şişe plastik mi?
+John|Nee, van glas. Waar is de glasbak?|No, it is made of glass. Where is the glass recycling bin?|Hayır, cam. Cam atık kutusu nerede?
 ?John’un şişesi plastik.|Doğru|Yanlış ✓
-!Filiz|De glasbak staat daar.|The glass recycling bin is over there.
-John|En de krant?|And the newspaper?
-Filiz|Die gaat in de papierbak ernaast.|That goes in the paper recycling bin next to it.
+!Filiz|De glasbak staat daar.|The glass recycling bin is over there.|Cam atık kutusu şurada.
+John|En de krant?|And the newspaper?|Peki ya gazete?
+Filiz|Die gaat in de papierbak ernaast.|That goes in the paper recycling bin next to it.|O da yanındaki kâğıt atık kutusuna.
 #haircut|Sadece uçları|shorter,ends-hair,centimetre,mirror-hair,just-right
-Kuaför|Hoe wilt u uw haar?|How would you like your hair?
-Filiz|Een beetje korter. Alleen de punten, graag.|A little shorter. Just the ends, please.
-Kuaför|Drie centimeter?|Three centimetres?
-Filiz|Nee, twee centimeter.|No, two centimetres.
+Kuaför|Hoe wilt u uw haar?|How would you like your hair?|Saçınızı nasıl istersiniz?
+Filiz|Een beetje korter. Alleen de punten, graag.|A little shorter. Just the ends, please.|Biraz daha kısa. Sadece uçlarından lütfen.
+Kuaför|Drie centimeter?|Three centimetres?|Üç santim mi?
+Filiz|Nee, twee centimeter.|No, two centimetres.|Hayır, iki santim.
 ?Filiz saçını ne kadar kısaltmak istiyor?|Üç santimetre|Bir santimetre|İki santimetre ✓
-!Filiz|Mag ik de achterkant zien?|Can I see the back?
-Kuaför|Natuurlijk. Hier is de handspiegel.|Of course. Here is the hand mirror.
-Filiz|Zo is het precies goed!|That is just right!
+!Filiz|Mag ik de achterkant zien?|Can I see the back?|Arkasını görebilir miyim?
+Kuaför|Natuurlijk. Hier is de handspiegel.|Of course. Here is the hand mirror.|Tabii. Buyurun, el aynası.
+Filiz|Zo is het precies goed!|That is just right!|Tam istediğim gibi!
 #museum|Tablodaki orkideler|exhibition,hall-art,painting,allowed-photo,flash
-Katya|Waar is de tentoonstelling met bloemen?|Where is the flower exhibition?
-Görevli|In zaal drie.|In hall three.
-Filiz|Kijk, een schilderij met witte orchideeën!|Look, a painting of white orchids!
-Katya|Mag ik hier een foto maken?|Can I take a photo here?
+Katya|Waar is de tentoonstelling met bloemen?|Where is the flower exhibition?|Çiçek sergisi nerede?
+Görevli|In zaal drie.|In hall three.|Üçüncü salonda.
+Filiz|Kijk, een schilderij met witte orchideeën!|Look, a painting of white orchids!|Bak, beyaz orkidelerin olduğu bir tablo!
+Katya|Mag ik hier een foto maken?|Can I take a photo here?|Burada fotoğraf çekebilir miyim?
 ?Çiçek sergisi hangi salonda?|İki|Üç ✓|Bir
-!Görevli|Ja, zonder flits graag.|Yes, no flash please.
-Katya|Filiz, ga eens naast het schilderij staan.|Filiz, stand next to the painting.
-Filiz|Nu staan we samen op de foto, de orchideeën en ik!|Now we are in the photo together, the orchids and me!
+!Görevli|Ja, zonder flits graag.|Yes, no flash please.|Evet, lütfen flaş kullanmayın.
+Katya|Filiz, ga eens naast het schilderij staan.|Filiz, stand next to the painting.|Filiz, tablonun yanında dur.
+Filiz|Nu staan we samen op de foto, de orchideeën en ik!|Now we are in the photo together, the orchids and me!|Şimdi orkidelerle aynı fotoğraftayız!
 #picnic|Sepetteki sürpriz|park-green,bring-food,sandwich,juice,basket
-Filiz|Morgen gaan we naar het park. Wat neem je mee?|We are going to the park tomorrow. What are you bringing?
-John|Ik neem sandwiches mee. En jij?|I am bringing sandwiches. And you?
-Filiz|Vruchtensap en appels. Waar spreken we af?|Fruit juice and apples. Where shall we meet?
+Filiz|Morgen gaan we naar het park. Wat neem je mee?|We are going to the park tomorrow. What are you bringing?|Yarın parka gidiyoruz. Sen ne getiriyorsun?
+John|Ik neem sandwiches mee. En jij?|I am bringing sandwiches. And you?|Sandviç getiriyorum. Ya sen?
+Filiz|Vruchtensap en appels. Waar spreken we af?|Fruit juice and apples. Where shall we meet?|Meyve suyu ve elma. Nerede buluşalım?
 ?Sandviçleri kim getiriyor?|John ✓|Filiz|Katya
-!John|Bij de ingang van het park.|At the entrance to the park.
-Filiz|Mijn mand is zo zwaar!|My basket is so heavy!
-John|Kijk eens in de mand. Misket wil ook mee!|Look in the basket. Misket wants to come too!
+!John|Bij de ingang van het park.|At the entrance to the park.|Parkın girişinde.
+Filiz|Mijn mand is zo zwaar!|My basket is so heavy!|Sepetim çok ağır!
+John|Kijk eens in de mand. Misket wil ook mee!|Look in the basket. Misket wants to come too!|Sepete bak. Misket de gelmek istiyor!
 #cycle|Lastik neden iniyor?|cycle-1-1,cycle-1-2,cycle-2-2,cycle-3-2
-Katya|Mijn band is lek. Heeft u een pomp?|My tyre is flat. Do you have a pump?
-Tamirci|Kijk, hier zit een klein gat.|Look, there is a small hole here.
+Katya|Mijn band is lek. Heeft u een pomp?|My tyre is flat. Do you have a pump?|Lastiğim inmiş. Pompanız var mı?
+Tamirci|Kijk, hier zit een klein gat.|Look, there is a small hole here.|Bakın, burada küçük bir delik var.
 ?Bisikletin nesi patlak?|Freni|Zili|Lastiği ✓
-!Tamirci|U hebt een nieuwe binnenband nodig.|You need a new inner tube.
-Katya|Wanneer is mijn fiets klaar?|When will my bike be ready?
-Tamirci|Om twaalf uur. En de rem werkt goed!|At noon. And the brake works well!
+!Tamirci|U hebt een nieuwe binnenband nodig.|You need a new inner tube.|Yeni bir iç lastik gerekiyor.
+Katya|Wanneer is mijn fiets klaar?|When will my bike be ready?|Bisikletim ne zaman hazır olur?
+Tamirci|Om twaalf uur. En de rem werkt goed!|At noon. And the brake works well!|Öğlen. Fren de iyi çalışıyor!
 #florist|Filiz’e bir hediye|florist-1-2,florist-2-1,florist-3-1,florist-3-3
-John|Ik zoek een cadeau voor Filiz.|I am looking for a gift for Filiz.
-Çiçekçi|Een plant of een boeket?|A plant or a bouquet?
+John|Ik zoek een cadeau voor Filiz.|I am looking for a gift for Filiz.|Filiz için bir hediye arıyorum.
+Çiçekçi|Een plant of een boeket?|A plant or a bouquet?|Saksı çiçeği mi, buket mi?
 ?Hediye kimin için?|Katya|Filiz ✓|John
-!John|Ik wil graag een boeket.|I would like a bouquet.
-Çiçekçi|Deze tulpen zijn mooi. Zal ik ze inpakken?|These tulips are beautiful. Shall I wrap them?
-John|Ja, met een groen lint, graag!|Yes, with a green ribbon, please!
+!John|Ik wil graag een boeket.|I would like a bouquet.|Bir buket istiyorum.
+Çiçekçi|Deze tulpen zijn mooi. Zal ik ze inpakken?|These tulips are beautiful. Shall I wrap them?|Bu laleler çok güzel. Paketleyeyim mi?
+John|Ja, met een groen lint, graag!|Yes, with a green ribbon, please!|Evet, yeşil kurdeleyle lütfen!
 #bakery|Son ekmek|bakery-1-2,bakery-1-3,bakery-2-2,bakery-3-1
-Filiz|Heeft u volkorenbrood?|Do you have wholemeal bread?
-Fırıncı|We hebben alleen witbrood.|We only have white bread.
+Filiz|Heeft u volkorenbrood?|Do you have wholemeal bread?|Tam buğday ekmeğiniz var mı?
+Fırıncı|We hebben alleen witbrood.|We only have white bread.|Sadece beyaz ekmeğimiz var.
 ?Fırında hangi ekmek kalmış?|Beyaz ekmek ✓|Tam buğday ekmeği|Çavdar ekmeği
-!Filiz|Een half brood, graag.|Half a loaf, please.
-Fırıncı|Gesneden?|Sliced?
-Filiz|Ja, en een croissant voor Katya!|Yes, and a croissant for Katya!
+!Filiz|Een half brood, graag.|Half a loaf, please.|Yarım ekmek lütfen.
+Fırıncı|Gesneden?|Sliced?|Dilimleyeyim mi?
+Filiz|Ja, en een croissant voor Katya!|Yes, and a croissant for Katya!|Evet, bir de Katya için kruvasan!
 #weigh|Bir elma daha|weigh-1-2,weigh-1-3,weigh-2-1,weigh-3-1
-Katya|Zijn deze peren rijp?|Are these pears ripe?
-Satıcı|Ja, twee euro per kilo.|Yes, two euros per kilo.
+Katya|Zijn deze peren rijp?|Are these pears ripe?|Bu armutlar olgun mu?
+Satıcı|Ja, twee euro per kilo.|Yes, two euros per kilo.|Evet, kilosu iki avro.
 ?Armutların kilosu kaç avro?|Üç|Dört|İki ✓
-!Katya|Een halve kilo peren, graag.|Half a kilo of pears, please.
-Satıcı|En hoeveel appels?|And how many apples?
-Katya|Twee. Nee, nog eentje voor John!|Two. No, one more for John!
+!Katya|Een halve kilo peren, graag.|Half a kilo of pears, please.|Yarım kilo armut lütfen.
+Satıcı|En hoeveel appels?|And how many apples?|Peki kaç elma?
+Katya|Twee. Nee, nog eentje voor John!|Two. No, one more for John!|İki. Yok, John için bir tane daha!
 #tram|Denize giden hat|tram-1-1,tram-1-2,tram-2-1,tram-2-2,tram-2-3
-John|Welke tram gaat naar het strand?|Which tram goes to the beach?
-Filiz|Neem lijn drie. Heb je je ov-chipkaart?|Take line three. Do you have your travel card?
+John|Welke tram gaat naar het strand?|Which tram goes to the beach?|Hangi tramvay plaja gidiyor?
+Filiz|Neem lijn drie. Heb je je ov-chipkaart?|Take line three. Do you have your travel card?|Üç numaraya binin. Ulaşım kartınız yanınızda mı?
 ?Plaja hangi hat gidiyor?|Altı|Üç ✓|İki
-!John|Waar kan ik inchecken?|Where can I tap in?
-Filiz|De kaartlezer is hier.|The card reader is here.
-John|Kijk, de zee! We zijn er!|Look, the sea! We are here!
+!John|Waar kan ik inchecken?|Where can I tap in?|Binerken kartımı nerede okutabilirim?
+Filiz|De kaartlezer is hier.|The card reader is here.|Kart okuyucu burada.
+John|Kijk, de zee! We zijn er!|Look, the sea! We are here!|Bak, deniz! Geldik!
 #pickup|İsim benzerliği|pickup-1-1,pickup-1-3,pickup-2-1,pickup-2-3,pickup-3-3
-Filiz|Ik heb een recept.|I have a prescription.
-Filiz|Het recept staat op mijn naam.|The prescription is in my name.
+Filiz|Ik heb een recept.|I have a prescription.|Reçetem var.
+Filiz|Het recept staat op mijn naam.|The prescription is in my name.|Reçete benim adıma.
 ?Reçete kimin adına?|Konuşan kişinin ✓|Komşusunun|Eczacının
-!Eczacı|Wat is uw voornaam?|What is your first name?
-Filiz|Filiz. Mijn zus en ik hebben dezelfde achternaam.|Filiz. My sister and I have the same surname.
-Eczacı|Dank u, Filiz. Hier is uw gesloten zak.|Thank you, Filiz. Here is your sealed bag.
+!Eczacı|Wat is uw voornaam?|What is your first name?|Adınız nedir?
+Filiz|Filiz. Mijn zus en ik hebben dezelfde achternaam.|Filiz. My sister and I have the same surname.|Filiz. Kız kardeşimle soyadımız aynı.
+Eczacı|Dank u, Filiz. Hier is uw gesloten zak.|Thank you, Filiz. Here is your sealed bag.|Teşekkürler Filiz. İşte ağzı kapalı poşetiniz.
 #optics|Mavi çerçeve|optics-1-1,optics-1-2,optics-2-1,optics-3-2,optics-3-3
-Katya|Ik zoek een ronde bril.|I am looking for round glasses.
-Gözlükçü|Dit montuur is blauw.|This frame is blue.
+Katya|Ik zoek een ronde bril.|I am looking for round glasses.|Yuvarlak gözlük arıyorum.
+Gözlükçü|Dit montuur is blauw.|This frame is blue.|Bu çerçeve mavi.
 ?Çerçeve ne renk?|Sarı|Yeşil|Mavi ✓
-!Katya|Deze bril is licht.|These glasses are light.
-Gözlükçü|Uw bril is volgende week klaar.|Your glasses will be ready next week.
-Katya|Dan kom ik op vrijdag!|Then I will come on Friday!
+!Katya|Deze bril is licht.|These glasses are light.|Bu gözlük hafif.
+Gözlükçü|Uw bril is volgende week klaar.|Your glasses will be ready next week.|Gözlüğünüz gelecek hafta hazır olacak.
+Katya|Dan kom ik op vrijdag!|Then I will come on Friday!|O zaman cuma günü gelirim!
 #laundry|Kırmızı çorap|laundry-1-2,laundry-2-1,laundry-3-1
-John|Is er een machine vrij?|Is there a machine free?
-Katya|Ja, machine drie is vrij.|Yes, machine three is free.
+John|Is er een machine vrij?|Is there a machine free?|Boş makine var mı?
+Katya|Ja, machine drie is vrij.|Yes, machine three is free.|Evet, üç numaralı makine boş.
 ?Hangi makine boş?|Bir|Üç ✓|Dört
-!John|Waar is het wasmiddel?|Where is the detergent?
-Katya|Naast de droger. Is die rode sok van jou?|Next to the dryer. Is that red sock yours?
-John|Ja! Nu heb ik weer twee sokken!|Yes! Now I have two socks again!
+!John|Waar is het wasmiddel?|Where is the detergent?|Deterjan nerede?
+Katya|Naast de droger. Is die rode sok van jou?|Next to the dryer. Is that red sock yours?|Kurutma makinesinin yanında. Şu kırmızı çorap senin mi?
+John|Ja! Nu heb ik weer twee sokken!|Yes! Now I have two socks again!|Evet! Şimdi yine iki çorabım var!
 #vet|Misket’in patisi|vet-1-1,vet-1-3,vet-2-1,vet-3-1,vet-3-2
-Filiz|Mijn kat loopt mank.|My cat is limping.
-Filiz|Misket is drie jaar oud.|Misket is three years old.
+Filiz|Mijn kat loopt mank.|My cat is limping.|Kedim topallıyor.
+Filiz|Misket is drie jaar oud.|Misket is three years old.|Misket üç yaşında.
 ?Misket kaç yaşında?|Üç ✓|Beş|İki
-!Veteriner|Welke poot doet pijn?|Which paw hurts?
-Filiz|Deze. Wanneer is de controle?|This one. When is the check-up?
-Veteriner|Kom maandag terug. Dag, Misket!|Come back on Monday. Bye, Misket!
+!Veteriner|Welke poot doet pijn?|Which paw hurts?|Hangi patisi ağrıyor?
+Filiz|Deze. Wanneer is de controle?|This one. When is the check-up?|Bu. Kontrol ne zaman?
+Veteriner|Kom maandag terug. Dag, Misket!|Come back on Monday. Bye, Misket!|Pazartesi tekrar gelin. Hoşça kal Misket!
 #cinema|Yan yana iki koltuk|cinema-1-2,cinema-2-1,cinema-2-2,cinema-3-1
-Katya|Hoe laat begint de film?|What time does the film start?
-John|De film begint om acht uur.|The film starts at eight.
+Katya|Hoe laat begint de film?|What time does the film start?|Film saat kaçta başlıyor?
+John|De film begint om acht uur.|The film starts at eight.|Film sekizde başlıyor.
 ?Film saat kaçta başlıyor?|Altıda|Onda|Sekizde ✓
-!Katya|Heeft de film ondertiteling?|Does the film have subtitles?
-John|Ja, in het Turks. We zitten op rij vier.|Yes, in Turkish. We are in row four.
-Katya|En we zitten naast elkaar!|And we are sitting side by side!
+!Katya|Heeft de film ondertiteling?|Does the film have subtitles?|Filmde altyazı var mı?
+John|Ja, in het Turks. We zitten op rij vier.|Yes, in Turkish. We are in row four.|Evet, Türkçe. Dördüncü sıradayız.
+Katya|En we zitten naast elkaar!|And we are sitting side by side!|Üstelik yan yana oturuyoruz!
 #party|Küçük bir sürpriz|party-1-1,party-2-1,party-3-1,party-3-2,party-3-3
-John|Mijn feest is op zaterdag. Kom je ook?|My party is on Saturday. Will you come too?
-Katya|Ja, met plezier!|Yes, with pleasure!
+John|Mijn feest is op zaterdag. Kom je ook?|My party is on Saturday. Will you come too?|Partim cumartesi günü. Sen de gelir misin?
+Katya|Ja, met plezier!|Yes, with pleasure!|Evet, seve seve!
 ?Parti hangi gün?|Salı|Cumartesi ✓|Pazar
-!Filiz|Ik maak een taart.|I am making a cake.
-Katya|Hier zijn de kaarsen!|Here are the candles!
-Filiz|Gefeliciteerd met je verjaardag, John!|Happy birthday, John!
+!Filiz|Ik maak een taart.|I am making a cake.|Pasta yapıyorum.
+Katya|Hier zijn de kaarsen!|Here are the candles!|İşte mumlar!
+Filiz|Gefeliciteerd met je verjaardag, John!|Happy birthday, John!|Doğum günün kutlu olsun John!
 #pool|Havlumu unuttum|pool-1-1,pool-2-2,pool-2-3,pool-3-1
-Filiz|Hoe laat gaat het zwembad open?|What time does the swimming pool open?
-Görevli|We gaan om negen uur open.|We open at nine.
+Filiz|Hoe laat gaat het zwembad open?|What time does the swimming pool open?|Yüzme havuzu saat kaçta açılıyor?
+Görevli|We gaan om negen uur open.|We open at nine.|Dokuzda açıyoruz.
 ?Havuz kaçta açılıyor?|Dokuzda ✓|Altıda|On ikide
-!Filiz|Kan ik een handdoek huren?|Can I rent a towel?
-Görevli|Ja, hier is uw handdoek. En uw polsbandje.|Yes, here is your towel. And your wristband.
-Filiz|Dank u! Waar is de kleedkamer?|Thank you! Where is the changing room?
+!Filiz|Kan ik een handdoek huren?|Can I rent a towel?|Havlu kiralayabilir miyim?
+Görevli|Ja, hier is uw handdoek. En uw polsbandje.|Yes, here is your towel. And your wristband.|Evet, işte havlunuz. Bir de bilekliğiniz.
+Filiz|Dank u! Waar is de kleedkamer?|Thank you! Where is the changing room?|Teşekkürler! Soyunma odası nerede?
 #patterns|Bu kimin çantası?|patterns-1-1,patterns-1-2,patterns-2-1,patterns-4-1,patterns-4-3
-Katya|Waar is mijn tas?|Where is my bag?
-John|Hier, onder de tafel.|Here, under the table.
+Katya|Waar is mijn tas?|Where is my bag?|Çantam nerede?
+John|Hier, onder de tafel.|Here, under the table.|Burada, masanın altında.
 ?Çantanın sahibi kim?|Filiz|John|Katya ✓
-!Katya|Ja, dit is mijn tas!|Yes, this is my bag!
-John|Is dit jouw sleutel?|Is this your key?
-Katya|Nee, mijn sleutel zit in de tas.|No, my key is in the bag.
+!Katya|Ja, dit is mijn tas!|Yes, this is my bag!|Evet, bu benim çantam!
+John|Is dit jouw sleutel?|Is this your key?|Bu senin anahtarın mı?
+Katya|Nee, mijn sleutel zit in de tas.|No, my key is in the bag.|Hayır, anahtarım çantada.
 """
 
 struct ReadingStory: Identifiable {
@@ -539,7 +539,7 @@ struct ReadingStory: Identifiable {
             deck.first { $0.id == "foundation-" + suffix } ?? deck.first { $0.id == String(suffix) }
         }
         lines = rows.dropFirst().map { row in
-            row[0].hasPrefix("?") ? row : [row[0], row[unit.language == .dutch ? 1 : 2]]
+            row[0].hasPrefix("?") ? row : [row[0], row[unit.language == .dutch ? 1 : 2], row[3]]
         }
     }
 }

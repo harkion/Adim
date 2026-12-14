@@ -210,6 +210,7 @@ enum SecureToken {
 }
 
 struct StoryState: Codable {
+    var translatedLines: Set<Int>?
     var index = 0
     var answers: [String] = []
     var bank: SentenceAssembly?

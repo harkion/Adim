@@ -468,6 +468,7 @@ struct StoryLink: View {
                 Image(systemName: "chevron.right")
             }
         }.buttonStyle(SecondaryButton())
+        .accessibilityIdentifier("story-" + story.id)
         .fullScreenCover(isPresented: $showing) { StoryReader(story: story, saved: $saved) }
     }
 }
@@ -491,6 +492,7 @@ private struct StoryReader: View {
     @StateObject private var speech = SpeechService()
     @State private var state: StoryState
     @State private var reading = false
+    @State private var translations = Set<Int>()
     init(story: ReadingStory, saved: Binding<Data>) {
         self.story = story
         _saved = saved
@@ -501,6 +503,7 @@ private struct StoryReader: View {
     }
     private func advance() {
         speech.stop()
+        translations.removeAll()
         state.index += 1
         persist()
     }
@@ -513,12 +516,12 @@ private struct StoryReader: View {
                         ForEach(story.lines.indices, id: \.self) { i in
                             let line = story.lines[i]
                             if !line[0].hasPrefix("?") && (reading || i < state.index || (i == state.index && !line[0].hasPrefix("!"))) {
-                                bubble(line, current: i == state.index && !reading)
+                                bubble(line, index: i, current: i == state.index && !reading)
                             }
                         }
                     }
                     if reading {
-                        Button("Geri dön") { speech.stop(); reading = false }.buttonStyle(SecondaryButton())
+                        Button("Geri dön") { speech.stop(); translations.removeAll(); reading = false }.buttonStyle(SecondaryButton())
                     } else if state.index < story.lines.count {
                         step(story.lines[state.index]).id(state.index)
                     } else if state.index == story.lines.count {
@@ -594,7 +597,7 @@ private struct StoryReader: View {
             ProgressView().onAppear { state.match = PictureMatch(words: story.words); persist() }
         }
     }
-    private func bubble(_ line: [String], current: Bool) -> some View {
+    private func bubble(_ line: [String], index: Int, current: Bool) -> some View {
         let name = line[0].replacingOccurrences(of: "!", with: "")
         return HStack(alignment: .top, spacing: 12) {
             Group {
@@ -621,6 +624,31 @@ private struct StoryReader: View {
                 if current {
                     FirstEncounter(text: line[1], words: story.unit.lessons.flatMap { LessonCards.words(for: $0) }, language: story.unit.language, context: "story").font(.title2)
                 } else { Text(line[1]).font(.title2) }
+                if reading || (story.lines.indices.contains(state.index) &&
+                    !story.lines[state.index][0].hasPrefix("!") &&
+                    !story.lines[state.index][0].hasPrefix("?")) {
+                    let shown = translations.contains(index)
+                    Button {
+                        if shown {
+                            translations.remove(index)
+                        } else {
+                            translations.insert(index)
+                            if !reading {
+                                state.translatedLines = (state.translatedLines ?? []).union([index])
+                                persist()
+                            }
+                        }
+                    } label: {
+                        Label(shown ? "Türkçeyi gizle" : "Türkçesini göster",
+                              systemImage: shown ? "chevron.up" : "translate")
+                            .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("translation-\(index)")
+                    .accessibilityHint(name + " · " + line[1])
+                    if shown {
+                        Text(line[2]).font(.body).foregroundStyle(Palette.ink)
+                    }
+                }
             }.padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 4)
                 .background(.white, in: UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 20, bottomTrailingRadius: 20, topTrailingRadius: 20))
         }
