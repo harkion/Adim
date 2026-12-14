@@ -2,6 +2,14 @@
 
 Read [the verification guide](docs/VERIFICATION.md) for the flows you change. Start with `git status --short`, inspect existing code and tests, and preserve unrelated edits. This directory holds the canonical Adim.xcodeproj. Keep the outer project working when changing shared source membership. Follow [versioning](docs/VERSIONING.md).
 
+Before design or content changes, consult the [brand guide](docs/BRAND.md). Before adopting external packages, models or assets, consult the [tool review](docs/TOOL_REVIEW.md). The [roadmap](docs/superpowers/plans/2026-12-14-adim-roadmap.md) records proposals, not authorization to implement them.
+
+## Security and reuse
+
+Use [ECC guidance](docs/ECC.md) selectively when available. For authentication, microphone, storage, network or provider changes, review data flows and add focused failure tests. Keep secrets server-side and out of logs. Review plugin hooks and package selectors as text before running new tooling. Record scope and any unverified live behavior.
+
+For motion or sound work, consult the [reusable toolkit proposal](docs/MOTION_SOUND.md). Keep generic components independent of Adım, verify redistribution rights per asset, and give speech and accessibility preferences priority.
+
 ## Protect the learner
 
 - Design for a Turkish-speaking adult beginner. Keep controls readable, give one clear next action and make recovery visible. Use Turkish guidance, course-language dialogue and text plus symbols for status. Keep essential interactions available without dragging or animation.

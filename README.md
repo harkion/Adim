@@ -6,6 +6,8 @@ A Turkish-first iPhone and iPad language-learning app for an adult beginner. Bui
 
 See **RELEASE_NOTES.md** for the feedback update, illustrated teacher, female voices and new teaching modes.
 
+[Brand guide](docs/BRAND.md) · [Roadmap](docs/superpowers/plans/2026-12-14-adim-roadmap.md) · [Motion and sound](docs/MOTION_SOUND.md) · [ECC and security](docs/ECC.md)
+
 ## Picture matching cards
 
 Open **Kartlar** for **300 offline vocabulary cards**: 250 A1 concepts and ten at each of A2–C2. A1 has topic filters for numbers 1–100 (with groups of ten), maths, calendar/seasons, fruit/vegetables, home items and everyday vocabulary. Both languages share the same photos or numeral/symbol/calendar faces, with Turkish support and speech. Choose 3, 5 or 8 pairs and optionally enable face-down memory mode. Unseen words are prioritized; mismatches reset automatically. A1 vocabulary is also practised inside focused number, calendar, household, produce and everyday-life lessons; each linked lesson opens its matching group with “Kartlarla konuyu pekiştir”.
