@@ -529,6 +529,13 @@ Katya|Nee, mijn sleutel zit in de tas.|No, my key is in the bag.|Hayır, anahtar
 """
 
 struct ReadingStory: Identifiable {
+    func dialogue(at index: Int) -> (speaker: String, text: String)? {
+        guard lines.indices.contains(index), lines[index].count >= 2 else { return nil }
+        let row = lines[index]
+        guard !row[0].hasPrefix("?"), !row[0].hasPrefix("!") else { return nil }
+        return (row[0], row[1])
+    }
+
     let unit: TopicUnit
     var id: String { unit.id }
     let title: String

@@ -335,6 +335,8 @@ struct SettingsView: View {
     @State private var testing = false
     @State private var testTask: Task<Void, Never>?
     @State private var voiceList: [String: [AVSpeechSynthesisVoice]] = [:]
+    @AppStorage("storyAutoplay") private var storyAutoplay = true
+    @AppStorage("storyCast") private var storyCast = true
     @AppStorage("allowAnyVoiceFallback") private var allowAnyVoice = false
     @Environment(\.scenePhase) private var scenePhase
     private func refreshVoices() {
@@ -369,8 +371,11 @@ struct SettingsView: View {
                         Text("Otomatik kadın sesi").tag("")
                         ForEach(voiceList["en-GB"] ?? [], id: \.identifier) { Text("\($0.name) · \($0.language)").tag($0.identifier) }
                     }
+                    Toggle("Hikâyeleri otomatik oku", isOn: $storyAutoplay)
+                    Toggle("Hikâyelerde farklı karakter sesleri kullan", isOn: $storyCast)
+                    Text("Cihazda varsa John için erkek sesi, Katya için farklı bir kadın sesi kullanılır.").font(.footnote)
                     Toggle("Kadın sesi yoksa mevcut sesle devam et", isOn: $allowAnyVoice)
-                    Text("Bu seçenek kapalıyken yalnızca kadın olarak tanımlanan sesler kullanılır. Açarsan cihazın mevcut sesi kullanılabilir; kadın sesi olduğu garanti edilmez.").font(.footnote)
+                    Text("Bu seçenek kapalıyken karakter sesleri dışında yalnızca kadın sesleri kullanılır. Açarsan cihazın mevcut sesi kullanılabilir; kadın sesi olduğu garanti edilmez.").font(.footnote)
                     DisclosureGroup("Ses nasıl indirilir?") {
                         Text("1. iPad veya iPhone Ayarları’nı aç.\n2. Erişilebilirlik → Oku ve Seslendir (eski sürümlerde Seslendirilen İçerik) → Sesler bölümüne git.\n3. Türkçe, Hollandaca ve İngilizce için bir ses seç; varsa indirme simgesine dokun.\n4. İndirme bitince Adım’a dön ve ses listesini yenile.").font(.subheadline)
                     }

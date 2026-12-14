@@ -75,8 +75,35 @@ import SwiftUI
         play(segments.isEmpty ? [SpokenPart(text: plain, locale: "tr-TR")] : segments)
     }
     private func speak(_ text: String, locale: String) { play(SpeechText.parts(text, locale: locale)) }
-    private func play(_ parts: [SpokenPart], rateMultiplier: Float = 1) {
-        stop()
+    private var storyVoices: [AVSpeechSynthesisVoice]?
+    func speakStory(_ text: String, speaker: String, language: LearningLanguage, slower: Bool = false) {
+        play(SpeechText.parts(text, locale: language.rawValue), rateMultiplier: slower ? 0.40 : 1, speaker: speaker)
+    }
+
+    private func castVoice(_ speaker: String, locale: String) -> AVSpeechSynthesisVoice? {
+        if storyVoices == nil { storyVoices = AVSpeechSynthesisVoice.speechVoices() }
+        let candidates = (storyVoices ?? []).filter { $0.language == locale }
+            .sorted { a, b in
+                a.quality == b.quality ? a.identifier < b.identifier : a.quality.rawValue > b.quality.rawValue
+            }
+        let women = candidates.filter { $0.gender == .female }
+        let selected = UserDefaults.standard.string(forKey: "voice:" + locale)
+        if UserDefaults.standard.object(forKey: "storyCast") as? Bool ?? true {
+            if speaker == "John", let voice = candidates.first(where: { $0.gender == .male }) { return voice }
+            if speaker != "Filiz" {
+                let base = selected.flatMap { id in women.first { $0.identifier == id } } ?? women.first
+                let others = women.filter { $0.identifier != base?.identifier }
+                if let voice = speaker == "Katya" ? others.first : others.last { return voice }
+            }
+        }
+        if let selected, !selected.isEmpty { return bestVoice(locale) }
+        return women.first ?? bestVoice(locale)
+    }
+
+    private func play(_ parts: [SpokenPart], rateMultiplier: Float = 1, speaker: String? = nil) {
+        if speaker != nil && !isRecording && !isProcessing {
+            cancelNarration()
+        } else { stop() }
         FeedbackSound.shared.stop()
         message = nil
         let currentID = sessionID
@@ -84,16 +111,19 @@ import SwiftUI
         AudioSessionControl.activate(owner: audioOwner, category: .playback, mode: .spokenAudio) { [weak self] result in
             guard let self, currentID == self.sessionID else { return }
             guard case .success = result else { self.isPlaying = false; self.message = "Ses çalınamadı. Lütfen tekrar dene."; return }
-            self.enqueueSpeech(parts, rateMultiplier: rateMultiplier)
+            self.enqueueSpeech(parts, rateMultiplier: rateMultiplier, speaker: speaker)
         }
     }
-    private func enqueueSpeech(_ parts: [SpokenPart], rateMultiplier: Float) {
+    private func enqueueSpeech(_ parts: [SpokenPart], rateMultiplier: Float, speaker: String?) {
         guard !parts.isEmpty else {
             isPlaying = false
             message = "Okunacak metin yok."
             return
         }
-        let voices = parts.map { bestVoice($0.locale) }
+        let voices = parts.map { part -> AVSpeechSynthesisVoice? in
+            if let speaker { return castVoice(speaker, locale: part.locale) }
+            return bestVoice(part.locale)
+        }
         guard voices.allSatisfy({ $0 != nil }) else {
             isPlaying = false
             let missing = zip(parts, voices).filter { $0.1 == nil }.map { $0.0.locale }
@@ -287,11 +317,15 @@ import SwiftUI
         isProcessing = false
         AudioSessionControl.deactivate(owner: audioOwner)
     }
-    func stop() {
+    func cancelNarration() {
+        sessionID = UUID()
         pendingUtterances.removeAll()
         playbackCompleted = false
         isPlaying = false
         if synthesizer.isSpeaking || synthesizer.isPaused { synthesizer.stopSpeaking(at: .immediate) }
+    }
+    func stop() {
+        cancelNarration()
         stopRecording()
     }
     enum SpeechError: Error { case noInput }
@@ -303,11 +337,18 @@ import SwiftUI
     private static let queue = DispatchQueue(label: "adim.audio-session", qos: .userInitiated)
     private static var owner: UUID?
     private static var revision = UUID()
+    private static var activeNarration: UUID?
 
     static func activate(owner requestedOwner: UUID, category: AVAudioSession.Category,
                          mode: AVAudioSession.Mode = .default,
                          options: AVAudioSession.CategoryOptions = [],
                          completion: @escaping @MainActor (Result<Void, Error>) -> Void) {
+        let narration = category == .playback && mode == .spokenAudio && options.isEmpty
+        if narration && activeNarration == requestedOwner {
+            completion(.success(()))
+            return
+        }
+        activeNarration = nil
         owner = requestedOwner
         let ticket = UUID()
         revision = ticket
@@ -319,6 +360,7 @@ import SwiftUI
             }
             Task { @MainActor in
                 guard revision == ticket else { completion(.failure(CancellationError())); return }
+                if narration, case .success = result { activeNarration = requestedOwner }
                 completion(result)
             }
         }
@@ -326,6 +368,7 @@ import SwiftUI
 
     static func deactivate(owner requestedOwner: UUID) {
         guard owner == requestedOwner else { return }
+        activeNarration = nil
         owner = nil
         revision = UUID()
         queue.async {

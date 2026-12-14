@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 struct TopicPathView: View {
@@ -585,6 +586,8 @@ private struct StoryReader: View {
     @EnvironmentObject private var store: LearningStore
     @StateObject private var speech = SpeechService()
     @State private var state: StoryState
+    @Environment(\.scenePhase) private var storyPhase
+    @AppStorage("storyAutoplay") private var autoplay = true
     @State private var reading = false
     @State private var translations = Set<Int>()
     init(story: ReadingStory, saved: Binding<Data>) {
@@ -596,7 +599,8 @@ private struct StoryReader: View {
         if let data = try? JSONEncoder().encode(state) { saved = data }
     }
     private func advance() {
-        speech.stop()
+        if story.dialogue(at: state.index + 1) != nil { speech.cancelNarration() }
+        else { speech.stop() }
         translations.removeAll()
         state.index += 1
         persist()
@@ -648,6 +652,9 @@ private struct StoryReader: View {
                 }.frame(maxWidth: 720).padding(24)
             }.frame(maxWidth: .infinity).background(Palette.cream)
             .onChange(of: state.index, initial: true) { _, index in
+                if autoplay, !reading, storyPhase == .active, let turn = story.dialogue(at: index) {
+                    speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language)
+                }
                 if index < story.lines.count {
                     if story.lines[index][0].hasPrefix("!") {
                         proxy.scrollTo(index, anchor: .top)
@@ -662,8 +669,22 @@ private struct StoryReader: View {
                     .padding(.horizontal).padding(.vertical, 8).background(Palette.cream)
             }
             .navigationTitle(story.title).navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Kapat") { dismiss() } }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        autoplay.toggle()
+                        if !autoplay { speech.stop() }
+                        else if !reading, let turn = story.dialogue(at: state.index) {
+                            speech.speakStory(turn.text, speaker: turn.speaker, language: story.unit.language)
+                        }
+                    } label: { Image(systemName: autoplay ? "speaker.wave.2.fill" : "speaker.slash") }
+                    .accessibilityLabel(autoplay ? "Otomatik okumayı kapat" : "Otomatik okumayı aç")
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Kapat") { dismiss() } }
+            }
         }.onDisappear { speech.stop() }
+        .onChange(of: storyPhase) { _, phase in if phase != .active { speech.stop() } }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in speech.stop() }
     }
     @ViewBuilder private var matching: some View {
         if let game = state.match {
@@ -721,14 +742,15 @@ private struct StoryReader: View {
                     Text(name).font(.headline)
                     Spacer()
                     if reading || story.lines.indices.contains(state.index) && !story.lines[state.index][0].hasPrefix("!") {
-                    Button { speech.speak(line[1], language: story.unit.language) } label: {
+                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language) } label: {
                         Image(systemName: "speaker.wave.2.fill").frame(width: 44, height: 44)
                     }.accessibilityLabel("Dinle · " + name)
-                    Button { speech.speak(line[1], language: story.unit.language, slower: true) } label: {
+                    Button { speech.speakStory(line[1], speaker: name, language: story.unit.language, slower: true) } label: {
                         Image(systemName: "tortoise.fill").frame(width: 44, height: 44)
                     }.accessibilityLabel("Yavaş dinle · " + name)
                     }
                 }.foregroundStyle(Palette.green)
+                if current, let message = speech.message { Text(message).foregroundStyle(Palette.muted) }
                 if current {
                     FirstEncounter(text: line[1], words: story.unit.lessons.flatMap { LessonCards.words(for: $0) }, language: story.unit.language, context: "story").font(.title2)
                 } else { Text(line[1]).font(.title2) }
@@ -778,7 +800,7 @@ private struct StoryReader: View {
         } else if line[0].hasPrefix("!") {
             Text(String(line[0].dropFirst())).font(.headline)
             if let bank = state.bank {
-                SentenceAssemblyExercise(round: Binding(get: { state.bank ?? bank }, set: { state.bank = $0; persist() }), language: story.unit.language, onResult: { _ in persist() }, onContinue: advance)
+                SentenceAssemblyExercise(storySpeaker: String(line[0].dropFirst()), round: Binding(get: { state.bank ?? bank }, set: { state.bank = $0; persist() }), language: story.unit.language, onResult: { _ in persist() }, onContinue: advance)
             } else {
                 ProgressView().onAppear {
                     state.bank = SentenceAssembly(phrase: Phrase(target: line[1], turkish: "", tip: "", alternatives: []))

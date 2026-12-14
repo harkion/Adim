@@ -25,6 +25,12 @@ import Foundation
             precondition(stories.prefix(3).map(\.title) == ["İlk merhaba", "Küçük bir rica", "Sessiz bir sabah"])
             precondition(stories.compactMap(\.preview).count == 3)
             for story in stories {
+                precondition(story.dialogue(at: 0) != nil && story.dialogue(at: story.lines.count) == nil)
+                for (i, line) in story.lines.enumerated() {
+                    let isDialogue = !line[0].hasPrefix("!") && !line[0].hasPrefix("?")
+                    precondition((story.dialogue(at: i) != nil) == isDialogue)
+                    if isDialogue { precondition(story.dialogue(at: i)?.text == line[1]) }
+                }
                 let unit = story.unit
                 let all = Set(unit.lessons.map(\.id))
                 guard case .lesson(let first) = unit.continuation(completed: [], needsStory: true),

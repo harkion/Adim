@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Shared by optional lesson practice and stories. Supplied words remain distinct from spelling evidence.
 struct SentenceAssemblyExercise: View {
+    var storySpeaker: String? = nil
+    @AppStorage("storyAutoplay") private var autoplay = true
     @Binding var round: SentenceAssembly
     let language: LearningLanguage
     let onResult: (SentenceAssembly.Result) -> Void
@@ -80,13 +82,20 @@ struct SentenceAssemblyExercise: View {
                 Button("Şu an dinleyemiyorum · okuyarak kur") { speech.stop(); round.useReadingAlternative() }.buttonStyle(SecondaryButton())
             }
             Text("Sesi yeniden dinlemek yardım sayılmaz. Metni görmek yardımlı çalışma olarak kaydedilir. Kelime seçmek, yardımsız yazma değildir.").font(.footnote).foregroundStyle(Palette.muted)
+        }.onAppear {
+            if storySpeaker != nil, autoplay, !round.readingAlternative, !passed, scenePhase == .active { listen() }
         }.onDisappear { speech.stop() }
             .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
     }
+    private func listen(slower: Bool = false) {
+        if let storySpeaker {
+            speech.speakStory(round.phrase.target, speaker: storySpeaker, language: language, slower: slower)
+        } else { speech.speak(round.phrase.target, language: language, slower: slower) }
+    }
     private var playbackButtons: some View {
         Group {
-            Button { speech.speak(round.phrase.target, language: language) } label: { Label("Dinle", systemImage: "speaker.wave.2") }.buttonStyle(SecondaryButton())
-            Button { speech.speak(round.phrase.target, language: language, slower: true) } label: { Label("Yavaş dinle", systemImage: "tortoise") }.buttonStyle(SecondaryButton())
+            Button { listen() } label: { Label("Dinle", systemImage: "speaker.wave.2") }.buttonStyle(SecondaryButton())
+            Button { listen(slower: true) } label: { Label("Yavaş dinle", systemImage: "tortoise") }.buttonStyle(SecondaryButton())
         }
     }
     private func drop(_ items: [String], before id: Int?) -> Bool {
