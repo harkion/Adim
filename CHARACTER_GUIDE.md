@@ -13,7 +13,7 @@ The learner chose these casts after comparing the bilingual café recordings. Ke
 | English | A | F1 | F4 | M1 |
 | Dutch | B | F3 | F2 | M2 |
 
-The [media export](docs/STORY_MEDIA.md) records these choices for upcoming narration. The app still uses Apple speech. The Dutch preset does not guarantee a Netherlands accent.
+The [media export](docs/STORY_MEDIA.md) records these choices for all A1 stories. Apple speech remains available as a fallback. The Dutch preset does not guarantee a Netherlands accent.
 
 ## Identity and visual continuity
 

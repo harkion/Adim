@@ -1,10 +1,10 @@
 # Supertonic 3 iPad pilot
 
-The app bundles 24 AI-generated mono WAV files in the asset catalog. The two A1 pilots use [the selected casts](../../CHARACTER_GUIDE.md). No runtime model, recording permission, network call or backend change is required for playback. The other stories and vocabulary tile taps use device speech.
+At the pilot milestone the app bundled 24 AI-generated mono WAV files in the asset catalog. The two A1 pilots use [the selected casts](../../CHARACTER_GUIDE.md). No runtime model, recording permission, network call or backend change is required for playback. For current coverage see [story media](../../docs/STORY_MEDIA.md). Vocabulary tile taps still use device speech.
 
 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3/tree/3cadd1ee6394adea1bd021217a0e650ede09a323) preset inference used the local audition environment, ten steps and 22,050 Hz output. Course locale selects Dutch or English, with no regional accent guarantee. The story screen identifies synthetic narration. Review the [model license](https://huggingface.co/Supertone/supertonic-3/blob/3cadd1ee6394adea1bd021217a0e650ede09a323/LICENSE) before wider distribution.
 
-For a new batch, export with Audits/media.sh, review each recording against the same TSV, and run python3 Audits/BundlePilot.py with the reviewed directory containing story-voices.tsv and WAV files named like nl-needs-4.wav. Turn numbers include the silent question. Never relabel old audio with a changed script. Topic, turn, speaker, language and text must match at runtime.
+For a new batch, export with Audits/media.sh, review each recording against the same TSV, and run python3 Audits/BundleStories.py with the reviewed directory containing story-voices.tsv and WAV files named like nl-needs-4.wav. Turn numbers include the silent question. Never relabel old audio with a changed script. Topic, turn, speaker, language and text must match at runtime.
 
 ## Evidence
 
