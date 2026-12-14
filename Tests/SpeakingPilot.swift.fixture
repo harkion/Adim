@@ -1,0 +1,28 @@
+
+extension TapAudit {
+    func testSpeakingRecovery() {
+        continueAfterFailure = false
+        for language in ["nl-NL","en-GB"] {
+            app.launchArguments = ["-onboarded","YES","-language",language,"--speaking-only","--simulate-results"]
+            app.launch()
+            tap("Devam et")
+            XCTAssertTrue(app.buttons["Yazarak tamamla"].waitForExistence(timeout: 5))
+            tap("Söylemeyi dene")
+            XCTAssertTrue(app.buttons["Kaydı bitir"].waitForExistence(timeout: 4))
+            shot("recording-" + language)
+            tap("Kaydı bitir")
+            XCTAssertFalse(app.buttons["Kontrol et"].isEnabled)
+            tap("Söylemeyi dene")
+            tap("Kaydı bitir")
+            tap("Kontrol et")
+            XCTAssertFalse(app.buttons["Kontrol et"].isEnabled)
+            tap("Söylemeyi dene")
+            tap("Kaydı bitir")
+            XCTAssertTrue(app.buttons["Devam et"].waitForExistence(timeout: 5))
+            shot("accepted-" + language)
+            tap("Devam et")
+            XCTAssertTrue(app.buttons["Derslere dön"].waitForExistence(timeout: 5))
+            app.terminate()
+        }
+    }
+}

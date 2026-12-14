@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 struct LessonView: View {
@@ -29,7 +30,7 @@ struct LessonView: View {
     @State private var help = false
     @State private var challenge = false
     @State private var requestingMicrophone = false
-    @State private var speakingAttempts = 0
+    @State private var microphoneTask: Task<Void, Never>?
     @State private var listeningTranscript = false
     @State private var readingFallback = false
     @State private var writingFallback = false
@@ -67,8 +68,8 @@ struct LessonView: View {
                 .toolbarBackground(Palette.cream, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) { Button { if finished { dismiss() } else { leave = true } } label: { Image(systemName: "xmark") }.accessibilityLabel("Dersi kapat") }
-                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button { speech.stop(); usedHint = true; help = true } label: { Label("Yardım", systemImage: "questionmark.circle") } } }
+                    ToolbarItem(placement: .topBarLeading) { Button { if finished { dismiss() } else { cancelInput(); leave = true } } label: { Image(systemName: "xmark") }.accessibilityLabel("Dersi kapat") }
+                    ToolbarItem(placement: .topBarTrailing) { if !finished { Button { cancelInput(); usedHint = true; help = true } label: { Label("Yardım", systemImage: "questionmark.circle") } } }
                 }
                 .alert("Derse ara vermek ister misin?", isPresented: $leave) {
                     Button("Ara ver") { dismiss() }
@@ -79,8 +80,25 @@ struct LessonView: View {
                 .onAppear { reshuffleChoices() }
                 .animation(animations && !reduceMotion ? .easeInOut(duration: 0.25) : nil, value: step)
                 .animation(animations && !reduceMotion ? .spring(duration: 0.4) : nil, value: checked)
-                .onDisappear { speech.stop() }
-                .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
+                .onDisappear { cancelInput() }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background || (phase == .inactive && !speech.requestingPermissions) {
+                        cancelInput()
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
+                    guard let event = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                          event == AVAudioSession.InterruptionType.began.rawValue,
+                          speech.isRecording || speech.isProcessing else { return }
+                    cancelInput()
+                    speech.message = "Kayıt kesildi. Bu deneme sayılmadı. Hazır olduğunda tekrar dene."
+                }
+                .onChange(of: speech.finalResultReady) { _, ready in
+                    guard ready, canSubmit, !finished, !checked, kind == .speaking,
+                          AnswerChecker.acceptsSpoken(speech.transcript, phrase: phrase, language: lesson.language)
+                    else { return }
+                    submitAnswer()
+                }
         }
     }
     private var introductionCard: some View {
@@ -133,7 +151,14 @@ struct LessonView: View {
                         } else { Text(kind == .writing ? phrase.turkish : phrase.target).font(.title2.bold()) }
                         if kind == .speaking {
                             Text(phrase.turkish).foregroundStyle(Palette.muted)
-                            Button { speech.speak(phrase.target, language: lesson.language) } label: { Label("Önce dinle", systemImage: "speaker.wave.2") }.padding(.vertical, 10)
+                            HStack {
+                                Button { speech.speak(phrase.target, language: lesson.language) } label: {
+                                    Label("Önce dinle", systemImage: "speaker.wave.2").frame(minHeight: 44)
+                                }
+                                Button { speech.speak(phrase.target, language: lesson.language, slower: true) } label: {
+                                    Label("Yavaş dinle", systemImage: "tortoise").frame(minHeight: 44)
+                                }
+                            }.disabled(requestingMicrophone || speech.isRecording || speech.isProcessing)
                         }
                     }
                     if kind == .reading || kind == .listening {
@@ -150,29 +175,20 @@ struct LessonView: View {
                             .submitLabel(.done).onSubmit(submitAnswer)
                     } else {
                         Text("Mikrofon ve konuşma tanıma izni gerekir. Sesin, tanıma için Apple’a gönderilebilir.").font(.footnote).foregroundStyle(Palette.muted)
-                        Button {
-                            if speech.isRecording { speech.finishRecording() }
-                            else {
-                                speakingAttempts += 1
-                                checked = false; correct = false
-                                requestingMicrophone = true
-                                Task { await speech.start(language: lesson.language, expectedText: phrase.target); requestingMicrophone = false }
-                            }
-                        } label: { Label(speech.isRecording ? "Kaydı bitir" : "Söylemeyi dene", systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill").frame(maxWidth: .infinity).padding(18).background(Palette.peach, in: RoundedRectangle(cornerRadius: 18)) }
-                            .disabled(requestingMicrophone || speech.isProcessing || (checked && correct))
-                        if speech.isProcessing { ProgressView("Konuşman çözümleniyor…") }
-                        if !speech.transcript.isEmpty { Text("Duyduğum: \(speech.transcript)").font(.title3) }
-                        Text("Bu bir telaffuz puanı değil; yalnızca duyulan kelimeleri karşılaştırıyoruz.").font(.footnote).foregroundStyle(Palette.muted)
+                        speakingControls
                     }
                 }
             }
             if let message = speech.message { Text(message).font(.subheadline).foregroundStyle(Palette.muted) }
-            if kind == .speaking && (speech.permissionDenied || speakingAttempts >= 2) && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && !(checked && correct) {
-                Button(speech.permissionDenied ? "Yazarak tamamla" : "Ses tanıma zorlanıyor · yazarak tamamla") {
-                    speech.stop(); speech.message = nil
-                    writingFallback = true; answer = ""; checked = false; correct = false
+            if kind == .speaking && !(checked && correct) {
+                Button("Yazarak tamamla") {
+                    cancelInput()
+                    speech.message = nil
+                    writingFallback = true
+                    usedHint = true
+                    answer = ""; checked = false; correct = false
                     inputFocused = true
-                }.padding(.vertical, 12)
+                }.buttonStyle(SecondaryButton())
             }
             if readingFallback { Text("Bu adımı okuyarak tamamlıyorsun; dinleme başarısı olarak sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
             if writingFallback { Text("Bu adımı yazarak tamamlıyorsun. Yazma çalışması kaydedilir; konuşma başarısı olarak sayılmaz.").font(.footnote).foregroundStyle(Palette.muted) }
@@ -189,6 +205,43 @@ struct LessonView: View {
             }.font(.subheadline)
         }
     }
+    private func cancelInput() {
+        microphoneTask?.cancel()
+        microphoneTask = nil
+        requestingMicrophone = false
+        speech.stop()
+    }
+
+    @ViewBuilder private var speakingControls: some View {
+        if speech.isRecording {
+            Text("Seni dinliyorum. Normal sesinle konuşabilirsin.").font(.headline)
+            SpeechLevelView(meter: speech.meter)
+        } else if requestingMicrophone {
+            ProgressView("Mikrofon hazırlanıyor…")
+        } else if speech.isProcessing {
+            ProgressView("Konuşman çözümleniyor…")
+        }
+        if !(checked && correct) {
+            Button {
+                if speech.isRecording { speech.finishRecording(); return }
+                checked = false; correct = false
+                requestingMicrophone = true
+                let prompt = phrase
+                microphoneTask = Task {
+                    guard !Task.isCancelled else { return }
+                    await speech.start(language: lesson.language, phrase: prompt)
+                    if !Task.isCancelled { requestingMicrophone = false }
+                }
+            } label: {
+                Label(speech.isRecording ? "Kaydı bitir" : "Söylemeyi dene",
+                      systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill")
+                    .frame(maxWidth: .infinity).padding(18)
+                    .background(Palette.peach, in: RoundedRectangle(cornerRadius: 18))
+            }.disabled(requestingMicrophone || speech.isProcessing)
+        }
+        if !speech.transcript.isEmpty { Text("Duyduğum: " + speech.transcript).font(.title3) }
+    }
+
     private var highlightedSentence: Text {
         let words = phrase.target.split(whereSeparator: { $0.isWhitespace }).map(String.init)
         let highlighted = AnswerChecker.spokenWordHighlights(speech.transcript, target: phrase.target, language: lesson.language)
@@ -200,7 +253,7 @@ struct LessonView: View {
     }
 
     private var canSubmit: Bool {
-        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && (kind != .speaking || speech.finalResultReady) && (checked && correct || kind != .listening || listeningTranscript || speech.playbackCompleted)
+        !(kind == .speaking ? speech.transcript : answer).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !speech.isRecording && !speech.isProcessing && !requestingMicrophone && (kind != .speaking || (speech.finalResultReady && (!checked || correct))) && (checked && correct || kind != .listening || listeningTranscript || speech.playbackCompleted)
     }
     private func submitAnswer() {
         guard canSubmit, !finished else { return }
@@ -234,8 +287,8 @@ struct LessonView: View {
     }
     private func advance() {
         listeningTranscript = false; readingFallback = false
-        writingFallback = false; speakingAttempts = 0
-        speech.stop(); answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
+        writingFallback = false; cancelInput()
+        answer = ""; speech.transcript = ""; checked = false; correct = false; showTip = false; usedHint = false
         if step + 1 == total {
             let previousStage = store.orchidStage
             let wasToday = store.practicedToday
@@ -536,5 +589,14 @@ struct LessonChallengeView: View {
     private func submit() {
         store.submitChallenge(&round, lesson: lesson, answer: answer)
         inputFocused = false
+    }
+}
+
+private struct SpeechLevelView: View {
+    @ObservedObject var meter: InputMeter
+    var body: some View {
+        ProgressView(value: meter.value)
+            .accessibilityLabel("Mikrofon seviyesi")
+            .accessibilityValue(meter.value > 0.1 ? "Ses geliyor" : "Sessiz")
     }
 }

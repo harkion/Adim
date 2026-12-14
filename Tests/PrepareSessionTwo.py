@@ -44,3 +44,24 @@ patch('LessonView.swift',[('private var steps: [LessonPracticeStep] { lesson.pra
         }
         return lesson.practiceSteps + replacements
     }''')])
+
+# Simulated input drives the real result handler only in this throwaway app.
+append('TapAudit.swift','SpeakingPilot')
+patch('SpeechService.swift', [
+('    func start(language: LearningLanguage, phrase: Phrase) async {','''    private var pilotAttempt = 0
+    private var pilotResult: (() -> Void)?
+    func start(language: LearningLanguage, phrase: Phrase) async {'''),
+('        guard await requestPermissions(), currentID == sessionID else { return }','''        if ProcessInfo.processInfo.arguments.contains("--simulate-results") {
+            pilotAttempt += 1
+            let sample = pilotAttempt == 1 ? "" : pilotAttempt == 2 ? "xyz" : phrase.target
+            isRecording = true
+            meter.value = 0.4
+            pilotResult = { [weak self] in
+                self?.receive(text: sample, candidates: [sample], final: true, failed: false,
+                              currentID: currentID, phrase: phrase, language: language)
+            }
+            return
+        }
+        guard await requestPermissions(), currentID == sessionID else { return }'''),
+('        guard isRecording else { return }','''        guard isRecording else { return }
+        if let result = pilotResult { pilotResult = nil; result(); return }''')])
