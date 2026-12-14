@@ -234,6 +234,15 @@ extension PracticeHistory {
     }
 }
 
+enum SpeakingTiming {
+    // A pause alone cannot end an unfinished sentence. Only a final recognition result is graded.
+    static func shouldFinish(elapsed: Double, quiet: Double, stableMatch: Double?) -> Bool {
+        if elapsed >= 25 { return true }
+        guard let stableMatch else { return false }
+        return stableMatch >= 1.2 && quiet >= 0.9
+    }
+}
+
 enum AnswerChecker {
     static func normalized(_ text: String) -> String {
         text.folding(options: [.caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
@@ -249,7 +258,15 @@ enum AnswerChecker {
         guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         let actual = spokenForm(answer, language: language)
         return ([phrase.target] + phrase.alternatives).contains {
-            spokenNames(actual, expected: spokenForm($0, language: language)) == spokenForm($0, language: language)
+            let expected = spokenForm($0, language: language)
+            guard !expected.isEmpty else { return false }
+            let heard = spokenNames(actual, expected: expected)
+            if heard == expected { return true }
+            // Permit one repeated opening pronoun only when the rest matches exactly.
+            let parts = heard.split(separator: " ")
+            let starters = language == .dutch ? ["ik", "wij", "jij"] : ["i", "we", "you"]
+            return parts.count >= 4 && parts[0] == parts[1] && parts[1] != parts[2]
+                && starters.contains(String(parts[0])) && parts.dropFirst().joined(separator: " ") == expected
         }
     }
 
@@ -362,8 +379,20 @@ enum AnswerChecker {
             return (language, entries.sorted { $0.0.count > $1.0.count })
         })
 
+    private static let contractions = [
+        "i'm": "i am", "we're": "we are", "you're": "you are", "they're": "they are",
+        "don't": "do not", "doesn't": "does not", "didn't": "did not",
+        "isn't": "is not", "aren't": "are not", "won't": "will not", "can't": "cannot",
+        "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not"
+    ]
     private static func spokenForm(_ text: String, language: LearningLanguage) -> String {
         var value = text.replacingOccurrences(of: "≠", with: " opnotequal ").folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+        if language == .english && (value.contains("'") || value.contains("’")) {
+            value = value.replacingOccurrences(of: "’", with: "'")
+            for (short, full) in contractions where value.contains(short) {
+                value = value.replacingOccurrences(of: #"\b"# + short + #"\b"#, with: full, options: .regularExpression)
+            }
+        }
         // Preserve subtraction before normal punctuation normalization removes it.
         value = value.replacingOccurrences(of: #"(?<=\d)\s*-\s*(?=\d)"#, with: " − ", options: .regularExpression)
         value = value.replacingOccurrences(of: "-", with: " ")

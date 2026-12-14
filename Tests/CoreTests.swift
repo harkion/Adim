@@ -2,6 +2,31 @@ import Foundation
 
 @main struct CoreTests {
     static func main() throws {
+        let spokenPairs: [(String, String, LearningLanguage, Bool)] = [
+            ("I am John.", "I'm John", .english, true),
+            ("I do not work today.", "I don’t work today", .english, true),
+            ("I don't work today.", "I do work today", .english, false),
+            ("I am here.", "I'm not here", .english, false),
+            ("We are ready.", "We're ready", .english, true),
+            ("Ik woon hier.", "Ik ik woon hier", .dutch, true),
+            ("Ik woon hier.", "Ik woon niet hier", .dutch, false),
+            ("Ik woon hier.", "Ik werk hier", .dutch, false),
+            ("I want two.", "I want three", .english, false),
+            ("Ik heb geen kat.", "Ik heb een kat", .dutch, false),
+            ("Very very good.", "Very good", .english, false),
+            ("I see John.", "I see Katya", .english, false),
+            ("Ik lees.", "Ik lees ik lees", .dutch, false)
+        ]
+        for (target,heard,language,expected) in spokenPairs {
+            let phrase = Phrase(target: target, turkish: "", tip: "", alternatives: [])
+            precondition(AnswerChecker.acceptsSpoken(heard, phrase: phrase, language: language) == expected, heard)
+            precondition(!AnswerChecker.accepts(heard, phrase: phrase))
+        }
+        precondition(!SpeakingTiming.shouldFinish(elapsed: 12, quiet: 10, stableMatch: nil))
+        precondition(!SpeakingTiming.shouldFinish(elapsed: 4, quiet: 1, stableMatch: 0.2))
+        precondition(!SpeakingTiming.shouldFinish(elapsed: 4, quiet: 0.1, stableMatch: 2))
+        precondition(SpeakingTiming.shouldFinish(elapsed: 4, quiet: 1, stableMatch: 1.3))
+        precondition(SpeakingTiming.shouldFinish(elapsed: 25, quiet: 0, stableMatch: nil))
         try checkChallenges()
         let url = URL(fileURLWithPath: CommandLine.arguments[1])
         let lessons = try JSONDecoder().decode([Lesson].self, from: Data(contentsOf: url))
