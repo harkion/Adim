@@ -8,6 +8,10 @@ For independent work, use parallel agents with separate file ownership and expli
 
 When behavior, priorities, decisions or verification change, update [project status](PROJECT_STATUS.md) in the same handoff. Date the evidence, link the detailed report and identify the next unresolved check. Keep proposals separate from implemented behavior.
 
+## Design review
+
+Use [adim_design](.codex/agents/adim-design.toml) for independent review of changes to learner-facing screens, feedback, motion or artwork. When a named agent is unavailable, give a read-only reviewer the same role file or apply it directly. Review only the skills relevant to the change. Verify findings before applying them and rerun affected tests.
+
 ## Project checks
 
 Read [the verification guide](docs/VERIFICATION.md) for the flows you change. Start with `git status --short`, inspect existing code and tests, and preserve unrelated edits. This directory holds the canonical Adim.xcodeproj. Keep the outer project working when changing shared source membership. Follow [versioning](docs/VERSIONING.md).
