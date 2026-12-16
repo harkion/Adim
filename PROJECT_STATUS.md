@@ -21,6 +21,8 @@ Watch a Turkish-speaking adult beginner use Adım. Record what she can do and wh
 - The [14 December Apple Speech pilot](Audits/speaking/README.md) exercised permission denial and recovery with injected transcripts on an iPad simulator. Real recognition accuracy, interruptions and a responsiveness warning still need device checks. The [isolated comparison](Audits/speaking/lab/README.md) remains on hold.
 - [Optional recall challenges](RELEASE_NOTES.md) already support writing and listening practice. The learner outcomes above remain unverified.
 
+The [16 December speaking follow-up](Audits/speaking/2026-12-16.md) aligns ranked recognition results, handles uncertain names and accepts whole euro prices. Four simulator UI tests passed with controlled inputs. Real microphone accuracy remains open. Use the [design reviewer](.codex/agents/adim-design.toml) for independent interface reviews.
+
 ## Priorities and open decisions
 
 **Speaking comes first.** Compare short and long prompts in both languages on the intended iPad with consent. Record aggregate false rejections, false acceptances, retries and feedback time. Check natural pauses, interruptions and immediate writing fallback without speaking credit.
