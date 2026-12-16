@@ -96,7 +96,7 @@ struct LessonView: View {
                 }
                 .onChange(of: speech.finalResultReady) { _, ready in
                     guard ready, canSubmit, !finished, !checked, kind == .speaking,
-                          AnswerChecker.acceptsSpoken(speech.transcript, phrase: phrase, language: lesson.language)
+                          AnswerChecker.assessSpoken(speech.rankedTranscripts, phrase: phrase, language: lesson.language) == .accepted
                     else { return }
                     submitAnswer()
                 }
@@ -240,12 +240,21 @@ struct LessonView: View {
                     .background(Palette.peach, in: RoundedRectangle(cornerRadius: 18))
             }.disabled(requestingMicrophone || speech.isProcessing)
         }
-        if !speech.transcript.isEmpty { Text("Duyduğum: " + speech.transcript).font(.title3) }
+        if !speech.transcript.isEmpty {
+            let heard = displayedTranscript
+            Text((heard == speech.transcript ? "Duyduğum: " : "Eşleşen ifade: ") + heard).font(.title3)
+        }
+    }
+
+    private var displayedTranscript: String {
+        checked && correct ? (speech.rankedTranscripts.first {
+            AnswerChecker.acceptsSpoken($0, phrase: phrase, language: lesson.language)
+        } ?? speech.transcript) : speech.transcript
     }
 
     private var highlightedSentence: Text {
         let words = phrase.target.split(whereSeparator: { $0.isWhitespace }).map(String.init)
-        let highlighted = AnswerChecker.spokenWordHighlights(speech.transcript, target: phrase.target, language: lesson.language)
+        let highlighted = AnswerChecker.spokenWordHighlights(displayedTranscript, target: phrase.target, language: lesson.language)
         return words.enumerated().reduce(Text("")) { result, item in
             result + Text((item.offset == 0 ? "" : " ") + item.element)
                 .foregroundColor(highlighted.contains(item.offset) ? Palette.green : Palette.ink)
@@ -263,11 +272,14 @@ struct LessonView: View {
                     inputFocused = false
                     speech.stop()
                     if kind == .speaking {
-                        let candidates = [speech.transcript] + speech.alternatives.filter { $0 != speech.transcript }
+                        let candidates = speech.rankedTranscripts
                         let assessment = AnswerChecker.assessSpoken(candidates, phrase: phrase, language: lesson.language)
                         if assessment == .uncertainName {
+                            speech.finalResultReady = false
                             checked = false; correct = false
-                            speech.message = "Cümlenin diğer kelimeleri eşleşiyor, ancak kişi adını net duyamadım. Bu deneme hata olarak kaydedilmedi. İsmi belirgin söyleyerek cümleyi tekrar dene."
+                            let guidance = "İsmi net duyamadım. Bu deneme sayılmadı. İstersen tekrar söyle ya da yazarak devam et."
+                            speech.message = guidance
+                            AccessibilityNotification.Announcement(guidance).post()
                             return
                         }
                         correct = assessment == .accepted

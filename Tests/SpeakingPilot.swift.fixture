@@ -26,3 +26,41 @@ extension TapAudit {
         }
     }
 }
+
+extension TapAudit {
+    func testSpeakingAlternative() {
+        continueAfterFailure = false
+        for language in ["nl-NL", "en-GB"] {
+            app.launchArguments = ["-onboarded", "YES", "-language", language, "--speaking-only", "--simulate-results", "--alternate"]
+            app.launch()
+            tap("Devam et")
+            tap("Söylemeyi dene")
+            tap("Kaydı bitir")
+            XCTAssertTrue(app.buttons["Devam et"].waitForExistence(timeout: 5), "Valid final alternative should advance")
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Eşleşen ifade:'")).firstMatch.exists)
+            XCTAssertFalse(app.staticTexts["Duyduğum: xyz"].exists)
+            tap("Devam et")
+            XCTAssertTrue(app.buttons["Derslere dön"].waitForExistence(timeout: 5))
+            app.terminate()
+        }
+    }
+}
+
+extension TapAudit {
+    func testSpeakingUncertainName() {
+        continueAfterFailure = false
+        app.launchArguments = ["-onboarded", "YES", "-language", "en-GB", "--speaking-only", "--simulate-results", "--uncertain-name"]
+        app.launch()
+        tap("Devam et")
+        tap("Söylemeyi dene")
+        tap("Kaydı bitir")
+        tap("Kontrol et")
+        let explanation = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'İsmi net duyamadım'")).firstMatch
+        XCTAssertTrue(explanation.waitForExistence(timeout: 4))
+        XCTAssertFalse(app.buttons["Kontrol et"].isEnabled)
+        tap("Söylemeyi dene")
+        tap("Yazarak tamamla")
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 4))
+        app.terminate()
+    }
+}

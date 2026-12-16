@@ -37,6 +37,10 @@ import UIKit
     @Published var isProcessing = false
     @Published var finalResultReady = false
     @Published var alternatives: [String] = []
+    var rankedTranscripts: [String] {
+        Array(([transcript] + alternatives.filter { $0 != transcript }).prefix(5))
+    }
+    private var matchedTranscript: String?
     @Published var message: String?
     private let synthesizer = AVSpeechSynthesizer()
     private let engine = AVAudioEngine()
@@ -327,12 +331,19 @@ import UIKit
                          currentID: UUID, phrase: Phrase, language: LearningLanguage) {
         guard self.sessionID == currentID else { return }
         if let text {
-            if self.transcript != text {
-                self.matchSince = AnswerChecker.acceptsSpoken(text, phrase: phrase, language: language)
-                    ? ProcessInfo.processInfo.systemUptime : nil
+            if transcript != text || alternatives != candidates {
+                let revised = transcript != text
+                transcript = text
+                alternatives = candidates
+                let match = rankedTranscripts.first {
+                    AnswerChecker.acceptsSpoken($0, phrase: phrase, language: language)
+                }
+                // A revised partial can start or revoke the silence timer, never award credit.
+                if revised || match != matchedTranscript {
+                    matchedTranscript = match
+                    matchSince = match == nil ? nil : ProcessInfo.processInfo.systemUptime
+                }
             }
-            self.transcript = text
-            self.alternatives = candidates
         }
         guard final || failed else { return }
         self.finalResultReady = final && !failed && !(text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -362,6 +373,7 @@ import UIKit
     func stopRecording() {
         sessionID = UUID()
         matchSince = nil
+        matchedTranscript = nil
         meter.value = 0
         timer?.cancel(); timer = nil
         if engine.isRunning { engine.stop() }

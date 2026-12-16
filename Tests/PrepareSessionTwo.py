@@ -10,6 +10,9 @@ def patch(file, changes):
         assert s.count(before)==1, before
         s=s.replace(before,after)
     path.write_text(s)
+for file in ["Adim.entitlements", "StreakSnapshot.swift", "AdimWidgets/AdimWidgets.entitlements"]:
+    if (d/file).exists():
+        patch(file, [("group.com.adim.language", "group.com.adim.audit")])
 def append(file,fixture):
     with (d/file).open('a') as out:
         out.write('\n'+Path('Tests/'+fixture+'.swift.fixture').read_text())
@@ -53,11 +56,25 @@ patch('SpeechService.swift', [
     func start(language: LearningLanguage, phrase: Phrase) async {'''),
 ('        guard await requestPermissions(), currentID == sessionID else { return }','''        if ProcessInfo.processInfo.arguments.contains("--simulate-results") {
             pilotAttempt += 1
-            let sample = pilotAttempt == 1 ? "" : pilotAttempt == 2 ? "xyz" : phrase.target
+            let alternate = ProcessInfo.processInfo.arguments.contains("--alternate")
+            let uncertain = ProcessInfo.processInfo.arguments.contains("--uncertain-name")
+            let sample = uncertain ? "I am Alan" : alternate ? "xyz" : pilotAttempt == 1 ? "" : pilotAttempt == 2 ? "xyz" : phrase.target
+            let ranked = alternate ? [sample, phrase.target] : [sample]
             isRecording = true
             meter.value = 0.4
+            if alternate {
+                receive(text: sample, candidates: [sample], final: false, failed: false,
+                        currentID: currentID, phrase: phrase, language: language)
+                precondition(matchSince == nil)
+                receive(text: sample, candidates: ranked, final: false, failed: false,
+                        currentID: currentID, phrase: phrase, language: language)
+                precondition(matchSince != nil && !finalResultReady)
+                receive(text: sample, candidates: [sample], final: false, failed: false,
+                        currentID: currentID, phrase: phrase, language: language)
+                precondition(matchSince == nil && !finalResultReady)
+            }
             pilotResult = { [weak self] in
-                self?.receive(text: sample, candidates: [sample], final: true, failed: false,
+                self?.receive(text: sample, candidates: ranked, final: true, failed: false,
                               currentID: currentID, phrase: phrase, language: language)
             }
             return
@@ -65,3 +82,11 @@ patch('SpeechService.swift', [
         guard await requestPermissions(), currentID == sessionID else { return }'''),
 ('        guard isRecording else { return }','''        guard isRecording else { return }
         if let result = pilotResult { pilotResult = nil; result(); return }''')])
+
+# Name uncertainty needs an explicit target independent of lesson shuffling.
+patch('LessonView.swift', [('private var phrase: Phrase { lesson.phrases[steps[min(step, total - 1)].phraseIndex] }', '''private var phrase: Phrase {
+        if ProcessInfo.processInfo.arguments.contains("--uncertain-name") {
+            return Phrase(target: "I am John.", turkish: "Ben John.", tip: "", alternatives: [])
+        }
+        return lesson.phrases[steps[min(step, total - 1)].phraseIndex]
+    }''')])
