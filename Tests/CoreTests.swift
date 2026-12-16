@@ -3,6 +3,14 @@ import Foundation
 @main struct CoreTests {
     static func main() throws {
         let spokenPairs: [(String, String, LearningLanguage, Bool)] = [
+            ("Twintig euro, alstublieft.", "€20, alstublieft", .dutch, true),
+            ("Twintig euro, alstublieft.", "€ 20,00 alstublieft", .dutch, true),
+            ("Twenty-five euros, please.", "€25.00, please", .english, true),
+            ("Twenty-five euros, please.", "€25.50, please", .english, false),
+            ("Twintig euro.", "€21", .dutch, false),
+            ("Twintig euro.", "-€20", .dutch, false),
+            ("Twenty euros.", "€20", .english, true),
+            ("Twenty euros.", "€20,000", .english, false),
             ("I am John.", "I'm John", .english, true),
             ("I do not work today.", "I don’t work today", .english, true),
             ("I don't work today.", "I do work today", .english, false),

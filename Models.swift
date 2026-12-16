@@ -393,6 +393,14 @@ enum AnswerChecker {
                 value = value.replacingOccurrences(of: #"\b"# + short + #"\b"#, with: full, options: .regularExpression)
             }
         }
+        // A recognizer can put the currency before the amount. Only discard zero cents.
+        if value.contains("€") {
+            value = value.replacingOccurrences(of: #"-(?=\s*€)"#, with: " − ", options: .regularExpression)
+            value = value.replacingOccurrences(
+                of: #"€\s*([0-9]+)(?:[.,]00)?(?!\d|[.,]\d)"#,
+                with: " $1 € ", options: .regularExpression
+            )
+        }
         // Preserve subtraction before normal punctuation normalization removes it.
         value = value.replacingOccurrences(of: #"(?<=\d)\s*-\s*(?=\d)"#, with: " − ", options: .regularExpression)
         value = value.replacingOccurrences(of: "-", with: " ")
